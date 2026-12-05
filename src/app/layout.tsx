@@ -43,6 +43,9 @@ export const metadata: Metadata = {
     shortcut: ["/favicon.ico"],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+  verification: {
+    google: "WB9j6JAFEOCT_uYqvAqG8zEm4bdIaTTr4U6AWd95OKU",
+  },
 };
 
 export default function RootLayout({
