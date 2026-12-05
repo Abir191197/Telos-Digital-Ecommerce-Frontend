@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Flame, Tag, Truck, Sparkles, ShoppingBag } from "lucide-react";
+import { Flame, Tag, Truck, ShoppingBag } from "lucide-react";
 import { ROUTES } from "@/constants";
 import { cn } from "@/lib/utils";
 
@@ -56,8 +56,8 @@ export function MobileQuickPills() {
                 "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-all select-none active:scale-95",
                 item.highlight
                   ? isActive
-                    ? "bg-gradient-to-r from-amber-500 to-orange-500 text-zinc-950 shadow-xs"
-                    : "bg-amber-500/12 text-amber-600 dark:text-amber-400 border border-amber-500/25 hover:bg-amber-500/20"
+                    ? "bg-amber-500 text-zinc-950"
+                    : "bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/25 hover:bg-amber-500/20"
                   : isActive
                   ? "bg-muted text-foreground font-bold border border-border"
                   : "bg-muted/50 text-muted-foreground hover:text-foreground hover:bg-muted border border-border/40"
@@ -79,7 +79,7 @@ export function MobileQuickPills() {
               {item.badge && (
                 <span
                   className={cn(
-                    "rounded-full px-1.5 py-0.2 text-[9px] font-black uppercase tracking-wider",
+                    "rounded-full px-1.5 py-0.2 text-[9px] font-bold uppercase tracking-wider",
                     isActive
                       ? "bg-zinc-950 text-amber-400"
                       : "bg-amber-500 text-zinc-950"

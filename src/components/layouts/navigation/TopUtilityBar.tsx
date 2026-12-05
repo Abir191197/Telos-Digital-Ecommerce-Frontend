@@ -26,7 +26,7 @@ export function TopUtilityBar() {
       <div className="container flex h-9 items-center justify-between gap-3 px-4 sm:px-6">
         {/* Left: BD Support / Hotline */}
         <div className="flex items-center gap-2 shrink-0 text-xs sm:text-sm">
-          <Phone className="h-3.5 w-3.5 text-amber-400" />
+          <Phone className="h-3.5 w-3.5 text-zinc-400" />
           <span className="hidden xs:inline text-zinc-400 font-normal">
             Support Hotline:
           </span>
@@ -74,14 +74,14 @@ export function TopUtilityBar() {
           <Link
             href={ROUTES.TRACKING}
             className="flex items-center gap-1.5 hover:text-amber-400 transition-colors">
-            <Truck className="h-3.5 w-3.5 text-amber-400" />
+            <Truck className="h-3.5 w-3.5 text-zinc-400" />
             <span className="hidden sm:inline">Track Order</span>
           </Link>
           <span className="h-3 w-px bg-zinc-800" />
           <Link
             href={ROUTES.ABOUT}
             className="flex items-center gap-1.5 hover:text-amber-400 transition-colors">
-            <Info className="h-3.5 w-3.5 text-amber-400" />
+            <Info className="h-3.5 w-3.5 text-zinc-400" />
             <span className="hidden sm:inline">About Us</span>
           </Link>
         </div>

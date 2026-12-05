@@ -113,16 +113,23 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
             }}
             aria-expanded={categoriesOpen}
             className={cn(
-              "flex items-center gap-2 rounded-xl bg-transparent hover:bg-muted/60 text-foreground px-3.5 py-2 text-sm font-semibold active:scale-98 focus-visible:outline-none cursor-pointer transition-all",
-              categoriesOpen && "bg-muted/80 text-amber-500"
+              "flex items-center gap-2 rounded-xl bg-transparent hover:bg-muted/60 text-foreground px-3.5 py-2 text-sm font-semibold active:scale-98 focus-visible:outline-none cursor-pointer transition-colors",
+              categoriesOpen && "bg-muted/80 text-amber-600 dark:text-amber-400"
             )}
           >
-            <LayoutGrid className="h-4 w-4 shrink-0 stroke-[2.2] text-amber-500" />
+            <LayoutGrid
+              className={cn(
+                "h-4 w-4 shrink-0 stroke-[2.2] transition-colors",
+                categoriesOpen
+                  ? "text-amber-600 dark:text-amber-400"
+                  : "text-muted-foreground"
+              )}
+            />
             <span>Categories</span>
             <ChevronDown
               className={cn(
                 "h-4 w-4 shrink-0 transition-transform duration-200 stroke-[2.2] text-muted-foreground",
-                categoriesOpen && "rotate-180 text-amber-500"
+                categoriesOpen && "rotate-180 text-amber-600 dark:text-amber-400"
               )}
             />
           </button>
@@ -132,15 +139,15 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
             href={ROUTES.FLASH_DEALS}
             onClick={() => setCategoriesOpen(false)}
             className={cn(
-              "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-semibold transition-all group",
+              "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors group",
               pathname === ROUTES.FLASH_DEALS
-                ? "bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30"
-                : "text-amber-600 dark:text-amber-400 hover:bg-amber-500/10"
+                ? "bg-amber-500/12 text-amber-700 dark:text-amber-400 border border-amber-500/30"
+                : "text-amber-700 dark:text-amber-400 hover:bg-amber-500/10"
             )}
           >
-            <Flame className="h-4 w-4 shrink-0 fill-amber-500 text-amber-500 animate-flame transition-transform group-hover:scale-110" />
+            <Flame className="h-4 w-4 shrink-0 fill-amber-500 text-amber-500 animate-flame" />
             <span>Flash Deals</span>
-            <span className="rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-zinc-950 font-black px-2 py-0.5 text-[9px] uppercase tracking-wider shadow-2xs">
+            <span className="rounded-full bg-amber-500 text-zinc-950 font-bold px-2 py-0.5 text-[9px] uppercase tracking-wider">
               Live
             </span>
           </Link>
@@ -256,11 +263,11 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
-            <Headphones className="h-3.5 w-3.5 text-amber-500 group-hover:scale-110 transition-transform" />
+            <Headphones className="h-3.5 w-3.5 text-muted-foreground group-hover:text-foreground transition-colors" />
             <span className="text-muted-foreground group-hover:text-foreground transition-colors">
               Need Help?
             </span>
-            <span className="font-bold text-amber-600 dark:text-amber-400 group-hover:underline">
+            <span className="font-semibold text-amber-600 dark:text-amber-400 group-hover:underline">
               24/7 Support
             </span>
           </Link>

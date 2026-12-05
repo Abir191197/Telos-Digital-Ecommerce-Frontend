@@ -124,17 +124,17 @@ export function HeaderUserMenu({
         />
       </button>
 
-      {/* ── Profile Dropdown Menu (Borderless with luxury shadow) ── */}
+      {/* ── Profile Dropdown Menu ── */}
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2.5 w-64 origin-top-right rounded-3xl bg-popover/98 p-2 text-popover-foreground shadow-[0_20px_50px_-10px_rgba(0,0,0,0.18)] dark:shadow-[0_20px_50px_-10px_rgba(0,0,0,0.75)] backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150 z-50">
+        <div className="absolute right-0 top-full mt-2.5 w-64 origin-top-right rounded-2xl border border-border/70 bg-popover/98 p-2 text-popover-foreground shadow-lg backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150 z-50">
           {/* User Summary Header */}
-          <div className="px-3 py-2.5 bg-muted/40 rounded-2xl mb-1.5 border border-border/50">
+          <div className="px-3 py-2.5 bg-muted/40 rounded-xl mb-1.5 border border-border/50">
             <div className="flex items-center justify-between gap-1.5">
-              <p className="text-xs font-bold text-foreground truncate">
+              <p className="text-xs font-semibold text-foreground truncate">
                 {user.name}
               </p>
               {user.role === "admin" && (
-                <span className="shrink-0 rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[9px] font-black uppercase text-amber-600 dark:text-amber-400">
+                <span className="shrink-0 rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[9px] font-semibold uppercase text-amber-600 dark:text-amber-400">
                   Admin
                 </span>
               )}
