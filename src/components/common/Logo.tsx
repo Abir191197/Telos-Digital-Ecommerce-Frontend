@@ -15,83 +15,69 @@ export function Logo({
   textColor,
   textSize,
 }: LogoProps) {
+  const isLightText = Boolean(textColor?.includes("white"));
+
   return (
-    <div className={`flex items-center gap-2.5 ${className}`}>
-      {/* Telos Gold Gradient Squircle Icon */}
-      <div
-        className="relative shrink-0 rounded-xl bg-gradient-to-tr from-amber-500 via-amber-400 to-[#141312] p-[1.5px] shadow-sm transition-transform duration-200 group-hover:scale-105"
+    <div className={`inline-flex items-center gap-2.5 ${className}`}>
+      {/* Precision Obsidian & Amber Telos Cart Emblem */}
+      <svg
+        viewBox="0 0 32 32"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        width={size}
+        height={size}
+        aria-hidden="true"
+        className="shrink-0 transition-transform duration-200 group-hover:scale-[1.03]"
         style={{ width: size, height: size }}
       >
-        <div className="flex h-full w-full items-center justify-center rounded-[10.5px] bg-[#141312] p-1">
-          <svg
-            viewBox="0 0 512 512"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-full w-full"
-          >
-            <defs>
-              <linearGradient id="logoCartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#fde68a" />
-                <stop offset="50%" stopColor="#f59e0b" />
-                <stop offset="100%" stopColor="#d97706" />
-              </linearGradient>
-            </defs>
+        <rect
+          x="0.5"
+          y="0.5"
+          width="31"
+          height="31"
+          rx="8.5"
+          fill="#141312"
+          stroke="#2A2826"
+          strokeWidth="1"
+        />
 
-            {/* Shopping Cart Handle, Arm & Basket Contour */}
-            <path
-              d="M104 140 H164 L204 316 C208 332 222 344 238 344 H366 C382 344 396 332 400 316 L424 204 C426 194 418 184 408 184 H174"
-              stroke="url(#logoCartGrad)"
-              strokeWidth="28"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+        {/* Continuous Carrier Frame */}
+        <path
+          d="M7 8.5 H10.6 L13.8 19.5 H23.6"
+          stroke="#FAFAF9"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
 
-            {/* Inner Basket Accent Lines */}
-            <path
-              d="M214 244 H396"
-              stroke="url(#logoCartGrad)"
-              strokeWidth="16"
-              strokeLinecap="round"
-              strokeOpacity="0.75"
-            />
-            <path
-              d="M260 196 L244 332"
-              stroke="url(#logoCartGrad)"
-              strokeWidth="16"
-              strokeLinecap="round"
-              strokeOpacity="0.6"
-            />
-            <path
-              d="M328 196 L320 332"
-              stroke="url(#logoCartGrad)"
-              strokeWidth="16"
-              strokeLinecap="round"
-              strokeOpacity="0.6"
-            />
+        {/* Solid Machined Cargo Wedge */}
+        <path
+          d="M14.4 10.4 H24.7 C25.6 10.4 26.2 11.2 25.9 12.1 L24.6 15.9 C24.4 16.5 23.8 16.9 23.1 16.9 H16.3 C15.7 16.9 15.1 16.5 14.9 15.9 L13.4 11.6 C13.2 10.9 13.7 10.4 14.4 10.4 Z"
+          fill="#F59E0B"
+        />
 
-            {/* Cart Wheels */}
-            <circle cx="240" cy="404" r="28" fill="url(#logoCartGrad)" />
-            <circle cx="364" cy="404" r="28" fill="url(#logoCartGrad)" />
-            <circle cx="240" cy="404" r="12" fill="#141312" />
-            <circle cx="364" cy="404" r="12" fill="#141312" />
+        {/* Precision Wheels */}
+        <circle cx="15.0" cy="23.4" r="1.75" fill="#FAFAF9" />
+        <circle cx="22.4" cy="23.4" r="1.75" fill="#FAFAF9" />
+      </svg>
 
-            {/* Dynamic Sparkle Accent top right */}
-            <path
-              d="M366 100 L372 118 L390 124 L372 130 L366 148 L360 130 L342 124 L360 118 Z"
-              fill="url(#logoCartGrad)"
-            />
-          </svg>
-        </div>
-      </div>
-
-      {/* Brand Name Typography matching mother concern Telos Digital */}
+      {/* Editorial Brand Wordmark */}
       {showText && (
         <span
-          className={`hidden sm:inline-flex ${textSize || "text-sm sm:text-base"} font-bold tracking-tight items-center gap-1 font-sans ${
-            textColor || "text-foreground"
-          }`}
+          className={`hidden sm:inline-flex items-baseline gap-1.5 font-heading select-none ${
+            textSize || "text-base sm:text-[17px]"
+          } ${textColor || "text-foreground"}`}
         >
-          TELOS <span className="text-amber-500 font-semibold text-xs sm:text-sm tracking-normal">CART</span>
+          <span className="font-bold tracking-[0.04em]">TELOS</span>
+          <span
+            className={`text-[0.68em] font-semibold tracking-[0.18em] ${
+              isLightText
+                ? "text-amber-400"
+                : "text-amber-600 dark:text-amber-400"
+            }`}
+          >
+            CART
+          </span>
         </span>
       )}
     </div>
