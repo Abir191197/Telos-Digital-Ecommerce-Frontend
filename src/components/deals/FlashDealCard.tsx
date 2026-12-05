@@ -160,7 +160,7 @@ export function FlashDealCard({
   return (
     <div
       className={cn(
-        "group relative flex flex-col h-full rounded-2xl sm:rounded-3xl bg-card text-card-foreground p-2 sm:p-3.5 border border-amber-500/15 hover:border-amber-500/15 transition-all duration-300 ease-out hover:-translate-y-1.5 shadow-[0_4px_16px_-4px_rgba(245,158,11,0.08)] dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.5)] hover:shadow-[0_16px_36px_-8px_rgba(245,158,11,0.22)]",
+        "group relative flex flex-col h-full rounded-2xl sm:rounded-3xl bg-card text-card-foreground p-2 sm:p-3.5 border border-border/70 hover:border-amber-500/40 transition-all duration-200 ease-out hover:-translate-y-1 shadow-xs hover:shadow-md",
         className
       )}
     >
@@ -177,9 +177,9 @@ export function FlashDealCard({
         </Link>
 
         {/* Dynamic Flash Discount Pill */}
-        <div className="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 flex items-center gap-0.5 sm:gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-1.5 sm:px-2.5 py-0.5 text-[9px] sm:text-[11px] font-black text-zinc-950 shadow-xs sm:shadow-md">
-          <Zap className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-zinc-950" />
-          <span>-{discountPercent}%</span>
+        <div className="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 flex items-center gap-0.5 sm:gap-1 rounded-full bg-zinc-950/90 border border-white/10 backdrop-blur-md px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[11px] font-bold text-amber-400 shadow-xs">
+          <Zap className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-amber-400 text-amber-400" />
+          <span className="tabular-nums">-{discountPercent}%</span>
         </div>
 
         {/* Wishlist Quick Button */}
@@ -209,7 +209,7 @@ export function FlashDealCard({
       <div className="flex flex-1 flex-col pt-2 sm:pt-3 pb-0.5 sm:pb-1">
         {/* Brand & Genuine Tag */}
         <div className="flex items-center justify-between text-[9px] sm:text-[11px] text-muted-foreground">
-          <span className="font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400 truncate max-w-[90px] sm:max-w-none">
+          <span className="font-semibold uppercase tracking-wider text-muted-foreground truncate max-w-[90px] sm:max-w-none">
             {product.brand}
           </span>
           <span className="hidden xs:flex items-center gap-0.5 text-emerald-600 dark:text-emerald-400 font-semibold text-[9px] sm:text-[11px]">
@@ -222,7 +222,7 @@ export function FlashDealCard({
         <div className="mt-0.5 sm:mt-1 h-7 sm:h-10 flex items-start">
           <Link
             href={productUrl}
-            className="font-bold text-[11px] sm:text-sm text-foreground line-clamp-2 hover:text-amber-500 transition-colors leading-tight sm:leading-snug"
+            className="font-semibold text-[11px] sm:text-sm text-foreground line-clamp-2 hover:text-amber-600 dark:hover:text-amber-400 transition-colors leading-tight sm:leading-snug"
           >
             {product.name}
           </Link>
@@ -242,16 +242,16 @@ export function FlashDealCard({
         {/* Price & Savings */}
         <div className="mt-1.5 sm:mt-2.5 flex items-baseline justify-between gap-1">
           <div className="flex items-baseline gap-1 sm:gap-1.5 flex-wrap">
-            <span className="text-xs sm:text-base font-black text-foreground tracking-tight">
+            <span className="text-xs sm:text-base font-bold text-foreground tracking-tight tabular-nums">
               ৳{product.price.toLocaleString()}
             </span>
-            <span className="text-[9px] sm:text-xs text-muted-foreground line-through">
+            <span className="text-[9px] sm:text-xs text-muted-foreground line-through tabular-nums">
               ৳{originalPrice.toLocaleString()}
             </span>
           </div>
 
           {savingsAmount > 0 && (
-            <span className="hidden sm:inline-block rounded-md bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold text-[9px] sm:text-[10px] px-1.5 py-0.5 whitespace-nowrap">
+            <span className="hidden sm:inline-block rounded-md bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-semibold text-[9px] sm:text-[10px] px-1.5 py-0.5 whitespace-nowrap tabular-nums">
               Save ৳{savingsAmount.toLocaleString()}
             </span>
           )}
@@ -259,13 +259,13 @@ export function FlashDealCard({
 
         {/* Flash Scarcity & Progress Bar */}
         <div className="mt-1.5 sm:mt-3">
-          <div className="flex items-center justify-between text-[9px] sm:text-[11px] mb-0.5 sm:mb-1 font-semibold">
-            <span className="flex items-center gap-0.5 sm:gap-1 text-orange-600 dark:text-orange-400 font-bold">
-              <Flame className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-orange-500 text-orange-500 animate-pulse" />
-              <span>{claimed}%</span>
+          <div className="flex items-center justify-between text-[9px] sm:text-[11px] mb-0.5 sm:mb-1 font-medium">
+            <span className="flex items-center gap-0.5 sm:gap-1 text-amber-600 dark:text-amber-400 font-semibold tabular-nums">
+              <Flame className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-amber-500 text-amber-500" />
+              <span>{claimed}% claimed</span>
             </span>
-            <span className="text-muted-foreground text-[9px] sm:text-[10px]">
-              <strong className="text-foreground font-black">{left}</strong> left
+            <span className="text-muted-foreground text-[9px] sm:text-[10px] tabular-nums">
+              <strong className="text-foreground font-semibold">{left}</strong> left
             </span>
           </div>
           <div
@@ -274,10 +274,10 @@ export function FlashDealCard({
             aria-valuemin={0}
             aria-valuemax={100}
             aria-labelledby={progressId}
-            className="relative h-1.5 sm:h-2 w-full overflow-hidden rounded-full bg-amber-500/15 dark:bg-zinc-800"
+            className="relative h-1.5 w-full overflow-hidden rounded-full bg-muted dark:bg-zinc-800"
           >
             <div
-              className="h-full rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 transition-all duration-700 ease-out"
+              className="h-full rounded-full bg-amber-500 transition-all duration-700 ease-out"
               style={{ width: `${claimed}%` }}
             />
           </div>
@@ -294,12 +294,12 @@ export function FlashDealCard({
             disabled={isAdding}
             aria-label={isAdmin ? "Manage product" : "Claim Deal and add to cart"}
             className={cn(
-              "w-full flex h-7 sm:h-9 items-center justify-center gap-1 sm:gap-1.5 rounded-lg sm:rounded-2xl px-2 sm:px-3 text-[10px] sm:text-xs font-black transition-all duration-200 active:scale-95 cursor-pointer shadow-xs",
+              "w-full flex h-7 sm:h-9 items-center justify-center gap-1 sm:gap-1.5 rounded-lg sm:rounded-xl px-2 sm:px-3 text-[10px] sm:text-xs font-semibold transition-colors duration-200 active:scale-[0.98] cursor-pointer",
               isAdmin
-                ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/25"
+                ? "bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/25"
                 : isAdding
-                ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/25"
-                : "bg-gradient-to-r from-amber-500 to-orange-500 text-zinc-950 hover:from-amber-400 hover:to-orange-400 hover:shadow-md hover:shadow-orange-500/25"
+                ? "bg-emerald-600 text-white"
+                : "bg-amber-500 text-zinc-950 hover:bg-amber-400"
             )}
           >
             {isAdmin ? (

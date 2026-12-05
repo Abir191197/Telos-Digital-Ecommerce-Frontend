@@ -122,33 +122,37 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="relative rounded-3xl border border-amber-500/25 bg-[#FFF9F2] dark:bg-[#1A130B]/90 p-4 sm:p-6 lg:p-7 shadow-[0_10px_35px_-8px_rgba(245,158,11,0.07)] dark:shadow-[0_12px_40px_-8px_rgba(0,0,0,0.6)]">
+          className="relative rounded-3xl border border-border/70 bg-gradient-to-br from-amber-500/[0.06] via-card to-card p-4 sm:p-6 lg:p-7 shadow-xs">
           {/* Header with Title, Badge, Countdown & Controls */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-amber-500/15 dark:border-amber-500/10">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-border/60">
             {/* Left Info: Flame Icon, Title, Live Countdown Ticker & Subtitle */}
             <div className="flex items-center gap-3 sm:gap-3.5">
-              <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 text-zinc-950 shadow-md shadow-amber-500/20 shrink-0">
-                <Flame className="h-6 w-6 fill-zinc-950 text-zinc-950" />
+              <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-zinc-950 text-amber-400 border border-zinc-800 dark:bg-amber-500/15 dark:border-amber-500/25 shrink-0">
+                <Flame className="h-5 w-5 sm:h-6 sm:w-6 fill-amber-400 text-amber-400" />
               </div>
               <div>
                 <div className="flex items-center gap-2.5 flex-wrap">
-                  <h2 className="text-xl sm:text-2xl font-black tracking-tight text-foreground">
+                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
                     Flash Deals
                   </h2>
-                  {/* Live Urgency Ticker Capsule */}
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 text-xs font-mono font-bold text-amber-700 dark:text-amber-400 shadow-xs">
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500" />
-                    </span>
-                    <span className="font-sans text-[11px] font-semibold text-muted-foreground">
+                  {/* Crisp Segmented Countdown Timer */}
+                  <div className="inline-flex items-center gap-1.5 rounded-xl bg-muted/60 dark:bg-zinc-900/90 border border-border/70 px-2.5 py-1 text-xs">
+                    <span className="text-[11px] font-medium text-muted-foreground">
                       Ends in
                     </span>
-                    <span>
-                      {String(timeLeft.hours).padStart(2, "0")}:
-                      {String(timeLeft.minutes).padStart(2, "0")}:
-                      {String(timeLeft.seconds).padStart(2, "0")}
-                    </span>
+                    <div className="flex items-center gap-1 font-mono font-semibold tabular-nums text-[11px]">
+                      <span className="rounded bg-zinc-950 text-white dark:bg-zinc-800 px-1.5 py-0.5">
+                        {String(timeLeft.hours).padStart(2, "0")}
+                      </span>
+                      <span className="text-muted-foreground">:</span>
+                      <span className="rounded bg-zinc-950 text-white dark:bg-zinc-800 px-1.5 py-0.5">
+                        {String(timeLeft.minutes).padStart(2, "0")}
+                      </span>
+                      <span className="text-muted-foreground">:</span>
+                      <span className="rounded bg-amber-500 text-zinc-950 px-1.5 py-0.5 font-bold">
+                        {String(timeLeft.seconds).padStart(2, "0")}
+                      </span>
+                    </div>
                   </div>
                 </div>
                 <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
@@ -161,9 +165,9 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
             <div className="flex items-center self-start sm:self-auto">
               <Link
                 href={ROUTES.FLASH_DEALS}
-                className="inline-flex items-center gap-1.5 rounded-full bg-background/80 hover:bg-background border border-border/70 hover:border-amber-500/40 px-3.5 py-1.5 text-xs font-bold text-foreground transition-all duration-200 group shrink-0 shadow-xs cursor-pointer">
+                className="inline-flex items-center gap-1.5 rounded-full bg-card hover:bg-muted/70 border border-border/80 hover:border-amber-500/40 px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors duration-200 group shrink-0 cursor-pointer">
                 <span>View All</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 text-amber-500" />
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 text-amber-600 dark:text-amber-400" />
               </Link>
             </div>
           </div>

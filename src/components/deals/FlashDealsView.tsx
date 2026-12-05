@@ -146,13 +146,13 @@ export function FlashDealsView() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border/50">
             <div>
               <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
-                  <Flame className="h-4 w-4 fill-amber-500" />
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-zinc-950 text-amber-400 border border-zinc-800 dark:bg-amber-500/15 dark:border-amber-500/25">
+                  <Flame className="h-4 w-4 fill-amber-400" />
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
                   Flash Deals
                 </h1>
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/25">
                   {allFlashProducts.length} Live
                 </span>
               </div>
@@ -167,7 +167,7 @@ export function FlashDealsView() {
                 <Clock className="h-3.5 w-3.5 text-amber-500" />
                 <span>Ends in:</span>
               </span>
-              <div className="flex items-center gap-1 font-mono text-xs font-black text-foreground">
+              <div className="flex items-center gap-1 font-mono text-xs font-semibold tabular-nums text-foreground">
                 <span className="rounded-md bg-muted px-1.5 py-0.5">
                   {String(timeLeft.hours).padStart(2, "0")}h
                 </span>
