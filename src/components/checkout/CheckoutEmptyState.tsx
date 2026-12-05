@@ -11,7 +11,7 @@ export function CheckoutEmptyState() {
           <ShoppingBag className="h-10 w-10" />
         </div>
         <div className="space-y-2">
-          <h1 className="text-2xl font-black text-foreground">
+          <h1 className="text-2xl font-bold text-foreground">
             Your cart is empty
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground">
@@ -20,7 +20,7 @@ export function CheckoutEmptyState() {
         </div>
         <Link
           href={ROUTES.PRODUCTS}
-          className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-md shadow-amber-500/20 transition-all"
+          className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-sm font-semibold transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Explore Products Catalog</span>

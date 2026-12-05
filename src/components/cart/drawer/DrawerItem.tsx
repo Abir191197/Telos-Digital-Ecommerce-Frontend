@@ -19,7 +19,7 @@ export function DrawerItem({
   onCloseCart,
 }: DrawerItemProps) {
   return (
-    <div className="relative p-3 sm:p-3.5 rounded-2xl bg-card/80 dark:bg-card/60 backdrop-blur-md border border-border/70 shadow-[0_8px_20px_-6px_rgba(0,0,0,0.06),0_2px_6px_-2px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_24px_-6px_rgba(0,0,0,0.45),0_2px_6px_-2px_rgba(0,0,0,0.25)] hover:shadow-[0_14px_28px_-6px_rgba(245,158,11,0.12),0_4px_12px_-2px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_16px_32px_-6px_rgba(245,158,11,0.2),0_4px_12px_-2px_rgba(0,0,0,0.5)] hover:border-amber-500/30 transition-all duration-300 flex items-center gap-3.5 group">
+    <div className="relative p-3 sm:p-3.5 rounded-2xl bg-card/80 dark:bg-card/60 backdrop-blur-md border border-border/70 shadow-xs hover:border-amber-500/35 transition-colors duration-200 flex items-center gap-3.5 group">
       {/* Thumb */}
       <Link
         href={ROUTES.PRODUCT_DETAIL(item.product.slug)}

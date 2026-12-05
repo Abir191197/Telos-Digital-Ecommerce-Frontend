@@ -38,7 +38,7 @@ export function DrawerFreeShippingBar({
             </span>
           )}
         </div>
-        <span className="text-[11px] font-black tabular-nums text-foreground">
+        <span className="text-[11px] font-bold tabular-nums text-foreground">
           {freeShippingProgress}%
         </span>
       </div>
@@ -46,10 +46,10 @@ export function DrawerFreeShippingBar({
       <div className="mt-2.5 h-1.5 w-full rounded-full bg-muted/70 overflow-hidden">
         <div
           className={cn(
-            "h-full rounded-full transition-all duration-500 shadow-xs",
+            "h-full rounded-full transition-all duration-500",
             freeShippingRemaining === 0
-              ? "bg-linear-to-r from-amber-500 via-amber-400 to-amber-300 shadow-[0_0_8px_rgba(245,158,11,0.3)]"
-              : "bg-linear-to-r from-amber-500 to-amber-400"
+              ? "bg-emerald-500"
+              : "bg-amber-500"
           )}
           style={{ width: `${freeShippingProgress}%` }}
         />

@@ -43,10 +43,10 @@ export function DeliveryAndReturnBanner() {
           {/* Card 1: Fast Delivery Banner */}
           <m.div
             variants={bannerCardVariants}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-blue-500/10 via-sky-500/5 to-card p-6 sm:p-7 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.4)] hover:-translate-y-1 hover:shadow-[0_14px_32px_-8px_rgba(59,130,246,0.18)] dark:hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.7)] transition-all duration-300"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border/50 bg-gradient-to-br from-blue-500/10 via-sky-500/5 to-card p-6 sm:p-7 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
           >
             <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-md shadow-blue-500/20 transition-transform duration-300 group-hover:scale-105">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white">
                 <Truck className="h-6 w-6" />
               </div>
               <div className="space-y-1">
@@ -79,10 +79,10 @@ export function DeliveryAndReturnBanner() {
           {/* Card 2: 7-Day Replacement & Return Banner */}
           <m.div
             variants={bannerCardVariants}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-card p-6 sm:p-7 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.4)] hover:-translate-y-1 hover:shadow-[0_14px_32px_-8px_rgba(245,158,11,0.18)] dark:hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.7)] transition-all duration-300"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border/50 bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-card p-6 sm:p-7 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
           >
             <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-500 text-white shadow-md shadow-amber-500/20 transition-transform duration-300 group-hover:scale-105">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-500 text-zinc-950">
                 <RotateCcw className="h-6 w-6" />
               </div>
               <div className="space-y-1">

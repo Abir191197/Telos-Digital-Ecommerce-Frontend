@@ -50,7 +50,7 @@ export function StepIndicator({
                   className={cn(
                     "flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl text-xs font-bold transition-all duration-300",
                     isCompleted && "bg-emerald-500 text-white shadow-xs",
-                    isCurrent && "bg-amber-500 text-zinc-950 font-black shadow-md shadow-amber-500/20 ring-4 ring-amber-500/15",
+                    isCurrent && "bg-amber-500 text-zinc-950 font-bold ring-4 ring-amber-500/15",
                     !isCurrent && !isCompleted && "bg-muted text-muted-foreground border border-border/80"
                   )}
                 >

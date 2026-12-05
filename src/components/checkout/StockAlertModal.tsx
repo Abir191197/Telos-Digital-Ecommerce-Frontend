@@ -78,7 +78,7 @@ export function StockAlertModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-full h-11 font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 cursor-pointer bg-amber-500 hover:bg-amber-600 text-white shadow-md shadow-amber-500/20 transition-all"
+            className="w-full h-11 font-semibold text-xs rounded-xl flex items-center justify-center gap-1.5 cursor-pointer bg-amber-500 hover:bg-amber-400 text-zinc-950 transition-colors"
           >
             {remainingCount > 0 ? (
               <>

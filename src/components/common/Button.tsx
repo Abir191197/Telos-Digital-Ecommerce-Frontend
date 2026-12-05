@@ -11,9 +11,9 @@ const buttonVariants = cva(
         default:
           "bg-foreground text-background hover:bg-foreground/90 shadow-sm active:scale-[0.98]",
         
-        /* Rich Golden Amber Pill (Warm golden accent, dark crisp contrast text, active tactile bounce) */
+        /* Rich Golden Amber Pill */
         amber:
-          "bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/30 active:scale-[0.98]",
+          "bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold active:scale-[0.98]",
         
         /* Soft Amber Subtle Pill (secondary highlight) */
         "amber-subtle":

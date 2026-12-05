@@ -34,7 +34,7 @@ export function CartFreeShippingBar({
               className={cn(
                 "flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-2xl transition-colors",
                 freeShippingRemaining === 0
-                  ? "bg-amber-500/15 text-amber-500 border border-amber-500/30 shadow-[0_0_15px_rgba(245,158,11,0.2)]"
+                  ? "bg-emerald-500/15 text-emerald-500 border border-emerald-500/30"
                   : "bg-muted/80 text-muted-foreground border border-border/60"
               )}
             >
@@ -43,17 +43,17 @@ export function CartFreeShippingBar({
             <div>
               {freeShippingRemaining === 0 ? (
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                  <span className="text-xs sm:text-sm font-black tracking-tight text-foreground">
+                  <span className="text-xs sm:text-sm font-bold tracking-tight text-foreground">
                     Free Delivery Qualified
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[9px] sm:text-[10px] font-bold text-amber-600 dark:text-amber-400">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
                     <Check className="h-2.5 w-2.5" /> ৳0 Shipping
                   </span>
                 </div>
               ) : (
-                <p className="text-xs sm:text-sm font-bold text-foreground">
+                <p className="text-xs sm:text-sm font-semibold text-foreground">
                   Add{" "}
-                  <span className="text-amber-500 font-black">
+                  <span className="text-amber-500 font-bold">
                     ৳{freeShippingRemaining.toLocaleString()}
                   </span>{" "}
                   for Free Delivery
@@ -66,7 +66,7 @@ export function CartFreeShippingBar({
           </div>
 
           <div className="shrink-0 text-right">
-            <span className="text-xs sm:text-sm font-black tabular-nums text-foreground">
+            <span className="text-xs sm:text-sm font-bold tabular-nums text-foreground">
               {freeShippingProgress}%
             </span>
             <p className="text-[9px] sm:text-[10px] text-muted-foreground font-medium">
@@ -79,10 +79,10 @@ export function CartFreeShippingBar({
         <div className="relative h-2 w-full rounded-full bg-muted/70 p-0.5 overflow-hidden">
           <div
             className={cn(
-              "h-full rounded-full transition-all duration-700 ease-out shadow-xs",
+              "h-full rounded-full transition-all duration-700 ease-out",
               freeShippingRemaining === 0
-                ? "bg-linear-to-r from-amber-500 via-amber-400 to-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.4)]"
-                : "bg-linear-to-r from-amber-600/80 to-amber-400"
+                ? "bg-emerald-500"
+                : "bg-amber-500"
             )}
             style={{ width: `${freeShippingProgress}%` }}
           />
