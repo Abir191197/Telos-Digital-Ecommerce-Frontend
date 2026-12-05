@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
-import { Outfit, Inter, JetBrains_Mono } from "next/font/google";
 import { Config } from "@/constants";
+import { GoogleAuthProvider } from "@/providers/GoogleAuthProvider";
 import { QueryProvider } from "@/providers/QueryProvider";
 import { ThemeProvider } from "@/providers/ThemeProvider";
-import { GoogleAuthProvider } from "@/providers/GoogleAuthProvider";
+import type { Metadata } from "next";
+import { Inter, JetBrains_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -30,8 +30,7 @@ export const metadata: Metadata = {
     default: "Telos Cart",
     template: "%s | Telos Cart",
   },
-  description:
-    "Next-generation digital e-commerce storefront for Telos Cart.",
+  description: "Next-generation digital e-commerce storefront for Telos Cart.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48" },
@@ -41,7 +40,9 @@ export const metadata: Metadata = {
       { url: "/icon.svg", type: "image/svg+xml" },
     ],
     shortcut: ["/favicon.ico"],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
   verification: {
     google: "WB9j6JAFEOCT_uYqvAqG8zEm4bdIaTTr4U6AWd95OKU",
@@ -57,12 +58,11 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${inter.variable} ${outfit.variable} ${jetbrainsMono.variable} font-sans antialiased`}
-      >
+        className={`${inter.variable} ${outfit.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
         <ThemeProvider>
           <GoogleAuthProvider>
-          <QueryProvider>{children}</QueryProvider>
-        </GoogleAuthProvider>
+            <QueryProvider>{children}</QueryProvider>
+          </GoogleAuthProvider>
         </ThemeProvider>
       </body>
     </html>
