@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { AppImage } from "@/components/shared";
-import { CheckCircle2, Sparkles, Star } from "lucide-react";
+import { CheckCircle2, ShieldCheck, Star } from "lucide-react";
 import { ROUTES } from "@/constants";
 import type { CustomerReview } from "../accountNavData";
 
@@ -37,7 +37,7 @@ export function PendingReviewsList({
       {pendingReviews.map((rev) => (
         <div
           key={rev.id}
-          className="rounded-3xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 dark:via-zinc-900/80 dark:to-zinc-900/60 p-4.5 sm:p-5 shadow-[0_8px_30px_-4px_rgba(0,0,0,0.06),0_2px_8px_-2px_rgba(0,0,0,0.03)] dark:shadow-[0_12px_36px_-6px_rgba(0,0,0,0.7)] hover:shadow-[0_20px_45px_-8px_rgba(245,158,11,0.18),0_8px_20px_-4px_rgba(245,158,11,0.1)] transition-shadow duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          className="rounded-2xl border border-border/70 bg-card p-4.5 sm:p-5 shadow-xs hover:border-border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div className="flex items-center gap-3.5 min-w-0 flex-1">
             <Link
@@ -54,8 +54,8 @@ export function PendingReviewsList({
             </Link>
             <div className="min-w-0 flex-1 space-y-1">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-700 dark:text-amber-400 bg-amber-500/15 px-2 py-0.5 rounded-md">
-                  <Sparkles className="h-2.5 w-2.5" />
+                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md">
+                  <ShieldCheck className="h-2.5 w-2.5" />
                   <span>Verified Purchase</span>
                 </span>
                 <span className="text-[11px] text-muted-foreground">
@@ -80,7 +80,7 @@ export function PendingReviewsList({
             <button
               type="button"
               onClick={() => onStartReview(rev)}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 px-5 py-2.5 text-xs font-bold shadow-md shadow-amber-500/20 active:scale-95 transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 px-5 py-2.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
             >
               <Star className="h-4 w-4 fill-current" />
               <span>Write Review</span>

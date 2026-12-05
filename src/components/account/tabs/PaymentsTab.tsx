@@ -122,7 +122,7 @@ export function PaymentsTab() {
         <button
           type="button"
           onClick={() => setShowAddModal(true)}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 px-4 py-2.5 text-xs font-bold shadow-md shadow-amber-500/20 active:scale-95 transition-all cursor-pointer shrink-0"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 px-4 py-2 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer shrink-0"
         >
           <Plus className="h-4 w-4 stroke-[2.5]" />
           <span>Add New Method</span>
@@ -134,10 +134,10 @@ export function PaymentsTab() {
         {methods.map((method) => (
           <div
             key={method.id}
-            className={`rounded-3xl border p-5 space-y-3.5 shadow-[0_8px_30px_-4px_rgba(0,0,0,0.06),0_2px_8px_-2px_rgba(0,0,0,0.03)] dark:shadow-[0_12px_36px_-6px_rgba(0,0,0,0.7)] hover:shadow-[0_20px_45px_-8px_rgba(245,158,11,0.18),0_8px_20px_-4px_rgba(245,158,11,0.1)] transition-shadow duration-300 ${
+            className={`rounded-2xl border p-5 space-y-3.5 shadow-xs transition-colors ${
               method.isDefault
-                ? "bg-gradient-to-br from-amber-500/[0.08] via-card to-card dark:from-amber-500/[0.12] dark:via-zinc-900/90 dark:to-zinc-900/70 border-amber-500/40 ring-1 ring-amber-500/20"
-                : "bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 dark:via-zinc-900/80 dark:to-zinc-900/60 border-border/40 dark:border-white/10"
+                ? "bg-amber-500/[0.04] border-amber-500/40"
+                : "bg-card border-border/70 hover:border-border"
             }`}
           >
             {/* Top row: Logo/Pill + Status Badge */}
@@ -153,13 +153,13 @@ export function PaymentsTab() {
                   />
                 </div>
               ) : (
-                <span className="text-xs font-bold text-amber-700 dark:text-amber-400 bg-amber-500/15 border border-amber-500/20 px-2.5 py-1 rounded-xl shadow-2xs">
+                <span className="text-xs font-semibold text-foreground bg-muted px-2.5 py-1 rounded-lg">
                   {method.title}
                 </span>
               )}
 
               {method.isDefault ? (
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 dark:text-amber-400 bg-amber-500/20 dark:bg-amber-500/30 px-2.5 py-1 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-full">
                   <Check className="h-3 w-3 stroke-[2.5]" />
                   <span>Default</span>
                 </span>
@@ -176,7 +176,7 @@ export function PaymentsTab() {
 
             {/* Middle identifier */}
             <div>
-              <p className="text-base font-mono font-black text-foreground tracking-tight">
+              <p className="text-base font-mono font-bold text-foreground tracking-tight tabular-nums">
                 {method.identifier}
               </p>
               <p className="text-xs text-muted-foreground mt-0.5">
@@ -350,7 +350,7 @@ export function PaymentsTab() {
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 px-5 py-2.5 text-xs font-bold shadow-md shadow-amber-500/20 active:scale-95 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 px-5 py-2.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
                 >
                   <Plus className="h-4 w-4 stroke-[2.5]" />
                   <span>Save Method</span>

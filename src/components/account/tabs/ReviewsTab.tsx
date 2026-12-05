@@ -94,9 +94,9 @@ export function ReviewsTab({ reviews, onReviewUpdate }: ReviewsTabProps) {
               type="button"
               onClick={() => setReviewTabState("to_review")}
               className={cn(
-                "inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap touch-manipulation active:scale-95",
+                "inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap touch-manipulation active:scale-[0.98]",
                 reviewTabState === "to_review"
-                  ? "bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 font-black shadow-md shadow-amber-500/25"
+                  ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
               )}
             >
@@ -105,10 +105,10 @@ export function ReviewsTab({ reviews, onReviewUpdate }: ReviewsTabProps) {
               {pendingReviewCount > 0 && (
                 <span
                   className={cn(
-                    "ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-black",
+                    "ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-semibold tabular-nums",
                     reviewTabState === "to_review"
-                      ? "bg-zinc-950/20 text-zinc-950"
-                      : "bg-amber-500/20 text-amber-600 dark:text-amber-400"
+                      ? "bg-white/20 text-white dark:bg-zinc-950/15 dark:text-zinc-950"
+                      : "bg-amber-500/15 text-amber-700 dark:text-amber-400"
                   )}
                 >
                   {pendingReviewCount}
@@ -120,9 +120,9 @@ export function ReviewsTab({ reviews, onReviewUpdate }: ReviewsTabProps) {
               type="button"
               onClick={() => setReviewTabState("history")}
               className={cn(
-                "inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap touch-manipulation active:scale-95",
+                "inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap touch-manipulation active:scale-[0.98]",
                 reviewTabState === "history"
-                  ? "bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 font-black shadow-md shadow-amber-500/25"
+                  ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
               )}
             >
@@ -130,9 +130,9 @@ export function ReviewsTab({ reviews, onReviewUpdate }: ReviewsTabProps) {
               <span>History</span>
               <span
                 className={cn(
-                  "ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-black",
+                  "ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-semibold tabular-nums",
                   reviewTabState === "history"
-                    ? "bg-zinc-950/20 text-zinc-950"
+                    ? "bg-white/20 text-white dark:bg-zinc-950/15 dark:text-zinc-950"
                     : "bg-muted text-muted-foreground"
                 )}
               >

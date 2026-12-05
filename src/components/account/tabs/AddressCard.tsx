@@ -21,21 +21,21 @@ export function AddressCard({
   return (
     <div
       className={cn(
-        "rounded-3xl p-5 sm:p-6 space-y-4 relative transition-shadow duration-300 border shadow-[0_8px_30px_-4px_rgba(0,0,0,0.06),0_2px_8px_-2px_rgba(0,0,0,0.03)] dark:shadow-[0_12px_36px_-6px_rgba(0,0,0,0.7)] hover:shadow-[0_20px_45px_-8px_rgba(245,158,11,0.18),0_8px_20px_-4px_rgba(245,158,11,0.1)]",
+        "rounded-2xl p-5 sm:p-6 space-y-4 relative transition-colors border shadow-xs",
         address.isDefault
-          ? "bg-gradient-to-br from-amber-500/[0.08] via-card to-card dark:from-amber-500/[0.12] dark:via-zinc-900/90 dark:to-zinc-900/70 border-amber-500/40 ring-1 ring-amber-500/20"
-          : "bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 dark:via-zinc-900/80 dark:to-zinc-900/60 border-border/40 dark:border-white/10"
+          ? "bg-amber-500/[0.04] border-amber-500/40"
+          : "bg-card border-border/70 hover:border-border"
       )}
     >
       {/* Top Row: Label badge + Default Status / Set Default */}
       <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-background/80 dark:bg-muted/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-foreground shadow-2xs">
-          <Building className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+        <span className="inline-flex items-center gap-1.5 rounded-lg bg-muted px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-foreground">
+          <Building className="h-3.5 w-3.5 text-muted-foreground" />
           <span>{address.label}</span>
         </span>
 
         {address.isDefault ? (
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 dark:text-amber-400 bg-amber-500/20 dark:bg-amber-500/30 px-2.5 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-full">
             <Check className="h-3 w-3 stroke-[2.5]" />
             <span>Default Shipping</span>
           </span>

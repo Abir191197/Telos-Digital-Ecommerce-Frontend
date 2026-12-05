@@ -13,7 +13,7 @@ export function NotificationsTab({ user }: NotificationsTabProps) {
   const [notifPromos, setNotifPromos] = useState(false);
 
   return (
-    <div className="rounded-3xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 dark:via-zinc-900/80 dark:to-zinc-900/60 p-6 sm:p-7 space-y-6 shadow-[0_8px_30px_-4px_rgba(0,0,0,0.06),0_2px_8px_-2px_rgba(0,0,0,0.03)] dark:shadow-[0_12px_36px_-6px_rgba(0,0,0,0.7)]">
+    <div className="rounded-2xl border border-border/70 bg-card p-6 sm:p-7 space-y-6 shadow-xs">
       <div className="border-b border-border/50 pb-4">
         <h3 className="text-base sm:text-lg font-bold text-foreground">
           Notification Alerts
@@ -24,7 +24,7 @@ export function NotificationsTab({ user }: NotificationsTabProps) {
       </div>
 
       <div className="space-y-3">
-        <label className="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-border/30 hover:border-border/60 hover:bg-gradient-to-r hover:from-amber-500/[0.04] hover:to-transparent transition-all duration-300 cursor-pointer">
+        <label className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-border/60 hover:bg-muted/40 transition-colors cursor-pointer">
           <div>
             <p className="text-xs font-bold text-foreground">
               SMS Order Tracking Alerts
@@ -41,7 +41,7 @@ export function NotificationsTab({ user }: NotificationsTabProps) {
           />
         </label>
 
-        <label className="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-border/30 hover:border-border/60 hover:bg-gradient-to-r hover:from-amber-500/[0.04] hover:to-transparent transition-all duration-300 cursor-pointer">
+        <label className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-border/60 hover:bg-muted/40 transition-colors cursor-pointer">
           <div>
             <p className="text-xs font-bold text-foreground">
               Email Invoices & Receipts
@@ -58,7 +58,7 @@ export function NotificationsTab({ user }: NotificationsTabProps) {
           />
         </label>
 
-        <label className="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-border/30 hover:border-border/60 hover:bg-gradient-to-r hover:from-amber-500/[0.04] hover:to-transparent transition-all duration-300 cursor-pointer">
+        <label className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-border/60 hover:bg-muted/40 transition-colors cursor-pointer">
           <div>
             <p className="text-xs font-bold text-foreground">
               Promotions & Flash Sale Alerts

@@ -54,9 +54,9 @@ export function WishlistTab({
               type="button"
               onClick={() => setWishlistViewMode("list")}
               className={cn(
-                "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer",
+                "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer",
                 wishlistViewMode === "list"
-                  ? "bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 font-black shadow-md shadow-amber-500/25"
+                  ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
               )}
               aria-label="List view"
@@ -68,9 +68,9 @@ export function WishlistTab({
               type="button"
               onClick={() => setWishlistViewMode("grid")}
               className={cn(
-                "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer",
+                "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer",
                 wishlistViewMode === "grid"
-                  ? "bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 font-black shadow-md shadow-amber-500/25"
+                  ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
               )}
               aria-label="Grid view"
@@ -102,7 +102,7 @@ export function WishlistTab({
           <div className="pt-2">
             <Link
               href={ROUTES.PRODUCTS}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 px-5 py-2.5 text-xs font-bold shadow-md shadow-amber-500/20 active:scale-95 transition-all"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 py-2.5 text-xs font-semibold active:scale-[0.98] transition-colors"
             >
               <span>Explore Products</span>
             </Link>
@@ -114,7 +114,7 @@ export function WishlistTab({
           {wishlistItems.map((item) => (
             <div
               key={item.id}
-              className="rounded-3xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 dark:via-zinc-900/80 dark:to-zinc-900/60 p-4 sm:p-5 shadow-[0_8px_30px_-4px_rgba(0,0,0,0.06),0_2px_8px_-2px_rgba(0,0,0,0.03)] dark:shadow-[0_12px_36px_-6px_rgba(0,0,0,0.7)] hover:shadow-[0_20px_45px_-8px_rgba(245,158,11,0.18),0_8px_20px_-4px_rgba(245,158,11,0.1)] transition-shadow duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5"
+              className="rounded-2xl border border-border/70 bg-card p-4 sm:p-5 shadow-xs hover:border-border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3.5"
             >
               {/* Product Thumbnail & Core Info */}
               <div className="flex items-center gap-3.5 min-w-0 flex-1">
@@ -141,7 +141,7 @@ export function WishlistTab({
                     {item.categoryName || "Electronics"}
                   </p>
                   <div className="flex items-baseline gap-2 pt-0.5">
-                    <span className="text-sm sm:text-base font-black text-amber-600 dark:text-amber-400 font-mono">
+                    <span className="text-sm sm:text-base font-bold text-foreground font-mono tabular-nums">
                       ৳{item.price.toLocaleString()}
                     </span>
                     {item.originalPrice && item.originalPrice > item.price && (
@@ -158,7 +158,7 @@ export function WishlistTab({
                 <button
                   type="button"
                   onClick={() => onAddToCart(item, 1)}
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 text-xs font-bold shadow-md shadow-amber-500/20 active:scale-95 transition-all cursor-pointer"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
                 >
                   <ShoppingBag className="h-3.5 w-3.5" />
                   <span>Add to Cart</span>
@@ -189,7 +189,7 @@ export function WishlistTab({
           {wishlistItems.map((item) => (
             <div
               key={item.id}
-              className="rounded-3xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 dark:via-zinc-900/80 dark:to-zinc-900/60 p-4 space-y-3.5 shadow-[0_8px_30px_-4px_rgba(0,0,0,0.06),0_2px_8px_-2px_rgba(0,0,0,0.03)] dark:shadow-[0_12px_36px_-6px_rgba(0,0,0,0.7)] hover:shadow-[0_20px_45px_-8px_rgba(245,158,11,0.18),0_8px_20px_-4px_rgba(245,158,11,0.1)] transition-shadow duration-300 flex flex-col justify-between"
+              className="rounded-2xl border border-border/70 bg-card p-4 space-y-3.5 shadow-xs hover:border-border transition-colors flex flex-col justify-between"
             >
               <div className="space-y-3">
                 <Link
@@ -227,7 +227,7 @@ export function WishlistTab({
                     {item.name}
                   </Link>
                   <div className="flex items-baseline gap-2 pt-1">
-                    <span className="text-sm sm:text-base font-black text-amber-600 dark:text-amber-400 font-mono">
+                    <span className="text-sm sm:text-base font-bold text-foreground font-mono tabular-nums">
                       ৳{item.price.toLocaleString()}
                     </span>
                     {item.originalPrice && item.originalPrice > item.price && (
@@ -243,7 +243,7 @@ export function WishlistTab({
                 <button
                   type="button"
                   onClick={() => onAddToCart(item, 1)}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 text-xs font-bold shadow-md shadow-amber-500/20 active:scale-95 transition-all cursor-pointer"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
                 >
                   <ShoppingBag className="h-3.5 w-3.5" />
                   <span>Add to Cart</span>

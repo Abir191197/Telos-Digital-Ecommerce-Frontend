@@ -23,7 +23,6 @@ import type { Order } from "@/types/order.types";
 import {
   ACCOUNT_NAV_GROUPS,
   AccountTabKey,
-  CustomerReview,
 } from "../accountNavData";
 
 interface AccountMobileMenuProps {
@@ -44,41 +43,40 @@ export function AccountMobileMenu({
   onLogout,
 }: AccountMobileMenuProps) {
   return (
-    <div className="space-y-3 pb-8">
+    <div className="space-y-4 pb-8">
       {/* Top User Profile Card */}
-      <div className="rounded-3xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 dark:via-zinc-900/80 dark:to-zinc-900/60 p-4.5 shadow-[0_8px_30px_-4px_rgba(0,0,0,0.06),0_2px_8px_-2px_rgba(0,0,0,0.03)] dark:shadow-[0_12px_36px_-6px_rgba(0,0,0,0.7)] hover:shadow-[0_20px_45px_-8px_rgba(245,158,11,0.18),0_8px_20px_-4px_rgba(245,158,11,0.1)] transition-shadow duration-300">
-        <div className="flex items-center gap-4">
-          <div className="relative h-16 w-16 shrink-0 rounded-2xl border-2 border-amber-500/80 shadow-md shadow-amber-500/20 flex items-center justify-center bg-muted/40 overflow-hidden text-foreground">
+      <div className="rounded-2xl border border-border/70 bg-card p-4 shadow-xs">
+        <div className="flex items-center gap-3.5">
+          <div className="relative h-14 w-14 shrink-0 rounded-xl border border-border bg-muted/40 flex items-center justify-center overflow-hidden text-foreground">
             <AppImage
               src={user.avatar}
               alt={user.name}
               fill
               className="object-cover"
-              fallbackIcon={<User className="h-8 w-8 stroke-[1.5] text-muted-foreground" />}
+              fallbackIcon={<User className="h-6 w-6 stroke-[1.5] text-muted-foreground" />}
             />
           </div>
 
-          <div className="min-w-0 flex-1 space-y-1">
-            <div className="flex items-center gap-2">
+          <div className="min-w-0 flex-1 space-y-0.5">
+            <div className="flex items-center gap-1.5">
               <h2 className="text-base font-bold text-foreground truncate">
                 {user.name}
               </h2>
-              <ShieldCheck className="h-4 w-4 text-amber-500 shrink-0" />
+              <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
             </div>
-            <p className="text-xs text-muted-foreground font-medium truncate">
+            <p className="text-xs text-muted-foreground truncate">
               {user.phone}
             </p>
 
-            <div className="flex items-center justify-between pt-1 gap-2">
-              <p className="text-xs text-muted-foreground truncate flex-1 font-medium">
+            <div className="flex items-center justify-between pt-0.5 gap-2">
+              <p className="text-xs text-muted-foreground truncate flex-1">
                 {user.email}
               </p>
 
-              {/* Edit Profile Action Icon Button */}
               <button
                 type="button"
                 onClick={() => onSelectTab("profile")}
-                className="inline-flex items-center justify-center h-7 w-7 rounded-lg border border-border/50 bg-muted/50 hover:bg-amber-500/15 hover:border-amber-500/40 text-muted-foreground hover:text-amber-600 dark:hover:text-amber-400 transition-colors shrink-0 cursor-pointer shadow-2xs"
+                className="inline-flex items-center justify-center h-7 w-7 rounded-lg border border-border/70 bg-muted/40 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors shrink-0 cursor-pointer"
                 aria-label="Edit Profile"
                 title="Edit Profile"
               >
@@ -89,34 +87,33 @@ export function AccountMobileMenu({
         </div>
       </div>
 
-      {/* Mobile Navigation List */}
+      {/* Grouped Navigation Sections */}
       <div className="space-y-4">
         {ACCOUNT_NAV_GROUPS.map((group) => {
           const isPreferences = group.group === "Preferences & Wallet";
 
           return (
             <React.Fragment key={group.group}>
-              {/* Insert Shop & Discovery right before Preferences & Wallet (after My Activity) */}
               {isPreferences && (
-                <div className="space-y-2 pt-1">
-                  <p className="px-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                <div className="space-y-1.5">
+                  <p className="px-1 text-[11px] font-semibold tracking-wide text-muted-foreground">
                     Shop &amp; Discovery
                   </p>
-                  <div className="space-y-2">
+                  <div className="rounded-2xl border border-border/70 bg-card divide-y divide-border/50 overflow-hidden shadow-xs">
                     <Link
                       href={ROUTES.FLASH_DEALS}
-                      className="w-full flex items-center justify-between p-3.5 rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent hover:from-amber-500/15 transition-all duration-300 shadow-2xs group"
+                      className="w-full flex items-center justify-between px-4 py-3 hover:bg-muted/40 transition-colors group"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500/20 text-amber-500">
-                          <Flame className="h-4.5 w-4.5 fill-amber-500 animate-flame" />
+                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-950 text-amber-400 dark:bg-amber-500/15">
+                          <Flame className="h-4 w-4 fill-amber-400" />
                         </div>
                         <div className="flex flex-col">
                           <div className="flex items-center gap-1.5">
-                            <span className="text-sm font-bold text-foreground">
+                            <span className="text-sm font-semibold text-foreground">
                               Flash Deals
                             </span>
-                            <span className="rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-zinc-950 font-black px-1.5 py-0.2 text-[9px] uppercase tracking-wider">
+                            <span className="rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/25 font-semibold px-1.5 py-0.2 text-[10px]">
                               Live
                             </span>
                           </div>
@@ -130,11 +127,11 @@ export function AccountMobileMenu({
 
                     <Link
                       href={ROUTES.BRANDS}
-                      className="w-full flex items-center justify-between p-3.5 rounded-2xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 hover:bg-muted/40 transition-all duration-300 shadow-2xs group"
+                      className="w-full flex items-center justify-between px-4 py-3 hover:bg-muted/40 transition-colors group"
                     >
                       <div className="flex items-center gap-3">
-                        <Tag className="h-5 w-5 text-amber-500/90 dark:text-amber-400 stroke-[1.8] group-hover:scale-105 transition-transform" />
-                        <span className="text-sm font-semibold text-foreground">
+                        <Tag className="h-4.5 w-4.5 text-muted-foreground group-hover:text-foreground stroke-[1.8]" />
+                        <span className="text-sm font-medium text-foreground">
                           All Brands
                         </span>
                       </div>
@@ -143,11 +140,11 @@ export function AccountMobileMenu({
 
                     <Link
                       href={ROUTES.CATEGORIES}
-                      className="w-full flex items-center justify-between p-3.5 rounded-2xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 hover:bg-muted/40 transition-all duration-300 shadow-2xs group"
+                      className="w-full flex items-center justify-between px-4 py-3 hover:bg-muted/40 transition-colors group"
                     >
                       <div className="flex items-center gap-3">
-                        <LayoutGrid className="h-5 w-5 text-amber-500/90 dark:text-amber-400 stroke-[1.8] group-hover:scale-105 transition-transform" />
-                        <span className="text-sm font-semibold text-foreground">
+                        <LayoutGrid className="h-4.5 w-4.5 text-muted-foreground group-hover:text-foreground stroke-[1.8]" />
+                        <span className="text-sm font-medium text-foreground">
                           All Categories
                         </span>
                       </div>
@@ -156,11 +153,11 @@ export function AccountMobileMenu({
 
                     <Link
                       href={ROUTES.PRODUCTS}
-                      className="w-full flex items-center justify-between p-3.5 rounded-2xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 hover:bg-muted/40 transition-all duration-300 shadow-2xs group"
+                      className="w-full flex items-center justify-between px-4 py-3 hover:bg-muted/40 transition-colors group"
                     >
                       <div className="flex items-center gap-3">
-                        <ShoppingBag className="h-5 w-5 text-amber-500/90 dark:text-amber-400 stroke-[1.8] group-hover:scale-105 transition-transform" />
-                        <span className="text-sm font-semibold text-foreground">
+                        <ShoppingBag className="h-4.5 w-4.5 text-muted-foreground group-hover:text-foreground stroke-[1.8]" />
+                        <span className="text-sm font-medium text-foreground">
                           Catalog &amp; All Products
                         </span>
                       </div>
@@ -170,55 +167,54 @@ export function AccountMobileMenu({
                 </div>
               )}
 
-              <div className="space-y-2">
-                <p className="px-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+              <div className="space-y-1.5">
+                <p className="px-1 text-[11px] font-semibold tracking-wide text-muted-foreground">
                   {group.group}
                 </p>
-                <div className="space-y-2">
+                <div className="rounded-2xl border border-border/70 bg-card divide-y divide-border/50 overflow-hidden shadow-xs">
                   {group.items.map((item) => {
                     const Icon = item.icon;
 
-                    // Dynamic badges synced to sidebar logic
                     let badgeContent: React.ReactNode = null;
                     if (item.id === "orders" && orders.length > 0) {
                       badgeContent = (
-                        <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-muted text-foreground">
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-muted text-foreground tabular-nums">
                           {orders.length}
                         </span>
                       );
                     } else if (item.id === "tracking") {
                       badgeContent = (
-                        <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-md">
+                        <span className="text-[11px] font-medium text-muted-foreground">
                           Live Courier
                         </span>
                       );
                     } else if (item.id === "wishlist" && wishlistCount > 0) {
                       badgeContent = (
-                        <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-muted text-foreground">
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-muted text-foreground tabular-nums">
                           {wishlistCount}
                         </span>
                       );
                     } else if (item.id === "reviews" && pendingReviewCount > 0) {
                       badgeContent = (
-                        <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400">
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 tabular-nums">
                           {pendingReviewCount} new
                         </span>
                       );
                     } else if (item.id === "addresses") {
                       badgeContent = (
-                        <span className="text-xs text-muted-foreground font-medium">
+                        <span className="text-xs text-muted-foreground tabular-nums">
                           {user.addresses.length} saved
                         </span>
                       );
                     } else if (item.id === "vouchers") {
                       badgeContent = (
-                        <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/15 px-2 py-0.5 rounded-md">
+                        <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-md">
                           3 Active
                         </span>
                       );
                     } else if (item.id === "payments") {
                       badgeContent = (
-                        <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
+                        <span className="text-xs font-semibold text-muted-foreground tabular-nums">
                           ৳ 70
                         </span>
                       );
@@ -229,11 +225,11 @@ export function AccountMobileMenu({
                         key={item.id}
                         type="button"
                         onClick={() => onSelectTab(item.id)}
-                        className="w-full flex items-center justify-between p-3.5 rounded-2xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 dark:via-zinc-900/80 dark:to-zinc-900/60 hover:bg-gradient-to-r hover:from-amber-500/[0.06] hover:via-amber-500/[0.02] hover:to-transparent transition-all duration-300 cursor-pointer shadow-2xs text-left group"
+                        className="w-full flex items-center justify-between px-4 py-3 hover:bg-muted/40 transition-colors cursor-pointer text-left group"
                       >
                         <div className="flex items-center gap-3">
-                          <Icon className="h-5 w-5 text-amber-500/90 dark:text-amber-400 stroke-[1.8] group-hover:scale-105 transition-transform" />
-                          <span className="text-sm font-semibold text-foreground">
+                          <Icon className="h-4.5 w-4.5 text-muted-foreground group-hover:text-foreground stroke-[1.8]" />
+                          <span className="text-sm font-medium text-foreground">
                             {item.label}
                           </span>
                         </div>
@@ -250,20 +246,20 @@ export function AccountMobileMenu({
           );
         })}
 
-        {/* ── Customer Care & Help ── */}
-        <div className="space-y-2 pt-2">
-          <p className="px-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+        {/* Customer Care & Help */}
+        <div className="space-y-1.5">
+          <p className="px-1 text-[11px] font-semibold tracking-wide text-muted-foreground">
             Customer Care &amp; Help
           </p>
-          <div className="space-y-2">
+          <div className="rounded-2xl border border-border/70 bg-card divide-y divide-border/50 overflow-hidden shadow-xs">
             <Link
               href={ROUTES.CONTACT}
-              className="w-full flex items-center justify-between p-3.5 rounded-2xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 hover:bg-muted/40 transition-all duration-300 shadow-2xs group"
+              className="w-full flex items-center justify-between px-4 py-3 hover:bg-muted/40 transition-colors group"
             >
               <div className="flex items-center gap-3">
-                <Headphones className="h-5 w-5 text-amber-500/90 dark:text-amber-400 stroke-[1.8] group-hover:scale-105 transition-transform" />
+                <Headphones className="h-4.5 w-4.5 text-muted-foreground group-hover:text-foreground stroke-[1.8]" />
                 <div className="flex flex-col">
-                  <span className="text-sm font-semibold text-foreground">
+                  <span className="text-sm font-medium text-foreground">
                     24/7 Support Hotline &amp; Contact
                   </span>
                   <span className="text-[11px] text-muted-foreground">
@@ -277,11 +273,11 @@ export function AccountMobileMenu({
             <button
               type="button"
               onClick={() => onSelectTab("returns")}
-              className="w-full flex items-center justify-between p-3.5 rounded-2xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 hover:bg-muted/40 transition-all duration-300 shadow-2xs text-left group cursor-pointer"
+              className="w-full flex items-center justify-between px-4 py-3 hover:bg-muted/40 transition-colors text-left group cursor-pointer"
             >
               <div className="flex items-center gap-3">
-                <FileQuestion className="h-5 w-5 text-amber-500/90 dark:text-amber-400 stroke-[1.8] group-hover:scale-105 transition-transform" />
-                <span className="text-sm font-semibold text-foreground">
+                <FileQuestion className="h-4.5 w-4.5 text-muted-foreground group-hover:text-foreground stroke-[1.8]" />
+                <span className="text-sm font-medium text-foreground">
                   FAQ &amp; Returns Policy
                 </span>
               </div>
@@ -290,19 +286,19 @@ export function AccountMobileMenu({
           </div>
         </div>
 
-        {/* ── Legal & Info ── */}
-        <div className="space-y-2 pt-2">
-          <p className="px-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+        {/* Legal & Info */}
+        <div className="space-y-1.5">
+          <p className="px-1 text-[11px] font-semibold tracking-wide text-muted-foreground">
             Legal &amp; Information
           </p>
-          <div className="space-y-2">
+          <div className="rounded-2xl border border-border/70 bg-card divide-y divide-border/50 overflow-hidden shadow-xs">
             <Link
               href={ROUTES.TERMS}
-              className="w-full flex items-center justify-between p-3.5 rounded-2xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 hover:bg-muted/40 transition-all duration-300 shadow-2xs group"
+              className="w-full flex items-center justify-between px-4 py-3 hover:bg-muted/40 transition-colors group"
             >
               <div className="flex items-center gap-3">
-                <FileText className="h-5 w-5 text-amber-500/90 dark:text-amber-400 stroke-[1.8] group-hover:scale-105 transition-transform" />
-                <span className="text-sm font-semibold text-foreground">
+                <FileText className="h-4.5 w-4.5 text-muted-foreground group-hover:text-foreground stroke-[1.8]" />
+                <span className="text-sm font-medium text-foreground">
                   Terms &amp; Conditions
                 </span>
               </div>
@@ -311,11 +307,11 @@ export function AccountMobileMenu({
 
             <Link
               href={ROUTES.PRIVACY_POLICY}
-              className="w-full flex items-center justify-between p-3.5 rounded-2xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 hover:bg-muted/40 transition-all duration-300 shadow-2xs group"
+              className="w-full flex items-center justify-between px-4 py-3 hover:bg-muted/40 transition-colors group"
             >
               <div className="flex items-center gap-3">
-                <ShieldAlert className="h-5 w-5 text-amber-500/90 dark:text-amber-400 stroke-[1.8] group-hover:scale-105 transition-transform" />
-                <span className="text-sm font-semibold text-foreground">
+                <ShieldAlert className="h-4.5 w-4.5 text-muted-foreground group-hover:text-foreground stroke-[1.8]" />
+                <span className="text-sm font-medium text-foreground">
                   Privacy Policy
                 </span>
               </div>
@@ -324,11 +320,11 @@ export function AccountMobileMenu({
 
             <Link
               href={ROUTES.ABOUT}
-              className="w-full flex items-center justify-between p-3.5 rounded-2xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 hover:bg-muted/40 transition-all duration-300 shadow-2xs group"
+              className="w-full flex items-center justify-between px-4 py-3 hover:bg-muted/40 transition-colors group"
             >
               <div className="flex items-center gap-3">
-                <Info className="h-5 w-5 text-amber-500/90 dark:text-amber-400 stroke-[1.8] group-hover:scale-105 transition-transform" />
-                <span className="text-sm font-semibold text-foreground">
+                <Info className="h-4.5 w-4.5 text-muted-foreground group-hover:text-foreground stroke-[1.8]" />
+                <span className="text-sm font-medium text-foreground">
                   About Telos Cart
                 </span>
               </div>
@@ -337,15 +333,15 @@ export function AccountMobileMenu({
           </div>
         </div>
 
-        {/* Sign Out Card */}
-        <div className="pt-2">
+        {/* Sign Out */}
+        <div className="pt-1">
           <button
             type="button"
             onClick={onLogout}
-            className="w-full flex items-center justify-between p-3.5 rounded-2xl border border-rose-500/30 bg-rose-500/5 hover:bg-rose-500/10 text-rose-600 transition-colors cursor-pointer text-left group"
+            className="w-full flex items-center justify-between px-4 py-3 rounded-2xl border border-rose-500/30 bg-rose-500/5 hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 transition-colors cursor-pointer text-left group"
           >
             <div className="flex items-center gap-3">
-              <LogOut className="h-5 w-5 stroke-[1.8] group-hover:scale-105 transition-transform" />
+              <LogOut className="h-4.5 w-4.5 stroke-[1.8]" />
               <span className="text-sm font-semibold">Sign Out</span>
             </div>
             <ChevronRight className="h-4 w-4 opacity-70 group-hover:translate-x-0.5 transition-transform" />

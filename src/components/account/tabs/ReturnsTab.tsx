@@ -25,16 +25,16 @@ export function ReturnsTab({ returnTickets, onSelectTab }: ReturnsTabProps) {
         <button
           type="button"
           onClick={() => onSelectTab("orders")}
-          className="rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 px-4 py-2 text-xs font-bold shadow-md shadow-amber-500/20 active:scale-95 transition-all cursor-pointer"
+          className="rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 px-4 py-2 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
         >
           Create Return
         </button>
       </div>
 
       {returnTickets.length === 0 ? (
-        <div className="rounded-3xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 dark:via-zinc-900/80 dark:to-zinc-900/60 p-8 space-y-3 text-center shadow-[0_8px_30px_-4px_rgba(0,0,0,0.06),0_2px_8px_-2px_rgba(0,0,0,0.03)] dark:shadow-[0_12px_36px_-6px_rgba(0,0,0,0.7)] hover:bg-gradient-to-br hover:from-card hover:via-amber-500/[0.02] hover:to-amber-500/[0.05] transition-all duration-300">
-          <div className="h-12 w-12 rounded-2xl bg-amber-500/15 text-amber-600 flex items-center justify-center mx-auto">
-            <RotateCcw className="h-6 w-6" />
+        <div className="rounded-2xl border border-border/70 bg-card p-8 space-y-3 text-center shadow-xs">
+          <div className="h-12 w-12 rounded-xl bg-muted text-muted-foreground flex items-center justify-center mx-auto">
+            <RotateCcw className="h-5 w-5" />
           </div>
           <h4 className="text-sm font-bold text-foreground">
             No Active Return Requests
@@ -48,7 +48,7 @@ export function ReturnsTab({ returnTickets, onSelectTab }: ReturnsTabProps) {
           {returnTickets.map((ticket, idx) => (
             <div
               key={idx}
-              className="rounded-3xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 dark:via-zinc-900/80 dark:to-zinc-900/60 p-5 space-y-3.5 shadow-[0_8px_30px_-4px_rgba(0,0,0,0.06),0_2px_8px_-2px_rgba(0,0,0,0.03)] dark:shadow-[0_12px_36px_-6px_rgba(0,0,0,0.7)] hover:bg-gradient-to-br hover:from-card hover:via-amber-500/[0.02] hover:to-amber-500/[0.06] hover:shadow-[0_12px_30px_-4px_rgba(245,158,11,0.08)] transition-all duration-300"
+              className="rounded-2xl border border-border/70 bg-card p-5 space-y-3.5 shadow-xs hover:border-border transition-colors"
             >
               <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
                 <div className="flex items-center gap-2">

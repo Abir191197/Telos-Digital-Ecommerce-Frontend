@@ -53,36 +53,36 @@ function getStatusBadge(status: OrderStatus) {
   switch (status) {
     case "delivered":
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-zinc-500/15 border border-zinc-500/30 px-2.5 py-0.5 text-[10px] font-extrabold text-foreground uppercase">
-          <CheckCircle2 className="h-3 w-3 text-amber-500" />
+        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
+          <CheckCircle2 className="h-3 w-3" />
           Delivered
         </span>
       );
     case "shipped":
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[10px] font-extrabold text-amber-700 dark:text-amber-400 uppercase">
-          <Truck className="h-3 w-3 text-amber-500" />
+        <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-400">
+          <Truck className="h-3 w-3" />
           In Transit
         </span>
       );
     case "cancelled":
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 border border-rose-500/30 px-2.5 py-0.5 text-[10px] font-extrabold text-rose-700 dark:text-rose-400 uppercase">
+        <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/10 border border-rose-500/25 px-2.5 py-0.5 text-[10px] font-semibold text-rose-700 dark:text-rose-400">
           <AlertCircle className="h-3 w-3" />
           Cancelled
         </span>
       );
     case "pending":
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-purple-500/15 border border-purple-500/30 px-2.5 py-0.5 text-[10px] font-extrabold text-purple-700 dark:text-purple-400 uppercase">
+        <span className="inline-flex items-center gap-1 rounded-full bg-muted border border-border/70 px-2.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
           <Clock className="h-3 w-3" />
-          Pending Verification
+          Pending
         </span>
       );
     case "processing":
     default:
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/15 border border-blue-500/30 px-2.5 py-0.5 text-[10px] font-extrabold text-blue-700 dark:text-blue-400 uppercase">
+        <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/10 border border-blue-500/25 px-2.5 py-0.5 text-[10px] font-semibold text-blue-700 dark:text-blue-400">
           <Clock className="h-3 w-3" />
           Processing
         </span>
@@ -106,14 +106,14 @@ export function OrderCardItem({
   const visibleItems = isMultiItem && !isExpanded ? order.items.slice(0, 1) : order.items;
 
   return (
-    <div className="rounded-2xl sm:rounded-3xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 dark:via-zinc-900/80 dark:to-zinc-900/60 p-3.5 sm:p-5 space-y-3 shadow-[0_8px_30px_-4px_rgba(0,0,0,0.06),0_2px_8px_-2px_rgba(0,0,0,0.03)] dark:shadow-[0_12px_36px_-6px_rgba(0,0,0,0.7)] hover:shadow-[0_20px_45px_-8px_rgba(245,158,11,0.18),0_8px_20px_-4px_rgba(245,158,11,0.1)] transition-shadow duration-300">
+    <div className="rounded-2xl border border-border/70 bg-card p-3.5 sm:p-5 space-y-3 shadow-xs hover:border-border transition-colors">
       {/* 1. Header */}
       <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-border/40 text-xs">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => onCopyTracking(order.orderNumber)}
-            className="inline-flex items-center gap-1 font-mono font-black text-foreground text-xs sm:text-sm hover:text-amber-600 dark:hover:text-amber-400 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 font-mono font-bold text-foreground text-xs sm:text-sm hover:text-amber-600 dark:hover:text-amber-400 transition-colors cursor-pointer"
             title="Click to copy order number"
           >
             <span>#{order.orderNumber}</span>
@@ -134,7 +134,7 @@ export function OrderCardItem({
         </div>
 
         <div className="flex items-center gap-2 shrink-0 text-right">
-          <span className="text-xs sm:text-sm font-black text-foreground">
+          <span className="text-xs sm:text-sm font-bold text-foreground tabular-nums">
             ৳{order.total.toLocaleString()}
           </span>
           <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-muted/60 dark:bg-muted text-foreground">
@@ -248,17 +248,17 @@ export function OrderCardItem({
           <button
             type="button"
             onClick={() => onSelectTab("tracking", { orderId: order.orderNumber })}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-400 text-[11px] font-bold transition-all cursor-pointer active:scale-95"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-muted/60 hover:bg-muted text-foreground text-[11px] font-semibold transition-colors cursor-pointer"
             title="Track live shipment"
           >
-            <Truck className="h-3 w-3" />
+            <Truck className="h-3 w-3 text-muted-foreground" />
             <span>Track</span>
           </button>
 
           <button
             type="button"
             onClick={() => onOpenInvoice(order)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-muted/60 hover:bg-muted text-foreground text-[11px] font-bold transition-all cursor-pointer active:scale-95"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-muted/60 hover:bg-muted text-foreground text-[11px] font-semibold transition-colors cursor-pointer"
           >
             <Download className="h-3 w-3 text-muted-foreground" />
             <span>Invoice</span>
@@ -268,7 +268,7 @@ export function OrderCardItem({
             <button
               type="button"
               onClick={() => onOpenCancel(order)}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-[11px] font-bold transition-all cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-[11px] font-semibold transition-colors cursor-pointer"
             >
               <AlertCircle className="h-3 w-3" />
               <span>Cancel</span>
@@ -279,9 +279,9 @@ export function OrderCardItem({
             <button
               type="button"
               onClick={() => onOpenReturn(order)}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-400 text-[11px] font-bold transition-all cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-muted/60 hover:bg-muted text-foreground text-[11px] font-semibold transition-colors cursor-pointer"
             >
-              <RotateCcw className="h-3 w-3" />
+              <RotateCcw className="h-3 w-3 text-muted-foreground" />
               <span>Return</span>
             </button>
           )}
@@ -296,7 +296,7 @@ export function OrderCardItem({
                   productThumbnail: order.items[0].productThumbnail,
                 })
               }
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 text-[11px] font-bold shadow-xs shadow-amber-500/20 transition-all cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 text-[11px] font-semibold transition-colors cursor-pointer"
             >
               <Star className="h-3 w-3 fill-current" />
               <span>Review</span>

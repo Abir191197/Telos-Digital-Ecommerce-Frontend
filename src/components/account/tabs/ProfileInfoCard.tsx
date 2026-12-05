@@ -64,9 +64,7 @@ export function ProfileInfoCard({
   };
 
   return (
-    <div className="rounded-3xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 dark:via-zinc-900/80 dark:to-zinc-900/60 p-4 sm:p-8 shadow-[0_8px_30px_-4px_rgba(0,0,0,0.06),0_2px_8px_-2px_rgba(0,0,0,0.03)] dark:shadow-[0_12px_36px_-6px_rgba(0,0,0,0.7)] hover:shadow-[0_20px_45px_-8px_rgba(245,158,11,0.18),0_8px_20px_-4px_rgba(245,158,11,0.1)] transition-shadow duration-300 relative overflow-hidden">
-      <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
-
+    <div className="rounded-2xl border border-border/70 bg-card p-5 sm:p-7 shadow-xs relative overflow-hidden">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5 border-b border-border/50 pb-5 sm:pb-6">
         <div className="flex items-center gap-3.5 sm:gap-4">
           <div className="relative group shrink-0">
@@ -81,7 +79,7 @@ export function ProfileInfoCard({
               type="button"
               onClick={() => avatarFileInputRef.current?.click()}
               title="Click to upload profile photo"
-              className="relative h-16 w-16 sm:h-20 sm:w-20 rounded-2xl border-2 border-amber-500/80 overflow-hidden bg-muted/30 flex items-center justify-center font-black text-amber-600 text-xl sm:text-2xl shadow-md shadow-amber-500/20 cursor-pointer hover:opacity-90 transition-opacity"
+              className="relative h-16 w-16 sm:h-20 sm:w-20 rounded-2xl border border-border overflow-hidden bg-muted/30 flex items-center justify-center font-bold text-foreground text-xl sm:text-2xl cursor-pointer hover:opacity-90 transition-opacity"
             >
               <AppImage
                 src={(isEditingProfile ? profileAvatar : user.avatar) || ""}
@@ -89,7 +87,7 @@ export function ProfileInfoCard({
                 fill
                 className="object-cover"
                 fallbackIcon={
-                  <span className="font-black text-amber-600 text-xl sm:text-2xl">
+                  <span className="font-bold text-foreground text-xl sm:text-2xl">
                     {(profileName || user.name).charAt(0).toUpperCase()}
                   </span>
                 }
@@ -104,18 +102,18 @@ export function ProfileInfoCard({
               type="button"
               onClick={() => avatarFileInputRef.current?.click()}
               title="Upload new photo"
-              className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 shadow-xs ring-2 ring-background cursor-pointer transition-transform hover:scale-110 active:scale-95"
+              className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 ring-2 ring-background cursor-pointer transition-colors"
             >
-              <Camera className="h-3.5 w-3.5 stroke-[2.5]" />
+              <Camera className="h-3.5 w-3.5 stroke-[2.2]" />
             </button>
           </div>
 
           <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <h2 className="text-lg sm:text-2xl font-black tracking-tight text-foreground truncate max-w-[200px] sm:max-w-none">
+              <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-foreground truncate max-w-[200px] sm:max-w-none">
                 {isEditingProfile ? (profileName || "Your Name") : user.name}
               </h2>
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-400 px-2 sm:px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold shrink-0">
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 px-2 sm:px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold shrink-0">
                 <ShieldCheck className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 Verified
               </span>
@@ -139,9 +137,9 @@ export function ProfileInfoCard({
             <button
               type="button"
               onClick={() => setIsEditingProfile(true)}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 px-4 py-2.5 text-xs font-bold shadow-md shadow-amber-500/20 transition-all cursor-pointer active:scale-95"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-background hover:bg-muted/60 text-foreground px-4 py-2 text-xs font-semibold transition-colors cursor-pointer"
             >
-              <Edit3 className="h-4 w-4" />
+              <Edit3 className="h-3.5 w-3.5 text-muted-foreground" />
               <span>Edit Profile</span>
             </button>
           </div>
@@ -149,8 +147,8 @@ export function ProfileInfoCard({
       </div>
 
       {profileSaved && (
-        <div className="mt-4 sm:mt-5 flex items-center gap-2 rounded-xl sm:rounded-2xl bg-amber-500/15 border border-amber-500/40 p-3 sm:p-3.5 text-xs font-bold text-amber-700 dark:text-amber-400 animate-in fade-in">
-          <CheckCircle2 className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" />
+        <div className="mt-4 sm:mt-5 flex items-center gap-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 p-3 sm:p-3.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 animate-in fade-in">
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>Profile information saved successfully!</span>
         </div>
       )}
@@ -251,7 +249,7 @@ export function ProfileInfoCard({
             </button>
             <button
               type="submit"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 px-5 py-2.5 text-xs font-bold shadow-md shadow-amber-500/20 transition-all cursor-pointer active:scale-95 text-center"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 px-5 py-2.5 text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] text-center"
             >
               <Save className="h-4 w-4" />
               <span>Save Changes</span>

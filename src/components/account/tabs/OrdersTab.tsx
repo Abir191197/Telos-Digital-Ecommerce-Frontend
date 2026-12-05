@@ -102,9 +102,9 @@ export function OrdersTab({
                 type="button"
                 onClick={() => setOrderFilter(tab.key)}
                 className={cn(
-                  "w-full py-2 px-1 sm:px-3 text-center rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap touch-manipulation active:scale-95",
+                  "w-full py-2 px-1 sm:px-3 text-center rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap touch-manipulation active:scale-[0.98]",
                   orderFilter === tab.key
-                    ? "bg-gradient-to-r from-amber-500 to-amber-600 text-zinc-950 font-black shadow-md shadow-amber-500/25"
+                    ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                 )}
               >

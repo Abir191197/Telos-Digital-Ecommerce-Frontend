@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Ticket, Copy, Check, Sparkles, Clock, ArrowRight, Tag, Percent, Truck } from "lucide-react";
+import { Ticket, Copy, Check, Clock, ArrowRight, Tag, Percent, Truck } from "lucide-react";
 import { ROUTES } from "@/constants";
 
 interface Voucher {
@@ -71,18 +71,18 @@ export function VouchersTab() {
   return (
     <div className="space-y-6 animate-in fade-in-50 duration-300">
       {/* Top Banner */}
-      <div className="rounded-3xl border border-amber-500/25 bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent p-5 sm:p-6 shadow-xs">
+      <div className="rounded-2xl border border-border/70 bg-gradient-to-r from-amber-500/[0.06] via-card to-card p-5 sm:p-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-500/20 text-amber-500 shadow-xs">
-              <Ticket className="h-6 w-6 stroke-[2.2]" />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-zinc-950 text-amber-400 dark:bg-amber-500/15">
+              <Ticket className="h-5 w-5 stroke-[2]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base sm:text-lg font-bold text-foreground">
                   My Vouchers &amp; Promo Offers
                 </h3>
-                <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-black text-amber-600 dark:text-amber-400">
+                <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-400">
                   {AVAILABLE_VOUCHERS.length} Active
                 </span>
               </div>
@@ -94,7 +94,7 @@ export function VouchersTab() {
 
           <Link
             href={ROUTES.PRODUCTS}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-4 py-2.5 text-xs font-bold shadow-xs transition-all active:scale-95 self-start sm:self-auto"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 px-4 py-2 text-xs font-semibold transition-colors active:scale-[0.98] self-start sm:self-auto"
           >
             <span>Start Shopping</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -110,10 +110,10 @@ export function VouchersTab() {
           return (
             <div
               key={voucher.id}
-              className={`relative flex flex-col justify-between rounded-3xl border p-4.5 sm:p-5 transition-all shadow-xs ${
+              className={`relative flex flex-col justify-between rounded-2xl border p-4.5 sm:p-5 transition-colors shadow-xs ${
                 voucher.highlight
-                  ? "border-amber-500/40 bg-gradient-to-br from-card via-card to-amber-500/10 dark:from-zinc-900/90 dark:to-amber-500/10 shadow-md shadow-amber-500/10"
-                  : "border-border/60 bg-card hover:border-amber-500/20"
+                  ? "border-amber-500/40 bg-amber-500/[0.04]"
+                  : "border-border/70 bg-card hover:border-border"
               }`}
             >
               {/* Header */}
@@ -129,11 +129,11 @@ export function VouchersTab() {
                   </div>
                 </div>
 
-                <h4 className="text-base sm:text-lg font-black text-foreground tracking-tight flex items-center gap-1.5">
+                <h4 className="text-base sm:text-lg font-bold text-foreground tracking-tight flex items-center gap-1.5">
                   {voucher.type === "percent" ? (
-                    <Percent className="h-4 w-4 text-amber-500" />
+                    <Percent className="h-4 w-4 text-amber-600 dark:text-amber-400" />
                   ) : (
-                    <Truck className="h-4 w-4 text-amber-500" />
+                    <Truck className="h-4 w-4 text-amber-600 dark:text-amber-400" />
                   )}
                   <span>{voucher.discountTitle}</span>
                 </h4>
@@ -145,10 +145,10 @@ export function VouchersTab() {
               {/* Bottom Voucher Code Pill & Copy Button */}
               <div className="mt-4 pt-4 border-t border-dashed border-border/60 flex items-center justify-between gap-2">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-muted-foreground block">
+                  <span className="text-[10px] uppercase font-semibold text-muted-foreground block">
                     {voucher.minOrder}
                   </span>
-                  <span className="font-mono text-sm sm:text-base font-black tracking-wider text-foreground">
+                  <span className="font-mono text-sm sm:text-base font-bold tracking-wider text-foreground">
                     {voucher.code}
                   </span>
                 </div>
@@ -156,10 +156,10 @@ export function VouchersTab() {
                 <button
                   type="button"
                   onClick={() => handleCopy(voucher.code)}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer select-none active:scale-95 shadow-xs ${
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer select-none active:scale-[0.98] ${
                     isCopied
                       ? "bg-emerald-600 text-white"
-                      : "bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-zinc-950 font-black shadow-amber-500/20"
+                      : "bg-amber-500 hover:bg-amber-400 text-zinc-950"
                   }`}
                 >
                   {isCopied ? (
