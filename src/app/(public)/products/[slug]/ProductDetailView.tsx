@@ -49,14 +49,14 @@ export function ProductDetailView({ params, initialProduct }: Props) {
           <PackageX className="h-8 w-8" />
         </div>
         <div className="space-y-1 max-w-md">
-          <h2 className="text-2xl font-black tracking-tight text-foreground">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground">
             Product Not Found
           </h2>
           <p className="text-xs text-muted-foreground leading-relaxed">
             The product you are looking for might have been moved, sold out, or is temporarily unavailable in our Bangladesh catalog.
           </p>
         </div>
-        <Button asChild variant="amber" size="sm" className="rounded-2xl font-bold mt-2 shadow-md">
+        <Button asChild variant="amber" size="sm" className="rounded-2xl font-semibold mt-2">
           <Link href={ROUTES.PRODUCTS} className="inline-flex items-center gap-2">
             <ArrowLeft className="h-4 w-4" />
             <span>Browse All Products</span>

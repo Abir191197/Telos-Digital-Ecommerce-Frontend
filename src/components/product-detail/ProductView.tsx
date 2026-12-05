@@ -20,7 +20,6 @@ import {
   ProductGallery,
   ProductInfo,
   ProductActions,
-  ProductDeliveryTrustStrip,
   ProductSpecifications,
   ProductReviewsSection,
   RelatedProducts,
@@ -187,44 +186,41 @@ export function ProductView({ product, relatedProducts = [] }: ProductViewProps)
           </div>
         </nav>
 
-        {/* 🌟 Main Product Stage 🌟 */}
-        <div className="container px-3 sm:px-6 py-4 sm:py-6 lg:py-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-10 items-start">
+        {/* Main Product Stage */}
+        <div className="container px-3 sm:px-6 py-5 sm:py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
             {/* Left Column: Media Gallery (6 cols on lg, sticky) */}
-            <div className="lg:col-span-6 lg:sticky lg:top-20">
+            <div className="lg:col-span-6 lg:sticky lg:top-28">
               <ProductGallery
                 product={product}
                 activeImageUrl={activeImageUrl}
+              />
+            </div>
+
+            {/* Right Column: Editorial Header + Structured Buy Box (6 cols on lg) */}
+            <div className="lg:col-span-6 flex flex-col justify-start space-y-5">
+              <ProductInfo
+                product={product}
+                selectedVariant={selectedVariant}
                 isWishlisted={isWishlisted}
                 onToggleWishlist={handleToggleWishlist}
                 onShare={handleShare}
                 showShareToast={showShareToast}
-                isAdmin={isAdmin}
               />
-            </div>
 
-            {/* Right Column: Buying Decision Hub (6 cols on lg) */}
-            <div className="lg:col-span-6 flex flex-col justify-start space-y-4">
-              <ProductInfo
+              <ProductActions
                 product={product}
                 selectedVariantId={selectedVariantId}
                 selectedVariant={selectedVariant}
                 onSelectVariant={setSelectedVariantId}
                 currentPrice={currentPrice}
-              />
-
-              <ProductActions
-                product={product}
-                selectedVariant={selectedVariant}
                 quantity={quantity}
                 onQuantityChange={setQuantity}
                 isAdding={isAdding}
                 onAddToCart={handleAddToCart}
-                onOpenNotifyStock={() => setShowNotifyStock(false)}
+                onOpenNotifyStock={() => setShowNotifyStock(true)}
                 isAdmin={isAdmin}
               />
-
-              <ProductDeliveryTrustStrip />
             </div>
           </div>
 
@@ -257,7 +253,7 @@ export function ProductView({ product, relatedProducts = [] }: ProductViewProps)
             />
           )}
 
-          {/* 🛡️ High-Density BD Trust & Guarantee Cards Strip 🛡️ */}
+          {/* Authenticity & Service Guarantee 4-Card Strip */}
           <m.section
             variants={sectionFadeUp}
             initial="hidden"
@@ -268,7 +264,7 @@ export function ProductView({ product, relatedProducts = [] }: ProductViewProps)
             <TrustGuaranteeCards />
           </m.section>
 
-          {/* 📞 Customer Help & Dhaka Support Strip 📞 */}
+          {/* Customer Help & Dhaka Support Strip */}
           <m.section
             variants={sectionFadeUp}
             initial="hidden"

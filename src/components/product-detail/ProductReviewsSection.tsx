@@ -73,18 +73,19 @@ export function ProductReviewsSection({
 
   return (
     <m.section
+      id="reviews"
       variants={sectionFadeUp}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-60px" }}
-      className="mt-14 pt-10 border-t border-border/70 space-y-8">
+      className="scroll-mt-28 mt-14 pt-10 border-t border-border/70 space-y-8">
       {/* Header with Verified Buyer Notice */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1">
           <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
             Customer Feedback & Ratings
           </span>
-          <h2 className="text-xl sm:text-2xl font-black tracking-tight text-foreground">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
             Verified Customer Reviews ({reviews.length})
           </h2>
         </div>
@@ -94,7 +95,7 @@ export function ProductReviewsSection({
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 rounded-3xl bg-card border border-border/70 shadow-xs">
         {/* Left: Big Score (4 cols) */}
         <div className="md:col-span-4 flex flex-col items-center justify-center text-center p-4 border-b md:border-b-0 md:border-r border-border/60">
-          <span className="text-5xl sm:text-6xl font-black tracking-tight text-foreground">
+          <span className="text-5xl sm:text-6xl font-bold tracking-tight tabular-nums text-foreground">
             {averageRating.toFixed(1)}
           </span>
           <div className="flex items-center gap-1 mt-2 text-amber-500">
@@ -148,7 +149,7 @@ export function ProductReviewsSection({
       {/* Reviews List */}
       <div className="space-y-4">
         {reviews.length === 0 ? (
-          <div className="p-8 sm:p-12 text-center rounded-3xl border border-dashed border-border/80 bg-muted/10 space-y-3">
+          <div className="p-8 sm:p-12 text-center rounded-3xl border border-border/70 bg-card/50 space-y-3">
             <div className="h-12 w-12 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center mx-auto">
               <MessageSquare className="h-6 w-6" />
             </div>
@@ -174,7 +175,7 @@ export function ProductReviewsSection({
             {visibleReviews.map((rev) => (
               <div
                 key={rev.id}
-                className="p-5 sm:p-6 rounded-3xl border border-border/70 bg-card/60 backdrop-blur-xs space-y-3.5 hover:border-border transition-colors shadow-2xs">
+                className="p-5 sm:p-6 rounded-2xl border border-border/70 bg-card space-y-3.5 hover:border-border transition-colors">
                 {/* Top Bar: Stars + Verified Badge + Date */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
