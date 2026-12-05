@@ -180,16 +180,6 @@ export function LoginForm() {
 
   return (
     <div className="relative w-full overflow-hidden bg-background lg:bg-gradient-to-r lg:from-amber-500/[0.04] lg:via-amber-500/[0.01] lg:to-background dark:lg:from-amber-950/15 dark:lg:via-zinc-950 dark:lg:to-background">
-      {/* Directional Hero Ambient Lighting: subtle ambient at left, fading softly to the right */}
-      <div className="pointer-events-none absolute inset-0 select-none overflow-hidden hidden lg:block" aria-hidden="true">
-        {/* Soft primary radial burst at top-left */}
-        <div className="absolute -top-40 -left-40 w-[680px] h-[680px] rounded-full bg-gradient-to-br from-amber-500/8 via-orange-500/4 to-transparent blur-[130px] dark:from-amber-500/6 dark:via-orange-600/3" />
-        {/* Secondary mid-left glow bridging across */}
-        <div className="absolute top-1/3 -left-20 w-[520px] h-[520px] rounded-full bg-gradient-to-r from-amber-400/6 via-orange-400/2 to-transparent blur-[120px] dark:from-amber-600/4" />
-        {/* Soft bottom-left grounding pool */}
-        <div className="absolute -bottom-32 -left-20 w-[500px] h-[500px] rounded-full bg-amber-500/3 dark:bg-amber-500/[0.02] blur-[120px]" />
-      </div>
-
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-16 min-h-[calc(100vh-8rem)] flex items-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
           
@@ -207,13 +197,13 @@ export function LoginForm() {
 
             {/* Editorial Heading & Subtitle */}
             <div className="space-y-4 max-w-xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 dark:bg-amber-500/10 border border-amber-500/25 backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-                <span className="text-xs font-bold tracking-wider uppercase text-amber-900 dark:text-amber-300">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                <span className="text-xs font-semibold tracking-wider uppercase text-amber-900 dark:text-amber-300">
                   Telos Central Access
                 </span>
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground leading-[1.12]">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.12]">
                 Curated electronics, <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-600 dark:from-amber-400 dark:to-orange-400">guaranteed origin.</span>
               </h1>
               <p className="text-sm sm:text-base text-muted-foreground font-normal leading-relaxed">
@@ -272,14 +262,11 @@ export function LoginForm() {
                 </p>
               </div>
 
-            {/* Authentic Minimal Demo Access Bar with Rich Ambient Gradient */}
-            <div className="relative overflow-hidden rounded-xl border border-amber-500/25 bg-gradient-to-br from-amber-500/10 via-amber-400/[0.04] to-orange-500/[0.08] dark:from-amber-500/15 dark:via-zinc-900/60 dark:to-orange-500/10 backdrop-blur-md p-3.5 shadow-xs transition-all">
-              {/* Inner ambient glow orb */}
-              <div className="pointer-events-none absolute -top-8 -right-8 w-32 h-32 rounded-full bg-amber-400/20 dark:bg-amber-500/15 blur-xl" />
-
-              <div className="relative z-10 flex items-center justify-between gap-2 mb-2.5">
+            {/* Minimal Demo Access Bar */}
+            <div className="relative overflow-hidden rounded-xl border border-amber-500/25 bg-gradient-to-br from-amber-500/10 via-amber-400/[0.04] to-orange-500/[0.08] dark:from-amber-500/15 dark:via-zinc-900/60 dark:to-orange-500/10 p-3.5 transition-colors">
+              <div className="flex items-center justify-between gap-2 mb-2.5">
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-amber-500 ring-2 ring-amber-500/30 animate-pulse" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                   <span className="text-xs font-semibold text-foreground tracking-tight">
                     Instant Demo Login
                   </span>
@@ -395,7 +382,7 @@ export function LoginForm() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full h-10 flex items-center justify-center gap-2 rounded-lg bg-foreground text-background hover:bg-amber-500 hover:text-zinc-950 hover:shadow-md hover:shadow-amber-500/20 text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-[0.99] cursor-pointer disabled:opacity-50"
+                  className="w-full h-10 flex items-center justify-center gap-2 rounded-lg bg-foreground text-background hover:bg-amber-500 hover:text-zinc-950 text-xs sm:text-sm font-semibold transition-colors duration-200 active:scale-[0.99] cursor-pointer disabled:opacity-50"
                 >
                   <span>{isLoading ? "Signing in..." : "Continue"}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
