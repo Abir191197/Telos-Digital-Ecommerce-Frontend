@@ -55,7 +55,7 @@ export function CategoryCardItem({ category, index }: CategoryCardItemProps) {
             href={ROUTES.CATEGORY_DETAIL(category.slug)}
             className="block group/title"
           >
-            <h3 className="text-sm sm:text-base font-black text-foreground tracking-tight transition-colors group-hover/title:text-amber-600 dark:group-hover/title:text-amber-400 line-clamp-1">
+            <h3 className="text-sm sm:text-base font-bold text-foreground tracking-tight transition-colors group-hover/title:text-amber-600 dark:group-hover/title:text-amber-400 line-clamp-1">
               {category.name}
             </h3>
           </Link>
@@ -66,7 +66,7 @@ export function CategoryCardItem({ category, index }: CategoryCardItemProps) {
 
         <Link
           href={ROUTES.CATEGORY_DETAIL(category.slug)}
-          className="group/btn flex w-full items-center justify-center gap-2 rounded-xl bg-foreground text-background hover:bg-amber-500 hover:text-zinc-950 py-2 sm:py-2.5 px-3 text-xs sm:text-sm font-bold tracking-wide transition-all duration-200 active:scale-[0.98] shadow-xs hover:shadow-md hover:shadow-amber-500/25"
+          className="group/btn flex w-full items-center justify-center gap-2 rounded-xl bg-foreground text-background hover:bg-amber-500 hover:text-zinc-950 py-2 sm:py-2.5 px-3 text-xs sm:text-sm font-semibold tracking-wide transition-colors duration-200"
         >
           <span>Explore</span>
           <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1 group-hover/btn:translate-x-1 text-amber-400 group-hover:text-zinc-950 group-hover/btn:text-zinc-950" />

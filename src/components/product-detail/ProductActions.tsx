@@ -72,7 +72,7 @@ export function ProductActions({
           >
             <Minus className="h-3.5 w-3.5" />
           </button>
-          <span className="w-10 text-center text-sm font-black">{isOutOfStock ? 0 : quantity}</span>
+          <span className="w-10 text-center text-sm font-bold">{isOutOfStock ? 0 : quantity}</span>
           <button
             type="button"
             disabled={isOutOfStock || quantity >= activeStock}
@@ -115,7 +115,7 @@ export function ProductActions({
             size="lg"
             onClick={onAddToCart}
             className={cn(
-              "w-full rounded-2xl font-bold shadow-md shadow-amber-500/20 transition-all",
+              "w-full rounded-2xl font-semibold transition-colors",
               isAdding && "bg-emerald-600 text-white hover:bg-emerald-700"
             )}
           >
@@ -127,7 +127,7 @@ export function ProductActions({
             asChild
             variant="default"
             size="lg"
-            className="w-full rounded-2xl font-bold shadow-md bg-zinc-900 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-amber-500 dark:hover:text-zinc-950 transition-all duration-200 group"
+            className="w-full rounded-2xl font-semibold bg-zinc-900 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-amber-500 dark:hover:text-zinc-950 transition-colors duration-200 group"
           >
             <Link
               href={`/checkout?directProduct=${product.slug}&qty=${quantity}${

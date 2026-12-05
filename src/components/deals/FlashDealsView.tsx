@@ -188,10 +188,10 @@ export function FlashDealsView() {
         <div className="fixed bottom-18 left-0 right-0 z-50 flex justify-center pointer-events-none px-4 sm:hidden animate-in fade-in slide-in-from-bottom-3 duration-300">
           <div className="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-950/90 dark:bg-black/90 text-white border border-amber-500/40 shadow-xl shadow-black/30 backdrop-blur-md">
             <span className="flex items-center gap-1 text-[11px] font-bold text-amber-400">
-              <Clock className="h-3.5 w-3.5 text-amber-400 animate-pulse" />
+              <Clock className="h-3.5 w-3.5 text-amber-400" />
               <span>Ends:</span>
             </span>
-            <div className="flex items-center gap-1 font-mono text-xs font-black text-white">
+            <div className="flex items-center gap-1 font-mono text-xs font-bold text-white">
               <span className="rounded bg-zinc-800 px-1.5 py-0.5">
                 {String(timeLeft.hours).padStart(2, "0")}h
               </span>
@@ -256,24 +256,14 @@ export function FlashDealsView() {
 
         {/* ── High-Impact Bottom CTA ── */}
         <section className="container px-4 sm:px-6 pt-4">
-          <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 p-8 sm:p-12 text-center text-white shadow-[0_20px_50px_-10px_rgba(0,0,0,0.5)]">
-            {/* Ambient Background Glows */}
-            <div
-              aria-hidden="true"
-              className="absolute -top-20 -left-20 h-60 w-60 rounded-full bg-amber-500/25 blur-3xl pointer-events-none"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute -bottom-20 -right-20 h-60 w-60 rounded-full bg-rose-500/20 blur-3xl pointer-events-none"
-            />
-
-            <div className="relative z-10 max-w-2xl mx-auto space-y-4">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-md px-3.5 py-1 text-xs font-bold text-amber-400 border border-white/10">
+          <div className="rounded-3xl border border-zinc-800 bg-zinc-950 p-8 sm:p-12 text-center text-white shadow-xs">
+            <div className="max-w-2xl mx-auto space-y-4">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold text-amber-400 border border-white/10">
                 <Bell className="h-3.5 w-3.5" />
                 <span>Never Miss a Flash Drop</span>
               </div>
 
-              <h3 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+              <h3 className="text-2xl sm:text-4xl font-bold tracking-tight leading-tight">
                 Want Instant Alerts Before Flash Rounds Go Live?
               </h3>
 
@@ -284,7 +274,7 @@ export function FlashDealsView() {
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <Link
                   href={ROUTES.PRODUCTS}
-                  className="inline-flex items-center gap-2 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 px-7 py-3 text-xs sm:text-sm font-bold hover:scale-105 active:scale-95 shadow-md shadow-amber-500/25 transition-all"
+                  className="inline-flex items-center gap-2 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 px-7 py-3 text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <span>Explore 250+ Verified Catalog</span>
                   <ArrowRight className="h-4 w-4" />

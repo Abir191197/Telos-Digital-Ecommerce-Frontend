@@ -29,7 +29,7 @@ export function CatalogHeader({
       {/* Left: Product Count */}
       <div className="flex items-center gap-3">
         <p className="text-xs sm:text-sm font-semibold text-muted-foreground">
-          Showing <strong className="text-foreground font-black">{totalCount}</strong> verified products
+          Showing <strong className="text-foreground font-bold">{totalCount}</strong> verified products
         </p>
       </div>
 
@@ -40,9 +40,9 @@ export function CatalogHeader({
           type="button"
           onClick={onOpenMobileFilters}
           className={cn(
-            "lg:hidden inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer shadow-xs",
+            "lg:hidden inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer border border-border/60",
             hasActiveFilters
-              ? "bg-amber-500 text-zinc-950 shadow-amber-500/20"
+              ? "bg-amber-500 text-zinc-950 border-amber-500"
               : "bg-card text-foreground hover:bg-muted"
           )}
         >

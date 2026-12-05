@@ -97,7 +97,7 @@ export function CatalogMobileDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="w-full rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 py-3 text-xs font-bold shadow-md shadow-amber-500/20 active:scale-98 transition-all cursor-pointer"
+            className="w-full rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 py-3 text-xs font-semibold transition-colors cursor-pointer"
           >
             Apply Filters ({filteredCount} results)
           </button>

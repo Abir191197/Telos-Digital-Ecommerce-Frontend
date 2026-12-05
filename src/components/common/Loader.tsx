@@ -85,15 +85,13 @@ export function Loader({
         </div>
       )}
 
-      {/* Luxury Animated Double-Ring Spinner */}
+      {/* Animated Double-Ring Spinner */}
       <div className="relative flex items-center justify-center mb-6">
-        {/* Outer ambient glow pulse */}
-        <div className="absolute h-16 w-16 rounded-full bg-amber-500/20 blur-xl animate-pulse" />
-        {/* Soft rotating outer gradient track */}
+        {/* Soft rotating outer track */}
         <div className="h-14 w-14 rounded-full border-2 border-amber-500/20 border-t-amber-500 border-r-amber-500/60 animate-spin" />
         {/* Inner spinning brand icon */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="h-7 w-7 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center shadow-xs">
+          <div className="h-7 w-7 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center">
             <Loader2 className="h-4 w-4 animate-spin text-amber-500" />
           </div>
         </div>
@@ -101,7 +99,7 @@ export function Loader({
 
       {/* Title & Subtitle */}
       <div className="max-w-sm space-y-1.5 px-4">
-        <h3 className="text-base sm:text-lg font-black text-foreground tracking-tight">
+        <h3 className="text-base sm:text-lg font-bold text-foreground tracking-tight">
           {displayTitle}
         </h3>
         <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">

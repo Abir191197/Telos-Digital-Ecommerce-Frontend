@@ -26,25 +26,20 @@ export default function PublicError({
   return (
     <div className="relative min-h-[85vh] flex items-center justify-center px-4 py-16 sm:py-24 overflow-hidden">
       {/* Background Ambient Glows */}
-      <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
-        <div className="h-96 w-96 rounded-full bg-rose-500/10 blur-3xl" />
-        <div className="h-80 w-80 translate-x-32 -translate-y-20 rounded-full bg-amber-500/10 blur-3xl" />
-      </div>
-
       <div className="w-full max-w-xl text-center space-y-8">
         {/* Error Icon Badge */}
         <div className="relative inline-flex items-center justify-center">
-          <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-rose-500/15 text-rose-600 border border-rose-500/30 shadow-lg shadow-rose-500/10">
+          <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/25">
             <AlertTriangle className="h-10 w-10" />
           </div>
         </div>
 
         {/* Heading & Information */}
         <div className="space-y-3 max-w-md mx-auto">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-400">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-rose-700 dark:text-rose-400">
             <span>Temporary Technical Glitch</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-foreground">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Something went wrong while loading this page
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -65,7 +60,7 @@ export default function PublicError({
           <button
             type="button"
             onClick={() => reset()}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white px-6 py-3.5 text-xs sm:text-sm font-bold shadow-lg shadow-amber-500/25 active:scale-98 transition-all cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-6 py-3.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
           >
             <RotateCcw className="h-4 w-4" />
             <span>Try Again / Reload</span>
@@ -73,7 +68,7 @@ export default function PublicError({
 
           <Link
             href={ROUTES.HOME}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-foreground text-background px-6 py-3.5 text-xs sm:text-sm font-bold shadow-lg shadow-foreground/10 hover:opacity-90 active:scale-98 transition-all cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-foreground text-background px-6 py-3.5 text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity cursor-pointer"
           >
             <Home className="h-4 w-4" />
             <span>Return to Home</span>

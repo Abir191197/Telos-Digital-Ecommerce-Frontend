@@ -69,14 +69,14 @@ export function ConfirmationModal({ dialog, onClose }: ConfirmationModalProps) {
   const getConfirmButtonStyle = () => {
     switch (dialog.variant) {
       case "danger":
-        return "bg-rose-600 hover:bg-rose-500 text-white shadow-rose-500/20";
+        return "bg-rose-600 hover:bg-rose-500 text-white";
       case "success":
-        return "bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-500/20";
+        return "bg-emerald-600 hover:bg-emerald-500 text-white";
       case "warning":
-        return "bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-amber-500/20";
+        return "bg-amber-500 hover:bg-amber-400 text-zinc-950";
       case "primary":
       default:
-        return "bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-amber-500/20";
+        return "bg-amber-500 hover:bg-amber-400 text-zinc-950";
     }
   };
 

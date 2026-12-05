@@ -34,13 +34,13 @@ export function RelatedProducts({
           <span className="text-xs font-bold uppercase tracking-wider text-amber-600">
             More In This Category
           </span>
-          <h2 className="text-xl sm:text-2xl font-black tracking-tight text-foreground">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
             Customers Also Viewed
           </h2>
         </div>
         <Link
           href={ROUTES.CATEGORY_DETAIL(categorySlug)}
-          className="group inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500 text-amber-700 dark:text-amber-400 hover:text-zinc-950 border border-amber-500/30 hover:border-amber-500 px-4 py-1.5 text-xs sm:text-sm font-bold transition-all duration-200 shadow-xs hover:shadow-md hover:shadow-amber-500/20 active:scale-95"
+          className="group inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500 text-amber-700 dark:text-amber-400 hover:text-zinc-950 border border-amber-500/30 hover:border-amber-500 px-4 py-1.5 text-xs sm:text-sm font-semibold transition-colors duration-200"
         >
           <span>View All</span>
           <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />

@@ -78,25 +78,15 @@ export function OfficialBrandsSection() {
               <Link
                 key={`${brand.id}-${idx}`}
                 href={ROUTES.BRAND_DETAIL(brand.slug)}
-                className="group relative flex flex-col items-center justify-between w-[155px] sm:w-[180px] shrink-0 p-5 rounded-3xl bg-card text-card-foreground shadow-[0_10px_25px_-5px_rgba(0,0,0,0.05),0_8px_10px_-6px_rgba(0,0,0,0.03)] dark:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.5),0_6px_10px_-4px_rgba(0,0,0,0.3)] hover:shadow-[0_20px_35px_-8px_rgba(0,0,0,0.12),0_10px_15px_-6px_rgba(245,158,11,0.08)] dark:hover:shadow-[0_22px_40px_-8px_rgba(0,0,0,0.7),0_10px_20px_-6px_rgba(245,158,11,0.15)] hover:-translate-y-1 transition-all duration-300 text-center select-none overflow-hidden"
+                className="group relative flex flex-col items-center justify-between w-[155px] sm:w-[180px] shrink-0 p-5 rounded-3xl bg-card text-card-foreground border border-border/70 hover:border-amber-500/40 shadow-2xs transition-colors duration-200 text-center select-none overflow-hidden"
               >
-                {/* Ambient glow on hover - borderless design */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-b from-amber-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute -top-8 -right-8 w-24 h-24 rounded-full bg-amber-500/15 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                />
-
                 {/* Logo Capsule - Centered */}
                 <div className="relative z-10 flex-1 w-full flex items-center justify-center text-foreground/80 group-hover:text-foreground transition-colors duration-200 py-1">
                   <BrandLogoDisplay
                     name={brand.name}
                     slug={brand.slug}
                     image={brand.image}
-                    className="h-9 sm:h-10 max-w-[120px] object-contain transition-transform duration-300 group-hover:scale-105"
+                    className="h-9 sm:h-10 max-w-[120px] object-contain"
                   />
                 </div>
 

@@ -226,11 +226,11 @@ export function CartView() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-border/60">
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-foreground">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
                 Shopping Bag
               </h1>
               {itemCount > 0 && (
-                <span className="rounded-full bg-amber-500/15 border border-amber-500/30 px-3 py-1 text-xs font-black text-amber-600 dark:text-amber-400">
+                <span className="rounded-full bg-amber-500/15 border border-amber-500/30 px-3 py-1 text-xs font-semibold text-amber-600 dark:text-amber-400">
                   {itemCount} {itemCount === 1 ? "Item" : "Items"}
                 </span>
               )}
@@ -248,7 +248,7 @@ export function CartView() {
                   <button
                     type="button"
                     onClick={handleClearCart}
-                    className="rounded-lg bg-destructive px-3 py-1.5 text-xs font-black text-destructive-foreground hover:bg-destructive/90 transition-all cursor-pointer shadow-xs"
+                    className="rounded-lg bg-destructive px-3 py-1.5 text-xs font-semibold text-destructive-foreground hover:bg-destructive/90 transition-colors cursor-pointer"
                   >
                     Yes, Delete All
                   </button>

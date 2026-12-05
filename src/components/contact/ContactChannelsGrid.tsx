@@ -3,7 +3,6 @@
 import React from "react";
 import { Phone, Mail, MapPin, MessageSquare, ArrowUpRight } from "lucide-react";
 import { m } from "framer-motion";
-import { cn } from "@/lib/utils";
 import { containerVariants, itemVariants } from "./contactAnimations";
 
 const CONTACT_CHANNELS = [
@@ -14,9 +13,6 @@ const CONTACT_CHANNELS = [
     value: "+880 1700-000000",
     desc: "Speak directly with verified Bangladeshi hardware specialists.",
     timing: "Daily: 9:00 AM – 10:00 PM BST",
-    accent: "text-amber-500",
-    iconBg: "bg-amber-500/10 text-amber-500 group-hover:bg-amber-500 group-hover:text-zinc-950",
-    glow: "group-hover:border-amber-500/40 group-hover:shadow-[0_16px_36px_-8px_rgba(245,158,11,0.2)]",
     actionText: "Call Hotline",
     actionHref: "tel:+8801700000000",
   },
@@ -27,9 +23,6 @@ const CONTACT_CHANNELS = [
     value: "WhatsApp Chat",
     desc: "Send invoice photos, product verification queries, or delivery inquiries.",
     timing: "Available 7 Days a Week",
-    accent: "text-emerald-500",
-    iconBg: "bg-emerald-500/10 text-emerald-500 group-hover:bg-emerald-500 group-hover:text-white",
-    glow: "group-hover:border-emerald-500/40 group-hover:shadow-[0_16px_36px_-8px_rgba(16,185,129,0.2)]",
     actionText: "Open WhatsApp",
     actionHref: "https://wa.me/8801700000000",
   },
@@ -40,9 +33,6 @@ const CONTACT_CHANNELS = [
     value: "support@teloscart.com",
     desc: "For corporate inquiries, warranty claim escalations, and bulk tenders.",
     timing: "support@teloscart.com",
-    accent: "text-blue-500",
-    iconBg: "bg-blue-500/10 text-blue-500 group-hover:bg-blue-600 group-hover:text-white",
-    glow: "group-hover:border-blue-500/40 group-hover:shadow-[0_16px_36px_-8px_rgba(59,130,246,0.2)]",
     actionText: "Send Mail",
     actionHref: "mailto:support@teloscart.com",
   },
@@ -53,9 +43,6 @@ const CONTACT_CHANNELS = [
     value: "Dhaka Flagship Hub",
     desc: "Level 6, Navana Tower, Gulshan Circle 2, Dhaka 1212, Bangladesh.",
     timing: "Open Sat – Thu: 10 AM – 8 PM",
-    accent: "text-purple-500",
-    iconBg: "bg-purple-500/10 text-purple-500 group-hover:bg-purple-600 group-hover:text-white",
-    glow: "group-hover:border-purple-500/40 group-hover:shadow-[0_16px_36px_-8px_rgba(168,85,247,0.2)]",
     actionText: "Google Maps View",
     actionHref: "https://maps.google.com/?q=Gulshan-2+Dhaka",
   },
@@ -77,31 +64,23 @@ export function ContactChannelsGrid() {
             <m.div
               key={channel.title}
               variants={itemVariants}
-              className={cn(
-                "group relative flex flex-col justify-between p-6 rounded-3xl bg-card border border-border/70 shadow-[0_6px_25px_-4px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.45)] hover:-translate-y-1 transition-all duration-300",
-                channel.glow
-              )}
+              className="group relative flex flex-col justify-between p-6 rounded-3xl bg-card border border-border/70 hover:border-amber-500/40 shadow-xs transition-colors duration-200"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <div
-                    className={cn(
-                      "flex h-12 w-12 items-center justify-center rounded-2xl shadow-sm transition-all duration-300 group-hover:scale-110",
-                      channel.iconBg
-                    )}
-                  >
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 group-hover:bg-amber-500 group-hover:text-zinc-950 transition-colors duration-200">
                     <Icon className="h-6 w-6" />
                   </div>
-                  <span className="rounded-full bg-muted px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                  <span className="rounded-full bg-muted px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                     {channel.badge}
                   </span>
                 </div>
 
                 <div className="space-y-1.5">
-                  <h2 className="text-sm font-bold text-muted-foreground">
+                  <h2 className="text-sm font-semibold text-muted-foreground">
                     {channel.title}
                   </h2>
-                  <div className="text-base sm:text-lg font-black text-foreground tracking-tight">
+                  <div className="text-base sm:text-lg font-bold text-foreground tracking-tight">
                     {channel.value}
                   </div>
                   <p className="text-xs text-muted-foreground leading-relaxed">
@@ -118,7 +97,7 @@ export function ContactChannelsGrid() {
                   href={channel.actionHref}
                   target={channel.actionHref.startsWith("http") ? "_blank" : undefined}
                   rel="noreferrer"
-                  className="flex items-center justify-center gap-2 w-full rounded-2xl bg-secondary/80 hover:bg-amber-500 hover:text-zinc-950 px-4 py-2.5 text-xs font-bold text-foreground transition-all duration-200 active:scale-95 shadow-2xs group/btn"
+                  className="flex items-center justify-center gap-2 w-full rounded-2xl bg-secondary/80 hover:bg-amber-500 hover:text-zinc-950 px-4 py-2.5 text-xs font-semibold text-foreground transition-colors duration-200 group/btn"
                 >
                   <span>{channel.actionText}</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />

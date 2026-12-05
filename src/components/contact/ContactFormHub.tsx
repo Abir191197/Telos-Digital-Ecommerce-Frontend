@@ -151,7 +151,7 @@ export function ContactFormHub() {
 
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold px-7 py-3 text-xs sm:text-sm shadow-md shadow-amber-500/20 active:scale-95 transition-all cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold px-7 py-3 text-xs sm:text-sm transition-colors cursor-pointer"
                 >
                   <Send className="h-4 w-4" />
                   <span>Transmit Message</span>

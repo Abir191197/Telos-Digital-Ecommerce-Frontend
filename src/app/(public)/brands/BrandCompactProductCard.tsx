@@ -132,7 +132,7 @@ export function BrandCompactProductCard({
         {/* Price & Action Button Row */}
         <div className="mt-1.5 flex items-center justify-between gap-2 pt-1 border-t border-border/40">
           <div className="min-w-0">
-            <span className="text-sm font-black text-foreground tracking-tight block truncate">
+            <span className="text-sm font-bold text-foreground tracking-tight block truncate">
               ৳{product.price.toLocaleString()}
             </span>
           </div>
@@ -142,12 +142,12 @@ export function BrandCompactProductCard({
             onClick={handleAddToCart}
             aria-label={user?.role === "admin" ? "Admin" : "Add to cart"}
             className={cn(
-              "flex h-7 items-center justify-center gap-1 rounded-lg px-2.5 text-[11px] font-bold transition-all duration-150 active:scale-95 cursor-pointer shadow-2xs shrink-0",
+              "flex h-7 items-center justify-center gap-1 rounded-lg px-2.5 text-[11px] font-semibold transition-colors duration-150 cursor-pointer shrink-0",
               user?.role === "admin"
                 ? "bg-muted text-foreground border border-border/60"
                 : isAdding
-                ? "bg-emerald-600 text-white shadow-emerald-600/20"
-                : "bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black hover:scale-105"
+                ? "bg-emerald-600 text-white"
+                : "bg-amber-500 hover:bg-amber-400 text-zinc-950"
             )}
           >
             {user?.role === "admin" ? (

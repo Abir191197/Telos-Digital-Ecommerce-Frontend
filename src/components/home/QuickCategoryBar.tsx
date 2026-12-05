@@ -206,20 +206,10 @@ export function QuickCategoryBar() {
               >
                 <Link
                   href={ROUTES.CATEGORY_DETAIL(cat.slug)}
-                  className="group relative flex flex-col items-center justify-between p-4 h-[160px] sm:h-[175px] rounded-3xl bg-card text-card-foreground shadow-[0_10px_25px_-5px_rgba(0,0,0,0.05),0_8px_10px_-6px_rgba(0,0,0,0.03)] dark:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.5),0_6px_10px_-4px_rgba(0,0,0,0.3)] hover:shadow-[0_20px_35px_-8px_rgba(0,0,0,0.12),0_10px_15px_-6px_rgba(245,158,11,0.08)] dark:hover:shadow-[0_22px_40px_-8px_rgba(0,0,0,0.7),0_10px_20px_-6px_rgba(245,158,11,0.15)] transition-all duration-300 overflow-hidden text-center select-none"
+                  className="group relative flex flex-col items-center justify-between p-4 h-[160px] sm:h-[175px] rounded-3xl bg-card text-card-foreground border border-border/70 hover:border-amber-500/40 shadow-2xs transition-colors duration-200 overflow-hidden text-center select-none"
                 >
-                  {/* Subtle organic ambient backlight on hover - borderless design */}
-                  <div
-                    aria-hidden="true"
-                    className={`absolute -top-10 -right-10 w-28 h-28 rounded-full blur-2xl transition-all duration-500 opacity-0 group-hover:opacity-100 ${theme.glow} pointer-events-none`}
-                  />
-                  <div
-                    aria-hidden="true"
-                    className={`absolute inset-0 bg-gradient-to-b ${theme.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`}
-                  />
-
                   {/* Icon or Image thumbnail capsule */}
-                  <div className="relative z-10 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-background/85 group-hover:bg-background/95 backdrop-blur-md transition-transform duration-300 group-hover:scale-105 shadow-none">
+                  <div className="relative z-10 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-muted/60">
                     {cat.image ? (
                       <div className="relative h-10 w-10 sm:h-11 sm:w-11 overflow-hidden rounded-xl">
                         <AppImage
@@ -227,13 +217,13 @@ export function QuickCategoryBar() {
                           alt={cat.name}
                           fill
                           sizes="44px"
-                          className="object-cover transition-transform duration-300 group-hover:scale-110"
-                          fallbackIcon={<Icon className={`h-6 w-6 transition-transform duration-300 ${theme.iconColor}`} />}
+                          className="object-cover"
+                          fallbackIcon={<Icon className={`h-6 w-6 ${theme.iconColor}`} />}
                           containerClassName="p-0 bg-transparent"
                         />
                       </div>
                     ) : (
-                      <Icon className={`h-7 w-7 transition-transform duration-300 ${theme.iconColor}`} />
+                      <Icon className={`h-7 w-7 ${theme.iconColor}`} />
                     )}
                   </div>
 

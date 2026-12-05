@@ -55,11 +55,11 @@ export default function ResetPasswordPage() {
         <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 text-card-foreground shadow-sm relative overflow-hidden">
           {isSuccess ? (
             <div className="text-center py-6 space-y-4">
-              <div className="h-16 w-16 rounded-3xl bg-emerald-500 text-white flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/25">
+              <div className="h-16 w-16 rounded-3xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="h-9 w-9 stroke-[2.5]" />
               </div>
               <div className="space-y-1">
-                <h2 className="text-xl sm:text-2xl font-black text-foreground">
+                <h2 className="text-xl sm:text-2xl font-bold text-foreground">
                   Password Reset Complete!
                 </h2>
                 <p className="text-xs text-muted-foreground max-w-xs mx-auto">
@@ -70,7 +70,7 @@ export default function ResetPasswordPage() {
               <div className="pt-3">
                 <Link
                   href={ROUTES.LOGIN}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-amber-500/20 active:scale-98 transition-all"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <span>Go to Login</span>
                   <ArrowRight className="h-4 w-4" />
@@ -83,7 +83,7 @@ export default function ResetPasswordPage() {
                 <div className="h-12 w-12 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center mx-auto mb-2">
                   <Lock className="h-6 w-6" />
                 </div>
-                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-foreground">
+                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
                   Set New Password
                 </h1>
                 <p className="text-xs text-muted-foreground">
@@ -195,7 +195,7 @@ export default function ResetPasswordPage() {
                     password !== confirmPassword ||
                     strength < 2
                   }
-                  className="w-full mt-2 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-amber-500/20 active:scale-98 disabled:opacity-40 transition-all cursor-pointer"
+                  className="w-full mt-2 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs sm:text-sm font-semibold disabled:opacity-40 transition-colors cursor-pointer"
                 >
                   {isSubmitting ? "Resetting Password..." : "Update Password"}
                 </button>

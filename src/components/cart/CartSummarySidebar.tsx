@@ -50,7 +50,7 @@ export function CartSummarySidebar({
   return (
     <aside className="lg:col-span-4 lg:sticky lg:top-40 space-y-4">
       <div className="rounded-3xl border border-border/70 bg-card p-5 sm:p-6 shadow-xs dark:shadow-none space-y-4">
-        <h2 className="text-lg font-black tracking-tight text-foreground border-b border-border/60 pb-3">
+        <h2 className="text-lg font-bold tracking-tight text-foreground border-b border-border/60 pb-3">
           Summary & Estimate
         </h2>
 
@@ -88,10 +88,10 @@ export function CartSummarySidebar({
           </div>
 
           <div className="pt-3 border-t border-border/60 flex items-baseline justify-between">
-            <span className="text-base font-black text-foreground">
+            <span className="text-base font-bold text-foreground">
               Estimated Total
             </span>
-            <span className="text-2xl font-black text-foreground tracking-tight">
+            <span className="text-2xl font-bold text-foreground tracking-tight">
               ৳{estimatedTotal.toLocaleString()}
             </span>
           </div>
@@ -184,7 +184,7 @@ export function CartSummarySidebar({
             asChild
             variant="amber"
             size="lg"
-            className="w-full font-bold text-base py-5 sm:py-6 rounded-2xl shadow-xl shadow-amber-500/20 active:scale-[0.99] transition-transform"
+            className="w-full font-semibold text-base py-5 sm:py-6 rounded-2xl"
           >
             <Link
               href={ROUTES.CHECKOUT}

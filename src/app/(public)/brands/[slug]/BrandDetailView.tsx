@@ -197,10 +197,10 @@ export function BrandDetailView({ params }: Props) {
           {/* ── Explore Other Brands ── */}
           {otherBrands.length > 0 && (
             <section className="container px-3 sm:px-6">
-              <div className="rounded-3xl bg-card p-6 sm:p-8 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.4)] space-y-6">
+              <div className="rounded-3xl bg-card border border-border/70 p-6 sm:p-8 shadow-xs space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-border/50">
                   <div>
-                    <h3 className="text-base sm:text-lg font-black text-foreground tracking-tight">
+                    <h3 className="text-base sm:text-lg font-bold text-foreground tracking-tight">
                       Explore Other Brands
                     </h3>
                     <p className="text-xs text-muted-foreground">
@@ -210,7 +210,7 @@ export function BrandDetailView({ params }: Props) {
 
                   <Link
                     href={ROUTES.BRANDS}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-muted/60 hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 px-3.5 py-1.5 text-xs font-bold text-muted-foreground transition-all cursor-pointer self-start sm:self-auto shadow-2xs"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-muted/60 hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 px-3.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors cursor-pointer self-start sm:self-auto"
                   >
                     <span>View All Brands</span>
                     <ChevronRight className="h-3.5 w-3.5 text-amber-500" />
@@ -222,7 +222,7 @@ export function BrandDetailView({ params }: Props) {
                     <Link
                       key={otherBrand.id}
                       href={ROUTES.BRAND_DETAIL(otherBrand.slug)}
-                      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-muted/20 hover:bg-card border border-border/40 hover:border-amber-500/30 transition-all duration-300 hover:-translate-y-1.5 shadow-2xs hover:shadow-[0_12px_28px_-6px_rgba(245,158,11,0.15)] dark:hover:shadow-[0_14px_32px_-8px_rgba(0,0,0,0.7)] p-4"
+                      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-muted/30 hover:bg-card border border-border/60 hover:border-amber-500/40 transition-colors duration-200 p-4"
                     >
                       {/* Brand Image */}
                       <div className="relative h-16 sm:h-20 w-full flex items-center justify-center overflow-hidden mb-3">
@@ -230,13 +230,13 @@ export function BrandDetailView({ params }: Props) {
                           name={otherBrand.name}
                           slug={otherBrand.slug}
                           image={otherBrand.image}
-                          className="h-10 sm:h-12 max-w-[90px] object-contain transition-transform duration-300 group-hover:scale-105"
+                          className="h-10 sm:h-12 max-w-[90px] object-contain"
                         />
                       </div>
 
                       {/* Brand Info */}
                       <div>
-                        <span className="block text-xs font-black text-foreground line-clamp-1 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                        <span className="block text-xs font-bold text-foreground line-clamp-1 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
                           {otherBrand.name}
                         </span>
                         <span className="block text-[11px] text-muted-foreground font-medium mt-0.5 line-clamp-1">

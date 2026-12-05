@@ -253,7 +253,7 @@ export function WishlistView() {
         {isInfiniteScrollActive && (
           <div ref={loadMoreTriggerRef} className="pt-4 pb-2 flex justify-center">
             {hasMore ? (
-              <div className="inline-flex items-center gap-2.5 rounded-full bg-card border border-border px-5 py-2.5 text-xs font-bold text-muted-foreground shadow-2xs animate-pulse">
+              <div className="inline-flex items-center gap-2.5 rounded-full bg-card border border-border px-5 py-2.5 text-xs font-semibold text-muted-foreground">
                 <Loader2 className="h-4 w-4 animate-spin text-amber-500" />
                 <span>Loading more saved items... ({displayedItems.length} of {items.length})</span>
               </div>

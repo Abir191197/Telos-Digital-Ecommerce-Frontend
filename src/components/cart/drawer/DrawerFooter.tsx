@@ -128,12 +128,12 @@ export function DrawerFooter({
 
         <div className="pt-2 border-t border-border/60 flex items-baseline justify-between text-sm">
           <div>
-            <span className="font-black text-foreground">Total Payable</span>
+            <span className="font-bold text-foreground">Total Payable</span>
             <p className="text-[10px] text-muted-foreground font-normal">
               VAT included where applicable
             </p>
           </div>
-          <span className="text-xl font-black text-foreground">
+          <span className="text-xl font-bold text-foreground">
             ৳{total.toLocaleString()}
           </span>
         </div>
@@ -161,7 +161,7 @@ export function DrawerFooter({
             asChild
             variant="amber"
             size="default"
-            className="rounded-xl font-bold text-xs h-10 shadow-md shadow-amber-500/20 active:scale-[0.98] transition-transform"
+            className="rounded-xl font-semibold text-xs h-10"
           >
             <Link
               href={ROUTES.CHECKOUT}

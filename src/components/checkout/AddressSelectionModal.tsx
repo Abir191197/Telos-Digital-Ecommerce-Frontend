@@ -264,7 +264,7 @@ export function AddressSelectionModal({
               size="sm"
               onClick={handleConfirm}
               disabled={!tempSelectedId || addresses.length === 0}
-              className="flex-1 sm:flex-initial rounded-xl text-xs font-bold shadow-md shadow-amber-500/20"
+              className="flex-1 sm:flex-initial rounded-xl text-xs font-semibold"
             >
               <span>Deliver to this Address</span>
             </Button>

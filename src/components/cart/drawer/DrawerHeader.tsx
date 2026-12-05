@@ -21,12 +21,12 @@ export function DrawerHeader({
   return (
     <div className="flex items-center justify-between border-b border-border/70 px-5 py-4 bg-muted/20">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-500 ring-1 ring-amber-500/20 shadow-inner">
+        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-500 border border-amber-500/20">
           <ShoppingBag className="h-5 w-5" />
         </div>
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-base font-black tracking-tight text-foreground">
+            <h2 className="text-base font-bold tracking-tight text-foreground">
               Shopping Bag
             </h2>
             {itemCount > 0 && (

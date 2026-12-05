@@ -97,9 +97,9 @@ export function CatalogPagination({
                 onClick={() => onPageChange(page)}
                 aria-current={isCurrent ? "page" : undefined}
                 className={cn(
-                  "flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-2xl text-xs sm:text-sm font-bold transition-all duration-150 active:scale-95 cursor-pointer shadow-2xs",
+                  "flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-2xl text-xs sm:text-sm font-semibold transition-colors duration-150 cursor-pointer border border-border/60",
                   isCurrent
-                    ? "bg-amber-500 text-zinc-950 shadow-md shadow-amber-500/25 ring-2 ring-amber-500/30"
+                    ? "bg-amber-500 text-zinc-950 border-amber-500 font-bold"
                     : "bg-card text-muted-foreground hover:bg-amber-500/10 hover:text-foreground"
                 )}
               >
