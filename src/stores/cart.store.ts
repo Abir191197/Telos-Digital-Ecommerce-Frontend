@@ -82,7 +82,7 @@ export const useCartStore = create<CartStore>()(
         if (maxStock <= 0) return;
 
         const currentItems = get().items;
-        const existingIndex = currentItems.findIndex((item) => item.id === lineItemId);
+        const existingIndex = currentItems.findIndex((item) => item.id === lineItemId || (item.product.id === product.id && (item.variant?.id ?? undefined) === (variant?.id ?? undefined)));
 
         if (existingIndex > -1) {
           const updatedItems = [...currentItems];

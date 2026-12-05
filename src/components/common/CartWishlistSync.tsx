@@ -77,6 +77,7 @@ export function CartWishlistSync() {
 
         return {
           id: it.id,
+          serverItemId: it.id,
           product,
           variant,
           quantity: it.quantity,

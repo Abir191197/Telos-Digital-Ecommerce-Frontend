@@ -16,6 +16,11 @@ import {
   useAddToCartMutation,
 } from "@/services/api/cart/cartApi";
 import { useGetProductsQuery } from "@/services/api/products/productApi";
+import {
+  formatCartApiError,
+  isCartItemNotFoundError,
+  resolveServerCartItemId,
+} from "@/lib/cart-helpers";
 import type { CartItem } from "@/types/cart.types";
 import type { Product } from "@/types/ecommerce.types";
 
@@ -56,10 +61,13 @@ export function CartView() {
   } = useWishlistStore();
 
   // Backend Cart API hooks
-  const { isLoading: isCartLoading } = useGetMyCartQuery(undefined, {
-    skip: !user,
-    refetchOnMountOrArgChange: true,
-  });
+  const { data: cartResponse, isLoading: isCartLoading } = useGetMyCartQuery(
+    undefined,
+    {
+      skip: !user,
+      refetchOnMountOrArgChange: true,
+    }
+  );
 
   const [updateCartItemMutation] = useUpdateCartItemMutation();
   const [removeCartItemMutation] = useRemoveCartItemMutation();
@@ -93,20 +101,46 @@ export function CartView() {
   };
 
   const handleUpdateQuantity = async (id: string, qty: number) => {
+    const targetItem = items.find((it) => it.id === id);
+    const serverId = resolveServerCartItemId(
+      targetItem,
+      id,
+      cartResponse?.data?.items
+    );
     updateQuantity(id, qty);
-    try {
-      await updateCartItemMutation({ id, quantity: qty }).unwrap();
-    } catch (err) {
-      console.error("Failed to update cart quantity on server:", err);
+    if (serverId) {
+      try {
+        await updateCartItemMutation({ id: serverId, quantity: qty }).unwrap();
+      } catch (err) {
+        if (!isCartItemNotFoundError(err)) {
+          console.warn(
+            "Failed to update cart quantity on server:",
+            formatCartApiError(err)
+          );
+        }
+      }
     }
   };
 
   const handleRemoveItem = async (id: string) => {
+    const targetItem = items.find((it) => it.id === id);
+    const serverId = resolveServerCartItemId(
+      targetItem,
+      id,
+      cartResponse?.data?.items
+    );
     removeItem(id);
-    try {
-      await removeCartItemMutation(id).unwrap();
-    } catch (err) {
-      console.error("Failed to remove cart item on server:", err);
+    if (serverId) {
+      try {
+        await removeCartItemMutation(serverId).unwrap();
+      } catch (err) {
+        if (!isCartItemNotFoundError(err)) {
+          console.warn(
+            "Failed to remove cart item on server:",
+            formatCartApiError(err)
+          );
+        }
+      }
     }
   };
 
@@ -116,7 +150,9 @@ export function CartView() {
     try {
       await clearCartMutation().unwrap();
     } catch (err) {
-      console.error("Failed to clear cart on server:", err);
+      if (!isCartItemNotFoundError(err)) {
+        console.warn("Failed to clear cart on server:", formatCartApiError(err));
+      }
     }
   };
 

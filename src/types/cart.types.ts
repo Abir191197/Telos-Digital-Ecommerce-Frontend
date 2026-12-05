@@ -2,7 +2,8 @@
 import type { Product, ProductVariant } from "./ecommerce.types";
 
 export interface CartItem {
-  id: string; // Unique cart line item ID (productId + variantId)
+  id: string; // Unique cart line item ID (backend cart item ID when synced, or productId[-variantId])
+  serverItemId?: string; // Backend cart row UUID once synced
   product: Product;
   variant?: ProductVariant;
   quantity: number;
