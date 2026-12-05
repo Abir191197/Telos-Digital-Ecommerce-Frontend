@@ -23,7 +23,7 @@ export function InvoiceModal({ order, isOpen, onClose }: InvoiceModalProps) {
         {/* Modal Controls (Hidden in Print) */}
         <div className="flex items-center justify-between border-b border-border/60 pb-3 print:hidden">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-black uppercase text-amber-600 bg-amber-500/10 px-2.5 py-1 rounded-lg">
+            <span className="font-mono text-xs font-semibold uppercase text-foreground bg-muted px-2.5 py-1 rounded-lg">
               Invoice #{order.orderNumber}
             </span>
           </div>
@@ -32,7 +32,7 @@ export function InvoiceModal({ order, isOpen, onClose }: InvoiceModalProps) {
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 text-xs font-bold transition-all shadow-md shadow-amber-500/20 active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 text-xs font-semibold transition-colors active:scale-[0.98] cursor-pointer"
             >
               <Printer className="h-3.5 w-3.5" />
               <span>Print / PDF</span>
@@ -53,8 +53,8 @@ export function InvoiceModal({ order, isOpen, onClose }: InvoiceModalProps) {
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-border/70">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xl font-black tracking-tight text-amber-500">
-                  TELOS CART
+                <span className="text-xl font-bold tracking-tight text-foreground">
+                  TELOS <span className="text-amber-600 dark:text-amber-400">CART</span>
                 </span>
                 <span className="text-[10px] uppercase font-bold text-muted-foreground bg-muted px-1.5 py-0.5 rounded">
                   BD Official
@@ -69,7 +69,7 @@ export function InvoiceModal({ order, isOpen, onClose }: InvoiceModalProps) {
             </div>
 
             <div className="text-left sm:text-right space-y-1">
-              <h2 className="text-sm font-black uppercase tracking-wider text-foreground">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-foreground">
                 TAX INVOICE / CASH MEMO
               </h2>
               <p className="font-mono text-xs font-bold">
@@ -177,9 +177,9 @@ export function InvoiceModal({ order, isOpen, onClose }: InvoiceModalProps) {
                   <span className="font-mono">-৳{order.discount.toLocaleString()}</span>
                 </div>
               )}
-              <div className="flex justify-between text-sm font-black border-t border-border/80 pt-2 text-foreground">
+              <div className="flex justify-between text-sm font-bold border-t border-border/80 pt-2 text-foreground">
                 <span>Total Payable:</span>
-                <span className="font-mono text-amber-600 dark:text-amber-400">
+                <span className="font-mono text-foreground tabular-nums">
                   ৳{order.total.toLocaleString()}
                 </span>
               </div>

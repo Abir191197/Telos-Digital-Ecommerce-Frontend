@@ -92,7 +92,7 @@ export function AddressConfirmDialogs({
               <button
                 type="button"
                 onClick={onConfirmSave}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 px-5 py-2.5 text-xs font-bold shadow-md shadow-amber-500/20 active:scale-95 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 px-5 py-2.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
               >
                 <Check className="h-4 w-4 stroke-[2.5]" />
                 <span>Confirm & Save</span>

@@ -352,7 +352,7 @@ export function AddressFormModal({
             </button>
             <button
               type="submit"
-              className="flex-1 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 py-3 font-bold shadow-md shadow-amber-500/20 active:scale-98 transition-all cursor-pointer"
+              className="flex-1 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 py-3 font-semibold active:scale-[0.98] transition-colors cursor-pointer"
             >
               {isEditing ? "Save Changes" : "Add Address"}
             </button>

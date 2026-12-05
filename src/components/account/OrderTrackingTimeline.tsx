@@ -82,20 +82,20 @@ export function OrderTrackingTimeline({ order }: OrderTrackingTimelineProps) {
   ];
 
   return (
-    <div className="rounded-3xl border border-border/80 dark:border-white/10 bg-card p-6 sm:p-8 shadow-[0_6px_25px_-4px_rgba(0,0,0,0.08),0_2px_10px_-2px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.65)] space-y-7">
+    <div className="rounded-2xl border border-border/70 bg-card p-6 sm:p-8 shadow-xs space-y-7">
       {/* Top Banner: Status & Tracking Reference */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/50 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-black uppercase text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-0.5 rounded-full">
+            <span className="font-mono text-xs font-semibold uppercase text-amber-700 dark:text-amber-400 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full tabular-nums">
               #{order.orderNumber}
             </span>
             <span className="text-xs text-muted-foreground">•</span>
-            <span className="text-xs font-semibold text-muted-foreground">
+            <span className="text-xs font-medium text-muted-foreground">
               {new Date(order.createdAt).toLocaleDateString("en-BD", { dateStyle: "medium" })}
             </span>
           </div>
-          <h3 className="text-lg sm:text-xl font-black text-foreground mt-1 tracking-tight">
+          <h3 className="text-lg sm:text-xl font-bold text-foreground mt-1 tracking-tight">
             {order.status === "delivered"
               ? "Package Delivered Successfully"
               : order.status === "shipped"
@@ -113,7 +113,7 @@ export function OrderTrackingTimeline({ order }: OrderTrackingTimelineProps) {
               <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">
                 {order.courierName || "Courier Parcel"}
               </span>
-              <span className="font-mono font-black text-foreground text-xs sm:text-sm">
+              <span className="font-mono font-bold text-foreground text-xs sm:text-sm">
                 {order.trackingNumber}
               </span>
             </div>
@@ -151,13 +151,13 @@ export function OrderTrackingTimeline({ order }: OrderTrackingTimelineProps) {
                 {/* Step Circle Node */}
                 <div
                   className={cn(
-                    "relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl font-bold text-xs shadow-xs transition-all",
-                    isComplete && "bg-emerald-500 text-white shadow-emerald-500/20 shadow-md",
-                    isCurrent && "bg-amber-500 text-zinc-950 font-black shadow-amber-500/25 shadow-lg ring-4 ring-amber-500/20",
+                    "relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-semibold text-xs transition-colors",
+                    isComplete && "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30",
+                    isCurrent && "bg-amber-500 text-zinc-950 ring-4 ring-amber-500/15",
                     !isComplete && !isCurrent && "bg-muted text-muted-foreground border border-border/80"
                   )}
                 >
-                  {isComplete ? <Check className="h-4 w-4 stroke-[3]" /> : <Icon className="h-4 w-4" />}
+                  {isComplete ? <Check className="h-4 w-4 stroke-[2.5]" /> : <Icon className="h-4 w-4" />}
                 </div>
 
                 {/* Milestone Info */}
@@ -165,7 +165,7 @@ export function OrderTrackingTimeline({ order }: OrderTrackingTimelineProps) {
                   <div className="flex items-center gap-2">
                     <h4
                       className={cn(
-                        "text-xs sm:text-sm font-black tracking-tight",
+                        "text-xs sm:text-sm font-semibold tracking-tight",
                         isCurrent ? "text-amber-600 dark:text-amber-400" : isComplete ? "text-foreground" : "text-muted-foreground"
                       )}
                     >

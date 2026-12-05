@@ -213,7 +213,7 @@ export function WriteReviewModal({
             <button
               type="submit"
               disabled={isSubmitting || !comment.trim()}
-              className="flex-1 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-md shadow-amber-500/20 transition-all active:scale-98 disabled:opacity-50 cursor-pointer"
+              className="flex-1 py-3 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 text-xs font-semibold transition-colors active:scale-[0.98] disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? "Publishing..." : "Submit Review"}
             </button>

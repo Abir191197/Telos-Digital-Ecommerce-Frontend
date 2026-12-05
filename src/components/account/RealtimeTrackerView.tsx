@@ -15,7 +15,6 @@ import {
   ShieldCheck,
   ArrowRight,
   Info,
-  Sparkles,
 } from "lucide-react";
 import Link from "next/link";
 import { ROUTES } from "@/constants";
@@ -66,23 +65,17 @@ export function RealtimeTrackerView() {
 
   return (
     <div className="min-h-screen bg-background pb-20">
-      {/* ── Thematic Spatial Hero ── */}
-      <section className="relative overflow-hidden border-b border-border/50 bg-gradient-to-b from-muted/40 via-background to-background py-12 sm:py-20">
-        {/* Subtle decorative glow */}
-        <div
-          aria-hidden="true"
-          className="absolute -top-24 left-1/2 -translate-x-1/2 h-72 w-96 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"
-        />
-
+      {/* ── Clean Spatial Hero ── */}
+      <section className="relative overflow-hidden border-b border-border/50 bg-gradient-to-b from-amber-500/[0.04] via-background to-background py-12 sm:py-20">
         <div className="container max-w-3xl mx-auto px-4 text-center space-y-6 relative z-10">
           {/* Status Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 text-xs font-bold text-amber-600 dark:text-amber-400 backdrop-blur-xs">
-            <Sparkles className="h-3.5 w-3.5" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3.5 py-1 text-xs font-semibold text-amber-700 dark:text-amber-400">
+            <Truck className="h-3.5 w-3.5" />
             <span>Live Dispatch & Courier Radar</span>
           </div>
 
           <div className="space-y-3">
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-foreground">
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-foreground">
               Track Your Order
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
@@ -130,9 +123,9 @@ export function RealtimeTrackerView() {
                 {/* Clean 2-Column Summary Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                   {/* Shipping & Delivery Address Card */}
-                  <div className="rounded-3xl border border-border/70 bg-card p-5 sm:p-6 space-y-3">
-                    <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-muted-foreground border-b border-border/50 pb-3">
-                      <MapPin className="h-4 w-4 text-amber-500" />
+                  <div className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6 space-y-3 shadow-xs">
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground border-b border-border/50 pb-3">
+                      <MapPin className="h-4 w-4 text-muted-foreground" />
                       <span>Delivery Details</span>
                     </div>
                     <div className="space-y-1 text-xs">
@@ -149,9 +142,9 @@ export function RealtimeTrackerView() {
                   </div>
 
                   {/* Payment & Security Card */}
-                  <div className="rounded-3xl border border-border/70 bg-card p-5 sm:p-6 space-y-3">
-                    <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-muted-foreground border-b border-border/50 pb-3">
-                      <ShieldCheck className="h-4 w-4 text-emerald-500" />
+                  <div className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6 space-y-3 shadow-xs">
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground border-b border-border/50 pb-3">
+                      <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                       <span>Payment & Warranty</span>
                     </div>
                     <div className="space-y-1.5 text-xs">
@@ -168,8 +161,8 @@ export function RealtimeTrackerView() {
                         </span>
                       </div>
                       <div className="flex justify-between pt-1 border-t border-border/40">
-                        <span className="font-bold text-foreground">Total Amount</span>
-                        <span className="font-black text-foreground text-sm">
+                        <span className="font-semibold text-foreground">Total Amount</span>
+                        <span className="font-bold text-foreground text-sm tabular-nums">
                           ৳{searchedOrder.total.toLocaleString()}
                         </span>
                       </div>
@@ -178,8 +171,8 @@ export function RealtimeTrackerView() {
                 </div>
 
                 {/* Ordered Items Preview Shelf */}
-                <div className="rounded-3xl border border-border/70 bg-card p-5 sm:p-6 space-y-4">
-                  <h3 className="text-xs font-black uppercase text-muted-foreground tracking-wider border-b border-border/50 pb-3 flex items-center justify-between">
+                <div className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6 space-y-4 shadow-xs">
+                  <h3 className="text-xs font-semibold uppercase text-muted-foreground tracking-wider border-b border-border/50 pb-3 flex items-center justify-between">
                     <span>Package Items ({searchedOrder.items.length})</span>
                     <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">
                       ✓ Authentic Brand Seal Verified
@@ -199,7 +192,7 @@ export function RealtimeTrackerView() {
                             Qty: {item.quantity} × ৳{item.unitPrice.toLocaleString()}
                           </p>
                         </div>
-                        <span className="font-black text-foreground shrink-0 text-sm">
+                        <span className="font-bold text-foreground shrink-0 text-sm tabular-nums">
                           ৳{item.subtotal.toLocaleString()}
                         </span>
                       </div>

@@ -184,7 +184,7 @@ export function TrackingTab({ orders }: TrackingTabProps) {
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <button
             type="submit"
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 px-4 py-1.5 text-xs font-bold shadow-xs shadow-amber-500/20 active:scale-95 transition-all cursor-pointer"
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 px-4 py-1.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
           >
             Track
           </button>
@@ -194,9 +194,9 @@ export function TrackingTab({ orders }: TrackingTabProps) {
 
       {/* ── 3. Active Order Milestones Radar Card ── */}
       {!selectedOrder ? (
-        <div className="py-16 px-6 text-center rounded-3xl border border-dashed border-border/80 bg-card/40 p-8 space-y-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 mx-auto">
-            <Truck className="h-6 w-6 stroke-[1.8]" />
+        <div className="py-16 px-6 text-center rounded-2xl border border-dashed border-border/80 bg-card/40 p-8 space-y-3">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-muted text-muted-foreground mx-auto">
+            <Truck className="h-5 w-5 stroke-[1.8]" />
           </div>
           <h4 className="text-base font-bold text-foreground">No Order Selected</h4>
           <p className="text-xs text-muted-foreground max-w-sm mx-auto">
@@ -204,12 +204,12 @@ export function TrackingTab({ orders }: TrackingTabProps) {
           </p>
         </div>
       ) : (
-        <div className="rounded-3xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 dark:from-zinc-900/90 dark:via-zinc-900/80 dark:to-zinc-900/60 p-5 sm:p-7 space-y-6 shadow-[0_8px_30px_-4px_rgba(0,0,0,0.06),0_2px_8px_-2px_rgba(0,0,0,0.03)] dark:shadow-[0_12px_36px_-6px_rgba(0,0,0,0.7)] hover:shadow-[0_20px_45px_-8px_rgba(245,158,11,0.18),0_8px_20px_-4px_rgba(245,158,11,0.1)] transition-shadow duration-300">
+        <div className="rounded-2xl border border-border/70 bg-card p-5 sm:p-7 space-y-6 shadow-xs">
           {/* Header Row: Order ID, Date, Total & Courier Code */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border/40">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border/50">
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-mono font-black text-sm sm:text-base text-foreground">
+                <span className="font-mono font-bold text-sm sm:text-base text-foreground tabular-nums">
                   Order #{selectedOrder.orderNumber}
                 </span>
                 <span className="text-xs text-muted-foreground">•</span>
@@ -233,7 +233,7 @@ export function TrackingTab({ orders }: TrackingTabProps) {
                   <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                     {selectedOrder.courierName || "Courier"} Tracking
                   </span>
-                  <span className="font-mono font-black text-xs sm:text-sm text-foreground">
+                  <span className="font-mono font-bold text-xs sm:text-sm text-foreground">
                     {selectedOrder.trackingNumber}
                   </span>
                 </div>
@@ -269,29 +269,28 @@ export function TrackingTab({ orders }: TrackingTabProps) {
                     {!isLast && (
                       <div
                         className={cn(
-                          "absolute left-[calc(50%+22px)] right-[calc(-50%+22px)] top-5 h-[3px] -translate-y-1/2 z-0 pointer-events-none rounded-full transition-all duration-500",
+                          "absolute left-[calc(50%+22px)] right-[calc(-50%+22px)] top-5 h-[2px] -translate-y-1/2 z-0 pointer-events-none rounded-full transition-colors duration-300",
                           nextStepComplete
-                            ? "bg-gradient-to-r from-amber-500 to-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.35)]"
+                            ? "bg-emerald-500/70"
                             : "bg-muted/80 dark:bg-zinc-800/80"
                         )}
                       />
                     )}
 
-                    {/* Node Icon Circle: Borderless, high-end solid/subtle glass surface */}
+                    {/* Node Icon Circle */}
                     <div
                       className={cn(
-                        "relative z-20 flex h-10 w-10 items-center justify-center rounded-2xl transition-all duration-300",
+                        "relative z-20 flex h-10 w-10 items-center justify-center rounded-xl transition-colors duration-200",
                         isCurrent
-                          ? "bg-gradient-to-br from-amber-400 to-amber-500 text-zinc-950 shadow-[0_4px_20px_rgba(245,158,11,0.45)] ring-4 ring-amber-500/20 scale-110"
+                          ? "bg-amber-500 text-zinc-950 ring-4 ring-amber-500/15"
                           : isComplete
-                          ? "bg-amber-500/15 dark:bg-amber-400/15 text-amber-600 dark:text-amber-400 shadow-xs"
+                          ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
                           : "bg-muted/60 dark:bg-zinc-800/60 text-muted-foreground/60"
                       )}
                     >
-                      <Icon className="h-4.5 w-4.5 stroke-[2.2]" />
-                      {/* Micro check badge for completed steps */}
+                      <Icon className="h-4.5 w-4.5 stroke-[2]" />
                       {isComplete && (
-                        <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-amber-500 text-zinc-950 shadow-xs ring-2 ring-card">
+                        <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-white ring-2 ring-card">
                           <Check className="h-2.5 w-2.5 stroke-[3.5]" />
                         </span>
                       )}
@@ -300,9 +299,9 @@ export function TrackingTab({ orders }: TrackingTabProps) {
                     <div className="mt-2.5 space-y-0.5 relative z-10 px-1">
                       <span
                         className={cn(
-                          "text-xs font-bold block transition-colors",
+                          "text-xs font-semibold block transition-colors",
                           isCurrent
-                            ? "text-amber-600 dark:text-amber-400 font-black"
+                            ? "text-amber-600 dark:text-amber-400"
                             : isComplete
                             ? "text-foreground"
                             : "text-muted-foreground"
@@ -336,9 +335,9 @@ export function TrackingTab({ orders }: TrackingTabProps) {
                     {!isLast && (
                       <div
                         className={cn(
-                          "absolute left-[18px] top-9 bottom-[-16px] w-[3px] -translate-x-1/2 z-0 rounded-full transition-colors duration-500",
+                          "absolute left-[18px] top-9 bottom-[-16px] w-[2px] -translate-x-1/2 z-0 rounded-full transition-colors duration-300",
                           nextStepComplete
-                            ? "bg-gradient-to-b from-amber-500 to-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.35)]"
+                            ? "bg-emerald-500/70"
                             : "bg-muted/80 dark:bg-zinc-800/80"
                         )}
                       />
@@ -346,17 +345,17 @@ export function TrackingTab({ orders }: TrackingTabProps) {
 
                     <div
                       className={cn(
-                        "relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all duration-300",
+                        "relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-200",
                         isCurrent
-                          ? "bg-gradient-to-br from-amber-400 to-amber-500 text-zinc-950 shadow-[0_4px_16px_rgba(245,158,11,0.45)] ring-4 ring-amber-500/20"
+                          ? "bg-amber-500 text-zinc-950 ring-4 ring-amber-500/15"
                           : isComplete
-                          ? "bg-amber-500/15 dark:bg-amber-400/15 text-amber-600 dark:text-amber-400 shadow-xs"
+                          ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
                           : "bg-muted/60 dark:bg-zinc-800/60 text-muted-foreground/60"
                       )}
                     >
-                      <Icon className="h-4 w-4 stroke-[2.2]" />
+                      <Icon className="h-4 w-4 stroke-[2]" />
                       {isComplete && (
-                        <span className="absolute -bottom-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-amber-500 text-zinc-950 shadow-xs ring-2 ring-card">
+                        <span className="absolute -bottom-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-500 text-white ring-2 ring-card">
                           <Check className="h-2 w-2 stroke-[3.5]" />
                         </span>
                       )}
@@ -364,9 +363,9 @@ export function TrackingTab({ orders }: TrackingTabProps) {
                     <div className="flex-1 space-y-0.5 pt-0.5">
                       <span
                         className={cn(
-                          "text-xs font-bold block transition-colors",
+                          "text-xs font-semibold block transition-colors",
                           isCurrent
-                            ? "text-amber-600 dark:text-amber-400 font-black"
+                            ? "text-amber-600 dark:text-amber-400"
                             : isComplete
                             ? "text-foreground"
                             : "text-muted-foreground"
