@@ -48,8 +48,8 @@ export function AboutExecutiveHero() {
         >
           {/* Institutional Badge */}
           <m.div variants={itemVariants} className="flex justify-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-amber-600 dark:text-amber-400">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-amber-700 dark:text-amber-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
               <span>Corporate Overview & Official Governance</span>
             </div>
           </m.div>
@@ -57,7 +57,7 @@ export function AboutExecutiveHero() {
           {/* Heading */}
           <m.h1
             variants={itemVariants}
-            className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-foreground leading-[1.12]"
+            className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground leading-[1.12]"
           >
             Setting the Benchmark for Authentic Tech Commerce in Bangladesh.
           </m.h1>

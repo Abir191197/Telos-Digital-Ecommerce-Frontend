@@ -89,8 +89,8 @@ export function WishlistListRow({
                     <span className="text-muted-foreground/50">•</span>
                     {/* Mobile inline stock badge */}
                     {isInStock ? (
-                      <span className="inline-flex lg:hidden items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="inline-flex lg:hidden items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                         <span>In Stock</span>
                       </span>
                     ) : (
@@ -103,7 +103,7 @@ export function WishlistListRow({
 
                   {/* Mobile inline price */}
                   <div className="flex lg:hidden items-baseline gap-1.5 pt-0.5">
-                    <span className="text-base font-black text-foreground">
+                    <span className="text-base font-bold text-foreground tabular-nums">
                       ৳{product.price.toLocaleString()}
                     </span>
                     {product.originalPrice && product.originalPrice > product.price && (
@@ -118,8 +118,8 @@ export function WishlistListRow({
               {/* 2. Stock Status (Col 2 - Desktop) */}
               <div className="hidden lg:flex w-full lg:col-span-2 lg:justify-center items-center gap-2">
                 {isInStock ? (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                    <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                     <span>{product.stock} In Stock</span>
                   </span>
                 ) : (
@@ -132,7 +132,7 @@ export function WishlistListRow({
 
               {/* 3. Price (Col 2 - Desktop) */}
               <div className="hidden lg:flex w-full lg:col-span-2 lg:justify-end items-baseline gap-2 pr-2">
-                <span className="text-base font-black text-foreground">
+                <span className="text-base font-bold text-foreground tabular-nums">
                   ৳{product.price.toLocaleString()}
                 </span>
               </div>
@@ -176,10 +176,10 @@ export function WishlistListRow({
                     type="button"
                     onClick={() => onAddToCartWithQty(product, qty)}
                     className={cn(
-                      "w-full lg:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 lg:py-2 text-xs font-bold transition-all shadow-md active:scale-95 cursor-pointer whitespace-nowrap",
+                      "w-full lg:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 lg:py-2 text-xs font-semibold transition-colors active:scale-[0.98] cursor-pointer whitespace-nowrap",
                       isAdded
-                        ? "bg-emerald-600 text-white shadow-emerald-500/20"
-                        : "bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-amber-500/20"
+                        ? "bg-emerald-600 text-white"
+                        : "bg-amber-500 hover:bg-amber-400 text-zinc-950"
                     )}
                   >
                     <ShoppingCart className="h-3.5 w-3.5" />

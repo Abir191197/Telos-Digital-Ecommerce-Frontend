@@ -62,8 +62,8 @@ export function WishlistCardGrid({
               {/* Stock Status Pill */}
               <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 z-10 pointer-events-none">
                 {isInStock ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/90 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-white shadow-2xs">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/90 backdrop-blur-md px-2 py-0.5 text-[10px] font-semibold text-white">
+                    <span className="h-1.5 w-1.5 rounded-full bg-white" />
                     <span>In Stock</span>
                   </span>
                 ) : (
@@ -73,7 +73,7 @@ export function WishlistCardGrid({
                 )}
 
                 {product.discountPercentage && product.discountPercentage > 0 && (
-                  <span className="inline-flex items-center rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold text-zinc-950 shadow-2xs">
+                  <span className="inline-flex items-center rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-zinc-950">
                     -{product.discountPercentage}%
                   </span>
                 )}
@@ -100,7 +100,7 @@ export function WishlistCardGrid({
                 </Link>
 
                 <div className="flex items-baseline gap-2 pt-1">
-                  <span className="text-sm sm:text-base font-black text-foreground">
+                  <span className="text-sm sm:text-base font-bold text-foreground tabular-nums">
                     ৳{product.price.toLocaleString()}
                   </span>
                   {product.originalPrice && product.originalPrice > product.price && (
@@ -118,10 +118,10 @@ export function WishlistCardGrid({
                     type="button"
                     onClick={() => onMoveToCart(product)}
                     className={cn(
-                      "flex w-full items-center justify-center gap-2 rounded-2xl py-2.5 px-3 text-xs font-bold transition-all shadow-md active:scale-95 cursor-pointer",
+                      "flex w-full items-center justify-center gap-2 rounded-2xl py-2.5 px-3 text-xs font-semibold transition-colors active:scale-[0.98] cursor-pointer",
                       isAdded
-                        ? "bg-emerald-600 text-white shadow-emerald-500/20"
-                        : "bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-amber-500/20"
+                        ? "bg-emerald-600 text-white"
+                        : "bg-amber-500 hover:bg-amber-400 text-zinc-950"
                     )}
                   >
                     <ShoppingCart className="h-3.5 w-3.5" />

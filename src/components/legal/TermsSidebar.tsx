@@ -58,8 +58,8 @@ export function TermsSidebar({
       <div className="rounded-3xl border border-border/70 bg-card/90 dark:bg-zinc-900/80 backdrop-blur-xl p-5 shadow-xl">
         <div className="flex items-center justify-between pb-3 border-b border-border/60">
           <div className="flex items-center gap-2">
-            <div className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
-            <span className="text-xs font-black uppercase tracking-wider text-foreground">
+            <div className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+            <span className="text-xs font-bold uppercase tracking-wider text-foreground">
               Document Index
             </span>
           </div>

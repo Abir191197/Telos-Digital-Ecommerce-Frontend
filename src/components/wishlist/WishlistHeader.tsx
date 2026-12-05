@@ -30,7 +30,7 @@ export function WishlistHeader({
           <Heart className="h-3.5 w-3.5 fill-rose-600 text-rose-600" />
           <span>Saved Tech Favorites</span>
         </div>
-        <h1 className="text-xl sm:text-3xl lg:text-4xl font-black text-foreground tracking-tight">
+        <h1 className="text-xl sm:text-3xl lg:text-4xl font-bold text-foreground tracking-tight">
           My Wishlist ({itemCount})
         </h1>
         <p className="hidden md:block text-xs sm:text-sm text-muted-foreground mt-0.5">
@@ -85,12 +85,12 @@ export function WishlistHeader({
             disabled={inStockCount === 0}
             onClick={onMoveAllToCart}
             className={cn(
-              "inline-flex items-center gap-1.5 sm:gap-2 rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold shadow-md transition-all active:scale-95 cursor-pointer whitespace-nowrap",
+              "inline-flex items-center gap-1.5 sm:gap-2 rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold transition-colors active:scale-[0.98] cursor-pointer whitespace-nowrap",
               inStockCount === 0
                 ? "opacity-50 cursor-not-allowed bg-muted text-muted-foreground"
                 : allMoved
-                ? "bg-emerald-600 text-white shadow-emerald-500/20"
-                : "bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-amber-500/25"
+                ? "bg-emerald-600 text-white"
+                : "bg-amber-500 hover:bg-amber-400 text-zinc-950"
             )}
           >
             <ShoppingCart className="h-3.5 w-3.5 sm:h-4 sm:w-4" />

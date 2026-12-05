@@ -8,60 +8,16 @@ import { Order } from "@/types/order.types";
 import { ROUTES } from "@/constants";
 import {
   CheckCircle2,
-  Package,
   Truck,
-  Sparkles,
   ArrowRight,
-  Download,
   Calendar,
   MapPin,
   CreditCard,
   Printer,
   ShoppingBag,
-  ExternalLink,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { InvoiceModal } from "@/components/account";
-
-// Minimal lightweight confetti generator without external heavy libraries
-function ConfettiEffect() {
-  const [particles, setParticles] = useState<
-    Array<{ id: number; left: number; top: number; size: number; bg: string; animDuration: number }>
-  >([]);
-
-  useEffect(() => {
-    const colors = ["#f59e0b", "#10b981", "#3b82f6", "#ec4899", "#8b5cf6"];
-    const generated = Array.from({ length: 45 }).map((_, i) => ({
-      id: i,
-      left: Math.random() * 100,
-      top: -10,
-      size: Math.random() * 8 + 6,
-      bg: colors[Math.floor(Math.random() * colors.length)],
-      animDuration: Math.random() * 2 + 1.5,
-    }));
-    setParticles(generated);
-  }, []);
-
-  return (
-    <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
-      {particles.map((p) => (
-        <span
-          key={p.id}
-          className="absolute rounded-full animate-bounce opacity-80"
-          style={{
-            left: `${p.left}%`,
-            top: `${p.top}%`,
-            width: `${p.size}px`,
-            height: `${p.size}px`,
-            backgroundColor: p.bg,
-            animationDuration: `${p.animDuration}s`,
-            animationTimingFunction: "ease-in-out",
-          }}
-        />
-      ))}
-    </div>
-  );
-}
 
 export default function CheckoutSuccessPage() {
   const searchParams = useSearchParams();
@@ -109,21 +65,18 @@ export default function CheckoutSuccessPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground py-12 sm:py-16">
-      <ConfettiEffect />
-
       <div className="container max-w-3xl mx-auto px-4 space-y-8">
         {/* Celebration Stamp Card */}
         <div className="rounded-3xl border border-emerald-500/30 bg-emerald-500/5 p-6 sm:p-10 text-center space-y-4 shadow-sm relative overflow-hidden">
-          <div className="inline-flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-3xl bg-emerald-500 text-white shadow-lg shadow-emerald-500/25 mx-auto">
+          <div className="inline-flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-3xl bg-emerald-500 text-white mx-auto">
             <CheckCircle2 className="h-9 w-9 sm:h-11 sm:w-11 stroke-[2.5]" />
           </div>
 
           <div className="space-y-2 max-w-md mx-auto">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
-              <Sparkles className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
               <span>Order Successfully Placed</span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-foreground">
+            <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-foreground">
               Thank you for your order!
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -133,7 +86,7 @@ export default function CheckoutSuccessPage() {
 
           <div className="inline-flex flex-wrap items-center justify-center gap-2 pt-2">
             <span className="text-xs text-muted-foreground">Order Reference:</span>
-            <span className="font-mono text-sm font-black bg-background border border-border/80 px-3 py-1 rounded-xl text-foreground">
+            <span className="font-mono text-sm font-bold bg-background border border-border/80 px-3 py-1 rounded-xl text-foreground">
               #{orderId}
             </span>
             {order?.trackingNumber && (
@@ -146,7 +99,7 @@ export default function CheckoutSuccessPage() {
 
         {/* Timeline Stepper */}
         <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 shadow-sm space-y-5">
-          <h2 className="text-sm sm:text-base font-black text-foreground flex items-center gap-2">
+          <h2 className="text-sm sm:text-base font-bold text-foreground flex items-center gap-2">
             <Truck className="h-4 w-4 text-amber-500" />
             <span>Fulfillment & Delivery Stepper</span>
           </h2>
@@ -158,7 +111,7 @@ export default function CheckoutSuccessPage() {
                   <div className="flex items-center gap-2">
                     <div
                       className={cn(
-                        "h-8 w-8 rounded-full flex items-center justify-center text-xs font-black shrink-0 transition-colors",
+                        "h-8 w-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-colors",
                         st.done
                           ? "bg-emerald-500 text-white"
                           : "bg-muted text-muted-foreground border border-border"
@@ -204,7 +157,7 @@ export default function CheckoutSuccessPage() {
           <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-border/60 pb-4">
               <div>
-                <h3 className="text-base font-black text-foreground">
+                <h3 className="text-base font-bold text-foreground">
                   Order Details Breakdown
                 </h3>
                 <p className="text-xs text-muted-foreground">
@@ -246,7 +199,7 @@ export default function CheckoutSuccessPage() {
                 <p className="text-muted-foreground">
                   Status: <span className={cn("font-bold", order.paymentStatus === "paid" ? "text-emerald-600" : "text-amber-600")}>{order.paymentStatus.toUpperCase()}</span>
                 </p>
-                <p className="text-muted-foreground font-black text-sm text-foreground pt-1">
+                <p className="font-bold text-sm text-foreground pt-1 tabular-nums">
                   Amount: ৳{order.total.toLocaleString()}
                 </p>
               </div>
@@ -285,7 +238,7 @@ export default function CheckoutSuccessPage() {
         <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
           <Link
             href={ROUTES.PRODUCTS}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-lg shadow-amber-500/20 active:scale-98 transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-zinc-950 text-xs sm:text-sm font-semibold active:scale-[0.98] transition-colors"
           >
             <ShoppingBag className="h-4 w-4" />
             <span>Continue Shopping</span>

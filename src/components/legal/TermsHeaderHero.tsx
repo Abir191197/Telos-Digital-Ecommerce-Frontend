@@ -55,10 +55,10 @@ export function TermsHeaderHero() {
           {/* Title */}
           <m.h1
             variants={itemVariants}
-            className="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-950 dark:text-white leading-[1.18]"
+            className="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 dark:text-white leading-[1.18]"
           >
             Terms & Conditions of{" "}
-            <span className="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-500 dark:from-amber-400 dark:via-amber-300 dark:to-yellow-200 bg-clip-text text-transparent">
+            <span className="text-amber-600 dark:text-amber-400">
               Telos Cart
             </span>
           </m.h1>

@@ -8,7 +8,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Zap,
-  Sparkles,
   Share2,
   Heart,
 } from "lucide-react";
@@ -191,14 +190,13 @@ export function ProductGallery({
         {/* Badges */}
         <div className="absolute top-3.5 left-3.5 flex flex-col gap-1.5 z-10 pointer-events-none">
           {product.discountPercentage && product.discountPercentage > 0 ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 text-zinc-950 px-3 py-1 text-[11px] font-black uppercase tracking-wider shadow-sm">
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 text-zinc-950 px-3 py-1 text-[11px] font-bold uppercase tracking-wider shadow-sm">
               <Zap className="h-3 w-3 fill-zinc-950" />
               Save {product.discountPercentage}%
             </span>
           ) : null}
           {product.badge && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-zinc-900/80 dark:bg-white/90 text-white dark:text-zinc-900 backdrop-blur-md px-3 py-1 text-[11px] font-bold shadow-xs">
-              <Sparkles className="h-3 w-3" />
+            <span className="inline-flex items-center gap-1 rounded-full bg-zinc-900/85 dark:bg-white/90 text-white dark:text-zinc-900 backdrop-blur-md px-3 py-1 text-[11px] font-semibold shadow-xs">
               {product.badge}
             </span>
           )}
@@ -317,14 +315,13 @@ export function ProductGallery({
           {/* Badges */}
           <div className="absolute top-3.5 left-3.5 flex flex-col gap-1.5 z-10">
             {product.discountPercentage && product.discountPercentage > 0 ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 text-zinc-950 px-3 py-1 text-[11px] font-black uppercase tracking-wider shadow-sm">
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 text-zinc-950 px-3 py-1 text-[11px] font-bold uppercase tracking-wider shadow-sm">
                 <Zap className="h-3 w-3 fill-zinc-950" />
                 Save {product.discountPercentage}%
               </span>
             ) : null}
             {product.badge && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-zinc-900/80 dark:bg-white/90 text-white dark:text-zinc-900 backdrop-blur-md px-3 py-1 text-[11px] font-bold shadow-xs">
-                <Sparkles className="h-3 w-3" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-zinc-900/85 dark:bg-white/90 text-white dark:text-zinc-900 backdrop-blur-md px-3 py-1 text-[11px] font-semibold shadow-xs">
                 {product.badge}
               </span>
             )}

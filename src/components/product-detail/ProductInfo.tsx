@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Star, Ticket, Sparkles, Check, Edit3 } from "lucide-react";
+import { Star, Ticket, Check, Edit3 } from "lucide-react";
 import { ROUTES } from "@/constants";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/auth.store";
@@ -83,8 +83,8 @@ export function ProductInfo({
           )}
 
           {product.badge && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider">
-              <Sparkles className="h-3 w-3" /> {product.badge}
+            <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider">
+              {product.badge}
             </span>
           )}
 
@@ -99,7 +99,7 @@ export function ProductInfo({
         {isAdmin && (
           <Link
             href={`/dashboard/products/${product.slug}/edit`}
-            className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 hover:bg-amber-600 text-zinc-950 px-3.5 py-1 text-xs font-bold transition-all shadow-sm shadow-amber-500/20 hover:scale-105 active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 hover:bg-amber-600 text-zinc-950 px-3.5 py-1 text-xs font-semibold transition-colors active:scale-[0.98] cursor-pointer"
             title="Edit product in Admin Dashboard"
           >
             <Edit3 className="h-3.5 w-3.5 stroke-[2.5]" />
@@ -109,7 +109,7 @@ export function ProductInfo({
       </div>
 
       {/* Product Title */}
-      <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-foreground leading-tight">
+      <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground leading-tight">
         {product.name}
       </h1>
 
@@ -139,7 +139,7 @@ export function ProductInfo({
       {/* Clean Compact Pricing & Stock Strip */}
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-card border border-border/70 shadow-2xs">
         <div className="flex items-baseline gap-3">
-          <span className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
+          <span className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight tabular-nums">
             ৳{currentPrice.toLocaleString()}
           </span>
           {activeOriginalPrice && activeOriginalPrice > currentPrice && (
@@ -158,7 +158,7 @@ export function ProductInfo({
         <div>
           {inStock ? (
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               In Stock ({activeStock})
             </span>
           ) : (
@@ -223,7 +223,7 @@ export function ProductInfo({
                   className={cn(
                     "group relative inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer border",
                     isSelected
-                      ? "bg-amber-500 text-zinc-950 font-bold border-amber-500 shadow-sm shadow-amber-500/20"
+                      ? "bg-amber-500 text-zinc-950 font-semibold border-amber-500"
                       : isOutOfStock
                         ? "bg-muted/20 text-muted-foreground/50 border-border/40 cursor-not-allowed line-through"
                         : "bg-card text-foreground border-border/70 hover:border-foreground/30 hover:bg-muted/40"

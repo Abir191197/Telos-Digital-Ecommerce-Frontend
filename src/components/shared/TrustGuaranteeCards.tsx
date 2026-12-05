@@ -26,7 +26,7 @@ const GUARANTEE_ITEMS: GuaranteeItem[] = [
     badgeClass: "bg-emerald-500/20 text-emerald-800 dark:text-emerald-300",
     iconBgClass: "bg-emerald-500 text-white",
     gradient: "linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0.06) 50%, rgba(16, 185, 129, 0.02) 100%)",
-    hoverShadowClass: "shadow-md hover:shadow-2xl hover:shadow-emerald-500/30",
+    hoverShadowClass: "hover:border-emerald-500/40",
     description:
       "Direct authorized regional inventory with verified IMEI/serial tracking, sealed factory packages, and official brand service coverage.",
     tags: ["Original Box & Seal", "Official Invoicing", "1-2 Yr Service"],
@@ -38,7 +38,7 @@ const GUARANTEE_ITEMS: GuaranteeItem[] = [
     badgeClass: "bg-amber-500/20 text-amber-800 dark:text-amber-300",
     iconBgClass: "bg-amber-500 text-white",
     gradient: "linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(245, 158, 11, 0.06) 50%, rgba(245, 158, 11, 0.02) 100%)",
-    hoverShadowClass: "shadow-md hover:shadow-2xl hover:shadow-amber-500/30",
+    hoverShadowClass: "hover:border-amber-500/40",
     description:
       "Same-day dispatch for orders placed before 2 PM. Real-time SMS tracking updates and safe tamper-evident transit packaging.",
     tags: ["Dhaka: 24h", "Nationwide: 48-72h", "Cash On Delivery"],
@@ -50,7 +50,7 @@ const GUARANTEE_ITEMS: GuaranteeItem[] = [
     badgeClass: "bg-blue-500/20 text-blue-800 dark:text-blue-300",
     iconBgClass: "bg-blue-500 text-white",
     gradient: "linear-gradient(135deg, rgba(59, 130, 246, 0.16) 0%, rgba(59, 130, 246, 0.06) 50%, rgba(59, 130, 246, 0.02) 100%)",
-    hoverShadowClass: "shadow-md hover:shadow-2xl hover:shadow-blue-500/30",
+    hoverShadowClass: "hover:border-blue-500/40",
     description:
       "Found manufacturing defect or wrong item received? Doorstep reverse pickup arranged within 48 hours without friction.",
     tags: ["Doorstep Pickup", "Instant Replacement", "bKash/Bank Refund"],
@@ -62,7 +62,7 @@ const GUARANTEE_ITEMS: GuaranteeItem[] = [
     badgeClass: "bg-purple-500/20 text-purple-800 dark:text-purple-300",
     iconBgClass: "bg-purple-500 text-white",
     gradient: "linear-gradient(135deg, rgba(168, 85, 247, 0.16) 0%, rgba(168, 85, 247, 0.06) 50%, rgba(168, 85, 247, 0.02) 100%)",
-    hoverShadowClass: "shadow-md hover:shadow-2xl hover:shadow-purple-500/30",
+    hoverShadowClass: "hover:border-purple-500/40",
     description:
       "Direct phone and WhatsApp technical consultations. We help you choose the right model before purchasing and assist after setup.",
     tags: ["Real Humans", "WhatsApp Direct", "9 AM – 10 PM"],
@@ -83,13 +83,13 @@ export function TrustGuaranteeCards({ className }: TrustGuaranteeCardsProps) {
               key={item.title}
               style={{ background: item.gradient }}
               className={cn(
-                "group relative flex items-start gap-4 rounded-3xl p-5 sm:p-6 border border-border/50 transition-all duration-300 hover:-translate-y-1.5 dark:shadow-black/60",
+                "group relative flex items-start gap-4 rounded-3xl p-5 sm:p-6 border border-border/60 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md",
                 item.hoverShadowClass
               )}
             >
               <div
                 className={cn(
-                  "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-md transition-transform duration-300 group-hover:scale-105",
+                  "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-colors duration-200",
                   item.iconBgClass
                 )}
               >
@@ -98,7 +98,7 @@ export function TrustGuaranteeCards({ className }: TrustGuaranteeCardsProps) {
 
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-sm sm:text-base font-black tracking-tight text-foreground">
+                  <h3 className="text-sm sm:text-base font-bold tracking-tight text-foreground">
                     {item.title}
                   </h3>
                   <span
