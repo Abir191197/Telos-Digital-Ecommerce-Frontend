@@ -175,6 +175,32 @@
   }
 }
 
+/* Unified Storefront Elevation (Clean neutral shadow, zero border/colored-glow clutter) */
+@utility storefront-card {
+  box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.05), 0 6px 16px -4px rgba(15, 23, 42, 0.06);
+  transition: box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    box-shadow: 0 6px 14px -3px rgba(15, 23, 42, 0.07), 0 14px 28px -6px rgba(15, 23, 42, 0.09);
+  }
+}
+
+:is(.dark) .storefront-card {
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04), 0 2px 6px -1px rgba(0, 0, 0, 0.35), 0 8px 20px -4px rgba(0, 0, 0, 0.45);
+
+  &:hover {
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07), 0 6px 14px -2px rgba(0, 0, 0, 0.45), 0 16px 32px -6px rgba(0, 0, 0, 0.55);
+  }
+}
+
+@utility storefront-surface {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 18px -4px rgba(15, 23, 42, 0.06);
+}
+
+:is(.dark) .storefront-surface {
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04), 0 2px 6px rgba(0, 0, 0, 0.35), 0 8px 22px -4px rgba(0, 0, 0, 0.45);
+}
+
 @keyframes flameMotion {
   0%, 100% {
     transform: scale(1) rotate(0deg);

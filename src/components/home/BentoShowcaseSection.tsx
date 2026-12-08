@@ -129,7 +129,7 @@ export function BentoShowcaseSection() {
 
           <Link
             href={ROUTES.CATEGORIES}
-            className="inline-flex items-center gap-2 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black px-4 py-2 text-xs sm:text-sm shadow-md shadow-amber-500/25 hover:shadow-lg hover:shadow-amber-500/35 transition-all duration-200 self-start sm:self-auto shrink-0 group active:scale-95"
+            className="inline-flex items-center gap-2 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black px-4 py-2 text-xs sm:text-sm shadow-sm hover:shadow-md transition-all duration-200 self-start sm:self-auto shrink-0 group active:scale-95"
           >
             <span>All 250+ Categories</span>
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-zinc-950/10 group-hover:bg-zinc-950/15 transition-colors">
@@ -154,7 +154,7 @@ export function BentoShowcaseSection() {
             >
               <Link
                 href={item.href}
-                className="group relative flex flex-1 flex-col justify-between overflow-hidden rounded-3xl border-0 bg-card p-5 sm:p-7 shadow-[0_10px_30px_-8px_rgba(0,0,0,0.08),0_4px_12px_-4px_rgba(0,0,0,0.04)] dark:shadow-[0_14px_35px_-8px_rgba(0,0,0,0.6)] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.2),0_12px_24px_-8px_rgba(245,158,11,0.14)] dark:hover:shadow-[0_30px_60px_-12px_rgba(0,0,0,0.85),0_15px_30px_-8px_rgba(245,158,11,0.2)] hover:-translate-y-1 transition-all duration-300 select-none"
+                className="group relative flex flex-1 flex-col justify-between overflow-hidden rounded-3xl border-0 bg-card p-5 sm:p-7 storefront-card hover:-translate-y-1 select-none"
               >
             {/* Background Image with Cinematic Overlay */}
             <div className="absolute inset-0 z-0 overflow-hidden bg-muted/50">
@@ -213,7 +213,7 @@ export function BentoShowcaseSection() {
               </p>
 
               <div className="relative z-10 pt-0.5">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-zinc-950 pl-3.5 pr-1 py-1 text-[11px] sm:text-xs font-black shadow-md shadow-amber-500/20 transition-all duration-200 group-hover:scale-[1.03]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-zinc-950 pl-3.5 pr-1 py-1 text-[11px] sm:text-xs font-black shadow-sm transition-all duration-200 group-hover:scale-[1.03]">
                   <span>{item.ctaText}</span>
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/95 text-zinc-950 shadow-xs">
                     <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:rotate-[-45deg]" />

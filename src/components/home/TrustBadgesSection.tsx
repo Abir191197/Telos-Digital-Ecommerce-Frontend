@@ -54,7 +54,7 @@ export function TrustBadgesSection() {
   return (
     <LazyMotion features={domAnimation}>
       <section aria-label="Customer Guarantees" className="w-full">
-        <div className="rounded-3xl bg-card p-4 sm:p-6 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.4)]">
+        <div className="rounded-3xl bg-card p-4 sm:p-6 storefront-surface">
           <m.div
             variants={trustContainerVariants}
             initial="hidden"

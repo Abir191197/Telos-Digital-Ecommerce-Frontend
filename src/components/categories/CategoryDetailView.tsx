@@ -63,7 +63,7 @@ export function CategoryDetailView({
         {/* ── 5. Sister Aisles / Related Categories Strip (Rich Visual Redesign) ── */}
         {sisterCategories.length > 0 && (
           <section className="container px-3 sm:px-6">
-            <div className="rounded-3xl bg-card border border-border/70 p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="rounded-3xl bg-card p-6 sm:p-8 storefront-surface space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-border/50">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
@@ -97,7 +97,7 @@ export function CategoryDetailView({
                     <Link
                       key={sister.id}
                       href={ROUTES.CATEGORY_DETAIL(sister.slug)}
-                      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-card border border-border/70 hover:border-amber-500/40 shadow-2xs transition-colors duration-200"
+                      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-card storefront-card hover:-translate-y-1"
                     >
                       {/* Image Thumbnail Container */}
                       <div className="relative h-24 sm:h-28 w-full overflow-hidden bg-muted/40">

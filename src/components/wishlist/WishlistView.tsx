@@ -173,7 +173,7 @@ export function WishlistView() {
         </div>
 
         {/* Wishlist Items List Skeleton */}
-        <div className="overflow-hidden rounded-3xl bg-card border border-border/60 shadow-xs divide-y divide-border/60">
+        <div className="overflow-hidden rounded-3xl bg-card storefront-surface divide-y divide-border/60">
           {Array.from({ length: 4 }).map((_, i) => (
             <div
               key={`wishlist-skeleton-${i}`}

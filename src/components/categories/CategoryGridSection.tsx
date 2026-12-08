@@ -32,7 +32,7 @@ export function CategoryGridSection({
       className="container px-3 sm:px-6 scroll-mt-20"
     >
       {displayedCategories.length === 0 ? (
-        <div className="rounded-3xl bg-card p-10 text-center shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.4)] max-w-md mx-auto space-y-3">
+        <div className="rounded-3xl bg-card p-10 text-center storefront-surface max-w-md mx-auto space-y-3">
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-500 mx-auto">
             <Tag className="h-6 w-6" />
           </div>

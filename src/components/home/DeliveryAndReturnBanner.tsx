@@ -43,7 +43,7 @@ export function DeliveryAndReturnBanner() {
           {/* Card 1: Fast Delivery Banner */}
           <m.div
             variants={bannerCardVariants}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border/50 bg-gradient-to-br from-blue-500/10 via-sky-500/5 to-card p-6 sm:p-7 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-blue-500/10 via-sky-500/5 to-card p-6 sm:p-7 storefront-card hover:-translate-y-0.5"
           >
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white">
@@ -79,7 +79,7 @@ export function DeliveryAndReturnBanner() {
           {/* Card 2: 7-Day Replacement & Return Banner */}
           <m.div
             variants={bannerCardVariants}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border/50 bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-card p-6 sm:p-7 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-card p-6 sm:p-7 storefront-card hover:-translate-y-0.5"
           >
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-500 text-zinc-950">

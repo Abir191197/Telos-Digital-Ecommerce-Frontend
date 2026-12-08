@@ -78,7 +78,7 @@ export function OfficialBrandsSection() {
               <Link
                 key={`${brand.id}-${idx}`}
                 href={ROUTES.BRAND_DETAIL(brand.slug)}
-                className="group relative flex flex-col items-center justify-between w-[155px] sm:w-[180px] shrink-0 p-5 rounded-3xl bg-card text-card-foreground border border-border/70 hover:border-amber-500/40 shadow-2xs transition-colors duration-200 text-center select-none overflow-hidden"
+                className="group relative flex flex-col items-center justify-between w-[155px] sm:w-[180px] shrink-0 p-5 rounded-3xl bg-card text-card-foreground storefront-card hover:-translate-y-1 text-center select-none overflow-hidden"
               >
                 {/* Logo Capsule - Centered */}
                 <div className="relative z-10 flex-1 w-full flex items-center justify-center text-foreground/80 group-hover:text-foreground transition-colors duration-200 py-1">

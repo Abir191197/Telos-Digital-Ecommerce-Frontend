@@ -50,7 +50,7 @@ export function ActiveFiltersBar({
   if (!hasFilters) return null;
 
   return (
-    <div className="flex flex-wrap items-center gap-2 py-3 px-4 rounded-2xl bg-card text-xs shadow-[0_2px_12px_-2px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_16px_-4px_rgba(0,0,0,0.4)]">
+    <div className="flex flex-wrap items-center gap-2 py-3 px-4 rounded-2xl bg-card text-xs storefront-surface">
       <span className="font-bold text-muted-foreground uppercase tracking-wider text-[10px]">
         Active ({totalFilteredCount}):
       </span>

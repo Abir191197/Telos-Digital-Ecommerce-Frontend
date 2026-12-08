@@ -160,7 +160,7 @@ export function FlashDealCard({
   return (
     <div
       className={cn(
-        "group relative flex flex-col h-full rounded-2xl sm:rounded-3xl bg-card text-card-foreground p-2 sm:p-3.5 border border-border/70 hover:border-amber-500/40 transition-all duration-200 ease-out hover:-translate-y-1 shadow-xs hover:shadow-md",
+        "group relative flex flex-col h-full rounded-2xl sm:rounded-3xl bg-card text-card-foreground p-2 sm:p-3.5 storefront-card hover:-translate-y-1",
         className
       )}
     >

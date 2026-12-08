@@ -197,7 +197,7 @@ export function BrandDetailView({ params }: Props) {
           {/* ── Explore Other Brands ── */}
           {otherBrands.length > 0 && (
             <section className="container px-3 sm:px-6">
-              <div className="rounded-3xl bg-card border border-border/70 p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="rounded-3xl bg-card p-6 sm:p-8 storefront-surface space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-border/50">
                   <div>
                     <h3 className="text-base sm:text-lg font-bold text-foreground tracking-tight">
@@ -222,7 +222,7 @@ export function BrandDetailView({ params }: Props) {
                     <Link
                       key={otherBrand.id}
                       href={ROUTES.BRAND_DETAIL(otherBrand.slug)}
-                      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-muted/30 hover:bg-card border border-border/60 hover:border-amber-500/40 transition-colors duration-200 p-4"
+                      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-card storefront-card hover:-translate-y-1 p-4"
                     >
                       {/* Brand Image */}
                       <div className="relative h-16 sm:h-20 w-full flex items-center justify-center overflow-hidden mb-3">

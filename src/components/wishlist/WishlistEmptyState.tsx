@@ -25,7 +25,7 @@ export function WishlistEmptyState({
         variants={fadeUpAnim}
         initial="hidden"
         animate="visible"
-        className="rounded-3xl sm:rounded-[2.5rem] bg-card border border-border/60 p-8 sm:p-14 text-center shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.4)] max-w-2xl mx-auto space-y-6"
+        className="rounded-3xl sm:rounded-[2.5rem] bg-card p-8 sm:p-14 text-center storefront-surface max-w-2xl mx-auto space-y-6"
       >
         <div className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-3xl bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto">
           <Heart className="h-10 w-10 sm:h-12 sm:w-12 fill-rose-500/20 text-rose-500" />

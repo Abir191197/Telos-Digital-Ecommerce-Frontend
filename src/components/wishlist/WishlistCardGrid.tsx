@@ -31,7 +31,7 @@ export function WishlistCardGrid({
         return (
           <div
             key={product.id}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-card border border-border/60 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.45)] hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_18px_38px_-8px_rgba(0,0,0,0.65)] transition-all duration-300 hover:-translate-y-1.5"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-card storefront-card hover:-translate-y-1"
           >
             {/* Top Media / Thumbnail */}
             <div className="relative aspect-square w-full overflow-hidden bg-muted/20">

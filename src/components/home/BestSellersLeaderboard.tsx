@@ -132,7 +132,7 @@ export function BestSellersLeaderboard({ initialProducts }: BestSellersLeaderboa
               return (
                 <div
                   key={product.id}
-                  className="group relative flex flex-col rounded-3xl bg-card p-4 sm:p-5 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.05),0_8px_10px_-6px_rgba(0,0,0,0.03)] dark:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.5),0_6px_10px_-4px_rgba(0,0,0,0.3)] hover:shadow-[0_20px_35px_-8px_rgba(0,0,0,0.12),0_10px_15px_-6px_rgba(245,158,11,0.08)] dark:hover:shadow-[0_22px_40px_-8px_rgba(0,0,0,0.7),0_10px_20px_-6px_rgba(245,158,11,0.15)] hover:-translate-y-1 transition-all duration-300 select-none"
+                  className="group relative flex flex-col rounded-3xl bg-card p-4 sm:p-5 storefront-card hover:-translate-y-1 select-none"
                 >
                   {/* Rank Header Badge */}
                   <div className="flex items-center justify-between pb-3 border-b border-border/40">

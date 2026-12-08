@@ -111,7 +111,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
   return (
     <div
       className={cn(
-        "group relative flex flex-col h-full rounded-3xl bg-card text-card-foreground p-2.5 transition-all duration-300 ease-out hover:-translate-y-1.5 shadow-[0_6px_25px_-4px_rgba(0,0,0,0.12),0_2px_10px_-2px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.65),0_2px_12px_-2px_rgba(0,0,0,0.4)] hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.18)] dark:hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.85)]",
+        "group relative flex flex-col h-full rounded-3xl bg-card text-card-foreground p-2.5 storefront-card hover:-translate-y-1",
         className
       )}
     >
@@ -220,8 +220,8 @@ export function ProductCard({ product, className }: ProductCardProps) {
               user?.role === "admin"
                 ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/25"
                 : isAdding
-                ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/20"
-                : "bg-foreground text-background hover:bg-amber-500 hover:text-zinc-950 hover:shadow-md hover:shadow-amber-500/25 hover:scale-105 shadow-sm"
+                ? "bg-emerald-600 text-white shadow-xs"
+                : "bg-foreground text-background hover:bg-amber-500 hover:text-zinc-950 hover:scale-105 shadow-xs"
             )}
           >
             {user?.role === "admin" ? (

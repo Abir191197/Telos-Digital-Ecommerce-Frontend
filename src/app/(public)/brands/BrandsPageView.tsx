@@ -253,7 +253,7 @@ export function BrandsPageView() {
                   <m.div key={brand.id} variants={cardVariants}>
                     <Link
                       href={ROUTES.BRAND_DETAIL(brand.slug)}
-                      className="group relative flex flex-col items-center justify-between p-4 sm:p-5 h-[190px] sm:h-[210px] rounded-3xl bg-card text-card-foreground shadow-[0_4px_20px_-4px_rgba(0,0,0,0.08),0_2px_8px_-2px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.55),0_2px_10px_-2px_rgba(0,0,0,0.4)] hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.16)] dark:hover:shadow-[0_18px_38px_-8px_rgba(0,0,0,0.75)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden text-center select-none">
+                      className="group relative flex flex-col items-center justify-between p-4 sm:p-5 h-[190px] sm:h-[210px] rounded-3xl bg-card text-card-foreground storefront-card hover:-translate-y-1 overflow-hidden text-center select-none">
                       {/* Ambient glow on hover - borderless liquid shadow */}
                       <div
                         aria-hidden="true"
@@ -296,7 +296,7 @@ export function BrandsPageView() {
                         {/* Integrated Thematic Diagonal Arrow Button */}
                         <div
                           aria-label={`Explore ${brand.name}`}
-                          className="flex h-7 w-7 sm:h-7.5 sm:w-7.5 shrink-0 items-center justify-center rounded-full bg-muted/60 text-muted-foreground group-hover:bg-amber-500 group-hover:text-zinc-950 transition-all duration-300 shadow-2xs group-hover:shadow-[0_4px_12px_-2px_rgba(245,158,11,0.4)] group-hover:scale-105 active:scale-95">
+                          className="flex h-7 w-7 sm:h-7.5 sm:w-7.5 shrink-0 items-center justify-center rounded-full bg-muted/60 text-muted-foreground group-hover:bg-amber-500 group-hover:text-zinc-950 transition-all duration-300 shadow-2xs group-hover:scale-105 active:scale-95">
                           <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </div>
                       </div>

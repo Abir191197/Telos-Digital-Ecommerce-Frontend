@@ -59,7 +59,7 @@ export function HeroSlideShowcase({
     <div className="md:col-span-5 flex justify-center">
       <m.div
         variants={cardSlideVariants}
-        className="relative w-full max-w-[320px] rounded-[32px] bg-white/40 dark:bg-zinc-900/45 backdrop-blur-2xl p-5 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] border border-white/60 dark:border-white/15 transition-all hover:shadow-[0_25px_70px_-12px_rgba(245,158,11,0.25)] hover:bg-white/50 dark:hover:bg-zinc-900/55 group"
+        className="relative w-full max-w-[320px] rounded-[32px] bg-white/40 dark:bg-zinc-900/45 backdrop-blur-2xl p-5 storefront-card border border-white/60 dark:border-white/15 hover:bg-white/50 dark:hover:bg-zinc-900/55 group"
       >
         {/* Ambient Glow Pedestal behind product */}
         <div
@@ -110,7 +110,7 @@ export function HeroSlideShowcase({
           <Link
             href={activeSlide.ctaLink}
             aria-label="View product details"
-            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 font-bold px-4 py-2 text-xs shadow-md shadow-amber-500/20 transition-all hover:scale-105 active:scale-95 group/btn"
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 font-bold px-4 py-2 text-xs shadow-sm transition-all hover:scale-105 active:scale-95 group/btn"
           >
             <span>Explore</span>
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 stroke-[2.5]" />

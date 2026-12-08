@@ -206,7 +206,7 @@ export function QuickCategoryBar() {
               >
                 <Link
                   href={ROUTES.CATEGORY_DETAIL(cat.slug)}
-                  className="group relative flex flex-col items-center justify-between p-4 h-[160px] sm:h-[175px] rounded-3xl bg-card text-card-foreground border border-border/70 hover:border-amber-500/40 shadow-2xs transition-colors duration-200 overflow-hidden text-center select-none"
+                  className="group relative flex flex-col items-center justify-between p-4 h-[160px] sm:h-[175px] rounded-3xl bg-card text-card-foreground storefront-card overflow-hidden text-center select-none"
                 >
                   {/* Icon or Image thumbnail capsule */}
                   <div className="relative z-10 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-muted/60">

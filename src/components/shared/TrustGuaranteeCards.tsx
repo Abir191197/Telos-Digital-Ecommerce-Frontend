@@ -82,10 +82,7 @@ export function TrustGuaranteeCards({ className }: TrustGuaranteeCardsProps) {
             <div
               key={item.title}
               style={{ background: item.gradient }}
-              className={cn(
-                "group relative flex items-start gap-4 rounded-3xl p-5 sm:p-6 border border-border/60 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md",
-                item.hoverShadowClass
-              )}
+              className="group relative flex items-start gap-4 rounded-3xl p-5 sm:p-6 storefront-card hover:-translate-y-0.5"
             >
               <div
                 className={cn(

@@ -57,7 +57,7 @@ export function HeroSidePromoCards() {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="relative h-full w-full flex flex-col justify-between overflow-hidden rounded-[22px] sm:rounded-[28px] bg-gradient-to-br from-[#fef0f2] to-[#fde2e6] dark:from-[#2e181d] dark:to-[#221014] p-3.5 sm:p-5 lg:p-6 border-0 shadow-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group"
+          className="relative h-full w-full flex flex-col justify-between overflow-hidden rounded-[22px] sm:rounded-[28px] bg-gradient-to-br from-[#fef0f2] to-[#fde2e6] dark:from-[#2e181d] dark:to-[#221014] p-3.5 sm:p-5 lg:p-6 border-0 storefront-card hover:-translate-y-1.5 group"
         >
           {/* Subtle background glow blob on hover */}
           <div
@@ -92,7 +92,7 @@ export function HeroSidePromoCards() {
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="shrink-0 flex h-8 w-8 sm:h-10 sm:w-10 lg:h-11 lg:w-11 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-br from-rose-500 to-rose-600 text-white shadow-md shadow-rose-500/30 group-hover:scale-110 transition-all duration-300"
+              className="shrink-0 flex h-8 w-8 sm:h-10 sm:w-10 lg:h-11 lg:w-11 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-br from-rose-500 to-rose-600 text-white shadow-sm group-hover:scale-110 transition-all duration-300"
             >
               <Banknote className="h-4 w-4 sm:h-5 sm:w-5 stroke-[2.4]" />
             </m.div>
@@ -132,7 +132,7 @@ export function HeroSidePromoCards() {
             ease: "easeInOut",
             delay: 0.5,
           }}
-          className="relative h-full w-full flex flex-col justify-between overflow-hidden rounded-[22px] sm:rounded-[28px] bg-gradient-to-br from-[#eff6ff] to-[#e1effe] dark:from-[#132338] dark:to-[#0d1827] p-3.5 sm:p-5 lg:p-6 border-0 shadow-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group"
+          className="relative h-full w-full flex flex-col justify-between overflow-hidden rounded-[22px] sm:rounded-[28px] bg-gradient-to-br from-[#eff6ff] to-[#e1effe] dark:from-[#132338] dark:to-[#0d1827] p-3.5 sm:p-5 lg:p-6 border-0 storefront-card hover:-translate-y-1.5 group"
         >
           {/* Subtle background glow blob on hover */}
           <div
@@ -168,7 +168,7 @@ export function HeroSidePromoCards() {
                 ease: "easeInOut",
                 delay: 0.3,
               }}
-              className="shrink-0 flex h-8 w-8 sm:h-10 sm:w-10 lg:h-11 lg:w-11 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-md shadow-blue-500/30 group-hover:scale-110 transition-all duration-300"
+              className="shrink-0 flex h-8 w-8 sm:h-10 sm:w-10 lg:h-11 lg:w-11 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-sm group-hover:scale-110 transition-all duration-300"
             >
               <Truck className="h-4 w-4 sm:h-5 sm:w-5 stroke-[2.4]" />
             </m.div>

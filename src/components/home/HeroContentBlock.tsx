@@ -105,7 +105,7 @@ export function HeroContentBlock() {
       <m.div variants={itemVariants} className="flex flex-wrap items-center gap-3 pt-2">
         <Link
           href={ROUTES.PRODUCTS}
-          className="relative overflow-hidden inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-amber-500 via-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 font-black pl-5 pr-2 py-2 text-xs sm:text-sm shadow-lg shadow-amber-500/25 hover:scale-105 active:scale-95 transition-all group"
+          className="relative overflow-hidden inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-amber-500 via-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 font-black pl-5 pr-2 py-2 text-xs sm:text-sm shadow-sm hover:scale-105 active:scale-95 transition-all group"
         >
           {/* Ambient Sheen Sweep across CTA button */}
           <m.div

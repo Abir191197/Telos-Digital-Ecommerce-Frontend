@@ -80,8 +80,8 @@ export function BrandCompactProductCard({
   return (
     <div
       className={cn(
-        "group relative flex items-center gap-3.5 rounded-2xl bg-card p-3 transition-all duration-300 hover:-translate-y-1 select-none",
-        "shadow-[0_4px_20px_-4px_rgba(0,0,0,0.08),0_2px_8px_-2px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.55),0_2px_10px_-2px_rgba(0,0,0,0.4)] hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.16)] dark:hover:shadow-[0_18px_38px_-8px_rgba(0,0,0,0.75)]",
+        "group relative flex items-center gap-3.5 rounded-2xl bg-card p-3 hover:-translate-y-1 select-none",
+        "storefront-card",
         className
       )}
     >

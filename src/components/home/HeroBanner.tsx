@@ -108,7 +108,7 @@ export function HeroBanner({ autoSwipeDurationMs = 3800 }: HeroBannerProps) {
               initial="hidden"
               animate="visible"
               variants={containerVariants}
-              className="flex-1 min-w-0 relative flex flex-col justify-between overflow-hidden rounded-[28px] sm:rounded-[36px] bg-[#fbf8f3]/80 dark:bg-zinc-900/70 backdrop-blur-xl text-zinc-900 dark:text-white p-6 sm:p-9 lg:p-10 shadow-xl border-0 transition-all"
+              className="flex-1 min-w-0 relative flex flex-col justify-between overflow-hidden rounded-[28px] sm:rounded-[36px] bg-[#fbf8f3]/80 dark:bg-zinc-900/70 backdrop-blur-xl text-zinc-900 dark:text-white p-6 sm:p-9 lg:p-10 storefront-surface border-0 transition-all"
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >

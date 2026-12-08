@@ -26,7 +26,7 @@ export function CategoryCardItem({ category, index }: CategoryCardItemProps) {
         delay: Math.min((index % 10) * 0.03, 0.3),
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-card shadow-[0_4px_20px_-4px_rgba(0,0,0,0.08),0_2px_8px_-2px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.55),0_2px_10px_-2px_rgba(0,0,0,0.4)] hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.16)] dark:hover:shadow-[0_18px_38px_-8px_rgba(0,0,0,0.75)] transition-all duration-300 hover:-translate-y-1.5"
+      className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-card storefront-card hover:-translate-y-1"
     >
       {/* Visual Category Cover Image / Banner */}
       <Link

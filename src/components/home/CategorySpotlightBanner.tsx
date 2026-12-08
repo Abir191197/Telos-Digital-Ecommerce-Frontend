@@ -71,7 +71,7 @@ export function CategorySpotlightBanner({ initialProducts }: CategorySpotlightBa
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="group lg:col-span-4 relative flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500/20 via-orange-500/10 to-transparent p-6 sm:p-8 shadow-[0_4px_24px_-4px_rgba(245,158,11,0.12)] hover:-translate-y-1 hover:shadow-[0_16px_36px_-6px_rgba(245,158,11,0.24)] transition-all duration-300"
+            className="group lg:col-span-4 relative flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500/20 via-orange-500/10 to-transparent p-6 sm:p-8 storefront-card hover:-translate-y-1"
           >
             <div className="relative z-10 space-y-3">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 text-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider shadow-xs">

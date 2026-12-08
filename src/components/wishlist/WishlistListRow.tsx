@@ -27,7 +27,7 @@ export function WishlistListRow({
   onAddToCartWithQty,
 }: WishlistListRowProps) {
   return (
-    <div className="overflow-hidden rounded-3xl bg-card border border-border/60 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.4)]">
+    <div className="overflow-hidden rounded-3xl bg-card storefront-surface">
       {/* Table Header (Desktop only) */}
       <div className="hidden lg:grid grid-cols-12 gap-4 px-6 py-4 bg-muted/30 border-b border-border/60 text-xs font-bold uppercase tracking-wider text-muted-foreground items-center">
         <div className="col-span-4">Product</div>

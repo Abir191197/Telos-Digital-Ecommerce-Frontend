@@ -27,7 +27,7 @@ export function AuthenticityGuaranteeBanner() {
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
         aria-label="100% Genuine Guarantee"
-        className="relative w-full overflow-hidden rounded-3xl bg-card border border-border/70 p-6 sm:p-8 shadow-xs"
+        className="relative w-full overflow-hidden rounded-3xl bg-card p-6 sm:p-8 storefront-surface"
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-start sm:items-center gap-4">

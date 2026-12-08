@@ -122,7 +122,7 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="relative rounded-3xl border border-border/70 bg-gradient-to-br from-amber-500/[0.06] via-card to-card p-4 sm:p-6 lg:p-7 shadow-xs">
+          className="relative rounded-3xl bg-gradient-to-br from-amber-500/[0.06] via-card to-card p-4 sm:p-6 lg:p-7 storefront-surface">
           {/* Header with Title, Badge, Countdown & Controls */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-border/60">
             {/* Left Info: Flame Icon, Title, Live Countdown Ticker & Subtitle */}
