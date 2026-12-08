@@ -70,7 +70,7 @@ export function AdminProductsView() {
   }
 
   return (
-    <div className="w-full space-y-5 sm:space-y-6">
+    <div className="w-full space-y-4">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-6 right-6 z-[10000] flex items-center gap-2.5 bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 px-4 py-3 rounded-2xl shadow-2xl border border-white/10 animate-in slide-in-from-bottom-5 duration-200">

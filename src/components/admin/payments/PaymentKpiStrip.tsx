@@ -58,7 +58,7 @@ export function PaymentKpiStrip({
   ];
 
   return (
-    <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 pb-1 sm:pb-0 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-3 gap-3 sm:gap-4">
+    <div className="flex overflow-x-auto snap-x snap-mandatory scroll-px-4 no-scrollbar -mx-4 px-4 pb-1 sm:pb-0 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-3 gap-3 sm:gap-4">
       {cards.map((c) => {
         const Icon = c.icon;
         return (
@@ -83,7 +83,7 @@ export function PaymentKpiStrip({
             <div className="flex items-baseline justify-between gap-2">
               <div
                 className={cn(
-                  "text-2xl font-bold tracking-tight leading-none font-mono tabular-nums flex items-baseline gap-1.5 flex-wrap",
+                  "text-2xl font-bold tracking-tight leading-none tabular-nums flex items-baseline gap-1.5 flex-wrap",
                   c.valueClass
                 )}
               >

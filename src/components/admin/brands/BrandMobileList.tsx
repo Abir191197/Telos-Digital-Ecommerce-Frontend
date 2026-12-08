@@ -58,7 +58,7 @@ export function BrandMobileList({
                     )}
                   </div>
                   {brand.tagline && (
-                    <span className="inline-block mt-0.5 px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                    <span className="inline-block mt-0.5 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400">
                       {brand.tagline}
                     </span>
                   )}
@@ -77,12 +77,12 @@ export function BrandMobileList({
             </div>
 
             {/* Middle row: Items count and slug */}
-            <div className="flex items-center justify-between text-[11px] text-muted-foreground font-mono">
-              <span className="inline-flex items-center gap-1 font-bold text-foreground">
+            <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+              <span className="inline-flex items-center gap-1 font-semibold text-foreground tabular-nums">
                 <Package className="h-3 w-3 text-muted-foreground" />
                 {itemCount} {itemCount === 1 ? "item" : "items"}
               </span>
-              <span className="text-[10px] text-muted-foreground/80">/{brand.slug}</span>
+              <span className="font-mono text-[10px] text-muted-foreground/80">/{brand.slug}</span>
             </div>
 
             {brand.description && (

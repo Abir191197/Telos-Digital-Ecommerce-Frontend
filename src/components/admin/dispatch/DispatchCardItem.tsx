@@ -36,17 +36,17 @@ export function DispatchCardItem({
       <div className="pl-2">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-baseline gap-2">
-            <span className="font-mono font-black text-sm sm:text-base text-foreground tracking-tight">
+            <span className="font-mono font-bold text-sm text-foreground tracking-tight tabular-nums">
               #{order.orderNumber}
             </span>
-            <span className="text-[10px] font-medium text-muted-foreground">
+            <span className="text-[10.5px] font-medium text-muted-foreground tabular-nums">
               {new Date(order.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
             </span>
           </div>
 
           <span
             className={cn(
-              "px-2 py-0.5 rounded-md text-[10px] font-bold uppercase",
+              "px-2 py-0.5 rounded-md text-[10px] font-semibold",
               order.shippingAddress.zone === "inside-dhaka"
                 ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                 : "bg-blue-500/10 text-blue-600 dark:text-blue-400"
@@ -94,7 +94,7 @@ export function DispatchCardItem({
             <Box className="h-3.5 w-3.5 text-muted-foreground" />
             <span>Packing ({order.items.reduce((s, i) => s + i.quantity, 0)} units)</span>
           </span>
-          <span className="font-mono font-black text-sm text-foreground">
+          <span className="font-bold text-sm text-foreground tabular-nums">
             ৳{order.total.toLocaleString()}
           </span>
         </div>
@@ -113,7 +113,7 @@ export function DispatchCardItem({
                 fill
                 className="object-cover"
               />
-              <span className="absolute bottom-0.5 right-0.5 rounded px-1 text-[9px] font-black bg-black/85 text-white leading-tight">
+              <span className="absolute bottom-0.5 right-0.5 rounded px-1 text-[9px] font-semibold bg-black/85 text-white leading-tight tabular-nums">
                 ×{item.quantity}
               </span>
             </div>
@@ -142,7 +142,7 @@ export function DispatchCardItem({
 
         <span
           className={cn(
-            "px-2 py-0.5 rounded-md font-bold uppercase text-[10px]",
+            "px-2 py-0.5 rounded-md font-semibold uppercase text-[10px]",
             order.paymentStatus === "paid"
               ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
               : "bg-amber-500/10 text-amber-600 dark:text-amber-400"

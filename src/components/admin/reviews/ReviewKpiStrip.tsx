@@ -65,7 +65,7 @@ export function ReviewKpiStrip({
   ];
 
   return (
-    <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 pb-1 sm:pb-0 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+    <div className="flex overflow-x-auto snap-x snap-mandatory scroll-px-4 no-scrollbar -mx-4 px-4 pb-1 sm:pb-0 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       {cards.map((c) => {
         const Icon = c.icon;
         return (
@@ -88,7 +88,7 @@ export function ReviewKpiStrip({
             </div>
 
             <div className="flex items-baseline justify-between gap-2">
-              <div className="text-2xl font-bold tracking-tight text-foreground leading-none font-mono tabular-nums flex items-center gap-1">
+              <div className="text-2xl font-bold tracking-tight text-foreground leading-none tabular-nums flex items-center gap-1">
                 <span>{c.value}</span>
                 {c.isRating && (
                   <Star className="h-4.5 w-4.5 fill-amber-400 text-amber-400 shrink-0" />

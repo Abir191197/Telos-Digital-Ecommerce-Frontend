@@ -123,11 +123,11 @@ export function BrandDesktopTable({
 
   return (
     <>
-      <div className="hidden md:block rounded-3xl bg-card border-none overflow-hidden admin-surface">
+      <div className="hidden md:block rounded-2xl bg-card border-none overflow-hidden admin-surface">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-border/60 bg-muted/30 text-[10px] font-bold uppercase text-muted-foreground">
+              <tr className="border-b border-border/50 bg-muted/30 text-[11px] font-semibold text-muted-foreground">
                 <th className="py-3 px-4 w-12 text-center">#</th>
                 <th className="py-3 px-4">Brand ID</th>
                 <th className="py-3 px-4">Brand</th>

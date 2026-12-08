@@ -84,7 +84,7 @@ export function CategoryMobileList({
                 </div>
               </div>
 
-              <span className="text-xs font-mono font-semibold text-foreground px-2 py-0.5 rounded-lg bg-muted/50 shrink-0 tabular-nums">
+              <span className="text-xs font-semibold text-foreground px-2 py-0.5 rounded-lg bg-muted/50 shrink-0 tabular-nums">
                 {category.itemCount || 0} items
               </span>
             </div>

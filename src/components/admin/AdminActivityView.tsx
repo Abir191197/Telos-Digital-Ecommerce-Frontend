@@ -175,7 +175,7 @@ export function AdminActivityView() {
   }
 
   return (
-    <div className="w-full space-y-5 sm:space-y-6">
+    <div className="w-full space-y-4">
       {/* ── Mobile Dedicated Sticky Search Bar ── */}
       <div className="md:hidden sticky top-16 z-25 -mx-4 -mt-4 sm:-mt-6 px-4 py-2.5 bg-background/95 backdrop-blur-xl border-b border-border/60 shadow-xs">
         <div className="relative w-full">

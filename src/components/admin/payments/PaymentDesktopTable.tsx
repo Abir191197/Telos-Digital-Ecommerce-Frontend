@@ -22,11 +22,11 @@ export function PaymentDesktopTable({
   onVerify,
 }: PaymentDesktopTableProps) {
   return (
-    <div className="hidden md:block rounded-3xl bg-card border-none overflow-hidden admin-surface">
+    <div className="hidden md:block rounded-2xl bg-card border-none overflow-hidden admin-surface">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
-            <tr className="border-b border-border/50 bg-muted/20 text-[10px] font-bold uppercase text-muted-foreground tracking-wider">
+            <tr className="border-b border-border/50 bg-muted/30 text-[11px] font-semibold text-muted-foreground">
               <th className="py-3.5 px-4">Order # &amp; TrxID</th>
               <th className="py-3.5 px-4">Customer</th>
               <th className="py-3.5 px-4">Method</th>

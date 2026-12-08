@@ -70,7 +70,7 @@ export function PaymentMobileList({
               </p>
             </div>
             <div className="text-right">
-              <p className="font-mono font-bold text-foreground text-sm tabular-nums">
+              <p className="font-bold text-foreground text-sm tabular-nums">
                 ৳{txn.amount.toLocaleString()}
               </p>
               <div className="mt-0.5">

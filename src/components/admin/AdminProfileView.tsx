@@ -50,13 +50,13 @@ export function AdminProfileView() {
   };
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/70 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-black text-foreground tracking-tight flex items-center gap-2.5">
-            <ShieldCheck className="h-6 w-6 text-amber-500" />
-            <span>Admin Profile & Security</span>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight flex items-center gap-2">
+            <ShieldCheck className="h-5 w-5 text-amber-500" />
+            <span>Admin Profile &amp; Security</span>
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
             Manage your store console administrator identity, credentials, and access keys.
@@ -65,19 +65,19 @@ export function AdminProfileView() {
       </div>
 
       {savedMsg && (
-        <div className="rounded-2xl bg-emerald-500/15 border border-emerald-500/30 p-3.5 text-emerald-700 dark:text-emerald-300 text-xs font-bold flex items-center gap-2 animate-in fade-in duration-200">
+        <div className="rounded-2xl bg-emerald-500/15 p-3.5 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2 animate-in fade-in duration-200">
           <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
           <span>{savedMsg}</span>
         </div>
       )}
 
       {/* Main Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
         {/* Left Column (8 cols): Administrator Details */}
-        <div className="lg:col-span-8 space-y-6">
+        <div className="lg:col-span-8 space-y-4">
           <form
             onSubmit={handleSaveProfile}
-            className="rounded-3xl bg-card border border-border/70 p-5 sm:p-7 shadow-lg space-y-5"
+            className="rounded-2xl bg-card border-none admin-surface p-5 space-y-4"
           >
             <div className="flex items-center gap-3 border-b border-border/40 pb-4">
               <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-500">
@@ -196,11 +196,11 @@ export function AdminProfileView() {
           {/* Password & Security Card */}
           <form
             onSubmit={handleUpdatePassword}
-            className="rounded-3xl bg-card border border-border/70 p-5 sm:p-7 shadow-lg space-y-5"
+            className="rounded-2xl bg-card border-none admin-surface p-5 space-y-4"
           >
-            <div className="flex items-center gap-3 border-b border-border/40 pb-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-500">
-                <Lock className="h-5 w-5" />
+            <div className="flex items-center gap-3 border-b border-border/40 pb-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-amber-600 dark:text-amber-400">
+                <Lock className="h-4.5 w-4.5" />
               </div>
               <div>
                 <h2 className="text-base font-bold text-foreground">
@@ -269,16 +269,16 @@ export function AdminProfileView() {
         </div>
 
         {/* Right Column (4 cols): Badge, Sessions & Access Summary */}
-        <div className="lg:col-span-4 space-y-6">
-          <div className="rounded-3xl bg-card border border-border/70 p-5 sm:p-6 shadow-lg space-y-4">
-            <div className="flex flex-col items-center text-center p-3">
-              <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-amber-500/15 border-2 border-amber-500/30 text-amber-500 font-black text-2xl shadow-lg">
+        <div className="lg:col-span-4 space-y-4">
+          <div className="rounded-2xl bg-card border-none admin-surface p-5 space-y-4">
+            <div className="flex flex-col items-center text-center p-2">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/15 text-amber-600 dark:text-amber-400 font-bold text-xl">
                 AD
               </div>
-              <h3 className="text-base font-black text-foreground mt-3">
+              <h3 className="text-base font-bold text-foreground mt-3">
                 {profile.name}
               </h3>
-              <span className="inline-block mt-1 px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/40">
+              <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-primary/15 text-amber-600 dark:text-amber-400">
                 Super Admin
               </span>
               <p className="text-xs text-muted-foreground mt-1 font-mono">

@@ -64,133 +64,134 @@ export function ProductCardItem({
         isSelected && "ring-2 ring-amber-500 bg-amber-500/[0.02]"
       )}
     >
-      {/* 📱 MOBILE VIEW: Compact Horizontal Card Layout 📱 */}
+      {/* 📱 MOBILE VIEW: Clean Compact Horizontal Card Layout 📱 */}
       <div className="flex flex-col md:hidden gap-2.5">
-        <div className="flex gap-3.5 items-center">
-          {/* Left: Checkbox + Square Thumbnail with Stock Tag */}
-          <div className="relative shrink-0 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onToggleSelect(product.id)}
-              className="text-muted-foreground hover:text-amber-500 p-1 -ml-1 cursor-pointer transition-colors active:scale-90"
-              aria-label="Select product"
-            >
-              {isSelected ? (
-                <CheckSquare className="h-4 w-4 text-amber-500 fill-amber-500/20" />
-              ) : (
-                <Square className="h-4 w-4" />
-              )}
-            </button>
-
+        <div className="flex gap-3 items-start">
+          {/* Left: Square Thumbnail with Corner Checkbox & Stock Tag */}
+          <div className="relative h-18 w-18 rounded-xl overflow-hidden bg-muted/40 shrink-0">
             <Link
               href={`/products/${product.slug}`}
-              className="relative h-20 w-20 rounded-2xl overflow-hidden bg-muted/40 shadow-xs block shrink-0 cursor-pointer"
+              className="block h-full w-full cursor-pointer"
               title="View live product"
             >
               <ProductImageDisplay
                 src={product.thumbnail}
                 alt={product.name}
                 fill
-                className="object-cover group-hover:scale-105 transition-transform duration-300"
-                sizes="80px"
+                className="object-cover"
+                sizes="72px"
                 fallbackIconSize={20}
               />
-              {product.stock <= 0 ? (
-                <span className="absolute inset-x-0 bottom-0 py-0.5 text-center text-[9px] font-black uppercase tracking-wider bg-rose-600/90 text-white backdrop-blur-xs">
-                  Out
-                </span>
-              ) : product.stock <= 5 ? (
-                <span className="absolute inset-x-0 bottom-0 py-0.5 text-center text-[9px] font-black uppercase tracking-wider bg-amber-600/90 text-white backdrop-blur-xs">
-                  Low
-                </span>
-              ) : null}
             </Link>
+
+            <button
+              type="button"
+              onClick={() => onToggleSelect(product.id)}
+              className="absolute top-1 left-1 z-10 p-1 rounded-lg bg-black/45 backdrop-blur-xs text-white/90 hover:text-amber-400 cursor-pointer transition-colors"
+              aria-label="Select product"
+            >
+              {isSelected ? (
+                <CheckSquare className="h-3.5 w-3.5 text-amber-400 fill-amber-400/30" />
+              ) : (
+                <Square className="h-3.5 w-3.5" />
+              )}
+            </button>
+
+            {product.stock <= 0 ? (
+              <span className="absolute inset-x-0 bottom-0 py-0.5 text-center text-[9px] font-semibold bg-rose-600/90 text-white">
+                Out
+              </span>
+            ) : product.stock <= 5 ? (
+              <span className="absolute inset-x-0 bottom-0 py-0.5 text-center text-[9px] font-semibold bg-amber-600/90 text-white">
+                Low
+              </span>
+            ) : null}
           </div>
 
-          {/* Right Info: Category & Subcategory, Title, Price, Cost, Stock */}
+          {/* Right Info: Category, Brand, Title, Price, Stock */}
           <div className="min-w-0 flex-1 space-y-1">
-            <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-              <span className="truncate max-w-[140px] font-medium">
+            <div className="flex items-center justify-between gap-2 text-[11px]">
+              <span className="truncate text-muted-foreground font-medium">
                 {product.categoryName}
-                {subCat ? " > " + subCat : ""}
+                {subCat ? ` · ${subCat}` : ""}
               </span>
-              <span className="font-mono text-[10px] uppercase font-bold text-amber-500">
+              <span className="font-medium text-amber-600 dark:text-amber-400 shrink-0 truncate max-w-[90px]">
                 {brandName}
               </span>
             </div>
 
             <Link
               href={`/products/${product.slug}`}
-              className="font-extrabold text-foreground hover:text-amber-600 dark:hover:text-amber-400 text-sm leading-tight line-clamp-2 block transition-colors cursor-pointer"
+              className="font-semibold text-foreground hover:text-amber-600 dark:hover:text-amber-400 text-[13.5px] leading-snug line-clamp-2 block transition-colors cursor-pointer"
               title={product.name}
             >
               {formatShortTitle(product.name, 12)}
             </Link>
 
-            <div className="flex items-center justify-between pt-0.5 text-xs">
-              <div className="flex flex-col">
-                <span className="font-mono font-black text-foreground">
+            <div className="flex items-baseline justify-between gap-2 pt-0.5">
+              <div className="flex items-baseline gap-1.5 flex-wrap">
+                <span className="font-bold text-sm text-foreground tabular-nums">
                   ৳{sellingPrice.toLocaleString()}
                 </span>
                 {costPrice !== null && (
-                  <span className="text-[10px] font-mono text-muted-foreground">
-                    Cost: ৳{costPrice.toLocaleString()}
+                  <span className="text-[11px] text-muted-foreground tabular-nums">
+                    Cost ৳{costPrice.toLocaleString()}
                   </span>
                 )}
               </div>
 
-              <div>
-                {product.stock > 5 ? (
-                  <span className="inline-flex items-center text-[10px] font-bold font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">
-                    {product.stock} in stock
-                  </span>
-                ) : product.stock > 0 ? (
-                  <span className="inline-flex items-center text-[10px] font-bold font-mono text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-md">
-                    Low: {product.stock}
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center text-[10px] font-bold font-mono text-rose-600 dark:text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-md">
-                    Sold Out
-                  </span>
-                )}
-              </div>
+              {product.stock > 5 ? (
+                <span className="inline-flex items-center text-[10.5px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md tabular-nums shrink-0">
+                  {product.stock} in stock
+                </span>
+              ) : product.stock > 0 ? (
+                <span className="inline-flex items-center text-[10.5px] font-medium text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-md tabular-nums shrink-0">
+                  Low: {product.stock}
+                </span>
+              ) : (
+                <span className="inline-flex items-center text-[10.5px] font-medium text-rose-600 dark:text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-md shrink-0">
+                  Sold out
+                </span>
+              )}
             </div>
           </div>
         </div>
 
-        {/* Mobile Dates */}
-        <div className="flex items-center justify-between text-[10px] text-muted-foreground font-mono px-0.5 tabular-nums">
-          <span>Added {formatDate(product.createdAt)}</span>
-          {product.updatedAt && <span>Updated {formatDate(product.updatedAt)}</span>}
-        </div>
+        {/* Clean Single-Row Footer: Date + Compact Actions */}
+        <div className="flex items-center justify-between gap-2 pt-2 border-t border-border/30">
+          <span className="text-[11px] text-muted-foreground tabular-nums truncate">
+            {formatDate(product.createdAt)}
+          </span>
 
-        {/* Mobile Action Buttons */}
-        <div className="flex items-center gap-2 pt-2 border-t border-border/40">
-          <Link
-            href={`/dashboard/products/${product.slug || product.id}/edit`}
-            className="flex-1 py-1.5 px-3 rounded-xl bg-muted/60 hover:bg-amber-500 hover:text-zinc-950 text-foreground text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 active:scale-98 text-center"
-          >
-            <Edit3 className="h-3.5 w-3.5 text-amber-500 group-hover:text-inherit" />
-            <span>Edit</span>
-          </Link>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <Link
+              href={`/dashboard/products/${product.slug || product.id}/edit`}
+              className="h-7 px-2.5 rounded-lg bg-muted/70 hover:bg-amber-500 hover:text-zinc-950 text-foreground text-xs font-medium transition-colors inline-flex items-center gap-1.5"
+            >
+              <Edit3 className="h-3 w-3 text-amber-600 dark:text-amber-400" />
+              <span>Edit</span>
+            </Link>
 
-          <button
-            type="button"
-            onClick={() => onRequestDelete(product)}
-            className="flex-1 py-1.5 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500 text-rose-600 hover:text-white dark:text-rose-400 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-98"
-          >
-            <Trash2 className="h-3.5 w-3.5" />
-            <span>Delete</span>
-          </button>
+            <button
+              type="button"
+              onClick={() => onRequestDelete(product)}
+              className="h-7 w-7 rounded-lg bg-rose-500/10 hover:bg-rose-500 text-rose-600 hover:text-white dark:text-rose-400 transition-colors inline-flex items-center justify-center cursor-pointer"
+              aria-label="Delete product"
+              title="Delete"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+            </button>
 
-          <Link
-            href={`/products/${product.slug}`}
-            target="_blank"
-            className="p-1.5 rounded-xl bg-muted/40 text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors"
-            title="View on store"
-          >
-            <ExternalLink className="h-3.5 w-3.5" />
-          </Link>
+            <Link
+              href={`/products/${product.slug}`}
+              target="_blank"
+              className="h-7 w-7 rounded-lg bg-muted/50 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors inline-flex items-center justify-center"
+              title="View on store"
+              aria-label="View on store"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -207,7 +208,7 @@ export function ProductCardItem({
               src={product.thumbnail}
               alt={product.name}
               fill
-              className="object-cover group-hover:scale-106 transition-transform duration-500 ease-out"
+              className="object-cover"
               sizes="(max-width: 768px) 100vw, 350px"
               fallbackIconSize={28}
             />
@@ -220,7 +221,7 @@ export function ProductCardItem({
             <button
               type="button"
               onClick={() => onToggleSelect(product.id)}
-              className="p-1.5 rounded-xl bg-black/40 backdrop-blur-md text-white/80 hover:text-amber-400 hover:bg-black/60 cursor-pointer transition-all active:scale-90"
+              className="p-1.5 rounded-lg bg-black/45 backdrop-blur-xs text-white/85 hover:text-amber-400 hover:bg-black/60 cursor-pointer transition-colors"
               aria-label="Select product"
             >
               {isSelected ? (
@@ -233,18 +234,18 @@ export function ProductCardItem({
 
           {/* Top Right: Brand badge */}
           <div className="absolute top-2.5 right-2.5 z-10">
-            <span className="px-2.5 py-1 rounded-xl text-[10px] font-mono font-bold tracking-wide uppercase bg-black/60 text-white backdrop-blur-md shadow-xs border border-white/10">
+            <span className="px-2 py-0.5 rounded-lg text-[10px] font-medium bg-black/60 text-white backdrop-blur-md">
               {brandName}
             </span>
           </div>
 
           {/* Bottom Overlay Info: Category, Subcategory and SKU */}
-          <div className="absolute bottom-2.5 inset-x-3 flex items-center justify-between text-[10px] text-white/90 font-mono pointer-events-none">
-            <span className="font-semibold truncate max-w-[65%]">
+          <div className="absolute bottom-2.5 inset-x-3 flex items-center justify-between text-[10px] text-white/90 pointer-events-none">
+            <span className="font-medium truncate max-w-[65%]">
               {product.categoryName}
-              {subCat ? " > " + subCat : ""}
+              {subCat ? ` · ${subCat}` : ""}
             </span>
-            <span className="opacity-80">SKU: {product.sku || "N/A"}</span>
+            <span className="font-mono opacity-80">SKU: {product.sku || "N/A"}</span>
           </div>
         </div>
 
@@ -252,7 +253,7 @@ export function ProductCardItem({
         <div>
           <Link
             href={`/products/${product.slug}`}
-            className="font-bold text-foreground hover:text-amber-600 dark:hover:text-amber-400 text-sm leading-snug line-clamp-2 block transition-colors cursor-pointer"
+            className="font-semibold text-foreground hover:text-amber-600 dark:hover:text-amber-400 text-sm leading-snug line-clamp-2 block transition-colors cursor-pointer"
             title={product.name}
           >
             {formatShortTitle(product.name, 12)}
@@ -260,65 +261,68 @@ export function ProductCardItem({
         </div>
 
         {/* Price + Stock Row */}
-        <div className="pt-2 border-t border-border/30 flex items-center justify-between gap-2 text-xs">
-          <div>
-            <span className="font-mono font-bold text-sm text-foreground tabular-nums">
+        <div className="flex items-baseline justify-between gap-2 text-xs">
+          <div className="flex items-baseline gap-1.5 flex-wrap">
+            <span className="font-bold text-sm text-foreground tabular-nums">
               ৳{sellingPrice.toLocaleString()}
             </span>
             {costPrice !== null && (
-              <span className="block font-mono text-[10px] text-muted-foreground tabular-nums">
+              <span className="text-[11px] text-muted-foreground tabular-nums">
                 Cost ৳{costPrice.toLocaleString()}
               </span>
             )}
           </div>
 
-          <div className="text-right">
-            {product.stock <= 0 ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 px-2 py-0.5 text-[10px] font-semibold tabular-nums">
-                0 units
-              </span>
-            ) : product.stock <= 5 ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 px-2 py-0.5 text-[10px] font-semibold font-mono tabular-nums">
-                {product.stock} units
-              </span>
-            ) : (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 text-[10px] font-semibold font-mono tabular-nums">
-                {product.stock} units
-              </span>
-            )}
-            <span className="block text-[10px] text-muted-foreground font-mono mt-0.5 tabular-nums">
-              {formatDate(product.createdAt)}
+          {product.stock <= 0 ? (
+            <span className="inline-flex items-center rounded-md bg-rose-500/15 text-rose-600 dark:text-rose-400 px-2 py-0.5 text-[10.5px] font-medium tabular-nums shrink-0">
+              0 units
             </span>
-          </div>
+          ) : product.stock <= 5 ? (
+            <span className="inline-flex items-center rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 px-2 py-0.5 text-[10.5px] font-medium tabular-nums shrink-0">
+              {product.stock} units
+            </span>
+          ) : (
+            <span className="inline-flex items-center rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 text-[10.5px] font-medium tabular-nums shrink-0">
+              {product.stock} units
+            </span>
+          )}
         </div>
 
-        {/* Desktop Direct Visible Action Buttons */}
-        <div className="flex items-center gap-2 pt-2 border-t border-border/30">
-          <Link
-            href={`/dashboard/products/${product.slug || product.id}/edit`}
-            className="flex-1 py-1.5 px-3 rounded-xl bg-muted/60 hover:bg-amber-500 hover:text-zinc-950 text-foreground text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 text-center"
-          >
-            <Edit3 className="h-3.5 w-3.5 text-amber-500 group-hover:text-inherit" />
-            <span>Edit</span>
-          </Link>
+        {/* Desktop Compact Footer */}
+        <div className="flex items-center justify-between gap-2 pt-2 border-t border-border/30">
+          <span className="text-[11px] text-muted-foreground tabular-nums truncate">
+            {formatDate(product.createdAt)}
+          </span>
 
-          <button
-            type="button"
-            onClick={() => onRequestDelete(product)}
-            className="flex-1 py-1.5 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500 text-rose-600 hover:text-white dark:text-rose-400 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-98"
-          >
-            <Trash2 className="h-3.5 w-3.5" />
-            <span>Delete</span>
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <Link
+              href={`/dashboard/products/${product.slug || product.id}/edit`}
+              className="h-7 px-2.5 rounded-lg bg-muted/70 hover:bg-amber-500 hover:text-zinc-950 text-foreground text-xs font-medium transition-colors inline-flex items-center gap-1.5"
+            >
+              <Edit3 className="h-3 w-3 text-amber-600 dark:text-amber-400" />
+              <span>Edit</span>
+            </Link>
 
-          <Link
-            href={`/products/${product.slug}`}
-            target="_blank"
-            className="p-1.5 rounded-xl bg-muted/40 text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors"
-            title="View on store"
-          >
-            <ExternalLink className="h-3.5 w-3.5" />
-          </Link>
+            <button
+              type="button"
+              onClick={() => onRequestDelete(product)}
+              className="h-7 w-7 rounded-lg bg-rose-500/10 hover:bg-rose-500 text-rose-600 hover:text-white dark:text-rose-400 transition-colors inline-flex items-center justify-center cursor-pointer"
+              aria-label="Delete product"
+              title="Delete"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+            </button>
+
+            <Link
+              href={`/products/${product.slug}`}
+              target="_blank"
+              className="h-7 w-7 rounded-lg bg-muted/50 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors inline-flex items-center justify-center"
+              title="View on store"
+              aria-label="View on store"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
     </div>

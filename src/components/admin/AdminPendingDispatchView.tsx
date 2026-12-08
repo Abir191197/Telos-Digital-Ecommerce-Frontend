@@ -66,7 +66,7 @@ export function AdminPendingDispatchView() {
   }
 
   return (
-    <div className="space-y-5 sm:space-y-6 min-h-[calc(100dvh-4rem)]">
+    <div className="space-y-4 min-h-[calc(100dvh-4rem)]">
       {/* ── Mobile Dedicated Top Search Bar ── */}
       <div className="md:hidden sticky top-16 z-25 -mx-4 -mt-4 px-4 py-2.5 bg-background/95 backdrop-blur-xl border-b border-border/60 shadow-xs">
         <div className="relative w-full">

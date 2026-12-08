@@ -51,12 +51,11 @@ export function ProductDesktopTable({
   onRequestDelete,
 }: ProductDesktopTableProps) {
   return (
-    <div className="hidden md:block rounded-3xl border-none bg-card admin-surface">
-      {/* min-h-[320px] ensures action dropdown popovers never trigger a vertical scrollbar when table has few items */}
-      <div className="overflow-x-auto min-h-[320px]">
+    <div className="hidden md:block rounded-2xl border-none bg-card admin-surface">
+      <div className="overflow-x-auto min-h-[220px]">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
-            <tr className="border-b border-border/60 bg-muted/30 text-[10px] font-bold uppercase text-muted-foreground whitespace-nowrap">
+            <tr className="border-b border-border/50 bg-muted/30 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">
               <th className="py-3 px-4 w-10">
                 <button
                   type="button"

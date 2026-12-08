@@ -35,11 +35,11 @@ export function ReviewDesktopTable({
   onViewReview,
 }: ReviewDesktopTableProps) {
   return (
-    <div className="hidden md:block rounded-3xl bg-card border-none overflow-visible admin-surface">
+    <div className="hidden md:block rounded-2xl bg-card border-none overflow-visible admin-surface">
       <div className="overflow-x-visible">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
-            <tr className="border-b border-border/50 bg-muted/20 text-[10px] font-bold uppercase text-muted-foreground tracking-wider">
+            <tr className="border-b border-border/50 bg-muted/30 text-[11px] font-semibold text-muted-foreground">
               <th className="py-3.5 px-4 w-1/4">Product</th>
               <th className="py-3.5 px-4 w-1/6">Customer</th>
               <th className="py-3.5 px-4">Rating &amp; Review</th>

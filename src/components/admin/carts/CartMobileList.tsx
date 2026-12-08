@@ -43,7 +43,7 @@ export function CartMobileList({ carts, onInspect }: CartMobileListProps) {
             {/* Top row: Status & Subtotal */}
             <div className="flex items-center justify-between gap-2">
               <CartStatusBadge status={cart.status} />
-              <div className="font-mono font-bold text-sm text-foreground tabular-nums">
+              <div className="font-bold text-sm text-foreground tabular-nums">
                 ৳{cart.subtotal.toLocaleString()}
               </div>
             </div>
@@ -79,7 +79,7 @@ export function CartMobileList({ carts, onInspect }: CartMobileListProps) {
                     fill
                     className="object-cover"
                   />
-                  <span className="absolute bottom-0 right-0 bg-black/80 text-white font-mono text-[8px] px-1 rounded-tl font-bold">
+                  <span className="absolute bottom-0 right-0 bg-black/80 text-white text-[9px] px-1 rounded-tl font-semibold tabular-nums">
                     {item.quantity}
                   </span>
                 </div>

@@ -151,7 +151,7 @@ export function AdminCustomersView() {
   }
 
   return (
-    <div className="space-y-6 pb-12">
+    <div className="space-y-4 pb-6">
       {/* Toast Alert Banner */}
       {toastMessage && (
         <div

@@ -44,15 +44,15 @@ export function CartCardGrid({ carts, onInspect }: CartCardGridProps) {
             <div className="flex items-center justify-between gap-2">
               <CartStatusBadge status={cart.status} />
               <div className="text-right">
-                <span className="font-mono font-black text-sm text-foreground">
+                <span className="font-bold text-sm text-foreground tabular-nums">
                   ৳{cart.subtotal.toLocaleString()}
                 </span>
               </div>
             </div>
 
             {/* Customer Box */}
-            <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-muted/30">
-              <div className="h-9 w-9 rounded-xl bg-amber-500/10 text-amber-500 font-bold flex items-center justify-center shrink-0 border border-amber-500/20 text-xs">
+            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-muted/35">
+              <div className="h-8 w-8 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold flex items-center justify-center shrink-0 text-xs">
                 {cart.customerName.slice(0, 2).toUpperCase()}
               </div>
               <div className="min-w-0 flex-1">
@@ -87,7 +87,7 @@ export function CartCardGrid({ carts, onInspect }: CartCardGridProps) {
                       fill
                       className="object-cover"
                     />
-                    <span className="absolute bottom-0.5 right-0.5 bg-black/75 text-white font-mono text-[9px] px-1 rounded font-bold">
+                    <span className="absolute bottom-0.5 right-0.5 bg-black/75 text-white text-[9px] px-1 rounded font-semibold tabular-nums">
                       x{item.quantity}
                     </span>
                   </div>
@@ -96,7 +96,7 @@ export function CartCardGrid({ carts, onInspect }: CartCardGridProps) {
             </div>
 
             {/* Bottom Row: Timestamp + Action button */}
-            <div className="pt-3 border-t border-border/40 flex items-center justify-between gap-2">
+            <div className="pt-2.5 border-t border-border/40 flex items-center justify-between gap-2">
               <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
                 <Clock className="h-3.5 w-3.5 text-muted-foreground/70" />
                 <span>{dateFormatted} ({timeFormatted})</span>

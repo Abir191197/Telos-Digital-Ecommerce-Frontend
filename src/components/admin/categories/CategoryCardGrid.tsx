@@ -54,7 +54,7 @@ export function CategoryCardGrid({
                   src={category.image}
                   alt={category.name}
                   fill
-                  className="object-cover group-hover:scale-106 transition-transform duration-500 ease-out"
+                  className="object-cover"
                   unoptimized
                 />
               ) : (
@@ -83,10 +83,10 @@ export function CategoryCardGrid({
 
               {/* Bottom Cover Overlay Metadata */}
               <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white">
-                <span className="text-xs font-black font-mono tracking-tight bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10">
+                <span className="text-xs font-semibold tabular-nums bg-black/45 backdrop-blur-md px-2.5 py-1 rounded-lg">
                   {category.itemCount || 0} items
                 </span>
-                <span className="text-xs font-mono font-bold bg-amber-500/90 text-zinc-950 backdrop-blur-md px-2.5 py-1 rounded-lg shadow-sm">
+                <span className="text-xs font-mono font-semibold bg-amber-500/90 text-zinc-950 backdrop-blur-md px-2 py-1 rounded-lg">
                   #{getNumericId(category.id, 0)}
                 </span>
               </div>

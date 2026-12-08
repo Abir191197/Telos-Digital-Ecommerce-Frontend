@@ -15,18 +15,18 @@ interface CartDesktopTableProps {
 export function CartDesktopTable({ carts, onInspect }: CartDesktopTableProps) {
   if (carts.length === 0) {
     return (
-      <div className="hidden md:block p-12 text-center text-muted-foreground text-xs rounded-3xl bg-card border-none admin-surface">
+      <div className="hidden md:block p-10 text-center text-muted-foreground text-xs rounded-2xl bg-card border-none admin-surface">
         No customer shopping carts match the selected criteria.
       </div>
     );
   }
 
   return (
-    <div className="hidden md:block rounded-3xl bg-card border-none overflow-hidden admin-surface">
+    <div className="hidden md:block rounded-2xl bg-card border-none overflow-hidden admin-surface">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
-            <tr className="border-b border-border/50 bg-muted/20 text-[10px] font-bold uppercase text-muted-foreground tracking-wider">
+            <tr className="border-b border-border/50 bg-muted/30 text-[11px] font-semibold text-muted-foreground">
               <th className="py-3.5 px-4 w-52">Customer &amp; Contact</th>
               <th className="py-3.5 px-4 w-44">Cart Items Stack</th>
               <th className="py-3.5 px-4 w-28 text-center">Items Qty</th>

@@ -46,12 +46,12 @@ export function ActivityCardGrid({ logs }: ActivityCardGridProps) {
             </div>
 
             {/* Event Name & Description */}
-            <div className="space-y-1.5 flex-1">
-              <h4 className="text-sm font-black text-foreground group-hover:text-amber-500 transition-colors">
+            <div className="space-y-1 flex-1">
+              <h4 className="text-sm font-bold text-foreground group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
                 {log.action}
               </h4>
               {log.entity && (
-                <p className="text-xs font-semibold text-amber-600 dark:text-amber-400 font-mono">
+                <p className="text-xs font-medium text-amber-600 dark:text-amber-400 font-mono">
                   {log.entity}
                 </p>
               )}
@@ -61,26 +61,26 @@ export function ActivityCardGrid({ logs }: ActivityCardGridProps) {
             </div>
 
             {/* Middle: Actor info */}
-            <div className="p-3 rounded-2xl bg-muted/30 flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-xl bg-amber-500/10 text-amber-500 font-bold flex items-center justify-center shrink-0 border border-amber-500/20 text-xs">
+            <div className="p-2.5 rounded-xl bg-muted/35 flex items-center gap-2.5">
+              <div className="h-8 w-8 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold flex items-center justify-center shrink-0 text-xs">
                 {log.actor.name.slice(0, 2).toUpperCase()}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold text-foreground truncate">
+                <p className="text-xs font-semibold text-foreground truncate">
                   {log.actor.name}
                 </p>
-                <p className="text-[10px] text-muted-foreground font-mono truncate">
+                <p className="text-[10.5px] text-muted-foreground truncate">
                   {log.actor.email}
                 </p>
               </div>
             </div>
 
             {/* Bottom Row: Time + Origin */}
-            <div className="pt-3 border-t border-border/40 flex items-center justify-between text-[11px] text-muted-foreground">
-              <div className="flex items-center gap-1.5">
+            <div className="pt-2.5 border-t border-border/40 flex items-center justify-between text-[11px] text-muted-foreground">
+              <div className="flex items-center gap-1.5 tabular-nums">
                 <Clock className="h-3.5 w-3.5 text-muted-foreground/70" />
-                <span className="font-semibold text-foreground">{dateStr}</span>
-                <span className="text-[10px] font-mono">({timeStr})</span>
+                <span className="font-medium text-foreground">{dateStr}</span>
+                <span className="text-[10.5px]">({timeStr})</span>
               </div>
 
               <div className="flex items-center gap-1 font-mono text-[10px] text-foreground font-semibold">

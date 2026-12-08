@@ -134,7 +134,7 @@ export function AdminFlashDealsView() {
   }
 
   return (
-    <div className="space-y-6 sm:space-y-8 pb-16">
+    <div className="space-y-4 pb-6">
       {/* Toast Notification */}
       {toastMessage && (
         <div

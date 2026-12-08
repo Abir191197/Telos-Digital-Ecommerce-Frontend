@@ -102,7 +102,7 @@ export function CustomerCardGrid({
                         className="fixed inset-0 z-40"
                         onClick={() => setActiveMenuId(null)}
                       />
-                      <div className="absolute right-0 top-9 z-50 w-44 rounded-2xl bg-popover p-1.5 border border-border shadow-xl backdrop-blur-md animate-in fade-in zoom-in-95">
+                      <div className="absolute right-0 top-9 z-50 w-44 rounded-2xl bg-popover p-1.5 border border-border shadow-md backdrop-blur-md animate-in fade-in zoom-in-95">
                         <button
                           type="button"
                           onClick={() => {
@@ -161,7 +161,7 @@ export function CustomerCardGrid({
             </div>
 
             {/* Contact Details Card */}
-            <div className="p-3 rounded-2xl bg-muted/30 border border-border/60 text-xs space-y-1.5">
+            <div className="p-2.5 rounded-xl bg-muted/35 text-xs space-y-1.5">
               <div className="flex items-center justify-between text-muted-foreground">
                 <span className="flex items-center gap-1.5">
                   <Mail className="h-3 w-3" /> Email:
@@ -220,17 +220,17 @@ export function CustomerCardGrid({
 
             {/* Engagement Metrics & Button */}
             <div className="flex items-center justify-between pt-1 border-t border-border/40 text-xs">
-              <div className="flex items-center gap-2">
-                <span className="flex items-center gap-1 font-bold text-amber-500" title="Reviews">
+              <div className="flex items-center gap-2 tabular-nums">
+                <span className="flex items-center gap-1 font-semibold text-amber-500" title="Reviews">
                   <Star className="h-3.5 w-3.5 fill-amber-500" />
                   {reviewCount}
                 </span>
-                <span className="text-border">?</span>
+                <span className="text-border">&bull;</span>
                 <span className="flex items-center gap-1 text-muted-foreground font-medium" title="Cart Items">
                   <ShoppingCart className="h-3.5 w-3.5" />
                   {cartCount}
                 </span>
-                <span className="text-border">?</span>
+                <span className="text-border">&bull;</span>
                 <span className="flex items-center gap-1 text-muted-foreground font-medium" title="Wishlist">
                   <Heart className="h-3.5 w-3.5" />
                   {wishlistCount}
@@ -240,7 +240,7 @@ export function CustomerCardGrid({
               <button
                 type="button"
                 onClick={() => onViewProfile(cust)}
-                className="text-xs font-bold text-amber-500 hover:text-amber-600 transition-colors cursor-pointer"
+                className="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline transition-colors cursor-pointer"
               >
                 View Profile &rarr;
               </button>

@@ -26,7 +26,7 @@ export function DashboardOverview() {
   }
 
   return (
-    <div className="space-y-5 sm:space-y-6 pb-8">
+    <div className="space-y-4 sm:space-y-5 pb-6">
       {/* 1. Header bar with live pulse */}
       <DashboardHeader />
 
@@ -37,7 +37,7 @@ export function DashboardOverview() {
       <KpiMetricGrid />
 
       {/* 4. Revenue curve & payment channels distribution */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-5">
         <div className="xl:col-span-7">
           <RevenueChartCard />
         </div>
@@ -47,7 +47,7 @@ export function DashboardOverview() {
       </div>
 
       {/* 5. Live Recent Orders Table & Top Bestsellers */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-5">
         <div className="xl:col-span-7">
           <RecentOrdersFeed orders={liveOrders} />
         </div>
@@ -57,7 +57,7 @@ export function DashboardOverview() {
       </div>
 
       {/* 6. Stock Alerts & Live Admin Activity Audit Stream */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-5">
         <div className="xl:col-span-5">
           <InventoryAlertList />
         </div>

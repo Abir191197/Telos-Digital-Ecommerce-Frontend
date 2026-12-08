@@ -24,7 +24,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
       >
         <AdminHeader />
 
-        <main className="flex-1 p-4 sm:p-6 pb-20 sm:pb-6 w-full space-y-6">
+        <main className="flex-1 p-4 sm:p-5 pb-20 sm:pb-6 w-full space-y-4">
           {children}
         </main>
       </div>

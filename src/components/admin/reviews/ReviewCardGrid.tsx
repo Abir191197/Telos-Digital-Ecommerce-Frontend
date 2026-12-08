@@ -68,26 +68,26 @@ export function ReviewCardGrid({
                   className="group/prod flex items-center gap-3 min-w-0 cursor-pointer"
                   title={`View ${rev.productName} on storefront`}
                 >
-                  <div className="relative h-12 w-12 rounded-2xl overflow-hidden bg-muted/40 shrink-0 border border-border/50 shadow-xs group-hover/prod:border-amber-500/50 transition-colors">
+                  <div className="relative h-11 w-11 rounded-xl overflow-hidden bg-muted/40 shrink-0">
                     {rev.productThumbnail ? (
                       <Image
                         src={rev.productThumbnail}
                         alt={rev.productName}
                         fill
-                        className="object-cover group-hover/prod:scale-105 transition-transform duration-200"
+                        className="object-cover"
                       />
                     ) : (
-                      <div className="h-full w-full flex items-center justify-center text-[9px] text-muted-foreground font-bold">
+                      <div className="h-full w-full flex items-center justify-center text-[9px] text-muted-foreground font-semibold">
                         No Pic
                       </div>
                     )}
                   </div>
                   <div className="min-w-0">
-                    <h4 className="font-extrabold text-foreground text-xs sm:text-sm tracking-tight truncate max-w-[150px] group-hover/prod:text-amber-600 dark:group-hover/prod:text-amber-400 flex items-center gap-1 transition-colors">
+                    <h4 className="font-semibold text-foreground text-xs sm:text-sm tracking-tight truncate max-w-[150px] group-hover/prod:text-amber-600 dark:group-hover/prod:text-amber-400 flex items-center gap-1 transition-colors">
                       <span className="truncate">{rev.productName}</span>
                       <ExternalLink className="h-3 w-3 shrink-0 opacity-0 group-hover/prod:opacity-100 text-amber-500 transition-opacity" />
                     </h4>
-                    <p className="text-[10px] font-mono text-muted-foreground mt-0.5 truncate max-w-[150px]">
+                    <p className="text-[10.5px] font-mono text-muted-foreground mt-0.5 truncate max-w-[150px]">
                       {rev.productSlug ? `/${rev.productSlug}` : `ID: ${rev.productId}`}
                     </p>
                   </div>
@@ -111,7 +111,7 @@ export function ReviewCardGrid({
                     </button>
 
                     {isMenuOpen && (
-                      <div className="absolute right-0 top-full mt-1.5 z-40 w-44 rounded-2xl border border-border/80 bg-popover/95 backdrop-blur-xl p-1.5 shadow-2xl animate-in fade-in zoom-in-95 duration-150 text-left">
+                      <div className="absolute right-0 top-full mt-1.5 z-40 w-44 rounded-2xl border border-border/80 bg-popover/95 backdrop-blur-xl p-1.5 shadow-md animate-in fade-in zoom-in-95 duration-150 text-left">
                         {onViewReview && (
                           <button
                             type="button"
@@ -237,8 +237,8 @@ export function ReviewCardGrid({
             </div>
 
             {/* Bottom Row: Quick actions */}
-            <div className="flex items-center justify-between pt-4 mt-4 border-t border-border/40 text-xs">
-              <span className="text-[10px] text-muted-foreground font-mono">
+            <div className="flex items-center justify-between pt-3 mt-3 border-t border-border/40 text-xs">
+              <span className="text-[11px] text-muted-foreground tabular-nums">
                 {new Date(rev.date).toLocaleDateString("en-US", {
                   month: "short",
                   day: "numeric",
@@ -249,7 +249,7 @@ export function ReviewCardGrid({
               <button
                 type="button"
                 onClick={() => onViewReview?.(rev)}
-                className="text-[11px] font-bold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <FileText className="h-3 w-3" />
                 <span>View Details</span>

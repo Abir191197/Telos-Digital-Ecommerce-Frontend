@@ -63,11 +63,11 @@ export function CustomerDesktopTable({
   };
 
   return (
-    <div className="hidden md:block rounded-3xl border-none bg-card admin-surface">
-      <div className="overflow-x-auto min-h-[360px]">
+    <div className="hidden md:block rounded-2xl border-none bg-card admin-surface">
+      <div className="overflow-x-auto min-h-[220px]">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
-            <tr className="border-b border-border/60 bg-muted/30 text-[10px] font-bold uppercase text-muted-foreground whitespace-nowrap">
+            <tr className="border-b border-border/50 bg-muted/30 text-[11px] font-semibold text-muted-foreground whitespace-nowrap">
               <th className="py-3.5 px-4">Customer</th>
               <th className="py-3.5 px-4">Contact Info</th>
               <th className="py-3.5 px-4">Location</th>

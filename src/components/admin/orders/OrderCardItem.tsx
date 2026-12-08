@@ -66,7 +66,7 @@ export function OrderCardItem({ order, getStatusBadge, onPrintInvoice }: OrderCa
       </div>
       <div className="flex items-center justify-between rounded-xl bg-muted/20 px-3 py-2">
         <span className="text-xs font-semibold text-foreground">{items}</span>
-        <span className="font-mono font-bold text-sm text-foreground tabular-nums">৳{order.total.toLocaleString()}</span>
+        <span className="font-bold text-sm text-foreground tabular-nums">৳{order.total.toLocaleString()}</span>
       </div>
       <div className="flex items-center justify-between pt-2 border-t border-border/30 text-[11px]">
         <div className="flex items-center gap-1.5 truncate">

@@ -51,11 +51,11 @@ export function BrandCardGrid({
                 </div>
 
                 {brand.tagline ? (
-                  <span className="px-2.5 py-1 rounded-xl text-[10px] font-mono font-bold tracking-wide uppercase bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                  <span className="px-2 py-0.5 rounded-lg text-[10.5px] font-medium bg-amber-500/10 text-amber-600 dark:text-amber-400">
                     {brand.tagline}
                   </span>
                 ) : (
-                  <span className="px-2 py-0.5 rounded-lg text-[10px] font-mono text-muted-foreground bg-muted/40">
+                  <span className="px-2 py-0.5 rounded-lg text-[10.5px] text-muted-foreground bg-muted/40">
                     -
                   </span>
                 )}
@@ -64,12 +64,12 @@ export function BrandCardGrid({
               {/* Title & Description */}
               <div className="space-y-1">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <h3 className="font-extrabold text-foreground text-base tracking-tight truncate">
+                  <h3 className="font-bold text-foreground text-base tracking-tight truncate">
                     {brand.name}
                   </h3>
                   {brand.isFeaturedMarquee && (
-                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[9px] font-black uppercase">
-                      <Sparkles className="h-2 w-2" />
+                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[10px] font-semibold">
+                      <Sparkles className="h-2.5 w-2.5" />
                       Featured
                     </span>
                   )}
@@ -80,16 +80,16 @@ export function BrandCardGrid({
               </div>
 
               {/* Meta stats */}
-              <div className="mt-3.5 flex items-center justify-between text-[11px] text-muted-foreground font-mono">
-                <span className="inline-flex items-center gap-1 font-bold text-foreground">
+              <div className="mt-3 flex items-center justify-between text-[11px] text-muted-foreground">
+                <span className="inline-flex items-center gap-1 font-semibold text-foreground tabular-nums">
                   <Package className="h-3 w-3 text-muted-foreground" />
                   {itemCount} {itemCount === 1 ? "item" : "items"}
                 </span>
                 <span
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                  className={`px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${
                     brand.isActive !== false
-                      ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
-                      : "bg-zinc-500/10 text-zinc-500 border-zinc-500/20"
+                      ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                      : "bg-zinc-500/10 text-zinc-500"
                   }`}
                 >
                   {brand.isActive !== false ? "Active" : "Inactive"}

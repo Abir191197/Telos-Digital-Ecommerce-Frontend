@@ -99,7 +99,7 @@ export function ReviewMobileList({
             >
               <div className="flex items-center justify-between">
                 <RatingStars rating={rev.rating} />
-                <span className="text-[10px] text-muted-foreground font-mono">
+                <span className="text-[10px] text-muted-foreground tabular-nums">
                   {new Date(rev.date).toLocaleDateString("en-US", {
                     month: "short",
                     day: "numeric",
