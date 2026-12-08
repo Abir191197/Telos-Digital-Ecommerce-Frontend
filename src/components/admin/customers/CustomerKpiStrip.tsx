@@ -57,26 +57,26 @@ export function CustomerKpiStrip({ summary, isLoading }: CustomerKpiStripProps) 
         return (
           <div
             key={idx}
-            className="group relative overflow-hidden rounded-3xl bg-card p-4 sm:p-5 border-none admin-card"
+            className="group relative overflow-hidden rounded-2xl bg-card p-3.5 sm:p-4 border-none admin-card"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="space-y-1">
                 <span className="text-xs font-medium text-muted-foreground">
                   {card.title}
                 </span>
-                <div className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground tabular-nums">
+                <div className="text-2xl font-bold tracking-tight text-foreground tabular-nums">
                   {isLoading ? (
-                    <div className="h-8 w-16 bg-muted/60 animate-pulse rounded-lg" />
+                    <div className="h-7 w-14 bg-muted/60 animate-pulse rounded-lg" />
                   ) : (
                     card.value.toLocaleString()
                   )}
                 </div>
               </div>
-              <div className={cn("p-2.5 sm:p-3 rounded-2xl", card.bg)}>
-                <Icon className={cn("h-5 w-5 sm:h-6 sm:w-6", card.color)} />
+              <div className={cn("p-2 rounded-xl", card.bg)}>
+                <Icon className={cn("h-4 w-4 sm:h-5 sm:w-5", card.color)} />
               </div>
             </div>
-            <p className="mt-2 text-[11px] font-medium text-muted-foreground line-clamp-1">
+            <p className="mt-1.5 text-[11px] font-medium text-muted-foreground line-clamp-1">
               {card.subtext}
             </p>
           </div>

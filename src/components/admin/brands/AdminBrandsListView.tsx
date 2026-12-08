@@ -149,25 +149,21 @@ export function AdminBrandsListView() {
       )}
 
       {/* Top Header (Hidden on mobile) */}
-      <div className="hidden sm:flex sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-4">
+      <div className="hidden sm:flex sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-3">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-md">
-              Brand Partnerships
-            </span>
-            <span className="text-xs text-muted-foreground">•</span>
-            <span className="text-xs text-muted-foreground font-medium">
-              {totalItems} Brands Total
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+              Manage Brands
+            </h1>
+            <span className="text-xs text-muted-foreground font-medium tabular-nums">
+              &bull; {totalItems} Total
             </span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-foreground tracking-tight mt-0.5">
-            Manage Brands
-          </h1>
         </div>
 
         <Link
           href="/dashboard/brands/create"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-black shadow-lg shadow-amber-500/20 active:scale-95 transition-all cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-semibold shadow-xs active:scale-95 transition-colors cursor-pointer self-start sm:self-auto"
         >
           <Plus className="h-4 w-4" />
           <span>Create Brand</span>
@@ -317,6 +313,7 @@ export function AdminBrandsListView() {
               totalPages={totalPages}
               pageSize={PAGE_SIZE}
               totalItems={totalItems}
+              itemLabel="brands"
               onPageChange={setCurrentPage}
             />
           )}

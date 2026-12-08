@@ -82,17 +82,11 @@ export function AdminReviewsView() {
       )}
 
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-border/60">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/60">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
-              Customer Reviews
-            </h1>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
-              <ShieldCheck className="h-3 w-3" />
-              Store Trust & Reputation
-            </span>
-          </div>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+            Customer Reviews
+          </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
             Audit customer ratings, manage storefront product visibility, and investigate flagged feedback.
           </p>
@@ -208,6 +202,7 @@ export function AdminReviewsView() {
                 totalPages={totalPages}
                 pageSize={PAGE_SIZE}
                 totalItems={totalItems}
+                itemLabel="reviews"
                 onPageChange={(page) => {
                   setCurrentPage(page);
                   window.scrollTo({ top: 0, behavior: "smooth" });

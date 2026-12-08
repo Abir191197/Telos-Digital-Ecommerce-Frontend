@@ -150,54 +150,46 @@ export function AdminInventoryAuditView() {
       )}
 
       {/* Top Header Banner */}
-      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border-none bg-card p-4 sm:p-7 admin-surface">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-amber-500" />
-              <span className="text-[11px] font-mono font-semibold text-amber-600 dark:text-amber-400">
-                Compliance &amp; Warehouse Trail
-              </span>
-            </div>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground mt-0.5">
-              Stock Inventory Audit Log
-            </h1>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-              Immutable journal recording who, why, when, and how product stock balances were modified.
-            </p>
-          </div>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/60">
+        <div>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+            Stock Inventory Audit Log
+          </h1>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Immutable journal recording who, why, when, and how product stock balances were modified.
+          </p>
+        </div>
 
-          <div className="flex items-center gap-2.5 self-start sm:self-auto flex-wrap">
-            <Link
-              href="/dashboard/inventory"
-              className="h-10 px-3.5 rounded-xl border border-border/60 bg-muted/30 hover:bg-muted/60 text-foreground font-semibold text-xs flex items-center gap-2 transition-colors cursor-pointer"
-              title="Return to live inventory balances"
-            >
-              <ArrowLeft className="h-4 w-4 text-muted-foreground" />
-              <span>Stock Overview</span>
-            </Link>
+        <div className="flex items-center gap-2 self-start sm:self-auto flex-wrap">
+          <Link
+            href="/dashboard/inventory"
+            className="h-9 px-3 rounded-xl border border-border/60 bg-card hover:bg-muted text-foreground font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+            title="Return to live inventory balances"
+          >
+            <ArrowLeft className="h-3.5 w-3.5 text-muted-foreground" />
+            <span>Stock Overview</span>
+          </Link>
 
-            <button
-              type="button"
-              onClick={handleRefresh}
-              disabled={isFetching}
-              className="h-10 px-3.5 rounded-xl border border-border/60 bg-muted/30 hover:bg-muted/60 text-foreground font-semibold text-xs flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
-              title="Refresh audit history"
-            >
-              <RefreshCw className={cn("h-4 w-4 text-muted-foreground", isFetching && "animate-spin text-amber-500")} />
-              <span className="hidden sm:inline">Refresh</span>
-            </button>
+          <button
+            type="button"
+            onClick={handleRefresh}
+            disabled={isFetching}
+            className="h-9 px-3 rounded-xl border border-border/60 bg-card hover:bg-muted text-foreground font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+            title="Refresh audit history"
+          >
+            <RefreshCw className={cn("h-3.5 w-3.5 text-muted-foreground", isFetching && "animate-spin text-amber-500")} />
+            <span className="hidden sm:inline">Refresh</span>
+          </button>
 
-            <button
-              type="button"
-              onClick={handleExportCSV}
-              className="h-10 px-3.5 rounded-xl border border-border/60 bg-muted/30 hover:bg-muted/60 text-foreground font-semibold text-xs flex items-center gap-2 transition-colors cursor-pointer"
-              title="Export audit records to CSV"
-            >
-              <Download className="h-4 w-4 text-muted-foreground" />
-              <span className="hidden sm:inline">Export CSV</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handleExportCSV}
+            className="h-9 px-3 rounded-xl border border-border/60 bg-card hover:bg-muted text-foreground font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+            title="Export audit records to CSV"
+          >
+            <Download className="h-3.5 w-3.5 text-muted-foreground" />
+            <span className="hidden sm:inline">Export CSV</span>
+          </button>
         </div>
       </div>
 

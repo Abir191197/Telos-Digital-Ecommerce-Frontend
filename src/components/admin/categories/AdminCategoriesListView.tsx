@@ -364,6 +364,7 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
               totalPages={totalPages}
               pageSize={PAGE_SIZE}
               totalItems={filteredCategories.length}
+              itemLabel="categories"
               onPageChange={setCurrentPage}
             />
           )}

@@ -203,20 +203,14 @@ export function AdminActivityView() {
       </div>
 
       {/* ── Desktop Top Header Banner ── */}
-      <div className="hidden sm:flex sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-4">
+      <div className="hidden sm:flex sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-3">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-md">
-              System Audit
-            </span>
-            <span className="text-xs text-muted-foreground">•</span>
-            <span className="text-xs text-muted-foreground font-medium">
-              Immutable Administrator Trail
-            </span>
-          </div>
-          <h1 className="text-xl sm:text-2xl font-black text-foreground tracking-tight mt-0.5">
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
             Activity &amp; Audit Logs
           </h1>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Immutable administrator trail
+          </p>
         </div>
 
         <div className="flex items-center gap-2.5">
@@ -283,6 +277,7 @@ export function AdminActivityView() {
             totalPages={totalPages}
             pageSize={PAGE_SIZE}
             totalItems={filteredLogs.length}
+            itemLabel="events"
             onPageChange={setCurrentPage}
           />
         )}

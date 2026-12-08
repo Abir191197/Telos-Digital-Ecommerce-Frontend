@@ -131,7 +131,7 @@ export function AdminOrdersView() {
           totalCount={filteredOrders.length}
           pageSize={pageSize}
           onPageChange={setCurrentPage}
-          className="col-span-full admin-card border-none"
+          className="col-span-full"
         />
       </div>
 
@@ -152,7 +152,7 @@ export function AdminOrdersView() {
           totalCount={filteredOrders.length}
           pageSize={pageSize}
           onPageChange={setCurrentPage}
-          className="hidden sm:flex mt-auto border border-border/20"
+          className="hidden sm:flex mt-auto"
         />
       )}
 

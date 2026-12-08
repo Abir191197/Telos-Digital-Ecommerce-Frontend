@@ -31,47 +31,47 @@ function DealsKpiGrid({
   homepageFeaturedCount,
 }: DealsKpiGridProps) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
       {/* Total in Flash Deals */}
-      <div className="rounded-3xl border-none bg-card p-5 admin-card">
+      <div className="rounded-2xl border-none bg-card p-4 admin-card">
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-muted-foreground">
             Total Flash Deals
           </span>
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 text-amber-600 dark:text-amber-400">
-            <Zap className="h-4 w-4" />
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-amber-600 dark:text-amber-400">
+            <Zap className="h-3.5 w-3.5" />
           </div>
         </div>
-        <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-2xl sm:text-3xl font-bold text-foreground tabular-nums">
+        <div className="mt-2 flex items-baseline gap-2">
+          <span className="text-2xl font-bold text-foreground tabular-nums">
             {flashCount}
           </span>
           <span className="text-xs text-muted-foreground">active promotions</span>
         </div>
-        <p className="mt-2 text-[11px] text-muted-foreground">
+        <p className="mt-1.5 text-[11px] text-muted-foreground">
           All active deals appear on <code className="text-[10px] bg-muted px-1.5 py-0.5 rounded">/flash-deals</code>
         </p>
       </div>
 
       {/* Featured on Homepage (12 Limit) */}
-      <div className="rounded-3xl border-none bg-card p-5 admin-card">
+      <div className="rounded-2xl border-none bg-card p-4 admin-card">
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-amber-600 dark:text-amber-400">
             Featured on Homepage
           </span>
-          <span className="rounded-full bg-primary/10 text-amber-600 dark:text-amber-400 px-2.5 py-0.5 text-[10px] font-semibold">
+          <span className="rounded-full bg-primary/10 text-amber-600 dark:text-amber-400 px-2 py-0.5 text-[10px] font-semibold tabular-nums">
             {homepageFeaturedCount} / {MAX_HOMEPAGE_FEATURED} Max
           </span>
         </div>
-        <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-2xl sm:text-3xl font-bold text-foreground tabular-nums">
+        <div className="mt-2 flex items-baseline gap-2">
+          <span className="text-2xl font-bold text-foreground tabular-nums">
             {homepageFeaturedCount}
           </span>
           <span className="text-xs text-muted-foreground">
             / {MAX_HOMEPAGE_FEATURED} items allowed
           </span>
         </div>
-        <div className="mt-2.5">
+        <div className="mt-2">
           <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
             <div
               className="h-full rounded-full bg-amber-500 transition-[width] duration-300"
@@ -82,22 +82,22 @@ function DealsKpiGrid({
       </div>
 
       {/* Total Catalog Items */}
-      <div className="rounded-3xl border-none bg-card p-5 admin-card">
+      <div className="rounded-2xl border-none bg-card p-4 admin-card">
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-muted-foreground">
             Catalog Items
           </span>
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-muted text-muted-foreground">
-            <Layers className="h-4 w-4" />
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+            <Layers className="h-3.5 w-3.5" />
           </div>
         </div>
-        <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-2xl sm:text-3xl font-bold text-foreground tabular-nums">
+        <div className="mt-2 flex items-baseline gap-2">
+          <span className="text-2xl font-bold text-foreground tabular-nums">
             {totalCount}
           </span>
           <span className="text-xs text-muted-foreground">eligible products</span>
         </div>
-        <p className="mt-2 text-[11px] text-muted-foreground">
+        <p className="mt-1.5 text-[11px] text-muted-foreground">
           Toggle switch in table to promote any item
         </p>
       </div>
@@ -204,28 +204,21 @@ export function AdminFlashDealsView() {
       )}
 
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/60">
         <div>
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-zinc-950 shadow-md shadow-amber-500/20">
-              <Flame className="h-5 w-5 fill-zinc-950 text-zinc-950" />
-            </div>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-foreground">
-                Flash Deals Management
-              </h1>
-              <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-                Control active discounts, toggle homepage highlights, and configure limited-time promotions.
-              </p>
-            </div>
-          </div>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+            Flash Deals Management
+          </h1>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Control active discounts, toggle homepage highlights, and configure limited-time promotions.
+          </p>
         </div>
 
         <div className="flex items-center gap-2 self-start sm:self-auto">
           <Link
             href={ROUTES.FLASH_DEALS}
             target="_blank"
-            className="inline-flex items-center gap-1.5 rounded-full bg-secondary/80 hover:bg-secondary border border-border px-4 py-2 text-xs font-bold text-foreground transition-all shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-muted/60 hover:bg-muted px-3.5 py-2 text-xs font-semibold text-foreground transition-colors shrink-0"
           >
             <span>Preview Storefront Deals</span>
             <ExternalLink className="h-3.5 w-3.5 text-amber-500" />

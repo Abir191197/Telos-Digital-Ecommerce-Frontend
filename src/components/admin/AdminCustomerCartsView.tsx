@@ -197,6 +197,7 @@ export function AdminCustomerCartsView() {
             totalPages={totalPages}
             pageSize={PAGE_SIZE}
             totalItems={filteredCarts.length}
+            itemLabel="carts"
             onPageChange={setCurrentPage}
           />
         )}

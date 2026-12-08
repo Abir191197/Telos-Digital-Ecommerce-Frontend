@@ -172,11 +172,11 @@ export function AdminCustomersView() {
       )}
 
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/70 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-3">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
-              Customer Directory & Accounts
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+              Customer Directory &amp; Accounts
             </h1>
             {isCustomersFetching && (
               <Loader2 className="h-4 w-4 animate-spin text-amber-500" />
@@ -188,7 +188,7 @@ export function AdminCustomersView() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="font-mono text-xs font-bold text-foreground bg-muted/60 px-3.5 py-1.5 rounded-2xl border border-border/60">
+          <span className="font-mono text-xs font-semibold tabular-nums text-muted-foreground bg-muted/60 px-3 py-1.5 rounded-xl">
             {meta.total} Registered Accounts
           </span>
         </div>
@@ -257,6 +257,7 @@ export function AdminCustomersView() {
           totalPages={meta.totalPage}
           pageSize={meta.limit}
           totalItems={meta.total}
+          itemLabel="customers"
           onPageChange={(page) => setCurrentPage(page)}
         />
       )}

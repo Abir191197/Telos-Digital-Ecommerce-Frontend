@@ -80,7 +80,7 @@ export function OrderDetailHeader({ order, onOpenInvoice }: OrderDetailHeaderPro
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border-none bg-card p-4 sm:p-7 admin-surface">
+    <div className="relative overflow-hidden rounded-2xl border-none bg-card p-4 sm:p-5 admin-surface">
 
       <div className="relative flex flex-col xl:flex-row xl:items-center justify-between gap-4 sm:gap-5">
         {/* Left Title & Status */}
@@ -101,7 +101,7 @@ export function OrderDetailHeader({ order, onOpenInvoice }: OrderDetailHeaderPro
               </span>
               {getStatusBadge(order.status)}
             </div>
-            <h1 className="text-xl sm:text-3xl lg:text-4xl font-black text-foreground tracking-tight font-mono mt-1 truncate">
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight font-mono mt-1 truncate">
               #{order.orderNumber}
             </h1>
             <p className="text-[11px] sm:text-sm text-muted-foreground mt-0.5 sm:mt-1 flex items-center gap-1.5 flex-wrap">

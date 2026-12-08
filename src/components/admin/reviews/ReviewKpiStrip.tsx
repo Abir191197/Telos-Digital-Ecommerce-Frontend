@@ -65,53 +65,48 @@ export function ReviewKpiStrip({
   ];
 
   return (
-    <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 pb-2 sm:pb-0 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+    <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 pb-1 sm:pb-0 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       {cards.map((c) => {
         const Icon = c.icon;
         return (
           <div
             key={c.title}
-            className="group relative overflow-hidden shrink-0 w-[68vw] max-w-[260px] snap-start sm:w-auto sm:max-w-none rounded-3xl bg-card p-4 sm:p-5 admin-card border-none flex flex-col justify-between"
+            className="group relative overflow-hidden shrink-0 w-[64vw] max-w-[240px] snap-start sm:w-auto sm:max-w-none rounded-2xl bg-card p-3.5 sm:p-4 admin-card border-none flex flex-col justify-between gap-2"
           >
-            {/* Top Row: Label + Icon Pill */}
-            <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-muted-foreground leading-tight">
                 {c.title}
               </span>
               <div
                 className={cn(
-                  "flex h-9 w-9 items-center justify-center rounded-2xl shrink-0",
+                  "flex h-7 w-7 items-center justify-center rounded-lg shrink-0",
                   c.iconBg
                 )}
               >
-                <Icon className="h-4.5 w-4.5" />
+                <Icon className="h-3.5 w-3.5" />
               </div>
             </div>
 
-            {/* Middle: Big Hero Metric Number */}
-            <div className="space-y-1.5 my-auto">
-              <div className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-none font-mono tabular-nums flex items-center gap-1.5">
+            <div className="flex items-baseline justify-between gap-2">
+              <div className="text-2xl font-bold tracking-tight text-foreground leading-none font-mono tabular-nums flex items-center gap-1">
                 <span>{c.value}</span>
                 {c.isRating && (
-                  <Star className="h-6 w-6 fill-amber-400 text-amber-400 shrink-0 inline-block mb-1" />
+                  <Star className="h-4.5 w-4.5 fill-amber-400 text-amber-400 shrink-0" />
                 )}
               </div>
-            </div>
-
-            {/* Bottom Row: Context Status Chip */}
-            <div className="flex items-center justify-between gap-1.5 pt-3 mt-2 border-t border-border/40 text-[11px]">
               <span
                 className={cn(
-                  "inline-flex items-center font-semibold px-2 py-0.5 rounded-lg text-[10px] whitespace-nowrap",
+                  "inline-flex items-center font-semibold px-2 py-0.5 rounded-full text-[10px] whitespace-nowrap",
                   c.pillClass
                 )}
               >
                 {c.pillText}
               </span>
-              <span className="text-muted-foreground text-[10px] truncate">
-                {c.subtext}
-              </span>
             </div>
+
+            <p className="text-[11px] text-muted-foreground truncate">
+              {c.subtext}
+            </p>
           </div>
         );
       })}
