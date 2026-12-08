@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
   Flame,
@@ -11,13 +11,20 @@ import {
   CheckCircle2,
   X,
   ExternalLink,
+  LayoutGrid,
+  List,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ROUTES } from "@/constants";
 import { PageLoader } from "@/components/common";
 import { FlashDealDesktopTable } from "./FlashDealDesktopTable";
+import { FlashDealCardGrid } from "./FlashDealCardGrid";
 import { FlashDealMobileList } from "./FlashDealMobileList";
+import { AdminPagination } from "@/components/admin/shared/AdminPagination";
 import { AdminFlashDealsSkeleton } from "./AdminFlashDealsSkeleton";
+import { MobileStickySearchBar } from "@/components/admin/shared/MobileStickySearchBar";
+import { MobileFilterSheet } from "@/components/admin/shared/MobileFilterSheet";
+import { MobileFloatingFilterFab } from "@/components/admin/shared/MobileFloatingFilterFab";
 import { useAdminFlashDeals, MAX_HOMEPAGE_FEATURED } from "./useAdminFlashDeals";
 
 interface DealsKpiGridProps {
@@ -129,6 +136,17 @@ export function AdminFlashDealsView() {
     handleToggleSelect,
     handleSelectAll,
   } = useAdminFlashDeals();
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
+  const [viewMode, setViewMode] = useState<"table" | "card">("table");
+  const [currentPage, setCurrentPage] = useState(1);
+  const PAGE_SIZE = 12;
+
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedProducts = filteredProducts.slice(
+    (safePage - 1) * PAGE_SIZE,
+    safePage * PAGE_SIZE
+  );
 
   if (isLoading && allProducts.length === 0) {
     return <AdminFlashDealsSkeleton />;
@@ -136,6 +154,15 @@ export function AdminFlashDealsView() {
 
   return (
     <div className="space-y-4 pb-6">
+      <MobileStickySearchBar
+        searchQuery={searchQuery}
+        onSearchChange={(val) => {
+          setSearchQuery(val);
+          setCurrentPage(1);
+        }}
+        placeholder="Search by name, SKU, brand..."
+      />
+
       {/* Toast Notification */}
       {toastMessage && (
         <div
@@ -235,13 +262,16 @@ export function AdminFlashDealsView() {
       />
 
       {/* Toolbar: Search & Filter Tabs */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-muted/50 border border-border/80">
+      <div className="hidden md:flex sticky top-16 z-20 px-4 py-3 bg-card/90 backdrop-blur-xl border-none rounded-2xl admin-surface items-center justify-between gap-3 transition-all">
+        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-muted/50 border border-border/60">
           <button
             type="button"
-            onClick={() => setFilterMode("all")}
+            onClick={() => {
+              setFilterMode("all");
+              setCurrentPage(1);
+            }}
             className={cn(
-              "rounded-xl px-3 py-1.5 text-xs font-bold transition-all cursor-pointer",
+              "rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer",
               filterMode === "all"
                 ? "bg-card text-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
@@ -251,9 +281,12 @@ export function AdminFlashDealsView() {
           </button>
           <button
             type="button"
-            onClick={() => setFilterMode("flash")}
+            onClick={() => {
+              setFilterMode("flash");
+              setCurrentPage(1);
+            }}
             className={cn(
-              "flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold transition-all cursor-pointer",
+              "flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer",
               filterMode === "flash"
                 ? "bg-amber-500 text-zinc-950 shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
@@ -264,9 +297,12 @@ export function AdminFlashDealsView() {
           </button>
           <button
             type="button"
-            onClick={() => setFilterMode("featured")}
+            onClick={() => {
+              setFilterMode("featured");
+              setCurrentPage(1);
+            }}
             className={cn(
-              "flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
+              "flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
               filterMode === "featured"
                 ? "bg-amber-500 text-zinc-950 shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
@@ -277,9 +313,12 @@ export function AdminFlashDealsView() {
           </button>
           <button
             type="button"
-            onClick={() => setFilterMode("regular")}
+            onClick={() => {
+              setFilterMode("regular");
+              setCurrentPage(1);
+            }}
             className={cn(
-              "rounded-xl px-3 py-1.5 text-xs font-bold transition-all cursor-pointer",
+              "rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer",
               filterMode === "regular"
                 ? "bg-card text-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
@@ -289,55 +328,165 @@ export function AdminFlashDealsView() {
           </button>
         </div>
 
-        <div className="relative w-full md:w-72">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <input
-            type="text"
-            placeholder="Search by name, SKU, brand..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-2xl border border-border bg-card pl-9 pr-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:border-amber-500 focus:outline-hidden"
-          />
-          {searchQuery && (
+        <div className="flex items-center gap-2.5 shrink-0">
+          <div className="relative w-64">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <input
+              type="text"
+              placeholder="Search by name, SKU, brand..."
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setCurrentPage(1);
+              }}
+              className="h-10 w-full rounded-xl bg-muted/40 pl-10 pr-8 text-xs font-medium text-foreground placeholder:text-muted-foreground/60 focus:bg-background focus:ring-1.5 focus:ring-amber-500/40 focus:outline-none transition-all"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setCurrentPage(1);
+                }}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+
+          <div className="flex rounded-xl bg-muted/50 p-1 border border-border/60">
             <button
               type="button"
-              onClick={() => setSearchQuery("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+              onClick={() => setViewMode("table")}
+              title="Table View"
+              className={cn(
+                "flex items-center justify-center h-8 w-8 rounded-lg text-xs font-bold transition-all cursor-pointer",
+                viewMode === "table"
+                  ? "bg-background text-foreground shadow-2xs"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
             >
-              <X className="h-3 w-3" />
+              <List className="h-4 w-4" />
             </button>
-          )}
+            <button
+              type="button"
+              onClick={() => setViewMode("card")}
+              title="Card View"
+              className={cn(
+                "flex items-center justify-center h-8 w-8 rounded-lg text-xs font-bold transition-all cursor-pointer",
+                viewMode === "card"
+                  ? "bg-background text-foreground shadow-2xs"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <LayoutGrid className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Table & Mobile Cards */}
+      {/* Table, Card Grid & Mobile Cards */}
       {isLoading ? (
         <div className="py-20 flex justify-center">
           <PageLoader />
         </div>
       ) : (
         <>
-          <FlashDealDesktopTable
-            products={filteredProducts}
-            selectedIds={selectedIds}
-            homepageFeaturedCount={homepageFeaturedCount}
-            maxHomepageLimit={MAX_HOMEPAGE_FEATURED}
-            updatingId={updatingId}
-            onToggleSelect={handleToggleSelect}
-            onSelectAll={handleSelectAll}
-            onToggleFlashDeal={handleToggleFlashDeal}
-            onToggleHomepageFeatured={handleToggleHomepageFeatured}
-          />
+          {viewMode === "table" ? (
+            <FlashDealDesktopTable
+              products={paginatedProducts}
+              selectedIds={selectedIds}
+              homepageFeaturedCount={homepageFeaturedCount}
+              maxHomepageLimit={MAX_HOMEPAGE_FEATURED}
+              updatingId={updatingId}
+              onToggleSelect={handleToggleSelect}
+              onSelectAll={handleSelectAll}
+              onToggleFlashDeal={handleToggleFlashDeal}
+              onToggleHomepageFeatured={handleToggleHomepageFeatured}
+            />
+          ) : (
+            <FlashDealCardGrid
+              products={paginatedProducts}
+              selectedIds={selectedIds}
+              updatingId={updatingId}
+              onToggleSelect={handleToggleSelect}
+              onToggleFlashDeal={handleToggleFlashDeal}
+              onToggleHomepageFeatured={handleToggleHomepageFeatured}
+            />
+          )}
           <FlashDealMobileList
-            products={filteredProducts}
+            products={paginatedProducts}
             selectedIds={selectedIds}
             updatingId={updatingId}
             onToggleSelect={handleToggleSelect}
             onToggleFlashDeal={handleToggleFlashDeal}
             onToggleHomepageFeatured={handleToggleHomepageFeatured}
           />
+          {filteredProducts.length > 0 && (
+            <AdminPagination
+              currentPage={safePage}
+              totalPages={totalPages}
+              pageSize={PAGE_SIZE}
+              totalItems={filteredProducts.length}
+              itemLabel="products"
+              onPageChange={setCurrentPage}
+            />
+          )}
         </>
       )}
+      {/* Mobile Floating Filter Button & Sheet */}
+      <MobileFloatingFilterFab
+        onClick={() => setShowMobileFilters(true)}
+        isFiltered={filterMode !== "all" || searchQuery.trim().length > 0}
+      />
+
+      <MobileFilterSheet
+        open={showMobileFilters}
+        onClose={() => setShowMobileFilters(false)}
+        title="Filter Flash Deals"
+        isFiltered={filterMode !== "all"}
+        onReset={() => {
+          setFilterMode("all");
+          setCurrentPage(1);
+        }}
+      >
+        <div className="space-y-2">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+            Deal Status
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            {[
+              { id: "all", label: `All Products (${totalCount})` },
+              { id: "flash", label: `Flash Deals (${flashCount})` },
+              {
+                id: "featured",
+                label: `Homepage (${homepageFeaturedCount}/${MAX_HOMEPAGE_FEATURED})`,
+              },
+              { id: "regular", label: `Regular (${totalCount - flashCount})` },
+            ].map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => {
+                  setFilterMode(
+                    opt.id as "all" | "flash" | "featured" | "regular"
+                  );
+                  setCurrentPage(1);
+                }}
+                className={cn(
+                  "px-3 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer",
+                  filterMode === opt.id
+                    ? "bg-amber-500/15 border-amber-500/40 text-amber-600 dark:text-amber-400"
+                    : "bg-muted/40 border-border/50 text-foreground"
+                )}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </MobileFilterSheet>
     </div>
   );
 }

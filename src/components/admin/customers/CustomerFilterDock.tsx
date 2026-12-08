@@ -39,7 +39,7 @@ export function CustomerFilterDock({
   const hasActiveFilters = searchQuery !== "" || statusFilter !== "all" || sortBy !== "createdAt-desc";
 
   return (
-    <div className="rounded-3xl bg-card p-3 sm:p-4 border-none admin-surface space-y-3">
+    <div className="hidden md:block sticky top-16 z-20 rounded-2xl bg-card/90 backdrop-blur-xl p-4 border-none admin-surface space-y-3 transition-all">
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         {/* Search Bar */}
         <div className="relative flex-1">

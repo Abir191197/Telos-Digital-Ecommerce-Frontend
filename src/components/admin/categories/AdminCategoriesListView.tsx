@@ -11,7 +11,11 @@ import {
   FolderTree,
   X,
   AlertOctagon,
+  Sparkles,
+  Layers,
+  Package,
 } from "lucide-react";
+import { KpiCard } from "@/components/admin/dashboard/KpiCard";
 import type { Category } from "@/types/ecommerce.types";
 import {
   useDeleteCategoryMutation,
@@ -27,6 +31,9 @@ import {
   ProductConfirmDialog,
   type ConfirmationDialogState,
 } from "@/components/admin/products/ProductConfirmDialog";
+import { MobileStickySearchBar } from "@/components/admin/shared/MobileStickySearchBar";
+import { MobileFilterSheet } from "@/components/admin/shared/MobileFilterSheet";
+import { MobileFloatingFilterFab } from "@/components/admin/shared/MobileFloatingFilterFab";
 
 export interface AdminCategoriesListViewProps {
   onSwitchToCreate?: () => void;
@@ -43,6 +50,7 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
   const [searchTerm, setSearchTerm] = useState("");
   const [filterFeatured, setFilterFeatured] = useState<"all" | "featured">("all");
   const [viewMode, setViewMode] = useState<"table" | "card">("table");
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
 
 
@@ -179,6 +187,15 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
 
   return (
     <div className="w-full space-y-4 pb-6">
+      <MobileStickySearchBar
+        searchQuery={searchTerm}
+        onSearchChange={setSearchTerm}
+        placeholder="Search categories..."
+        addHref={onSwitchToCreate ? undefined : "/dashboard/create-category"}
+        onAddClick={onSwitchToCreate}
+        addLabel="Add"
+      />
+
       {/* Toast Alert */}
       {toastMessage && (
         <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-emerald-800 dark:text-emerald-300 flex items-center gap-2.5 animate-in fade-in slide-in-from-top-2 text-xs font-semibold">
@@ -188,112 +205,145 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
       )}
 
       {/* Top Header (Hidden on mobile) */}
-      <div className="hidden sm:flex sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-4">
+      <div className="hidden md:flex md:flex-row md:items-center justify-between gap-4 border-b border-border/60 pb-3">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-md">
-              Catalog Management
-            </span>
-            <span className="text-xs text-muted-foreground">•</span>
-            <span className="text-xs text-muted-foreground font-medium">
-              {categories.length} Categories Total
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+              Manage Categories
+            </h1>
+            <span className="text-xs text-muted-foreground font-medium tabular-nums">
+              &bull; {categories.length} Total
             </span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-foreground tracking-tight mt-0.5">
-            Manage Categories
-          </h1>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Organize catalog taxonomy, nested subcategories, and storefront highlights.
+          </p>
         </div>
 
         <Link
           href="/dashboard/create-category"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-black shadow-lg shadow-amber-500/20 active:scale-95 transition-all cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-semibold shadow-xs active:scale-95 transition-colors cursor-pointer self-start sm:self-auto"
         >
           <Plus className="h-4 w-4" />
           <span>Create Category</span>
         </Link>
       </div>
 
-      {/* Search Bar: Sticky Sub-Nav Layer under Header on Mobile, Toolbar on Desktop */}
-      <div className="sticky top-16 md:static z-20 -mx-4 md:mx-0 px-4 md:px-0 -mt-4 md:mt-0 py-3 md:py-0 bg-background/95 backdrop-blur-md md:bg-transparent md:backdrop-blur-none border-b md:border-0 border-border/80 shadow-xs md:shadow-none transition-colors">
-        <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-          {/* Search Input (Sub-Nav search bar on mobile) */}
-          <div className="relative w-full sm:w-80">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <input
-              type="text"
-              placeholder="Search categories..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-8 py-2.5 rounded-xl border border-border/80 bg-card text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-amber-500 transition-colors shadow-2xs"
-            />
-            {searchTerm && (
-              <button
-                type="button"
-                onClick={() => setSearchTerm("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+      {/* KPI Summary Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <KpiCard
+          title="Total Categories"
+          rawValue={categories.length}
+          change="Storefront aisles"
+          isPositive={true}
+          icon={FolderTree}
+        />
+        <KpiCard
+          title="Featured Aisles"
+          rawValue={categories.filter((c) => c.featured).length}
+          change="Highlighted on home"
+          isPositive={true}
+          icon={Sparkles}
+        />
+        <KpiCard
+          title="Subcategories"
+          rawValue={categories.reduce(
+            (sum, c) =>
+              sum + (c.subcategories?.length ?? c.subCategories?.length ?? 0),
+            0
+          )}
+          change="Nested sections"
+          isPositive={true}
+          icon={Layers}
+        />
+        <KpiCard
+          title="Catalog Items"
+          rawValue={categories.reduce((sum, c) => sum + (c.itemCount || 0), 0)}
+          change="Linked products"
+          isPositive={true}
+          icon={Package}
+        />
+      </div>
+
+      {/* Search Bar & Filters (Desktop/Tablet) */}
+      <div className="hidden md:flex sticky top-16 z-20 px-4 py-3 bg-card/90 backdrop-blur-xl border-none rounded-2xl admin-surface items-center justify-between gap-3 transition-all">
+        {/* Search Input */}
+        <div className="relative flex-1 max-w-md">
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <input
+            type="text"
+            placeholder="Search categories..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="h-10 w-full rounded-xl bg-muted/40 pl-10 pr-8 text-xs sm:text-sm font-medium text-foreground placeholder:text-muted-foreground/60 focus:bg-background focus:ring-1.5 focus:ring-amber-500/40 focus:outline-none transition-all"
+          />
+          {searchTerm && (
+            <button
+              type="button"
+              onClick={() => setSearchTerm("")}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
+
+        {/* Filter Pills + View Switcher */}
+        <div className="flex items-center gap-2.5 flex-wrap justify-end">
+          {/* Featured / All filter */}
+          <div className="flex rounded-xl bg-muted/40 p-1 border border-border/60 text-xs">
+            <button
+              type="button"
+              onClick={() => setFilterFeatured("all")}
+              className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
+                filterFeatured === "all"
+                  ? "bg-background text-foreground shadow-2xs"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              All ({categories.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setFilterFeatured("featured")}
+              className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
+                filterFeatured === "featured"
+                  ? "bg-background text-foreground shadow-2xs"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              Featured ({categories.filter((c) => c.featured).length})
+            </button>
           </div>
 
-          {/* Filter Pills + View Switcher (Hidden on mobile) */}
-          <div className="hidden sm:flex items-center gap-2.5 flex-wrap justify-end">
-            {/* Featured / All filter */}
-            <div className="flex rounded-xl bg-muted/40 p-1 border border-border/60 text-xs">
-              <button
-                type="button"
-                onClick={() => setFilterFeatured("all")}
-                className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
-                  filterFeatured === "all"
-                    ? "bg-background text-foreground shadow-2xs"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                All ({categories.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setFilterFeatured("featured")}
-                className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
-                  filterFeatured === "featured"
-                    ? "bg-background text-foreground shadow-2xs"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                Featured ({categories.filter((c) => c.featured).length})
-              </button>
-            </div>
-
-            {/* Table / Card View Toggle */}
-            <div className="flex rounded-xl bg-muted/40 p-1 border border-border/60 text-xs">
-              <button
-                type="button"
-                onClick={() => setViewMode("table")}
-                title="Table View"
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
-                  viewMode === "table"
-                    ? "bg-background text-foreground shadow-2xs"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <TableIcon className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Table</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("card")}
-                title="Card View"
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
-                  viewMode === "card"
-                    ? "bg-background text-foreground shadow-2xs"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <LayoutGrid className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Card</span>
-              </button>
-            </div>
+          {/* Table / Card View Toggle */}
+          <div className="flex rounded-xl bg-muted/40 p-1 border border-border/60 text-xs">
+            <button
+              type="button"
+              onClick={() => setViewMode("table")}
+              title="Table View"
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
+                viewMode === "table"
+                  ? "bg-background text-foreground shadow-2xs"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <TableIcon className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Table</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("card")}
+              title="Card View"
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
+                viewMode === "card"
+                  ? "bg-background text-foreground shadow-2xs"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Card</span>
+            </button>
           </div>
         </div>
       </div>
@@ -370,6 +420,50 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
           )}
         </div>
       )}
+
+      {/* Mobile Floating Filter Button & Sheet */}
+      <MobileFloatingFilterFab
+        onClick={() => setShowMobileFilters(true)}
+        isFiltered={filterFeatured !== "all" || searchTerm.trim().length > 0}
+      />
+
+      <MobileFilterSheet
+        open={showMobileFilters}
+        onClose={() => setShowMobileFilters(false)}
+        title="Filter Categories"
+        isFiltered={filterFeatured !== "all"}
+        onReset={() => setFilterFeatured("all")}
+      >
+        <div className="space-y-2">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+            Display Scope
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => setFilterFeatured("all")}
+              className={`px-3 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                filterFeatured === "all"
+                  ? "bg-amber-500/15 border-amber-500/40 text-amber-600 dark:text-amber-400"
+                  : "bg-muted/40 border-border/50 text-foreground"
+              }`}
+            >
+              All ({categories.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setFilterFeatured("featured")}
+              className={`px-3 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                filterFeatured === "featured"
+                  ? "bg-amber-500/15 border-amber-500/40 text-amber-600 dark:text-amber-400"
+                  : "bg-muted/40 border-border/50 text-foreground"
+              }`}
+            >
+              Featured ({categories.filter((c) => c.featured).length})
+            </button>
+          </div>
+        </div>
+      </MobileFilterSheet>
 
       {/* Confirmation Dialog */}
       <ProductConfirmDialog

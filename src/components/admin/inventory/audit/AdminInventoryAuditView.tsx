@@ -15,6 +15,9 @@ import { cn } from "@/lib/utils";
 import { PageLoader } from "@/components/common";
 import { KpiCard } from "../../dashboard/KpiCard";
 import { AdminPagination } from "../../shared/AdminPagination";
+import { MobileStickySearchBar } from "@/components/admin/shared/MobileStickySearchBar";
+import { MobileFilterSheet } from "@/components/admin/shared/MobileFilterSheet";
+import { MobileFloatingFilterFab } from "@/components/admin/shared/MobileFloatingFilterFab";
 import {
   useGetAuditLogsQuery,
   useGetAuditSummaryQuery,
@@ -31,6 +34,7 @@ export function AdminInventoryAuditView() {
   const [viewMode, setViewMode] = useState<"table" | "card">("table");
   const [searchQuery, setSearchQuery] = useState("");
   const [actionFilter, setActionFilter] = useState<"all" | "INCREASE" | "DECREASE">("all");
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
@@ -140,6 +144,15 @@ export function AdminInventoryAuditView() {
 
   return (
     <div className="w-full space-y-5 sm:space-y-6">
+      <MobileStickySearchBar
+        searchQuery={searchQuery}
+        onSearchChange={(val) => {
+          setSearchQuery(val);
+          setCurrentPage(1);
+        }}
+        placeholder="Search audit by product, SKU, reason, or admin..."
+      />
+
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-[10000] flex items-center gap-2.5 bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 px-4 py-3 rounded-2xl shadow-lg animate-in slide-in-from-bottom-5 duration-200">
@@ -276,6 +289,53 @@ export function AdminInventoryAuditView() {
           )}
         </div>
       )}
+
+      {/* Mobile Floating Filter Button & Sheet */}
+      <MobileFloatingFilterFab
+        onClick={() => setShowMobileFilters(true)}
+        isFiltered={actionFilter !== "all" || searchQuery.trim().length > 0}
+      />
+
+      <MobileFilterSheet
+        open={showMobileFilters}
+        onClose={() => setShowMobileFilters(false)}
+        title="Filter Audit Events"
+        isFiltered={actionFilter !== "all"}
+        onReset={() => {
+          setActionFilter("all");
+          setCurrentPage(1);
+        }}
+      >
+        <div className="space-y-2">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+            Adjustment Type
+          </p>
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { id: "all", label: "All Events" },
+              { id: "INCREASE", label: "Inflow (+)" },
+              { id: "DECREASE", label: "Outflow (-)" },
+            ].map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => {
+                  setActionFilter(opt.id as "all" | "INCREASE" | "DECREASE");
+                  setCurrentPage(1);
+                }}
+                className={cn(
+                  "px-3 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer",
+                  actionFilter === opt.id
+                    ? "bg-amber-500/15 border-amber-500/40 text-amber-600 dark:text-amber-400"
+                    : "bg-muted/40 border-border/50 text-foreground"
+                )}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </MobileFilterSheet>
 
       {/* Pagination Footer */}
       <AdminPagination

@@ -3,6 +3,9 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 import { CategoryPagination } from "@/components/admin/categories/CategoryPagination";
+import { MobileStickySearchBar } from "@/components/admin/shared/MobileStickySearchBar";
+import { MobileFilterSheet } from "@/components/admin/shared/MobileFilterSheet";
+import { MobileFloatingFilterFab } from "@/components/admin/shared/MobileFloatingFilterFab";
 import { CustomerKpiStrip } from "./CustomerKpiStrip";
 import { CustomerFilterDock } from "./CustomerFilterDock";
 import { CustomerDesktopTable } from "./CustomerDesktopTable";
@@ -37,6 +40,7 @@ export function AdminCustomersView() {
   // Active menu and active detail modal
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
   const [viewingCustomer, setViewingCustomer] = useState<BackendCustomer | null>(null);
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   // Toast feedback state
   const [toastMessage, setToastMessage] = useState<{ text: string; type: "success" | "error" } | null>(null);
@@ -152,6 +156,12 @@ export function AdminCustomersView() {
 
   return (
     <div className="space-y-4 pb-6">
+      <MobileStickySearchBar
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        placeholder="Search by customer name, email, phone, TC ID, city..."
+      />
+
       {/* Toast Alert Banner */}
       {toastMessage && (
         <div
@@ -261,6 +271,87 @@ export function AdminCustomersView() {
           onPageChange={(page) => setCurrentPage(page)}
         />
       )}
+
+      {/* Mobile Floating Filter Button & Sheet */}
+      <MobileFloatingFilterFab
+        onClick={() => setShowMobileFilters(true)}
+        isFiltered={
+          statusFilter !== "all" ||
+          sortBy !== "createdAt-desc" ||
+          searchQuery.trim().length > 0
+        }
+      />
+
+      <MobileFilterSheet
+        open={showMobileFilters}
+        onClose={() => setShowMobileFilters(false)}
+        title="Filter Customers"
+        isFiltered={
+          statusFilter !== "all" ||
+          sortBy !== "createdAt-desc" ||
+          searchQuery.trim().length > 0
+        }
+        onReset={handleResetFilters}
+      >
+        <div className="space-y-2">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+            Account Status
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            {[
+              { label: "All Status", value: "all" },
+              { label: "Active", value: "active" },
+              { label: "Inactive", value: "inactive" },
+              { label: "Suspended", value: "suspended" },
+            ].map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => {
+                  setStatusFilter(opt.value);
+                  setCurrentPage(1);
+                }}
+                className={cn(
+                  "px-3 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer",
+                  statusFilter === opt.value
+                    ? "bg-amber-500/15 border-amber-500/40 text-amber-600 dark:text-amber-400"
+                    : "bg-muted/40 border-border/50 text-foreground"
+                )}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+            Sort By
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            {[
+              { value: "createdAt-desc", label: "Newest Joined" },
+              { value: "createdAt-asc", label: "Oldest Joined" },
+              { value: "name-asc", label: "Name (A - Z)" },
+              { value: "name-desc", label: "Name (Z - A)" },
+            ].map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => setSortBy(opt.value)}
+                className={cn(
+                  "px-3 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer",
+                  sortBy === opt.value
+                    ? "bg-amber-500/15 border-amber-500/40 text-amber-600 dark:text-amber-400"
+                    : "bg-muted/40 border-border/50 text-foreground"
+                )}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </MobileFilterSheet>
 
       {/* Customer Profile Detail Modal */}
       <CustomerDetailModal

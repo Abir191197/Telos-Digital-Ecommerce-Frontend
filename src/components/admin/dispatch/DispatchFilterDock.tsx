@@ -26,7 +26,7 @@ export function DispatchFilterDock({
   onResetPage,
 }: DispatchFilterDockProps) {
   return (
-    <div className="sticky top-16 z-20 -mx-4 sm:mx-0 px-4 sm:px-4 py-2.5 sm:py-3 bg-background/95 sm:bg-card/90 backdrop-blur-xl sm:rounded-2xl shadow-xs space-y-2 transition-colors">
+    <div className="sticky top-16 z-20 -mx-4 sm:mx-0 px-4 sm:px-4 py-2.5 sm:py-3 bg-background/95 sm:bg-card/90 backdrop-blur-xl sm:rounded-2xl border-none admin-surface space-y-2 transition-colors">
       {/* Row 1: Search Bar (Desktop only, mobile has top pinned bar) */}
       <div className="relative hidden md:block">
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />

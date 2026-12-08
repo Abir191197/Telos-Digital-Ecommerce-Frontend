@@ -3,13 +3,11 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import {
   History,
-  Search,
-  X,
-  Filter,
   Download,
   RotateCcw,
   ShieldCheck,
 } from "lucide-react";
+import { MobileStickySearchBar } from "@/components/admin/shared/MobileStickySearchBar";
 import { ActivityLog } from "@/types/activity.types";
 import {
   useGetActivityLogsQuery,
@@ -176,31 +174,14 @@ export function AdminActivityView() {
 
   return (
     <div className="w-full space-y-4">
-      {/* ── Mobile Dedicated Sticky Search Bar ── */}
-      <div className="md:hidden sticky top-16 z-25 -mx-4 -mt-4 px-4 py-2.5 bg-background/95 backdrop-blur-xl border-b border-border/60 shadow-xs">
-        <div className="relative w-full">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <input
-            type="text"
-            placeholder="Search activity events..."
-            value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setCurrentPage(1);
-            }}
-            className="h-10 w-full rounded-xl bg-muted/40 pl-10 pr-8 text-xs font-medium text-foreground focus:bg-background focus:ring-1.5 focus:ring-amber-500/40 focus:outline-none transition-all placeholder:text-muted-foreground/60 border border-border/50"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery("")}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground cursor-pointer"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          )}
-        </div>
-      </div>
+      <MobileStickySearchBar
+        searchQuery={searchQuery}
+        onSearchChange={(val) => {
+          setSearchQuery(val);
+          setCurrentPage(1);
+        }}
+        placeholder="Search activity events..."
+      />
 
       {/* ── Desktop Top Header Banner ── */}
       <div className="hidden sm:flex sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-3">

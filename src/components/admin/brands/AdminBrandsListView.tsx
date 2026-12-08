@@ -10,7 +10,10 @@ import {
   CheckCircle2,
   Award,
   X,
+  Sparkles,
+  Package,
 } from "lucide-react";
+import { KpiCard } from "@/components/admin/dashboard/KpiCard";
 import { useGetBrandsQuery, useDeleteBrandMutation, useUpdateBrandMutation } from "@/services/api/brands/brandApi";
 import type { Brand } from "@/types/ecommerce.types";
 import {
@@ -22,6 +25,9 @@ import { BrandCardGrid } from "./BrandCardGrid";
 import { BrandDesktopTable } from "./BrandDesktopTable";
 import { BrandMobileList } from "./BrandMobileList";
 import { CategoryPagination } from "@/components/admin/categories/CategoryPagination";
+import { MobileStickySearchBar } from "@/components/admin/shared/MobileStickySearchBar";
+import { MobileFilterSheet } from "@/components/admin/shared/MobileFilterSheet";
+import { MobileFloatingFilterFab } from "@/components/admin/shared/MobileFloatingFilterFab";
 
 export function AdminBrandsListView() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -29,6 +35,7 @@ export function AdminBrandsListView() {
   const [viewMode, setViewMode] = useState<"card" | "table">("table");
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
   const PAGE_SIZE = 8;
 
   const { data, isLoading } = useGetBrandsQuery({
@@ -140,6 +147,14 @@ export function AdminBrandsListView() {
 
   return (
     <div className="w-full space-y-4 pb-6">
+      <MobileStickySearchBar
+        searchQuery={searchTerm}
+        onSearchChange={setSearchTerm}
+        placeholder="Search brands or tags..."
+        addHref="/dashboard/brands/create"
+        addLabel="Add"
+      />
+
       {/* Toast Alert */}
       {toastMessage && (
         <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-emerald-800 dark:text-emerald-300 flex items-center gap-2.5 animate-in fade-in slide-in-from-top-2 text-xs font-semibold">
@@ -149,7 +164,7 @@ export function AdminBrandsListView() {
       )}
 
       {/* Top Header (Hidden on mobile) */}
-      <div className="hidden sm:flex sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-3">
+      <div className="hidden md:flex md:flex-row md:items-center justify-between gap-4 border-b border-border/60 pb-3">
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
@@ -159,6 +174,9 @@ export function AdminBrandsListView() {
               &bull; {totalItems} Total
             </span>
           </div>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Manage brand partners, storefront marquee highlights, and catalog visibility.
+          </p>
         </div>
 
         <Link
@@ -170,87 +188,120 @@ export function AdminBrandsListView() {
         </Link>
       </div>
 
-      {/* Search Bar: Sticky Sub-Nav Layer under Header on Mobile, Toolbar on Tablet/Desktop */}
-      <div className="sticky top-16 sm:static z-20 -mx-4 sm:mx-0 px-4 sm:px-0 -mt-4 sm:mt-0 py-3 sm:py-0 bg-background/95 backdrop-blur-md sm:bg-transparent sm:backdrop-blur-none border-b sm:border-0 border-border/80 shadow-xs sm:shadow-none transition-colors">
-        <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-          {/* Search Input */}
-          <div className="relative w-full sm:w-80">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <input
-              type="text"
-              placeholder="Search brands or tags..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-8 py-2.5 rounded-xl border border-border/80 bg-card text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-amber-500 transition-colors shadow-2xs"
-            />
-            {searchTerm && (
-              <button
-                type="button"
-                onClick={() => setSearchTerm("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+      {/* KPI Summary Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <KpiCard
+          title="Total Brands"
+          rawValue={totalItems}
+          change="Registered partners"
+          isPositive={true}
+          icon={Award}
+        />
+        <KpiCard
+          title="Active (Page)"
+          rawValue={brands.filter((b) => b.isActive !== false).length}
+          change="Visible on store"
+          isPositive={true}
+          icon={CheckCircle2}
+        />
+        <KpiCard
+          title="Marquee Spotlight"
+          rawValue={brands.filter((b) => b.isFeaturedMarquee).length}
+          change="Featured on homepage"
+          isPositive={true}
+          icon={Sparkles}
+        />
+        <KpiCard
+          title="Brand Products (Page)"
+          rawValue={brands.reduce(
+            (sum, b) => sum + (b._count?.products ?? b.itemCount ?? 0),
+            0
+          )}
+          change="Catalog items"
+          isPositive={true}
+          icon={Package}
+        />
+      </div>
+
+      {/* Search Bar & Filters (Desktop/Tablet) */}
+      <div className="hidden md:flex sticky top-16 z-20 px-4 py-3 bg-card/90 backdrop-blur-xl border-none rounded-2xl admin-surface items-center justify-between gap-3 transition-all">
+        {/* Search Input */}
+        <div className="relative flex-1 max-w-md">
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <input
+            type="text"
+            placeholder="Search brands or tags..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="h-10 w-full rounded-xl bg-muted/40 pl-10 pr-8 text-xs sm:text-sm font-medium text-foreground placeholder:text-muted-foreground/60 focus:bg-background focus:ring-1.5 focus:ring-amber-500/40 focus:outline-none transition-all"
+          />
+          {searchTerm && (
+            <button
+              type="button"
+              onClick={() => setSearchTerm("")}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
+
+        {/* Filter Pills + View Switcher */}
+        <div className="flex items-center gap-2.5 flex-wrap justify-end">
+          {/* Featured / All filter */}
+          <div className="flex rounded-xl bg-muted/40 p-1 border border-border/60 text-xs">
+            <button
+              type="button"
+              onClick={() => setFilterFeatured("all")}
+              className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
+                filterFeatured === "all"
+                  ? "bg-background text-foreground shadow-2xs"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              All ({totalItems})
+            </button>
+            <button
+              type="button"
+              onClick={() => setFilterFeatured("featured")}
+              className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
+                filterFeatured === "featured"
+                  ? "bg-background text-foreground shadow-2xs"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              Featured
+            </button>
           </div>
 
-          {/* Filter Pills + View Switcher (Hidden on mobile) */}
-          <div className="hidden sm:flex items-center gap-2.5 flex-wrap justify-end">
-            {/* Featured / All filter */}
-            <div className="flex rounded-xl bg-muted/40 p-1 border border-border/60 text-xs">
-              <button
-                type="button"
-                onClick={() => setFilterFeatured("all")}
-                className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
-                  filterFeatured === "all"
-                    ? "bg-background text-foreground shadow-2xs"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                All ({totalItems})
-              </button>
-              <button
-                type="button"
-                onClick={() => setFilterFeatured("featured")}
-                className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
-                  filterFeatured === "featured"
-                    ? "bg-background text-foreground shadow-2xs"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                Featured
-              </button>
-            </div>
-
-            {/* Card / Table View Toggle */}
-            <div className="flex rounded-xl bg-muted/40 p-1 border border-border/60 text-xs">
-              <button
-                type="button"
-                onClick={() => setViewMode("card")}
-                title="Card View"
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
-                  viewMode === "card"
-                    ? "bg-background text-foreground shadow-2xs"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <LayoutGrid className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Cards</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("table")}
-                title="Table View"
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
-                  viewMode === "table"
-                    ? "bg-background text-foreground shadow-2xs"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <TableIcon className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Table</span>
-              </button>
-            </div>
+          {/* Card / Table View Toggle */}
+          <div className="flex rounded-xl bg-muted/40 p-1 border border-border/60 text-xs">
+            <button
+              type="button"
+              onClick={() => setViewMode("card")}
+              title="Card View"
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
+                viewMode === "card"
+                  ? "bg-background text-foreground shadow-2xs"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Cards</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("table")}
+              title="Table View"
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
+                viewMode === "table"
+                  ? "bg-background text-foreground shadow-2xs"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <TableIcon className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Table</span>
+            </button>
           </div>
         </div>
       </div>
@@ -319,6 +370,50 @@ export function AdminBrandsListView() {
           )}
         </div>
       )}
+
+      {/* Mobile Floating Filter Button & Sheet */}
+      <MobileFloatingFilterFab
+        onClick={() => setShowMobileFilters(true)}
+        isFiltered={filterFeatured !== "all" || searchTerm.trim().length > 0}
+      />
+
+      <MobileFilterSheet
+        open={showMobileFilters}
+        onClose={() => setShowMobileFilters(false)}
+        title="Filter Brands"
+        isFiltered={filterFeatured !== "all"}
+        onReset={() => setFilterFeatured("all")}
+      >
+        <div className="space-y-2">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+            Display Scope
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => setFilterFeatured("all")}
+              className={`px-3 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                filterFeatured === "all"
+                  ? "bg-amber-500/15 border-amber-500/40 text-amber-600 dark:text-amber-400"
+                  : "bg-muted/40 border-border/50 text-foreground"
+              }`}
+            >
+              All ({totalItems})
+            </button>
+            <button
+              type="button"
+              onClick={() => setFilterFeatured("featured")}
+              className={`px-3 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                filterFeatured === "featured"
+                  ? "bg-amber-500/15 border-amber-500/40 text-amber-600 dark:text-amber-400"
+                  : "bg-muted/40 border-border/50 text-foreground"
+              }`}
+            >
+              Featured
+            </button>
+          </div>
+        </div>
+      </MobileFilterSheet>
 
       {/* Confirmation Dialog */}
       <ProductConfirmDialog

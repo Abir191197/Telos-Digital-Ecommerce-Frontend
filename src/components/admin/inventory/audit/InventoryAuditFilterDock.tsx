@@ -32,7 +32,7 @@ export function InventoryAuditFilterDock({
   totalFilteredCount,
 }: InventoryAuditFilterDockProps) {
   return (
-    <div className="rounded-2xl sm:rounded-3xl border border-border/70 bg-card p-4 sm:p-5 shadow-xs space-y-4">
+    <div className="hidden md:block sticky top-16 z-20 rounded-2xl border-none bg-card/90 backdrop-blur-xl p-4 admin-surface space-y-3.5 transition-all">
       {/* Search Bar & View Mode */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1 min-w-[240px]">

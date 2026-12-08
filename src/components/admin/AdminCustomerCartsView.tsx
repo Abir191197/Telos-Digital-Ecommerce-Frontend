@@ -1,17 +1,17 @@
 "use client";
 
-import React, { useState, useMemo, useEffect, useRef } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import {
   ShoppingCart,
-  Search,
-  X,
   RotateCcw,
   Box,
 } from "lucide-react";
 import Link from "next/link";
 import { AdminCustomerCart } from "@/types/customer-cart.types";
 import { CategoryPagination } from "@/components/admin/categories/CategoryPagination";
-import { PaymentFloatingFilterFab } from "@/components/admin/payments/PaymentFloatingFilterFab";
+import { MobileStickySearchBar } from "@/components/admin/shared/MobileStickySearchBar";
+import { MobileFilterSheet } from "@/components/admin/shared/MobileFilterSheet";
+import { MobileFloatingFilterFab } from "@/components/admin/shared/MobileFloatingFilterFab";
 import {
   CartKpiStrip,
   CartFilterDock,
@@ -31,6 +31,7 @@ export function AdminCustomerCartsView() {
   const [currentPage, setCurrentPage] = useState(1);
   const [viewMode, setViewMode] = useState<"table" | "card">("table");
   const [inspectingCart, setInspectingCart] = useState<AdminCustomerCart | null>(null);
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   // Desktop dropdown state
   const [openDropdown, setOpenDropdown] = useState<"status" | "sort" | null>(null);
@@ -88,34 +89,17 @@ export function AdminCustomerCartsView() {
 
   return (
     <div className="w-full space-y-4">
-      {/* ── Mobile Dedicated Sticky Search Bar ── */}
-      <div className="md:hidden sticky top-16 z-25 -mx-4 -mt-4 px-4 py-2.5 bg-background/95 backdrop-blur-xl border-b border-border/60 shadow-xs">
-        <div className="relative w-full">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <input
-            type="text"
-            placeholder="Search active shopper carts..."
-            value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setCurrentPage(1);
-            }}
-            className="h-10 w-full rounded-xl bg-muted/40 pl-10 pr-8 text-xs font-medium text-foreground focus:bg-background focus:ring-1.5 focus:ring-amber-500/40 focus:outline-none transition-all placeholder:text-muted-foreground/60 border border-border/50"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery("")}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground cursor-pointer"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          )}
-        </div>
-      </div>
+      <MobileStickySearchBar
+        searchQuery={searchQuery}
+        onSearchChange={(val) => {
+          setSearchQuery(val);
+          setCurrentPage(1);
+        }}
+        placeholder="Search active shopper carts..."
+      />
 
       {/* ── Desktop Top Header Banner ── */}
-      <div className="hidden sm:flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/70">
+      <div className="hidden md:flex flex-row items-center justify-between gap-3 pb-3 border-b border-border/70">
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
@@ -202,6 +186,87 @@ export function AdminCustomerCartsView() {
           />
         )}
       </div>
+
+      {/* ── Mobile Floating Filter Button & Sheet ── */}
+      <MobileFloatingFilterFab
+        onClick={() => setShowMobileFilters(true)}
+        isFiltered={
+          statusFilter !== "all" ||
+          sortBy !== "date-desc" ||
+          searchQuery.trim().length > 0
+        }
+      />
+
+      <MobileFilterSheet
+        open={showMobileFilters}
+        onClose={() => setShowMobileFilters(false)}
+        title="Filter Carts"
+        isFiltered={statusFilter !== "all" || sortBy !== "date-desc"}
+        onReset={() => {
+          setStatusFilter("all");
+          setSortBy("date-desc");
+          setCurrentPage(1);
+        }}
+      >
+        <div className="space-y-2">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+            Session Status
+          </p>
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { id: "all", label: "All" },
+              { id: "active", label: "Active" },
+              { id: "abandoned", label: "Abandoned" },
+            ].map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => {
+                  setStatusFilter(opt.id);
+                  setCurrentPage(1);
+                }}
+                className={`px-3 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                  statusFilter === opt.id
+                    ? "bg-amber-500/15 border-amber-500/40 text-amber-600 dark:text-amber-400"
+                    : "bg-muted/40 border-border/50 text-foreground"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+            Sort By
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            {[
+              { id: "date-desc", label: "Newest Updated" },
+              { id: "date-asc", label: "Oldest Updated" },
+              { id: "amount-desc", label: "Highest Value" },
+              { id: "amount-asc", label: "Lowest Value" },
+            ].map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => {
+                  setSortBy(opt.id as typeof sortBy);
+                  setCurrentPage(1);
+                }}
+                className={`px-3 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                  sortBy === opt.id
+                    ? "bg-amber-500/15 border-amber-500/40 text-amber-600 dark:text-amber-400"
+                    : "bg-muted/40 border-border/50 text-foreground"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </MobileFilterSheet>
 
       {/* ── Inspect Drawer ── */}
       <CartInspectDrawer

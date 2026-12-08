@@ -37,7 +37,7 @@ export function OrderFilterDock({
   onResetPage,
 }: OrderFilterDockProps) {
   return (
-    <div className="sticky top-16 z-20 px-3 sm:px-4 py-2.5 sm:py-3 bg-card/90 backdrop-blur-xl border rounded-2xl border-border/50 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 sm:gap-3 transition-all">
+    <div className="sticky top-16 z-20 px-3 sm:px-4 py-2.5 sm:py-3 bg-card/90 backdrop-blur-xl border-none rounded-2xl admin-surface flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 sm:gap-3 transition-all">
       {/* Desktop Search */}
       <div className="relative flex-1 hidden md:block">
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />

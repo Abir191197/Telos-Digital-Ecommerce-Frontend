@@ -2,11 +2,13 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { CreditCard, Clock, Loader2 } from "lucide-react";
+import { MobileStickySearchBar } from "@/components/admin/shared/MobileStickySearchBar";
 import { AdminPaymentTransaction } from "@/stores";
 import {
   PaymentKpiStrip,
   PaymentFilterDock,
   PaymentDesktopTable,
+  PaymentCardGrid,
   PaymentMobileList,
   PaymentMobileFilterModal,
   PaymentFloatingFilterFab,
@@ -31,6 +33,7 @@ export function AdminPaymentsView() {
   >("date-desc");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+  const [viewMode, setViewMode] = useState<"table" | "card">("table");
   const [selectedTxn, setSelectedTxn] =
     useState<AdminPaymentTransaction | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -219,12 +222,20 @@ export function AdminPaymentsView() {
 
   return (
     <div className="space-y-4">
+      <MobileStickySearchBar
+        searchQuery={searchQuery}
+        onSearchChange={(val) => {
+          setSearchQuery(val);
+          setCurrentPage(1);
+        }}
+        placeholder="Search transaction ID, order, customer..."
+      />
 
       {/* View Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-foreground">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
               Verify Payments & Transactions
             </h1>
             <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
@@ -303,6 +314,8 @@ export function AdminPaymentsView() {
           setSortBy(s);
           setCurrentPage(1);
         }}
+        viewMode={viewMode}
+        setViewMode={setViewMode}
         openDropdown={openDropdown}
         setOpenDropdown={setOpenDropdown}
         onResetPage={() => setCurrentPage(1)}
@@ -316,13 +329,23 @@ export function AdminPaymentsView() {
         </div>
       ) : (
         <>
-          <PaymentDesktopTable
-            transactions={transactions}
-            copiedId={copiedId}
-            onCopy={handleCopy}
-            onSelectTxn={setSelectedTxn}
-            onVerify={handleRequestVerify}
-          />
+          {viewMode === "table" ? (
+            <PaymentDesktopTable
+              transactions={transactions}
+              copiedId={copiedId}
+              onCopy={handleCopy}
+              onSelectTxn={setSelectedTxn}
+              onVerify={handleRequestVerify}
+            />
+          ) : (
+            <PaymentCardGrid
+              transactions={transactions}
+              copiedId={copiedId}
+              onCopy={handleCopy}
+              onSelectTxn={setSelectedTxn}
+              onVerify={handleRequestVerify}
+            />
+          )}
 
           <PaymentMobileList
             transactions={transactions}

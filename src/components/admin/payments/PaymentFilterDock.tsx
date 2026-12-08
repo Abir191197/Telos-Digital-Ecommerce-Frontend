@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Search, X, ChevronDown, Check, CreditCard, Filter, ArrowUpDown } from "lucide-react";
+import { Search, X, ChevronDown, Check, CreditCard, Filter, ArrowUpDown, LayoutGrid, List } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface PaymentFilterDockProps {
@@ -13,6 +13,8 @@ interface PaymentFilterDockProps {
   setStatusFilter: (status: string) => void;
   sortBy: "date-desc" | "date-asc" | "amount-desc" | "amount-asc";
   setSortBy: (sort: "date-desc" | "date-asc" | "amount-desc" | "amount-asc") => void;
+  viewMode: "table" | "card";
+  setViewMode: (mode: "table" | "card") => void;
   openDropdown: "method" | "status" | "sort" | null;
   setOpenDropdown: React.Dispatch<React.SetStateAction<"method" | "status" | "sort" | null>>;
   onResetPage: () => void;
@@ -49,12 +51,14 @@ export function PaymentFilterDock({
   setStatusFilter,
   sortBy,
   setSortBy,
+  viewMode,
+  setViewMode,
   openDropdown,
   setOpenDropdown,
   onResetPage,
 }: PaymentFilterDockProps) {
   return (
-    <div className="hidden md:flex sticky top-16 z-20 px-4 py-3 bg-card/90 backdrop-blur-xl border rounded-3xl border-border/50 shadow-xs items-center justify-between gap-3 transition-all">
+    <div className="hidden md:flex sticky top-16 z-20 px-4 py-3 bg-card/90 backdrop-blur-xl border-none rounded-2xl admin-surface items-center justify-between gap-3 transition-all">
       {/* Desktop Search */}
       <div className="relative flex-1">
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -259,6 +263,36 @@ export function PaymentFilterDock({
               </div>
             </div>
           )}
+        </div>
+
+        {/* View Mode Switcher */}
+        <div className="flex rounded-xl bg-muted/50 p-1 border border-border/60">
+          <button
+            type="button"
+            onClick={() => setViewMode("table")}
+            title="Table View"
+            className={cn(
+              "flex items-center justify-center h-8 w-8 rounded-lg text-xs font-bold transition-all cursor-pointer",
+              viewMode === "table"
+                ? "bg-background text-foreground shadow-2xs"
+                : "text-muted-foreground hover:text-foreground"
+            )}
+          >
+            <List className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode("card")}
+            title="Card View"
+            className={cn(
+              "flex items-center justify-center h-8 w-8 rounded-lg text-xs font-bold transition-all cursor-pointer",
+              viewMode === "card"
+                ? "bg-background text-foreground shadow-2xs"
+                : "text-muted-foreground hover:text-foreground"
+            )}
+          >
+            <LayoutGrid className="h-4 w-4" />
+          </button>
         </div>
       </div>
     </div>

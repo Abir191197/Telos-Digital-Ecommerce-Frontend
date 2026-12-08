@@ -6,13 +6,14 @@ import { ConfirmationModal } from "@/components/common/ConfirmationModal";
 import { ProductFloatingActionPill } from "./products/ProductFloatingActionPill";
 import { AdminCartsSkeleton } from "./carts/AdminCartsSkeleton";
 import { AdminPagination } from "./shared/AdminPagination";
+import { MobileStickySearchBar } from "./shared/MobileStickySearchBar";
 import {
   AdminCartTable,
   AdminCartCardGrid,
   AdminCartsKpiGrid,
   useAdminCartsManager,
 } from "./carts";
-import { Search, X, List, LayoutGrid, CheckCircle2 } from "lucide-react";
+import { Search, X, List, LayoutGrid, CheckCircle2, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function AdminCartsListView() {
@@ -44,6 +45,15 @@ export function AdminCartsListView() {
 
   return (
     <div className="w-full space-y-4">
+      <MobileStickySearchBar
+        searchQuery={searchQuery}
+        onSearchChange={(val) => {
+          setSearchQuery(val);
+          setCurrentPage(1);
+        }}
+        placeholder="Search customer, email, product, or SKU..."
+      />
+
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-[10000] flex items-center gap-2.5 bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 px-4 py-3 rounded-2xl shadow-lg animate-in slide-in-from-bottom-5 duration-200">
@@ -68,9 +78,9 @@ export function AdminCartsListView() {
       <AdminCartsKpiGrid metrics={metrics} />
 
       {/* Search & Filter Dock */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-2xl bg-card border-none admin-surface">
-        <div className="relative w-full sm:w-80">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+      <div className="hidden md:flex sticky top-16 z-20 flex-row items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-card/90 backdrop-blur-xl border-none admin-surface transition-all">
+        <div className="relative flex-1 max-w-md">
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <input
             type="text"
             placeholder="Search customer, email, product, or SKU..."
@@ -79,20 +89,36 @@ export function AdminCartsListView() {
               setSearchQuery(e.target.value);
               setCurrentPage(1);
             }}
-            className="h-10 w-full pl-9 pr-9 text-xs rounded-xl bg-muted/40 border border-border/40 focus:outline-none focus:border-amber-500 transition-colors"
+            className="h-10 w-full pl-10 pr-9 rounded-xl bg-muted/40 text-xs sm:text-sm font-medium text-foreground placeholder:text-muted-foreground/60 focus:bg-background focus:ring-1.5 focus:ring-amber-500/40 focus:outline-none transition-all"
           />
           {searchQuery && (
             <button
               type="button"
-              onClick={() => setSearchQuery("")}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+              onClick={() => {
+                setSearchQuery("");
+                setCurrentPage(1);
+              }}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
             </button>
           )}
         </div>
 
-        <div className="hidden md:flex items-center gap-2 w-full sm:w-auto justify-end">
+        <div className="flex items-center gap-2 justify-end">
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery("");
+                setCurrentPage(1);
+              }}
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-muted/40 text-muted-foreground hover:text-foreground text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span>Reset</span>
+            </button>
+          )}
           <div className="flex items-center rounded-xl bg-muted/50 p-1 border border-border/40">
             <button
               type="button"
