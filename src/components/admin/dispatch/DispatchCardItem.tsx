@@ -23,11 +23,11 @@ export function DispatchCardItem({
   const isUnassigned = !order.trackingNumber || !order.courierName;
 
   return (
-    <div className="group relative admin-card rounded-2xl bg-card p-4 sm:p-5 border-none flex flex-col justify-between gap-4 cursor-default">
+    <div className="group relative admin-card rounded-2xl bg-card p-3.5 sm:p-4 border-none flex flex-col justify-between gap-2.5 cursor-default">
       {/* Status Bar Left Accent */}
       <div
         className={cn(
-          "absolute top-4 left-0 w-1.5 h-8 rounded-r-full transition-[height] duration-200 group-hover:h-11",
+          "absolute top-4 left-0 w-1 h-6 rounded-r-full transition-[height] duration-200 group-hover:h-9",
           isUnassigned ? "bg-amber-500" : "bg-blue-500"
         )}
       />
@@ -58,7 +58,7 @@ export function DispatchCardItem({
       </div>
 
       {/* Customer Address & Verified Phone */}
-      <div className="p-3 rounded-xl bg-muted/30 space-y-1.5">
+      <div className="p-2.5 rounded-xl bg-muted/30 space-y-1">
         <div className="flex items-center justify-between">
           <p className="text-xs font-bold text-foreground">
             {order.shippingAddress.name}
@@ -122,7 +122,7 @@ export function DispatchCardItem({
       </div>
 
       {/* Courier Logistics Status Strip */}
-      <div className="flex items-center justify-between pt-2.5 border-t border-border/30 text-[11px]">
+      <div className="flex items-center justify-between pt-2 border-t border-border/30 text-[11px]">
         <div className="flex items-center gap-1.5 truncate">
           <Truck className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
           {order.courierName ? (
@@ -153,12 +153,12 @@ export function DispatchCardItem({
       </div>
 
       {/* Direct Fulfillment Action Buttons */}
-      <div className="flex items-center gap-2 pt-1">
+      <div className="flex items-center gap-2 pt-0.5">
         {isUnassigned ? (
           <button
             type="button"
             onClick={() => onDispatchCourier(order)}
-            className="flex-1 py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+            className="flex-1 py-1.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-zinc-950 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Send className="h-3.5 w-3.5" />
             <span>Dispatch Courier</span>
@@ -167,7 +167,7 @@ export function DispatchCardItem({
           <button
             type="button"
             onClick={() => onHandoverRider(order)}
-            className="flex-1 py-2 px-3 rounded-xl bg-foreground text-background text-xs font-bold shadow-xs hover:opacity-90 transition-opacity flex items-center justify-center gap-1.5 cursor-pointer"
+            className="flex-1 py-1.5 px-3 rounded-xl bg-foreground text-background text-xs font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <CheckSquare className="h-3.5 w-3.5" />
             <span>Mark Handed to Rider</span>
@@ -177,7 +177,7 @@ export function DispatchCardItem({
         <button
           type="button"
           onClick={() => onPrintInvoice(order)}
-          className="p-2 rounded-xl bg-muted/60 text-foreground hover:bg-muted transition-colors cursor-pointer"
+          className="p-1.5 rounded-xl bg-muted/60 text-foreground hover:bg-muted transition-colors cursor-pointer"
           title="Print Dispatch Label / Invoice"
         >
           <Printer className="h-4 w-4" />
@@ -186,7 +186,7 @@ export function DispatchCardItem({
         <button
           type="button"
           onClick={() => onInspect(order)}
-          className="p-2 rounded-xl bg-muted/60 text-foreground hover:bg-muted transition-colors cursor-pointer"
+          className="p-1.5 rounded-xl bg-muted/60 text-foreground hover:bg-muted transition-colors cursor-pointer"
           title="Inspect Details"
         >
           <Eye className="h-4 w-4" />

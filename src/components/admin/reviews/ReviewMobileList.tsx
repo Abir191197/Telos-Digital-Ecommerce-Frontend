@@ -31,14 +31,14 @@ export function ReviewMobileList({
 }: ReviewMobileListProps) {
   if (reviews.length === 0) {
     return (
-      <div className="block md:hidden p-8 text-center text-muted-foreground text-xs rounded-3xl bg-card">
+      <div className="block md:hidden p-8 text-center text-muted-foreground text-xs rounded-2xl bg-card border-none admin-surface">
         No customer reviews match the selected filter.
       </div>
     );
   }
 
   return (
-    <div className="block md:hidden space-y-3.5">
+    <div className="block md:hidden space-y-2.5">
       {reviews.map((rev) => {
         const productHref = rev.productSlug
           ? `/products/${rev.productSlug}`
@@ -48,7 +48,7 @@ export function ReviewMobileList({
           <div
             key={rev.id}
             className={cn(
-              "p-4 rounded-3xl bg-card border-none shadow-[0_8px_24px_-4px_rgba(0,0,0,0.06),0_16px_40px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.45),0_18px_50px_-8px_rgba(0,0,0,0.35)] space-y-3",
+              "p-3.5 rounded-2xl bg-card border-none admin-card space-y-2.5",
               rev.status === "hidden" && "opacity-80"
             )}
           >

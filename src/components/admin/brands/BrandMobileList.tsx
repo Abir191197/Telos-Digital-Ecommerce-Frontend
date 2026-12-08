@@ -22,25 +22,25 @@ export function BrandMobileList({
   togglingId,
 }: BrandMobileListProps) {
   return (
-    <div className="block md:hidden space-y-3.5">
+    <div className="block md:hidden space-y-2.5">
       {brands.map((brand) => {
         const itemCount = brand.itemCount ?? brand._count?.products ?? 0;
 
         return (
           <div
             key={brand.id}
-            className="p-4 rounded-3xl bg-card border-none space-y-3 shadow-[0_8px_24px_-4px_rgba(0,0,0,0.06),0_16px_40px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.5),0_18px_50px_-8px_rgba(0,0,0,0.35)]"
+            className="p-3.5 rounded-2xl bg-card border-none admin-card space-y-2.5"
           >
             {/* Top row: Brand Emblem + Name/Tag + Status pill */}
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-2.5">
               <div className="flex items-center gap-2.5">
-                <div className="relative h-11 w-11 shrink-0 rounded-2xl bg-muted/50 p-1 flex items-center justify-center overflow-hidden border border-border/40">
+                <div className="relative h-10 w-10 shrink-0 rounded-xl bg-muted/50 p-1 flex items-center justify-center overflow-hidden">
                   {brand.image ? (
                     <Image
                       src={brand.image}
                       alt={brand.name}
-                      width={38}
-                      height={38}
+                      width={36}
+                      height={36}
                       className="object-contain"
                     />
                   ) : (
@@ -49,16 +49,16 @@ export function BrandMobileList({
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <h4 className="text-sm font-black text-foreground">{brand.name}</h4>
+                    <h4 className="text-sm font-bold text-foreground">{brand.name}</h4>
                     {brand.isFeaturedMarquee && (
-                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[9px] font-black uppercase">
-                        <Sparkles className="h-2 w-2" />
+                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[10px] font-semibold">
+                        <Sparkles className="h-2.5 w-2.5" />
                         Featured
                       </span>
                     )}
                   </div>
                   {brand.tagline && (
-                    <span className="inline-block mt-0.5 px-2 py-0.5 rounded-md text-[9px] font-mono font-bold uppercase tracking-wider bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                    <span className="inline-block mt-0.5 px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400">
                       {brand.tagline}
                     </span>
                   )}
@@ -66,10 +66,10 @@ export function BrandMobileList({
               </div>
 
               <span
-                className={`text-[10px] font-bold px-2.5 py-1 rounded-xl border ${
+                className={`text-[10px] font-semibold px-2 py-0.5 rounded-lg ${
                   brand.isActive !== false
-                    ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
-                    : "bg-zinc-500/10 text-zinc-500 border-zinc-500/20"
+                    ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                    : "bg-zinc-500/10 text-zinc-500"
                 }`}
               >
                 {brand.isActive !== false ? "Active" : "Inactive"}
@@ -98,10 +98,10 @@ export function BrandMobileList({
                   type="button"
                   onClick={() => onToggleStatus(brand)}
                   disabled={togglingId === brand.id}
-                  className={`py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer border ${
+                  className={`py-1.5 px-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                     brand.isActive !== false
-                      ? "bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
-                      : "bg-zinc-500/10 hover:bg-zinc-500/20 text-zinc-400 border-zinc-500/20"
+                      ? "bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400"
+                      : "bg-zinc-500/10 hover:bg-zinc-500/20 text-zinc-400"
                   } ${togglingId === brand.id ? "opacity-60 cursor-wait" : "active:scale-95"}`}
                   title={brand.isActive !== false ? "Click to Deactivate" : "Click to Activate"}
                 >
@@ -117,7 +117,7 @@ export function BrandMobileList({
               )}
               <Link
                 href={`/dashboard/brands/${brand.slug}/edit`}
-                className="flex-1 py-2 px-3 rounded-xl bg-muted/60 hover:bg-amber-500 hover:text-zinc-950 text-foreground text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-98"
+                className="flex-1 py-1.5 px-3 rounded-xl bg-muted/60 hover:bg-amber-500 hover:text-zinc-950 text-foreground text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-98"
               >
                 <Edit3 className="h-3.5 w-3.5 text-amber-500 group-hover:text-inherit" />
                 <span>Edit</span>
@@ -126,7 +126,7 @@ export function BrandMobileList({
               <button
                 type="button"
                 onClick={() => onDelete(brand)}
-                className="flex-1 py-2 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500 text-rose-600 hover:text-white dark:text-rose-400 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-98"
+                className="flex-1 py-1.5 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500 text-rose-600 hover:text-white dark:text-rose-400 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-98"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>Delete</span>

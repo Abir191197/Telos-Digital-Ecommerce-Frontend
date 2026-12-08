@@ -22,19 +22,19 @@ export function BrandCardGrid({
   togglingId,
 }: BrandCardGridProps) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
       {brands.map((brand) => {
         const itemCount = brand.itemCount ?? brand._count?.products ?? 0;
 
         return (
           <div
             key={brand.id}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-card border-none p-5 sm:p-6 admin-card"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-card border-none p-4 admin-card"
           >
             <div>
               {/* Header: Logo / Default Icon + Tagline / Badge */}
-              <div className="flex items-start justify-between gap-3 mb-4">
-                <div className="relative h-16 w-16 rounded-2xl overflow-hidden bg-muted/30 border border-border/40 p-2.5 flex items-center justify-center shadow-xs shrink-0 group-hover:scale-105 transition-transform duration-300">
+              <div className="flex items-start justify-between gap-3 mb-3">
+                <div className="relative h-12 w-12 rounded-xl overflow-hidden bg-muted/30 p-2 flex items-center justify-center shrink-0">
                   {brand.image ? (
                     <Image
                       src={brand.image}
@@ -98,16 +98,16 @@ export function BrandCardGrid({
             </div>
 
             {/* Direct Action Buttons: Edit, Delete, Store Link */}
-            <div className="flex items-center gap-2 pt-3 mt-4 border-t border-border/30">
+            <div className="flex items-center gap-2 pt-2.5 mt-3 border-t border-border/30">
               {onToggleStatus && (
                 <button
                   type="button"
                   onClick={() => onToggleStatus(brand)}
                   disabled={togglingId === brand.id}
-                  className={`py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer border shadow-2xs ${
+                  className={`py-1.5 px-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                     brand.isActive !== false
-                      ? "bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
-                      : "bg-zinc-500/10 hover:bg-zinc-500/20 text-zinc-400 border-zinc-500/20"
+                      ? "bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400"
+                      : "bg-zinc-500/10 hover:bg-zinc-500/20 text-zinc-400"
                   } ${togglingId === brand.id ? "opacity-60 cursor-wait" : "active:scale-95"}`}
                   title={brand.isActive !== false ? "Click to Deactivate" : "Click to Activate"}
                 >
@@ -123,7 +123,7 @@ export function BrandCardGrid({
               )}
               <Link
                 href={`/dashboard/brands/${brand.slug}/edit`}
-                className="flex-1 py-2 px-3 rounded-xl bg-muted/60 hover:bg-amber-500 hover:text-zinc-950 text-foreground text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-98"
+                className="flex-1 py-1.5 px-3 rounded-xl bg-muted/60 hover:bg-amber-500 hover:text-zinc-950 text-foreground text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-98"
               >
                 <Edit3 className="h-3.5 w-3.5 text-amber-500 group-hover:text-inherit" />
                 <span>Edit</span>
@@ -132,7 +132,7 @@ export function BrandCardGrid({
               <button
                 type="button"
                 onClick={() => onDelete(brand)}
-                className="flex-1 py-2 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500 text-rose-600 hover:text-white dark:text-rose-400 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-98"
+                className="flex-1 py-1.5 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500 text-rose-600 hover:text-white dark:text-rose-400 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-98"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>Delete</span>
@@ -141,7 +141,7 @@ export function BrandCardGrid({
               <Link
                 href={`/products?brand=${encodeURIComponent(brand.name)}`}
                 target="_blank"
-                className="p-2 rounded-xl bg-muted/40 text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors"
+                className="p-1.5 rounded-xl bg-muted/40 text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors"
                 title="View in store catalog"
               >
                 <ExternalLink className="h-3.5 w-3.5" />

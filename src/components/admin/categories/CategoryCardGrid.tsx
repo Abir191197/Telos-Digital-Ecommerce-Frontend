@@ -38,17 +38,17 @@ export function CategoryCardGrid({
   togglingId,
 }: CategoryCardGridProps) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       {categories.map((category) => {
         const IconComponent = getCategoryIcon(category.icon);
 
         return (
           <div
             key={category.id}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-card border-none admin-card"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-card border-none admin-card"
           >
             {/* Visual Hero Cover */}
-            <div className="relative h-44 w-full bg-muted/30 overflow-hidden">
+            <div className="relative h-36 w-full bg-muted/30 overflow-hidden">
               {category.image ? (
                 <Image
                   src={category.image}
@@ -93,10 +93,10 @@ export function CategoryCardGrid({
             </div>
 
             {/* Card Content Body */}
-            <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div className="space-y-2">
+            <div className="p-4 flex-1 flex flex-col justify-between space-y-2.5">
+              <div className="space-y-1.5">
                 <div className="flex items-start justify-between gap-2">
-                  <h4 className="text-base font-black text-foreground tracking-tight leading-snug group-hover:text-amber-500 transition-colors line-clamp-1">
+                  <h4 className="text-sm font-bold text-foreground tracking-tight leading-snug group-hover:text-amber-500 transition-colors line-clamp-1">
                     {category.name}
                   </h4>
                   <span className="text-[11px] font-medium text-muted-foreground flex items-center gap-1 shrink-0 mt-0.5">
@@ -124,29 +124,29 @@ export function CategoryCardGrid({
                 </div>
               )}
 
-              {/* Action Buttons: Prominent, Big, & Accessible */}
-              <div className="pt-3 border-t border-border/40 flex items-center justify-between gap-2">
+              {/* Action Buttons */}
+              <div className="pt-2.5 border-t border-border/40 flex items-center justify-between gap-2">
                 <Link
                   href={`/category/${category.slug}`}
                   target="_blank"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors cursor-pointer"
                   title="View Storefront Preview"
                 >
                   <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />
                   <span>Storefront</span>
                 </Link>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   {/* Quick Status Toggle Button */}
                   {onToggleStatus && (
                     <button
                       type="button"
                       onClick={() => onToggleStatus(category)}
                       disabled={togglingId === category.id}
-                      className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all border shadow-2xs cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                         category.isActive !== false
-                          ? "bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
-                          : "bg-zinc-500/10 hover:bg-zinc-500/20 text-zinc-400 border-zinc-500/20"
+                          ? "bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400"
+                          : "bg-zinc-500/10 hover:bg-zinc-500/20 text-zinc-400"
                       } ${togglingId === category.id ? "opacity-60 cursor-wait" : "active:scale-95"}`}
                       title={category.isActive !== false ? "Click to Deactivate" : "Click to Activate"}
                     >
@@ -160,21 +160,19 @@ export function CategoryCardGrid({
                       <span>{category.isActive !== false ? "Active" : "Inactive"}</span>
                     </button>
                   )}
-                  {/* Large Edit Button */}
                   <Link
                     href={`/dashboard/categories/${category.slug}/edit`}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-500/10 hover:bg-blue-500 text-blue-600 dark:text-blue-400 hover:text-white text-xs font-bold transition-all shadow-xs active:scale-95"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-muted/60 hover:bg-amber-500 text-foreground hover:text-zinc-950 text-xs font-semibold transition-colors active:scale-95"
                     title="Edit Category Details"
                   >
                     <Edit3 className="h-3.5 w-3.5" />
                     <span>Edit</span>
                   </Link>
 
-                  {/* Large Delete Button */}
                   <button
                     type="button"
                     onClick={() => onDelete(category)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500 text-rose-600 dark:text-rose-400 hover:text-white text-xs font-bold transition-all shadow-xs active:scale-95 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500 text-rose-600 dark:text-rose-400 hover:text-white text-xs font-semibold transition-colors active:scale-95 cursor-pointer"
                     title="Delete Category"
                   >
                     <Trash2 className="h-3.5 w-3.5" />

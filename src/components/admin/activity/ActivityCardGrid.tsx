@@ -37,7 +37,7 @@ export function ActivityCardGrid({ logs }: ActivityCardGridProps) {
         return (
           <div
             key={log.id}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-card border-none p-5 admin-card space-y-4"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-card border-none p-4 admin-card space-y-3"
           >
             {/* Top row: Category + Severity */}
             <div className="flex items-center justify-between gap-2">

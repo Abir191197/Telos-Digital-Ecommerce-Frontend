@@ -30,11 +30,11 @@ export function PaymentMobileList({
   }
 
   return (
-    <div className="block md:hidden space-y-3">
+    <div className="block md:hidden space-y-2.5">
       {transactions.map((txn) => (
         <div
           key={txn.id}
-          className="p-4 rounded-3xl bg-card border-none shadow-[0_8px_24px_-4px_rgba(0,0,0,0.06),0_16px_40px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.45),0_18px_50px_-8px_rgba(0,0,0,0.35)] space-y-3"
+          className="p-3.5 rounded-2xl bg-card border-none admin-card space-y-2.5"
         >
           {/* Header row: Order # and status badge */}
           <div className="flex items-start justify-between gap-2">
@@ -70,7 +70,7 @@ export function PaymentMobileList({
               </p>
             </div>
             <div className="text-right">
-              <p className="font-mono font-black text-foreground text-sm">
+              <p className="font-mono font-bold text-foreground text-sm tabular-nums">
                 ৳{txn.amount.toLocaleString()}
               </p>
               <div className="mt-0.5">

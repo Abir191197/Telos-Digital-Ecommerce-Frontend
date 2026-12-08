@@ -15,14 +15,14 @@ interface CartMobileListProps {
 export function CartMobileList({ carts, onInspect }: CartMobileListProps) {
   if (carts.length === 0) {
     return (
-      <div className="block md:hidden p-8 text-center text-muted-foreground text-xs rounded-3xl bg-card border-none">
+      <div className="block md:hidden p-8 text-center text-muted-foreground text-xs rounded-2xl bg-card border-none admin-surface">
         No customer shopping carts match the selected criteria.
       </div>
     );
   }
 
   return (
-    <div className="block md:hidden space-y-3.5">
+    <div className="block md:hidden space-y-2.5">
       {carts.map((cart) => {
         const updatedDate = new Date(cart.updatedAt);
         const dateFormatted = updatedDate.toLocaleDateString("en-US", {
@@ -38,12 +38,12 @@ export function CartMobileList({ carts, onInspect }: CartMobileListProps) {
         return (
           <div
             key={cart.id}
-            className="p-4 rounded-3xl bg-card border-none space-y-3 shadow-[0_8px_24px_-4px_rgba(0,0,0,0.06),0_16px_40px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.45),0_18px_50px_-8px_rgba(0,0,0,0.35)]"
+            className="p-3.5 rounded-2xl bg-card border-none admin-card space-y-2.5"
           >
             {/* Top row: Status & Subtotal */}
             <div className="flex items-center justify-between gap-2">
               <CartStatusBadge status={cart.status} />
-              <div className="font-mono font-black text-sm text-foreground">
+              <div className="font-mono font-bold text-sm text-foreground tabular-nums">
                 ৳{cart.subtotal.toLocaleString()}
               </div>
             </div>

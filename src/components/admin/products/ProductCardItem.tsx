@@ -60,12 +60,12 @@ export function ProductCardItem({
   return (
     <div
       className={cn(
-        "group relative rounded-3xl border-none bg-card p-4 sm:p-5 admin-card flex flex-col justify-between gap-3.5",
+        "group relative rounded-2xl border-none bg-card p-3.5 sm:p-4 admin-card flex flex-col justify-between gap-2.5",
         isSelected && "ring-2 ring-amber-500 bg-amber-500/[0.02]"
       )}
     >
       {/* 📱 MOBILE VIEW: Compact Horizontal Card Layout 📱 */}
-      <div className="flex flex-col md:hidden gap-3">
+      <div className="flex flex-col md:hidden gap-2.5">
         <div className="flex gap-3.5 items-center">
           {/* Left: Checkbox + Square Thumbnail with Stock Tag */}
           <div className="relative shrink-0 flex items-center gap-2">
@@ -159,16 +159,16 @@ export function ProductCardItem({
         </div>
 
         {/* Mobile Dates */}
-        <div className="flex items-center justify-between text-[10px] text-muted-foreground font-mono px-1">
-          <span>Created: {formatDate(product.createdAt)}</span>
-          {product.updatedAt && <span>Updated: {formatDate(product.updatedAt)}</span>}
+        <div className="flex items-center justify-between text-[10px] text-muted-foreground font-mono px-0.5 tabular-nums">
+          <span>Added {formatDate(product.createdAt)}</span>
+          {product.updatedAt && <span>Updated {formatDate(product.updatedAt)}</span>}
         </div>
 
         {/* Mobile Action Buttons */}
         <div className="flex items-center gap-2 pt-2 border-t border-border/40">
           <Link
             href={`/dashboard/products/${product.slug || product.id}/edit`}
-            className="flex-1 py-2 px-3 rounded-xl bg-muted/60 hover:bg-amber-500 hover:text-zinc-950 text-foreground text-xs font-bold transition-all flex items-center justify-center gap-1.5 active:scale-98 text-center"
+            className="flex-1 py-1.5 px-3 rounded-xl bg-muted/60 hover:bg-amber-500 hover:text-zinc-950 text-foreground text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 active:scale-98 text-center"
           >
             <Edit3 className="h-3.5 w-3.5 text-amber-500 group-hover:text-inherit" />
             <span>Edit</span>
@@ -177,7 +177,7 @@ export function ProductCardItem({
           <button
             type="button"
             onClick={() => onRequestDelete(product)}
-            className="flex-1 py-2 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500 text-rose-600 hover:text-white dark:text-rose-400 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-98"
+            className="flex-1 py-1.5 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500 text-rose-600 hover:text-white dark:text-rose-400 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-98"
           >
             <Trash2 className="h-3.5 w-3.5" />
             <span>Delete</span>
@@ -186,7 +186,7 @@ export function ProductCardItem({
           <Link
             href={`/products/${product.slug}`}
             target="_blank"
-            className="p-2 rounded-xl bg-muted/40 text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors"
+            className="p-1.5 rounded-xl bg-muted/40 text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors"
             title="View on store"
           >
             <ExternalLink className="h-3.5 w-3.5" />
@@ -194,10 +194,10 @@ export function ProductCardItem({
         </div>
       </div>
 
-      {/* 💻 DESKTOP VIEW: High-End Visual Card Format 💻 */}
-      <div className="hidden md:flex flex-col space-y-3.5">
+      {/* 💻 DESKTOP VIEW: Compact Card Format 💻 */}
+      <div className="hidden md:flex flex-col space-y-2.5">
         {/* Cover Image + Checkbox + Brand Badge */}
-        <div className="relative h-44 w-full rounded-2xl overflow-hidden bg-muted/30">
+        <div className="relative h-36 w-full rounded-xl overflow-hidden bg-muted/30">
           <Link
             href={`/products/${product.slug}`}
             className="block h-full w-full cursor-pointer"
@@ -252,54 +252,43 @@ export function ProductCardItem({
         <div>
           <Link
             href={`/products/${product.slug}`}
-            className="font-extrabold text-foreground hover:text-amber-600 dark:hover:text-amber-400 text-sm leading-snug line-clamp-2 block transition-colors cursor-pointer"
+            className="font-bold text-foreground hover:text-amber-600 dark:hover:text-amber-400 text-sm leading-snug line-clamp-2 block transition-colors cursor-pointer"
             title={product.name}
           >
             {formatShortTitle(product.name, 12)}
           </Link>
         </div>
 
-        {/* Desktop Card Separate Selling & Cost Price */}
-        <div className="pt-2 border-t border-border/30 grid grid-cols-2 gap-2 text-xs">
+        {/* Price + Stock Row */}
+        <div className="pt-2 border-t border-border/30 flex items-center justify-between gap-2 text-xs">
           <div>
-            <span className="text-[10px] text-muted-foreground block font-medium">
-              Selling Price
-            </span>
-            <span className="font-mono font-black text-sm text-foreground">
+            <span className="font-mono font-bold text-sm text-foreground tabular-nums">
               ৳{sellingPrice.toLocaleString()}
             </span>
+            {costPrice !== null && (
+              <span className="block font-mono text-[10px] text-muted-foreground tabular-nums">
+                Cost ৳{costPrice.toLocaleString()}
+              </span>
+            )}
           </div>
 
           <div className="text-right">
-            <span className="text-[10px] text-muted-foreground block font-medium">
-              Purchase Price
-            </span>
-            <span className="font-mono font-bold text-xs text-foreground/80">
-              {costPrice !== null ? "৳" + costPrice.toLocaleString() : "-"}
-            </span>
-          </div>
-        </div>
-
-        {/* Stock & Timeline Info */}
-        <div className="pt-2 border-t border-border/30 flex items-center justify-between text-[10.5px]">
-          <div className="text-muted-foreground font-mono text-[10px]">
-            <span>Added {formatDate(product.createdAt)}</span>
-          </div>
-
-          <div>
             {product.stock <= 0 ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 px-2.5 py-0.5 text-[10px] font-bold">
+              <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 px-2 py-0.5 text-[10px] font-semibold tabular-nums">
                 0 units
               </span>
             ) : product.stock <= 5 ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 px-2.5 py-0.5 text-[10px] font-bold font-mono">
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 px-2 py-0.5 text-[10px] font-semibold font-mono tabular-nums">
                 {product.stock} units
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2.5 py-0.5 text-[10px] font-bold font-mono">
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 text-[10px] font-semibold font-mono tabular-nums">
                 {product.stock} units
               </span>
             )}
+            <span className="block text-[10px] text-muted-foreground font-mono mt-0.5 tabular-nums">
+              {formatDate(product.createdAt)}
+            </span>
           </div>
         </div>
 
@@ -307,7 +296,7 @@ export function ProductCardItem({
         <div className="flex items-center gap-2 pt-2 border-t border-border/30">
           <Link
             href={`/dashboard/products/${product.slug || product.id}/edit`}
-            className="flex-1 py-2 px-3 rounded-xl bg-muted/60 hover:bg-amber-500 hover:text-zinc-950 text-foreground text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 text-center"
+            className="flex-1 py-1.5 px-3 rounded-xl bg-muted/60 hover:bg-amber-500 hover:text-zinc-950 text-foreground text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 text-center"
           >
             <Edit3 className="h-3.5 w-3.5 text-amber-500 group-hover:text-inherit" />
             <span>Edit</span>
@@ -316,7 +305,7 @@ export function ProductCardItem({
           <button
             type="button"
             onClick={() => onRequestDelete(product)}
-            className="flex-1 py-2 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500 text-rose-600 hover:text-white dark:text-rose-400 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-98"
+            className="flex-1 py-1.5 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500 text-rose-600 hover:text-white dark:text-rose-400 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-98"
           >
             <Trash2 className="h-3.5 w-3.5" />
             <span>Delete</span>
@@ -325,7 +314,7 @@ export function ProductCardItem({
           <Link
             href={`/products/${product.slug}`}
             target="_blank"
-            className="p-2 rounded-xl bg-muted/40 text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors"
+            className="p-1.5 rounded-xl bg-muted/40 text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors"
             title="View on store"
           >
             <ExternalLink className="h-3.5 w-3.5" />

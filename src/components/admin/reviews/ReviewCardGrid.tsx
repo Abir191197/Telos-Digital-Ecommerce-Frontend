@@ -54,7 +54,7 @@ export function ReviewCardGrid({
           <div
             key={rev.id}
             className={cn(
-              "group relative flex flex-col justify-between overflow-visible rounded-3xl bg-card p-5 sm:p-6 admin-card border-none",
+              "group relative flex flex-col justify-between overflow-visible rounded-2xl bg-card p-4 admin-card border-none",
               rev.status === "hidden" && "opacity-80"
             )}
           >

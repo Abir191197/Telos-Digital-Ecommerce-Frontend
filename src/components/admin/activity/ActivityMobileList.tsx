@@ -13,14 +13,14 @@ interface ActivityMobileListProps {
 export function ActivityMobileList({ logs }: ActivityMobileListProps) {
   if (logs.length === 0) {
     return (
-      <div className="block md:hidden p-8 text-center text-muted-foreground text-xs rounded-3xl bg-card border-none">
+      <div className="block md:hidden p-8 text-center text-muted-foreground text-xs rounded-2xl bg-card border-none admin-surface">
         No audit events match the selected criteria.
       </div>
     );
   }
 
   return (
-    <div className="block md:hidden space-y-3.5">
+    <div className="block md:hidden space-y-2.5">
       {logs.map((log) => {
         const date = new Date(log.timestamp);
         const dateStr = date.toLocaleDateString("en-US", {
@@ -36,7 +36,7 @@ export function ActivityMobileList({ logs }: ActivityMobileListProps) {
         return (
           <div
             key={log.id}
-            className="p-4 rounded-3xl bg-card border-none space-y-3 shadow-[0_8px_24px_-4px_rgba(0,0,0,0.06),0_16px_40px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.45),0_18px_50px_-8px_rgba(0,0,0,0.35)]"
+            className="p-3.5 rounded-2xl bg-card border-none admin-card space-y-2.5"
           >
             {/* Top row: Category pill + Severity badge */}
             <div className="flex items-center justify-between gap-2">
@@ -46,7 +46,7 @@ export function ActivityMobileList({ logs }: ActivityMobileListProps) {
 
             {/* Event Name and Detail */}
             <div className="space-y-1">
-              <h4 className="text-sm font-black text-foreground">{log.action}</h4>
+              <h4 className="text-sm font-bold text-foreground">{log.action}</h4>
               {log.entity && (
                 <p className="text-xs font-semibold text-amber-600 dark:text-amber-400 font-mono">
                   {log.entity}

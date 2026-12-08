@@ -116,12 +116,12 @@ export function AdminPendingDispatchView() {
       <div
         className={
           viewMode === "table"
-            ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 min-h-[60vh] sm:hidden"
-            : "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 min-h-[60vh]"
+            ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4 sm:hidden"
+            : "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4"
         }
       >
         {filteredQueue.length === 0 ? (
-          <div className="col-span-full admin-card rounded-2xl bg-card p-12 text-center text-muted-foreground flex flex-col items-center justify-center min-h-[40vh]">
+          <div className="col-span-full admin-card rounded-2xl bg-card p-10 text-center text-muted-foreground flex flex-col items-center justify-center min-h-[260px]">
             <Box className="h-10 w-10 mx-auto mb-2 opacity-40 text-amber-500" />
             <p className="font-bold text-foreground text-sm">No pending dispatches found</p>
             <p className="text-xs mt-0.5">All customer orders have been handed over to riders or match no active filter.</p>
