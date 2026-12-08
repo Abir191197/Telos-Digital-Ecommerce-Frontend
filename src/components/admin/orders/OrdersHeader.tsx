@@ -12,7 +12,7 @@ interface OrdersHeaderProps {
 
 export function OrdersHeader({ statusFilter, totalFiltered }: OrdersHeaderProps) {
   return (
-    <div className="hidden sm:flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/70">
+    <div className="hidden md:flex flex-row items-center justify-between gap-3 pb-3 border-b border-border/70">
       <div>
         <div className="flex items-center gap-2">
           <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">

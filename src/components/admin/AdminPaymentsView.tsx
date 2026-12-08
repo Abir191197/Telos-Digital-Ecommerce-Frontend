@@ -232,7 +232,7 @@ export function AdminPaymentsView() {
       />
 
       {/* View Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="hidden md:flex md:flex-row md:items-center md:justify-between gap-4 border-b border-border/60 pb-3">
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">

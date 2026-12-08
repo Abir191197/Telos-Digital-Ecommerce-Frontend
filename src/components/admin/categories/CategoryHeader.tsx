@@ -38,7 +38,7 @@ export function CategoryHeader({
               <span className="text-xs text-muted-foreground">•</span>
               <span className="text-xs text-muted-foreground">Hierarchy & Taxonomies</span>
             </div>
-            <h1 className="text-lg sm:text-2xl font-black text-foreground tracking-tight">
+            <h1 className="text-lg sm:text-2xl font-bold text-foreground tracking-tight">
               {isEditMode ? `Edit Category: ${categoryName || "Category"}` : "Create Category"}
             </h1>
           </div>

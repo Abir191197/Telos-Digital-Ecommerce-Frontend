@@ -10,14 +10,14 @@ interface DispatchHeaderProps {
 
 export function DispatchHeader({ queueCount }: DispatchHeaderProps) {
   return (
-    <div className="hidden sm:flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/70">
+    <div className="hidden md:flex flex-row items-center justify-between gap-3 pb-3 border-b border-border/70">
       <div>
         <div className="flex items-center gap-2 flex-wrap">
-          <h1 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
             Pending Dispatch Queue
           </h1>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
-            <Clock className="h-3 w-3 animate-pulse" />
+            <Clock className="h-3 w-3" />
             <span>{queueCount} To Ship</span>
           </span>
         </div>

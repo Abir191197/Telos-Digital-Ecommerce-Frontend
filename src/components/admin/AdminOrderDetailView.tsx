@@ -143,7 +143,7 @@ export function AdminOrderDetailView() {
       case "processing":
         return (
           <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 px-3 py-1 text-xs font-bold">
-            <Clock className="h-3.5 w-3.5 animate-pulse" />
+            <Clock className="h-3.5 w-3.5" />
             Processing
           </span>
         );

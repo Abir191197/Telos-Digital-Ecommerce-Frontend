@@ -74,7 +74,7 @@ export function OrderSummarySection({
         <div className="p-1.5 rounded-lg bg-amber-500/10">
           <Calculator className="h-3.5 w-3.5 text-amber-500" />
         </div>
-        <h3 className="text-xs font-black text-foreground uppercase tracking-widest">Order Summary</h3>
+        <h3 className="text-xs font-bold text-foreground uppercase tracking-widest">Order Summary</h3>
       </div>
 
       {/* Editable fields */}
@@ -125,11 +125,11 @@ export function OrderSummarySection({
         </div>
         {/* Grand Total */}
         <div className="flex items-center justify-between px-4 py-3 bg-amber-500/8 border-t border-amber-500/20">
-          <span className="flex items-center gap-1.5 text-xs font-black text-foreground uppercase tracking-wider">
+          <span className="flex items-center gap-1.5 text-xs font-bold text-foreground uppercase tracking-wider">
             <Receipt className="h-3.5 w-3.5 text-amber-500" />
             Grand Total
           </span>
-          <span className="font-mono text-lg font-black text-foreground">৳{grandTotal.toLocaleString()}</span>
+          <span className="font-mono text-lg font-bold text-foreground">৳{grandTotal.toLocaleString()}</span>
         </div>
       </div>
     </div>

@@ -38,10 +38,10 @@ export function ReportPrintSheet({
   return (
     <div className="fixed inset-0 z-100 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm print:p-0 print:static print:bg-transparent animate-in fade-in duration-150">
       {/* Top Modal Controls (Hidden when printing) */}
-      <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-background border border-border p-6 sm:p-8 shadow-2xl space-y-6 relative print:p-0 print:border-none print:shadow-none print:max-h-none print:w-full">
+      <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-background border border-border p-6 sm:p-8 shadow-2xl space-y-6 relative print:p-0 print:border-none print:shadow-none print:max-h-none print:w-full">
         <div className="flex items-center justify-between border-b border-border/60 pb-3 print:hidden">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-black uppercase text-amber-600 bg-amber-500/10 px-2.5 py-1 rounded-lg">
+            <span className="font-mono text-xs font-bold uppercase text-amber-600 bg-amber-500/10 px-2.5 py-1 rounded-lg">
               Official TelosCart Report Print
             </span>
           </div>
@@ -71,7 +71,7 @@ export function ReportPrintSheet({
           <div className="flex justify-between items-start border-b border-border pb-4">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-2xl font-black tracking-tight text-amber-500">
+                <span className="text-2xl font-bold tracking-tight text-amber-500">
                   TELOS CART
                 </span>
                 <span className="text-[10px] uppercase font-bold text-muted-foreground bg-muted px-1.5 py-0.5 rounded">
@@ -87,7 +87,7 @@ export function ReportPrintSheet({
             </div>
 
             <div className="text-right space-y-1">
-              <h2 className="text-base font-black uppercase tracking-tight text-foreground">
+              <h2 className="text-base font-bold uppercase tracking-tight text-foreground">
                 {title}
               </h2>
               <p className="text-[11px] text-muted-foreground">

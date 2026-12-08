@@ -67,7 +67,7 @@ export function CreateProductView({ productId, productSlug }: CreateProductViewP
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
+              <span className="h-2 w-2 rounded-full bg-amber-500" />
               <span className="text-[11px] font-mono font-bold tracking-widest text-amber-500 uppercase">
                 {productId || productSlug ? "Catalog Editor" : "New Inventory Item"}
               </span>

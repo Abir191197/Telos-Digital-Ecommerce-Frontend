@@ -26,7 +26,7 @@ export function DispatchFilterDock({
   onResetPage,
 }: DispatchFilterDockProps) {
   return (
-    <div className="sticky top-16 z-20 -mx-4 sm:mx-0 px-4 sm:px-4 py-2.5 sm:py-3 bg-background/95 sm:bg-card/90 backdrop-blur-xl sm:rounded-2xl border-none admin-surface space-y-2 transition-colors">
+    <div className="hidden md:block sticky top-16 z-20 px-4 py-3 bg-card/90 backdrop-blur-xl rounded-2xl border-none admin-surface space-y-2 transition-colors">
       {/* Row 1: Search Bar (Desktop only, mobile has top pinned bar) */}
       <div className="relative hidden md:block">
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -74,7 +74,7 @@ export function DispatchFilterDock({
                 className={cn(
                   "px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all cursor-pointer text-xs",
                   isSelected
-                    ? "bg-foreground text-background shadow-xs font-black"
+                    ? "bg-foreground text-background shadow-xs font-bold"
                     : "bg-muted/40 text-muted-foreground hover:text-foreground hover:bg-muted/70"
                 )}
               >
@@ -103,7 +103,7 @@ export function DispatchFilterDock({
                 className={cn(
                   "px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer text-[11px]",
                   zoneFilter === z.id
-                    ? "bg-card text-foreground shadow-xs font-black"
+                    ? "bg-card text-foreground shadow-xs font-bold"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >

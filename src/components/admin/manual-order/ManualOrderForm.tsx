@@ -276,12 +276,12 @@ export function ManualOrderForm() {
         <div className="xl:col-span-7 space-y-6">
 
           {/* ── Source Selector ── */}
-          <div className="admin-card rounded-2xl bg-card p-5 sm:p-6 border border-border/40 space-y-4">
+          <div className="admin-card rounded-2xl bg-card p-5 sm:p-6 border-none space-y-4">
             <div className="flex items-center gap-2">
               <div className="p-1.5 rounded-lg bg-amber-500/10">
                 <ShoppingBag className="h-3.5 w-3.5 text-amber-500" />
               </div>
-              <h3 className="text-xs font-black text-foreground uppercase tracking-widest">Order Source</h3>
+              <h3 className="text-xs font-bold text-foreground uppercase tracking-widest">Order Source</h3>
             </div>
             <div className="flex flex-wrap gap-2.5">
               {SOURCE_OPTIONS.map(({ value, label, icon: Icon, color }) => (
@@ -305,7 +305,7 @@ export function ManualOrderForm() {
           </div>
 
           {/* ── Customer Section ── */}
-          <div className="admin-card rounded-2xl bg-card p-5 sm:p-6 border border-border/40 space-y-5">
+          <div className="admin-card rounded-2xl bg-card p-5 sm:p-6 border-none space-y-5">
             <CustomerSearchSection
               selectedCustomer={selectedCustomer}
               onCustomerSelect={handleCustomerSelect}
@@ -390,7 +390,7 @@ export function ManualOrderForm() {
           />
 
           {/* ── Product Picker ── */}
-          <div className="admin-card rounded-2xl bg-card p-5 sm:p-6 border border-border/40">
+          <div className="admin-card rounded-2xl bg-card p-5 sm:p-6 border-none">
             <ProductPickerSection items={items} onItemsChange={setItems} />
           </div>
         </div>
@@ -398,7 +398,7 @@ export function ManualOrderForm() {
         {/* ── Right Column ── */}
         <div className="xl:col-span-5 space-y-6">
           {/* Order Summary */}
-          <div className="admin-card rounded-2xl bg-card p-5 sm:p-6 border border-border/40">
+          <div className="admin-card rounded-2xl bg-card p-5 sm:p-6 border-none">
             <OrderSummarySection
               items={items}
               deliveryFee={deliveryFee}
@@ -409,17 +409,17 @@ export function ManualOrderForm() {
           </div>
 
           {/* Payment Details */}
-          <div className="admin-card rounded-2xl bg-card p-5 sm:p-6 border border-border/40">
+          <div className="admin-card rounded-2xl bg-card p-5 sm:p-6 border-none">
             <PaymentDetailsSection payment={payment} onPaymentChange={setPayment} />
           </div>
 
           {/* Submit Card */}
-          <div className="admin-card rounded-2xl bg-card p-5 sm:p-6 border border-border/40 space-y-4">
+          <div className="admin-card rounded-2xl bg-card p-5 sm:p-6 border-none space-y-4">
             <div className="flex items-center gap-2 mb-2">
               <div className="p-1.5 rounded-lg bg-amber-500/10">
                 <ClipboardList className="h-3.5 w-3.5 text-amber-500" />
               </div>
-              <h3 className="text-xs font-black text-foreground uppercase tracking-widest">Review & Submit</h3>
+              <h3 className="text-xs font-bold text-foreground uppercase tracking-widest">Review & Submit</h3>
             </div>
 
             {/* Order summary preview */}
@@ -438,7 +438,7 @@ export function ManualOrderForm() {
               </div>
               <div className="flex justify-between px-3 py-2">
                 <span className="text-muted-foreground">Grand Total</span>
-                <span className="font-mono font-black text-foreground">
+                <span className="font-mono font-bold text-foreground">
                   ৳{Math.max(0, items.reduce((s, i) => s + i.unitPrice * i.quantity, 0) + deliveryFee - discount).toLocaleString()}
                 </span>
               </div>
@@ -458,7 +458,7 @@ export function ManualOrderForm() {
               id="submit-manual-order-btn"
               disabled={isSubmitting}
               className={cn(
-                "w-full flex items-center justify-center gap-2.5 h-12 rounded-2xl text-sm font-black transition-all shadow-md active:scale-[0.98] cursor-pointer",
+                "w-full flex items-center justify-center gap-2.5 h-12 rounded-2xl text-sm font-bold transition-all shadow-md active:scale-[0.98] cursor-pointer",
                 isSubmitting
                   ? "bg-amber-500/50 text-zinc-950/50 cursor-not-allowed"
                   : "bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-amber-500/25"

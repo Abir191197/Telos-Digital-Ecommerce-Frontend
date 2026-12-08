@@ -62,7 +62,7 @@ export function PaymentStatusBadge({
     case "pending_verification":
       return (
         <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400 font-bold text-[11px] bg-amber-500/15 border border-amber-500/20 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-          <Clock className="h-3 w-3 animate-pulse" />
+          <Clock className="h-3 w-3" />
           Pending
         </span>
       );

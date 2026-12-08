@@ -9,14 +9,14 @@ interface OrderDetailItemsCardProps {
 
 export function OrderDetailItemsCard({ order }: OrderDetailItemsCardProps) {
   return (
-    <div className="rounded-3xl bg-card p-5 sm:p-7 admin-card border border-border/60 shadow-lg space-y-5">
+    <div className="rounded-2xl bg-card p-5 sm:p-6 admin-card border-none space-y-5">
       <div className="flex items-center justify-between border-b border-border/40 pb-4">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-500">
             <Package className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-black text-foreground">
+            <h2 className="text-base sm:text-lg font-bold text-foreground">
               Purchased Merchandise
             </h2>
             <p className="text-xs text-muted-foreground">
@@ -44,7 +44,7 @@ export function OrderDetailItemsCard({ order }: OrderDetailItemsCardProps) {
                 />
               </div>
               <div className="space-y-1">
-                <p className="font-extrabold text-foreground text-sm sm:text-base leading-snug">
+                <p className="font-semibold text-foreground text-sm sm:text-base leading-snug">
                   {item.productName}
                 </p>
                 {item.variantName && (
@@ -69,7 +69,7 @@ export function OrderDetailItemsCard({ order }: OrderDetailItemsCardProps) {
               <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">
                 Subtotal
               </p>
-              <p className="font-black text-lg sm:text-xl text-foreground">
+              <p className="font-bold text-lg sm:text-xl text-foreground">
                 ৳{item.subtotal.toLocaleString()}
               </p>
             </div>

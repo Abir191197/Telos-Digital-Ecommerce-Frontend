@@ -69,7 +69,7 @@ export function AdminComingSoonView({
               Coming Soon
             </span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-foreground tracking-tight flex items-center gap-2.5">
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight flex items-center gap-2.5">
             <Sliders className="h-6 w-6 text-amber-500" />
             <span>{title}</span>
           </h1>
@@ -91,7 +91,7 @@ export function AdminComingSoonView({
       </div>
 
       {/* Hero Notice Card */}
-      <div className="rounded-3xl border-none bg-card p-6 sm:p-8 admin-card space-y-4">
+      <div className="rounded-2xl border-none bg-card p-6 sm:p-8 admin-card space-y-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <div className="h-14 w-14 rounded-2xl bg-primary/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
             <Clock className="h-7 w-7" />

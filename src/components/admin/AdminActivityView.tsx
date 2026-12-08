@@ -184,7 +184,7 @@ export function AdminActivityView() {
       />
 
       {/* ── Desktop Top Header Banner ── */}
-      <div className="hidden sm:flex sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-3">
+      <div className="hidden md:flex md:flex-row md:items-center justify-between gap-4 border-b border-border/60 pb-3">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
             Activity &amp; Audit Logs

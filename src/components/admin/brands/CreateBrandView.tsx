@@ -250,7 +250,7 @@ export function CreateBrandView({ brandId, brandSlug }: CreateBrandViewProps = {
                 {isEditMode ? "Edit Partnership" : "New Partnership"}
               </span>
             </div>
-            <h1 className="text-lg sm:text-2xl font-black text-foreground tracking-tight">
+            <h1 className="text-lg sm:text-2xl font-bold text-foreground tracking-tight">
               {isEditMode ? `Edit Brand: ${existingBrand?.name || "Brand"}` : "Create Brand"}
             </h1>
           </div>

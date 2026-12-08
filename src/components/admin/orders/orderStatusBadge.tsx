@@ -30,7 +30,7 @@ export function getOrderStatusBadge(status: OrderStatus) {
     case "processing":
       return (
         <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 px-2.5 py-1 text-[11px] font-bold">
-          <Clock className="h-3.5 w-3.5 animate-pulse" />
+          <Clock className="h-3.5 w-3.5" />
           Processing
         </span>
       );

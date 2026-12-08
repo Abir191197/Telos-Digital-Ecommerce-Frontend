@@ -6,7 +6,7 @@ import { Plus } from "lucide-react";
 
 export function ProductsHeaderBanner() {
   return (
-    <div className="hidden sm:flex items-center justify-between gap-4 pb-3 border-b border-border/60">
+    <div className="hidden md:flex items-center justify-between gap-4 pb-3 border-b border-border/60">
       <div>
         <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
           Manage Products

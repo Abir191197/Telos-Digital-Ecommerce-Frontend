@@ -63,7 +63,7 @@ export function AdminWishlistsListView() {
       )}
 
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/60">
+      <div className="hidden md:flex md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-border/60">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
             Customer Wishlists

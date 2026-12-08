@@ -69,7 +69,7 @@ export function OrderDeliveryStepper({ order, onReopenOrder }: OrderDeliveryStep
           <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-500/15 text-amber-500">
             <Truck className="h-3.5 w-3.5" />
           </div>
-          <span className="text-xs font-black uppercase tracking-wider text-foreground">
+          <span className="text-xs font-bold uppercase tracking-wider text-foreground">
             Delivery Progress
           </span>
         </div>
@@ -112,7 +112,7 @@ export function OrderDeliveryStepper({ order, onReopenOrder }: OrderDeliveryStep
                   </div>
 
                   {isCurrent ? (
-                    <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/40">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/40">
                       Current
                     </span>
                   ) : isCompleted ? (
@@ -130,7 +130,7 @@ export function OrderDeliveryStepper({ order, onReopenOrder }: OrderDeliveryStep
                 <div className="space-y-1">
                   <h4
                     className={cn(
-                      "text-sm font-black",
+                      "text-sm font-bold",
                       isCurrent
                         ? "text-amber-500"
                         : isCompleted

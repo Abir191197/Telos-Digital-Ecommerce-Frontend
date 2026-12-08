@@ -65,7 +65,7 @@ export function OrderItemsSection({ order }: OrderItemsSectionProps) {
               <p className="text-[10px] uppercase font-bold text-muted-foreground">
                 Subtotal
               </p>
-              <p className="text-sm sm:text-base font-black text-foreground">
+              <p className="text-sm sm:text-base font-bold text-foreground">
                 ৳{item.subtotal.toLocaleString()}
               </p>
             </div>

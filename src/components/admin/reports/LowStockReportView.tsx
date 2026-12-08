@@ -195,7 +195,7 @@ export function LowStockReportView() {
                       {/* Urgency */}
                       <td className="py-3.5 px-4">
                         <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                             row.urgency === "CRITICAL"
                               ? "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20"
                               : row.urgency === "WARNING"
@@ -226,7 +226,7 @@ export function LowStockReportView() {
                       {/* Current Stock */}
                       <td className="py-3.5 px-4 text-center">
                         <span
-                          className={`font-black text-sm ${
+                          className={`font-bold text-sm ${
                             row.currentStock === 0
                               ? "text-rose-600 dark:text-rose-400"
                               : "text-amber-600 dark:text-amber-400"
@@ -242,7 +242,7 @@ export function LowStockReportView() {
                       </td>
 
                       {/* Deficit Units */}
-                      <td className="py-3.5 px-4 text-center font-black text-amber-600 dark:text-amber-400">
+                      <td className="py-3.5 px-4 text-center font-bold text-amber-600 dark:text-amber-400">
                         +{row.deficitUnits}
                       </td>
 
@@ -252,7 +252,7 @@ export function LowStockReportView() {
                       </td>
 
                       {/* Restock Investment */}
-                      <td className="py-3.5 px-4 text-right font-mono font-black text-foreground">
+                      <td className="py-3.5 px-4 text-right font-mono font-bold text-foreground">
                         ৳{row.estimatedRestockInvestment.toLocaleString("en-BD")}
                       </td>
                     </tr>

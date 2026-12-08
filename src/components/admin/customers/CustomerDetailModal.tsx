@@ -76,14 +76,14 @@ export function CustomerDetailModal({
       />
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-card border border-border/80 shadow-2xl z-10 p-6 space-y-6 animate-in fade-in zoom-in-95">
+      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-card border-none shadow-2xl z-10 p-6 space-y-6 animate-in fade-in zoom-in-95">
         {/* Header */}
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-border/60">
           <div className="flex items-center gap-4">
             <CustomerAvatar name={customer.name} avatar={customer.avatar} size="lg" />
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-xl font-black text-foreground tracking-tight">
+                <h2 className="text-xl font-bold text-foreground tracking-tight">
                   {customer.name}
                 </h2>
                 <CustomerStatusBadge status={customer.status} size="sm" />
@@ -166,7 +166,7 @@ export function CustomerDetailModal({
           </span>
           <div className="grid grid-cols-3 gap-3">
             <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-center space-y-1">
-              <div className="flex items-center justify-center gap-1.5 text-amber-500 font-black text-xl">
+              <div className="flex items-center justify-center gap-1.5 text-amber-500 font-bold text-xl">
                 <Star className="h-4 w-4 fill-amber-500" />
                 {reviewCount}
               </div>
@@ -174,7 +174,7 @@ export function CustomerDetailModal({
             </div>
 
             <div className="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-center space-y-1">
-              <div className="flex items-center justify-center gap-1.5 text-sky-500 font-black text-xl">
+              <div className="flex items-center justify-center gap-1.5 text-sky-500 font-bold text-xl">
                 <ShoppingCart className="h-4 w-4" />
                 {cartCount}
               </div>
@@ -182,7 +182,7 @@ export function CustomerDetailModal({
             </div>
 
             <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-center space-y-1">
-              <div className="flex items-center justify-center gap-1.5 text-rose-500 font-black text-xl">
+              <div className="flex items-center justify-center gap-1.5 text-rose-500 font-bold text-xl">
                 <Heart className="h-4 w-4" />
                 {wishlistCount}
               </div>
