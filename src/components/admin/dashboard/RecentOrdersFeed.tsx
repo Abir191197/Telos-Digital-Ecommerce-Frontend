@@ -149,7 +149,7 @@ export function RecentOrdersFeed({ orders: initialOrders }: RecentOrdersFeedProp
         {/* Orders Table / Cards */}
         {orders.length === 0 ? (
           /* Empty State that completely fills the card */
-          <div className="p-8 text-center text-xs text-muted-foreground bg-muted/20 rounded-xl space-y-2 my-2 border border-dashed border-border/60">
+          <div className="p-8 text-center text-xs text-muted-foreground bg-muted/20 rounded-xl space-y-2 my-2">
             <ShoppingBag className="h-10 w-10 mx-auto text-muted-foreground/50" />
             <p className="font-bold text-sm text-foreground">No Orders in Selected Period</p>
             <p className="text-xs">Select another date filter or wait for upcoming customer checkouts.</p>
@@ -161,7 +161,7 @@ export function RecentOrdersFeed({ orders: initialOrders }: RecentOrdersFeedProp
               {orders.slice(0, 5).map((order) => (
                 <div
                   key={order.id}
-                  className="p-3 rounded-xl bg-muted/30 border border-border/20 space-y-2"
+                  className="p-3 rounded-xl bg-muted/30 space-y-2"
                 >
                   <div className="flex items-center justify-between text-xs">
                     <Link
@@ -253,7 +253,7 @@ export function RecentOrdersFeed({ orders: initialOrders }: RecentOrdersFeedProp
 
             {/* Seamless Filler Slot: When fewer than 5 orders exist, fills the space with live polling beacon */}
             {orders.length < 5 && (
-              <div className="mt-2.5 p-3 rounded-xl border border-dashed border-border/70 bg-muted/15 flex items-center justify-between text-xs">
+              <div className="mt-2.5 p-3 rounded-xl bg-muted/20 flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2">
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />

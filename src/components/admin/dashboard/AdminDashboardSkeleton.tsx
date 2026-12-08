@@ -18,7 +18,7 @@ export function AdminDashboardSkeleton() {
       </div>
 
       {/* ── 2. Action Center Card Skeleton ── */}
-      <div className="rounded-2xl bg-card p-4 sm:p-5 border border-border/40 space-y-3.5 shadow-xs">
+      <div className="rounded-2xl bg-card p-4 sm:p-5 border-none admin-card space-y-3.5">
         <div className="flex items-center justify-between pb-3 border-b border-border/40">
           <div className="flex items-center gap-2">
             <div className="h-7 w-7 rounded-lg bg-primary/15" />
@@ -54,7 +54,7 @@ export function AdminDashboardSkeleton() {
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
-            className="rounded-2xl bg-card p-3.5 sm:p-5 lg:p-6 border border-border/40 space-y-4 shadow-xs flex flex-col justify-between"
+            className="rounded-2xl bg-card p-3.5 sm:p-5 lg:p-6 border-none admin-card space-y-4 flex flex-col justify-between"
           >
             <div className="flex items-center justify-between">
               <div className="h-3 w-20 rounded bg-muted/60" />
@@ -71,7 +71,7 @@ export function AdminDashboardSkeleton() {
       {/* ── 4. Revenue Chart & Payment Channels Distribution Skeleton ── */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-6">
         {/* Left: Revenue Chart Card Skeleton (7 cols) */}
-        <div className="xl:col-span-7 rounded-2xl bg-card p-4 sm:p-6 border border-border/40 space-y-5 shadow-xs flex flex-col justify-between">
+        <div className="xl:col-span-7 rounded-2xl bg-card p-4 sm:p-6 border-none admin-card space-y-5 flex flex-col justify-between">
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/40">
               <div className="flex items-center gap-2">
@@ -108,7 +108,7 @@ export function AdminDashboardSkeleton() {
         </div>
 
         {/* Right: Payment Channels Split Card Skeleton (5 cols) */}
-        <div className="xl:col-span-5 rounded-2xl bg-card p-4 sm:p-5 border border-border/40 space-y-4 shadow-xs flex flex-col justify-between">
+        <div className="xl:col-span-5 rounded-2xl bg-card p-4 sm:p-5 border-none admin-card space-y-4 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between pb-3 border-b border-border/40">
               <div className="flex items-center gap-2">
@@ -155,7 +155,7 @@ export function AdminDashboardSkeleton() {
       {/* ── 5. Live Recent Orders Table & Top Products Skeleton ── */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-6">
         {/* Left: Recent Orders Feed Skeleton (7 cols) */}
-        <div className="xl:col-span-7 rounded-2xl bg-card p-5 sm:p-6 border border-border/40 space-y-4 shadow-xs flex flex-col justify-between">
+        <div className="xl:col-span-7 rounded-2xl bg-card p-5 sm:p-6 border-none admin-card space-y-4 flex flex-col justify-between">
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/40 pb-3">
               <div className="flex items-center gap-2.5">
@@ -208,7 +208,7 @@ export function AdminDashboardSkeleton() {
         </div>
 
         {/* Right: Top Products Card Skeleton (5 cols) */}
-        <div className="xl:col-span-5 rounded-2xl bg-card p-5 sm:p-6 border border-border/40 space-y-4 shadow-xs flex flex-col justify-between">
+        <div className="xl:col-span-5 rounded-2xl bg-card p-5 sm:p-6 border-none admin-card space-y-4 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between pb-3 border-b border-border/40">
               <div className="flex items-center gap-2">
@@ -252,7 +252,7 @@ export function AdminDashboardSkeleton() {
       {/* ── 6. Stock Alerts & Live Audit Stream Skeleton ── */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-6">
         {/* Left: Inventory Alert List Skeleton (5 cols) */}
-        <div className="xl:col-span-5 rounded-2xl bg-card p-5 sm:p-6 border border-border/40 space-y-4 shadow-xs flex flex-col justify-between">
+        <div className="xl:col-span-5 rounded-2xl bg-card p-5 sm:p-6 border-none admin-card space-y-4 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between border-b border-border/40 pb-3">
               <div className="flex items-center gap-2.5">
@@ -302,7 +302,7 @@ export function AdminDashboardSkeleton() {
         </div>
 
         {/* Right: Recent Activity Log Skeleton (7 cols) */}
-        <div className="xl:col-span-7 rounded-2xl bg-card p-5 sm:p-6 border border-border/40 space-y-4 shadow-xs flex flex-col justify-between">
+        <div className="xl:col-span-7 rounded-2xl bg-card p-5 sm:p-6 border-none admin-card space-y-4 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between border-b border-border/40 pb-3">
               <div className="flex items-center gap-2">

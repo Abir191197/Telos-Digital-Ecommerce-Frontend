@@ -350,7 +350,7 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
 
       {/* Empty State */}
       {filteredCategories.length === 0 ? (
-        <div className="rounded-3xl border-none bg-card p-12 text-center space-y-3 shadow-[0_10px_30px_-5px_rgba(0,0,0,0.06),0_20px_50px_-10px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_35px_-5px_rgba(0,0,0,0.5),0_25px_60px_-10px_rgba(0,0,0,0.4)]">
+        <div className="rounded-2xl border-none bg-card p-12 text-center space-y-3 admin-card">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-500 border border-amber-500/20">
             <FolderTree className="h-6 w-6" />
           </div>

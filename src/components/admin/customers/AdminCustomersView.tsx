@@ -226,7 +226,7 @@ export function AdminCustomersView() {
 
       {/* Customers Data: Desktop Table or Card Grid */}
       {isCustomersLoading ? (
-        <div className="rounded-3xl bg-card p-12 text-center text-muted-foreground flex flex-col items-center justify-center gap-3">
+        <div className="rounded-2xl bg-card border-none admin-surface p-12 text-center text-muted-foreground flex flex-col items-center justify-center gap-3">
           <Loader2 className="h-8 w-8 animate-spin text-amber-500" />
           <p className="text-xs font-semibold">Loading registered customers from database...</p>
         </div>

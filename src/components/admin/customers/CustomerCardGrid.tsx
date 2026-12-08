@@ -45,7 +45,7 @@ export function CustomerCardGrid({
 
   if (customers.length === 0) {
     return (
-      <div className="rounded-3xl bg-card p-12 text-center text-muted-foreground shadow-xs">
+      <div className="rounded-2xl bg-card p-12 text-center text-muted-foreground border-none admin-surface">
         <p className="font-bold text-sm">No customers match your criteria.</p>
       </div>
     );

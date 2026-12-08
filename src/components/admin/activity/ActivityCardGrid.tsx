@@ -13,7 +13,7 @@ interface ActivityCardGridProps {
 export function ActivityCardGrid({ logs }: ActivityCardGridProps) {
   if (logs.length === 0) {
     return (
-      <div className="p-12 text-center text-muted-foreground text-xs rounded-3xl bg-card border-none">
+      <div className="p-12 text-center text-muted-foreground text-xs rounded-2xl bg-card border-none admin-surface">
         No audit events match the selected criteria.
       </div>
     );

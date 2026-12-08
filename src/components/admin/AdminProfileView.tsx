@@ -30,23 +30,29 @@ export function AdminProfileView() {
     confirm: "",
   });
 
-  const [savedMsg, setSavedMsg] = useState("");
+  const [feedback, setFeedback] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
+
+  const showFeedback = (text: string, type: "success" | "error" = "success") => {
+    setFeedback({ text, type });
+    setTimeout(() => setFeedback(null), 3500);
+  };
 
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
-    setSavedMsg("Admin profile updated successfully!");
-    setTimeout(() => setSavedMsg(""), 3500);
+    showFeedback("Admin profile updated successfully!");
   };
 
   const handleUpdatePassword = (e: React.FormEvent) => {
     e.preventDefault();
     if (passwordState.newPass !== passwordState.confirm) {
-      alert("New password and confirm password do not match.");
+      showFeedback("New password and confirm password do not match.", "error");
       return;
     }
     setPasswordState({ current: "", newPass: "", confirm: "" });
-    setSavedMsg("Password updated successfully!");
-    setTimeout(() => setSavedMsg(""), 3500);
+    showFeedback("Password updated successfully!");
   };
 
   return (
@@ -64,10 +70,22 @@ export function AdminProfileView() {
         </div>
       </div>
 
-      {savedMsg && (
-        <div className="rounded-2xl bg-emerald-500/15 p-3.5 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2 animate-in fade-in duration-200">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-          <span>{savedMsg}</span>
+      {feedback && (
+        <div
+          className={`rounded-2xl p-3.5 text-xs font-semibold flex items-center gap-2 animate-in fade-in duration-200 ${
+            feedback.type === "error"
+              ? "bg-rose-500/15 text-rose-700 dark:text-rose-300"
+              : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+          }`}
+        >
+          <CheckCircle2
+            className={`h-4 w-4 shrink-0 ${
+              feedback.type === "error"
+                ? "text-rose-600 dark:text-rose-400"
+                : "text-emerald-600 dark:text-emerald-400"
+            }`}
+          />
+          <span>{feedback.text}</span>
         </div>
       )}
 

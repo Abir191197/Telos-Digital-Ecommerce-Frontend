@@ -15,7 +15,7 @@ interface CartCardGridProps {
 export function CartCardGrid({ carts, onInspect }: CartCardGridProps) {
   if (carts.length === 0) {
     return (
-      <div className="p-12 text-center text-muted-foreground text-xs rounded-3xl bg-card border-none">
+      <div className="p-12 text-center text-muted-foreground text-xs rounded-2xl bg-card border-none admin-surface">
         No customer shopping carts match the selected criteria.
       </div>
     );
