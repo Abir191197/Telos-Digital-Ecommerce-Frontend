@@ -8,14 +8,13 @@ import {
   TrendingDown,
   RefreshCw,
   Download,
-  ChevronLeft,
-  ChevronRight,
   ArrowLeft,
   Activity,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PageLoader } from "@/components/common";
 import { KpiCard } from "../../dashboard/KpiCard";
+import { AdminPagination } from "../../shared/AdminPagination";
 import {
   useGetAuditLogsQuery,
   useGetAuditSummaryQuery,
@@ -143,7 +142,7 @@ export function AdminInventoryAuditView() {
     <div className="w-full space-y-5 sm:space-y-6">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-[10000] flex items-center gap-2.5 bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 px-4 py-3 rounded-2xl shadow-2xl border border-white/10 animate-in slide-in-from-bottom-5 duration-200">
+        <div className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-[10000] flex items-center gap-2.5 bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 px-4 py-3 rounded-2xl shadow-lg animate-in slide-in-from-bottom-5 duration-200">
           <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" />
           <p className="text-xs font-bold">{toastMessage}</p>
         </div>
@@ -249,9 +248,9 @@ export function AdminInventoryAuditView() {
           <InventoryAuditDesktopTable logs={logs} />
 
           {/* Mobile fallback when in table view on small screens */}
-          <div className="md:hidden space-y-3">
+          <div className="md:hidden space-y-2.5">
             {logs.length === 0 ? (
-              <div className="p-8 text-center rounded-2xl bg-card border border-border/60 text-muted-foreground">
+              <div className="p-8 text-center rounded-2xl bg-card border-none admin-surface text-muted-foreground">
                 <ShieldCheck className="h-8 w-8 mx-auto text-muted-foreground/50 mb-2" />
                 <p className="font-bold text-sm text-foreground">No audit entries found</p>
               </div>
@@ -266,7 +265,7 @@ export function AdminInventoryAuditView() {
         /* Card Grid View */
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {logs.length === 0 ? (
-            <div className="col-span-full p-12 text-center rounded-2xl bg-card border border-border/60 text-muted-foreground">
+            <div className="col-span-full p-10 text-center rounded-2xl bg-card border-none admin-surface text-muted-foreground">
               <ShieldCheck className="h-10 w-10 mx-auto text-muted-foreground/50 mb-2" />
               <p className="font-bold text-sm text-foreground">No audit entries found</p>
             </div>
@@ -279,64 +278,14 @@ export function AdminInventoryAuditView() {
       )}
 
       {/* Pagination Footer */}
-      {backendTotal > 0 && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-          <div className="text-xs text-muted-foreground font-medium">
-            Showing <span className="font-bold text-foreground">{(currentPage - 1) * itemsPerPage + 1}</span> to{" "}
-            <span className="font-bold text-foreground">
-              {Math.min(currentPage * itemsPerPage, backendTotal)}
-            </span>{" "}
-            of <span className="font-bold text-foreground">{backendTotal}</span> audit logs
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              disabled={currentPage <= 1}
-              className="h-9 px-3 rounded-xl border border-border/60 bg-card hover:bg-muted text-xs font-semibold flex items-center gap-1 text-foreground transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-            >
-              <ChevronLeft className="h-4 w-4" />
-              <span>Previous</span>
-            </button>
-
-            <div className="flex items-center gap-1 px-2">
-              {Array.from({ length: totalPages }, (_, i) => i + 1)
-                .filter((p) => p === 1 || p === totalPages || Math.abs(p - currentPage) <= 1)
-                .map((pageNum, idx, arr) => {
-                  const showEllipsis = idx > 0 && pageNum - arr[idx - 1] > 1;
-                  return (
-                    <React.Fragment key={pageNum}>
-                      {showEllipsis && <span className="px-1 text-xs text-muted-foreground">...</span>}
-                      <button
-                        type="button"
-                        onClick={() => setCurrentPage(pageNum)}
-                        className={cn(
-                          "h-8 w-8 rounded-lg text-xs font-bold transition-all cursor-pointer",
-                          currentPage === pageNum
-                            ? "bg-amber-500 text-zinc-950 font-black shadow-xs"
-                            : "hover:bg-muted text-muted-foreground hover:text-foreground"
-                        )}
-                      >
-                        {pageNum}
-                      </button>
-                    </React.Fragment>
-                  );
-                })}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-              disabled={currentPage >= totalPages}
-              className="h-9 px-3 rounded-xl border border-border/60 bg-card hover:bg-muted text-xs font-semibold flex items-center gap-1 text-foreground transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-            >
-              <span>Next</span>
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-      )}
+      <AdminPagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        pageSize={itemsPerPage}
+        totalItems={backendTotal}
+        itemLabel="audit logs"
+        onPageChange={setCurrentPage}
+      />
     </div>
   );
 }

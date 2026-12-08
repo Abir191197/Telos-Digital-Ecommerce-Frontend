@@ -5,13 +5,14 @@ import { Heart } from "lucide-react";
 import { ConfirmationModal } from "@/components/common/ConfirmationModal";
 import { ProductFloatingActionPill } from "./products/ProductFloatingActionPill";
 import { AdminWishlistsSkeleton } from "./AdminWishlistsSkeleton";
+import { AdminPagination } from "./shared/AdminPagination";
 import {
   AdminWishlistTable,
   AdminWishlistCardGrid,
   AdminWishlistsKpiGrid,
   useAdminWishlistsManager,
 } from "./wishlists";
-import { Search, X, List, LayoutGrid, ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
+import { Search, X, List, LayoutGrid, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function AdminWishlistsListView() {
@@ -42,23 +43,22 @@ export function AdminWishlistsListView() {
   }
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-[10000] flex items-center gap-2.5 bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 px-4 py-3 rounded-2xl shadow-2xl border border-white/10 animate-in slide-in-from-bottom-5 duration-200">
+        <div className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-[10000] flex items-center gap-2.5 bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 px-4 py-3 rounded-2xl shadow-lg animate-in slide-in-from-bottom-5 duration-200">
           <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
           <p className="text-xs font-bold">{toastMessage}</p>
         </div>
       )}
 
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/60">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-foreground flex items-center gap-2.5">
-            <Heart className="h-7 w-7 text-rose-500 fill-rose-500/20" />
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
             Customer Wishlists
           </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1 font-medium">
+          <p className="text-xs text-muted-foreground mt-0.5">
             Monitor consumer purchase intent, saved products, and high-interest catalog items.
           </p>
         </div>
@@ -68,7 +68,7 @@ export function AdminWishlistsListView() {
       <AdminWishlistsKpiGrid metrics={metrics} />
 
       {/* Search & Filter Dock */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-2xl bg-card border border-border/60 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-2xl bg-card border-none admin-surface">
         <div className="relative w-full sm:w-80">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <input
@@ -92,7 +92,7 @@ export function AdminWishlistsListView() {
           )}
         </div>
 
-        <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+        <div className="hidden md:flex items-center gap-2 w-full sm:w-auto justify-end">
           <div className="flex items-center rounded-xl bg-muted/50 p-1 border border-border/40">
             <button
               type="button"
@@ -124,16 +124,26 @@ export function AdminWishlistsListView() {
         </div>
       </div>
 
-      {/* Main Content: Table or Card Grid */}
+      {/* Main Content: Table (desktop) or Card Grid (always on mobile) */}
       {viewMode === "table" ? (
-        <AdminWishlistTable
-          items={wishlistItems}
-          selectedIds={selectedIds}
-          searchQuery={searchQuery}
-          onToggleSelect={handleToggleSelect}
-          onSelectAll={handleSelectAll}
-          onDeleteItem={requestDeleteItem}
-        />
+        <>
+          <AdminWishlistTable
+            items={wishlistItems}
+            selectedIds={selectedIds}
+            searchQuery={searchQuery}
+            onToggleSelect={handleToggleSelect}
+            onSelectAll={handleSelectAll}
+            onDeleteItem={requestDeleteItem}
+          />
+          <div className="block md:hidden">
+            <AdminWishlistCardGrid
+              items={wishlistItems}
+              selectedIds={selectedIds}
+              onToggleSelect={handleToggleSelect}
+              onDeleteItem={requestDeleteItem}
+            />
+          </div>
+        </>
       ) : (
         <AdminWishlistCardGrid
           items={wishlistItems}
@@ -144,32 +154,14 @@ export function AdminWishlistsListView() {
       )}
 
       {/* Pagination Strip */}
-      <div className="flex items-center justify-between px-2 pt-2 text-xs text-muted-foreground">
-        <p>
-          Showing {wishlistItems.length} of {meta.total} wishlist items
-        </p>
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            disabled={currentPage <= 1}
-            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-            className="p-2 rounded-xl border border-border/60 hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-          <span className="px-3 font-semibold">
-            {currentPage} / {meta.totalPage || 1}
-          </span>
-          <button
-            type="button"
-            disabled={currentPage >= (meta.totalPage || 1)}
-            onClick={() => setCurrentPage((p) => Math.min(meta.totalPage || 1, p + 1))}
-            className="p-2 rounded-xl border border-border/60 hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
+      <AdminPagination
+        currentPage={currentPage}
+        totalPages={meta.totalPage || 1}
+        pageSize={meta.limit || 12}
+        totalItems={meta.total}
+        itemLabel="wishlist items"
+        onPageChange={setCurrentPage}
+      />
 
       {/* Floating Bulk Action Pill */}
       <ProductFloatingActionPill

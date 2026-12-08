@@ -31,11 +31,11 @@ export function ProductFloatingFilterFab({
       <button
         type="button"
         aria-label="Open Filters"
-        className="relative flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background shadow-2xl border-2 border-background/20 active:scale-90 transition-transform pointer-events-none"
+        className="relative flex h-11 w-11 items-center justify-center rounded-full bg-foreground text-background shadow-lg active:scale-90 transition-transform pointer-events-none"
       >
-        <Filter className="h-5 w-5 text-amber-500 fill-amber-500/30" />
+        <Filter className="h-4.5 w-4.5 text-amber-500 fill-amber-500/30" />
         {isFiltered && (
-          <span className="absolute top-1 right-1 h-2.5 w-2.5 rounded-full bg-amber-500 ring-2 ring-background animate-pulse" />
+          <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-amber-500 ring-2 ring-background" />
         )}
       </button>
     </div>

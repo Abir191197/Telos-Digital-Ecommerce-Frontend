@@ -21,7 +21,7 @@ export function DispatchDesktopTable({
   onInspect,
 }: DispatchDesktopTableProps) {
   return (
-    <div className="hidden sm:flex admin-surface rounded-2xl bg-card border-none overflow-hidden flex-col">
+    <div className="hidden md:flex admin-surface rounded-2xl bg-card border-none overflow-hidden flex-col">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead>

@@ -213,8 +213,8 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
         </Link>
       </div>
 
-      {/* Search Bar: Sticky Sub-Nav Layer under Header on Mobile, Toolbar on Tablet/Desktop */}
-      <div className="sticky top-16 sm:static z-20 -mx-4 sm:mx-0 px-4 sm:px-0 -mt-6 sm:mt-0 py-3 sm:py-0 bg-background/95 backdrop-blur-md sm:bg-transparent sm:backdrop-blur-none border-b sm:border-0 border-border/80 shadow-xs sm:shadow-none transition-all">
+      {/* Search Bar: Sticky Sub-Nav Layer under Header on Mobile, Toolbar on Desktop */}
+      <div className="sticky top-16 md:static z-20 -mx-4 md:mx-0 px-4 md:px-0 -mt-4 md:mt-0 py-3 md:py-0 bg-background/95 backdrop-blur-md md:bg-transparent md:backdrop-blur-none border-b md:border-0 border-border/80 shadow-xs md:shadow-none transition-colors">
         <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
           {/* Search Input (Sub-Nav search bar on mobile) */}
           <div className="relative w-full sm:w-80">
@@ -319,7 +319,7 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
       ) : (
         <div className="space-y-4">
           {/* Mobile view: Always Card View */}
-          <div className="block sm:hidden">
+          <div className="block md:hidden">
             <CategoryCardGrid
               categories={paginatedCategories}
               getNumericId={getNumericCategoryId}
@@ -330,8 +330,8 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
             />
           </div>
 
-          {/* Desktop & Tablet view: Respects Table / Card toggle */}
-          <div className="hidden sm:block">
+          {/* Desktop view: Respects Table / Card toggle */}
+          <div className="hidden md:block">
             {viewMode === "table" ? (
               <CategoryDesktopTable
                 categories={paginatedCategories}

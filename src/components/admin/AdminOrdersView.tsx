@@ -103,7 +103,7 @@ export function AdminOrdersView() {
       <div
         className={
           viewMode === "table"
-            ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4 sm:hidden"
+            ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4 md:hidden"
             : "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4"
         }
       >
@@ -152,7 +152,7 @@ export function AdminOrdersView() {
           totalCount={filteredOrders.length}
           pageSize={pageSize}
           onPageChange={setCurrentPage}
-          className="hidden sm:flex mt-auto"
+          className="hidden md:flex mt-auto"
         />
       )}
 

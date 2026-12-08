@@ -65,7 +65,7 @@ export function OrderDesktopTable({ orders, getStatusBadge, onPrintInvoice }: Or
   const navigateToOrder = (orderNumber: string) => router.push(`/dashboard/orders/${orderNumber}`);
 
   return (
-    <div className="hidden sm:flex admin-surface rounded-2xl bg-card border-none overflow-hidden flex-col">
+    <div className="hidden md:flex admin-surface rounded-2xl bg-card border-none overflow-hidden flex-col">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead>

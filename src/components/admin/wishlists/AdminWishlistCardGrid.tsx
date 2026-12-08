@@ -30,8 +30,8 @@ export function AdminWishlistCardGrid({
           <div
             key={item.id}
             className={cn(
-              "relative p-4 rounded-3xl bg-card border border-border/60 shadow-xs flex flex-col justify-between gap-3 transition-all",
-              isSelected && "border-amber-500 ring-1 ring-amber-500/30"
+              "relative p-3.5 sm:p-4 rounded-2xl bg-card border-none admin-card flex flex-col justify-between gap-2.5",
+              isSelected && "ring-2 ring-amber-500 bg-amber-500/[0.02]"
             )}
           >
             <div className="flex items-start justify-between gap-3">

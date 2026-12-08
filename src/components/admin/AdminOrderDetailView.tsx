@@ -176,20 +176,20 @@ export function AdminOrderDetailView() {
 
       {/* Success Alert Toast */}
       {statusSuccessMsg && (
-        <div className="rounded-2xl bg-emerald-500/15 border border-emerald-500/30 p-3.5 text-emerald-700 dark:text-emerald-300 text-xs font-bold flex items-center gap-2 animate-in fade-in duration-200">
+        <div className="rounded-2xl bg-emerald-500/15 p-3.5 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2 animate-in fade-in duration-200">
           <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
           <span>{statusSuccessMsg}</span>
         </div>
       )}
 
       {/* SINGLE UNIFIED CARD */}
-      <div className="rounded-3xl bg-card border border-border/70 shadow-xl overflow-hidden">
+      <div className="rounded-2xl bg-card border-none admin-surface overflow-hidden">
         {/* Card Header */}
-        <div className="p-4 sm:p-6 lg:p-7 border-b border-border/50 bg-muted/15">
+        <div className="p-4 sm:p-6 border-b border-border/50 bg-muted/15">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2.5 flex-wrap">
-                <h1 className="text-2xl sm:text-3xl font-black text-foreground font-mono tracking-tight">
+                <h1 className="text-xl sm:text-2xl font-bold text-foreground font-mono tracking-tight">
                   #{order.orderNumber}
                 </h1>
                 {getStatusBadge(order.status)}

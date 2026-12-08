@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { ROUTES } from "@/constants";
 import { PageLoader } from "@/components/common";
 import { FlashDealDesktopTable } from "./FlashDealDesktopTable";
+import { FlashDealMobileList } from "./FlashDealMobileList";
 import { AdminFlashDealsSkeleton } from "./AdminFlashDealsSkeleton";
 import { useAdminFlashDeals, MAX_HOMEPAGE_FEATURED } from "./useAdminFlashDeals";
 
@@ -265,9 +266,9 @@ export function AdminFlashDealsView() {
             type="button"
             onClick={() => setFilterMode("featured")}
             className={cn(
-              "flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold transition-all cursor-pointer",
+              "flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
               filterMode === "featured"
-                ? "bg-gradient-to-r from-amber-500 to-orange-500 text-zinc-950 shadow-xs"
+                ? "bg-amber-500 text-zinc-950 shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
             )}
           >
@@ -309,23 +310,33 @@ export function AdminFlashDealsView() {
         </div>
       </div>
 
-      {/* Table */}
+      {/* Table & Mobile Cards */}
       {isLoading ? (
         <div className="py-20 flex justify-center">
           <PageLoader />
         </div>
       ) : (
-        <FlashDealDesktopTable
-          products={filteredProducts}
-          selectedIds={selectedIds}
-          homepageFeaturedCount={homepageFeaturedCount}
-          maxHomepageLimit={MAX_HOMEPAGE_FEATURED}
-          updatingId={updatingId}
-          onToggleSelect={handleToggleSelect}
-          onSelectAll={handleSelectAll}
-          onToggleFlashDeal={handleToggleFlashDeal}
-          onToggleHomepageFeatured={handleToggleHomepageFeatured}
-        />
+        <>
+          <FlashDealDesktopTable
+            products={filteredProducts}
+            selectedIds={selectedIds}
+            homepageFeaturedCount={homepageFeaturedCount}
+            maxHomepageLimit={MAX_HOMEPAGE_FEATURED}
+            updatingId={updatingId}
+            onToggleSelect={handleToggleSelect}
+            onSelectAll={handleSelectAll}
+            onToggleFlashDeal={handleToggleFlashDeal}
+            onToggleHomepageFeatured={handleToggleHomepageFeatured}
+          />
+          <FlashDealMobileList
+            products={filteredProducts}
+            selectedIds={selectedIds}
+            updatingId={updatingId}
+            onToggleSelect={handleToggleSelect}
+            onToggleFlashDeal={handleToggleFlashDeal}
+            onToggleHomepageFeatured={handleToggleHomepageFeatured}
+          />
+        </>
       )}
     </div>
   );
