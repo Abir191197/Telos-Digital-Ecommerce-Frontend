@@ -54,8 +54,7 @@ export function ReviewCardGrid({
           <div
             key={rev.id}
             className={cn(
-              "group relative flex flex-col justify-between overflow-visible rounded-3xl bg-card p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 admin-card border border-border/40 sm:border-none",
-              "shadow-[0_10px_30px_-5px_rgba(0,0,0,0.06),0_20px_50px_-10px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_35px_-5px_rgba(0,0,0,0.5),0_25px_60px_-10px_rgba(0,0,0,0.4)]",
+              "group relative flex flex-col justify-between overflow-visible rounded-3xl bg-card p-5 sm:p-6 admin-card border-none",
               rev.status === "hidden" && "opacity-80"
             )}
           >

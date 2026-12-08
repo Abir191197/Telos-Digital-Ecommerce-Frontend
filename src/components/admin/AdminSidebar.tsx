@@ -135,8 +135,8 @@ export function AdminSidebar() {
       {/* Seamless Liquid Shadow Sidebar */}
       <aside
         className={cn(
-          "fixed top-0 left-0 z-40 flex flex-col border-none bg-sidebar text-sidebar-foreground transition-all duration-300 select-none",
-          "shadow-[4px_0_24px_-4px_rgba(0,0,0,0.06),12px_0_48px_-12px_rgba(0,0,0,0.04)] dark:shadow-[4px_0_30px_-4px_rgba(0,0,0,0.45),12px_0_60px_-10px_rgba(0,0,0,0.35)]",
+          "fixed top-0 left-0 z-40 flex flex-col border-none bg-sidebar text-sidebar-foreground transition-[width,transform] duration-300 select-none",
+          "shadow-[1px_0_12px_rgba(0,0,0,0.04)] dark:shadow-[1px_0_16px_rgba(0,0,0,0.35)]",
           "bottom-16 lg:bottom-0 border-r border-border/70 lg:border-r-0",
           isOpen ? "lg:w-64" : "lg:w-20",
           isMobileOpen
@@ -156,7 +156,7 @@ export function AdminSidebar() {
           {dynamicNavGroups.map((section) => (
             <div key={section.group} className="space-y-1">
               {(isOpen || isMobileOpen) && (
-                <div className="flex items-center justify-between gap-2 px-3 pb-1 text-[11px] font-extrabold uppercase tracking-wider text-foreground/70 dark:text-zinc-400">
+                <div className="flex items-center justify-between gap-2 px-3 pb-1 text-[11px] font-semibold text-muted-foreground">
                   <span className="truncate">{section.group}</span>
                   {section.badge && (
                     <span className="text-[9px] px-2 py-0.5 rounded-full font-semibold tracking-normal bg-muted text-muted-foreground border border-border/80 shrink-0 whitespace-nowrap">

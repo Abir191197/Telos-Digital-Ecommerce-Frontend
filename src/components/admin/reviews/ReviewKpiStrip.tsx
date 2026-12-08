@@ -71,23 +71,16 @@ export function ReviewKpiStrip({
         return (
           <div
             key={c.title}
-            className="group relative overflow-hidden shrink-0 w-[68vw] max-w-[260px] snap-start sm:w-auto sm:max-w-none rounded-3xl bg-card p-4 sm:p-5 admin-card border border-border/40 sm:border-none flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05),0_10px_24px_-4px_rgba(0,0,0,0.08),0_20px_48px_-8px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_12px_-2px_rgba(0,0,0,0.5),0_12px_30px_-4px_rgba(0,0,0,0.6),0_24px_60px_-8px_rgba(0,0,0,0.7)]"
+            className="group relative overflow-hidden shrink-0 w-[68vw] max-w-[260px] snap-start sm:w-auto sm:max-w-none rounded-3xl bg-card p-4 sm:p-5 admin-card border-none flex flex-col justify-between"
           >
-            {/* Top Hover Gradient Shimmer Bar */}
-            <div
-              className={cn(
-                "pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-amber-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-              )}
-            />
-
             {/* Top Row: Label + Icon Pill */}
             <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground/90 leading-tight">
+              <span className="text-xs font-medium text-muted-foreground leading-tight">
                 {c.title}
               </span>
               <div
                 className={cn(
-                  "flex h-9 w-9 items-center justify-center rounded-2xl shrink-0 shadow-xs transition-transform duration-200 group-hover:scale-105",
+                  "flex h-9 w-9 items-center justify-center rounded-2xl shrink-0",
                   c.iconBg
                 )}
               >
@@ -97,7 +90,7 @@ export function ReviewKpiStrip({
 
             {/* Middle: Big Hero Metric Number */}
             <div className="space-y-1.5 my-auto">
-              <div className="text-3xl sm:text-4xl font-black tracking-tight text-foreground leading-none font-mono flex items-center gap-1.5">
+              <div className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-none font-mono tabular-nums flex items-center gap-1.5">
                 <span>{c.value}</span>
                 {c.isRating && (
                   <Star className="h-6 w-6 fill-amber-400 text-amber-400 shrink-0 inline-block mb-1" />
@@ -109,7 +102,7 @@ export function ReviewKpiStrip({
             <div className="flex items-center justify-between gap-1.5 pt-3 mt-2 border-t border-border/40 text-[11px]">
               <span
                 className={cn(
-                  "inline-flex items-center font-bold px-2 py-0.5 rounded-lg text-[10px] whitespace-nowrap",
+                  "inline-flex items-center font-semibold px-2 py-0.5 rounded-lg text-[10px] whitespace-nowrap",
                   c.pillClass
                 )}
               >

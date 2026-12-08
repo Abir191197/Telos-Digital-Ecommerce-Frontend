@@ -45,7 +45,7 @@ export function CategoryCardGrid({
         return (
           <div
             key={category.id}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-card border-none transition-all duration-300 hover:-translate-y-1 shadow-[0_10px_30px_-5px_rgba(0,0,0,0.06),0_20px_50px_-10px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_35px_-5px_rgba(0,0,0,0.5),0_25px_60px_-10px_rgba(0,0,0,0.4)] hover:shadow-[0_20px_45px_-5px_rgba(245,158,11,0.12),0_25px_65px_-10px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_20px_50px_-5px_rgba(245,158,11,0.18),0_25px_70px_-10px_rgba(0,0,0,0.6)]"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-card border-none admin-card"
           >
             {/* Visual Hero Cover */}
             <div className="relative h-44 w-full bg-muted/30 overflow-hidden">
@@ -69,12 +69,12 @@ export function CategoryCardGrid({
               {/* Top Floating Badges */}
               <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none">
                 {/* Icon badge with glassmorphism */}
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-background/90 backdrop-blur-md text-foreground shadow-[0_4px_16px_rgba(0,0,0,0.15)]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-background/90 backdrop-blur-md text-foreground shadow-xs">
                   <IconComponent className="h-4.5 w-4.5 text-amber-500" />
                 </div>
 
                 {category.featured && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500 text-zinc-950 text-[10px] font-black uppercase tracking-wider shadow-[0_4px_16px_rgba(245,158,11,0.4)]">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500 text-zinc-950 text-[10px] font-bold shadow-xs">
                     <Sparkles className="h-2.5 w-2.5 fill-current" />
                     Featured
                   </span>

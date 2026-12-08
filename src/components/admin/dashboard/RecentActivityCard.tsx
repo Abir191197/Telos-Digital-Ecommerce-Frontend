@@ -32,14 +32,11 @@ export function RecentActivityCard() {
 
   return (
     <div className="group relative overflow-hidden rounded-2xl bg-card p-5 sm:p-6 border-none admin-card space-y-4 flex flex-col justify-between h-full">
-      {/* Subtle top edge glow on hover */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-primary/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
       <div>
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border/40 pb-3">
           <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-amber-600 dark:text-amber-400">
               <History className="h-4 w-4" />
             </div>
             <div>

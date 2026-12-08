@@ -18,7 +18,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
       {/* Unified Frame Area */}
       <div
         className={cn(
-          "flex-1 flex flex-col min-w-0 transition-all duration-300 relative",
+          "flex-1 flex flex-col min-w-0 transition-[padding] duration-300 relative",
           isOpen ? "lg:pl-64" : "lg:pl-20"
         )}
       >
@@ -26,13 +26,13 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
 
         {/* ── Inner Rounded Fillet Scoop at Sidebar + Nav Junction ── */}
         <div
-          className="hidden lg:block pointer-events-none fixed top-16 z-30 h-5 w-5 transition-all duration-300"
+          className="hidden lg:block pointer-events-none fixed top-16 z-30 h-5 w-5 transition-[left] duration-300"
           style={{ left: isOpen ? "16rem" : "5rem" }}
           aria-hidden="true"
         >
-          {/* SVG Inverted Fillet blending nav horizontal and sidebar vertical with continuous liquid shadow */}
+          {/* SVG Inverted Fillet blending nav horizontal and sidebar vertical */}
           <svg
-            className="w-full h-full text-sidebar drop-shadow-[4px_4px_16px_rgba(0,0,0,0.06)] dark:drop-shadow-[4px_4px_20px_rgba(0,0,0,0.45)]"
+            className="w-full h-full text-sidebar drop-shadow-[2px_2px_6px_rgba(0,0,0,0.04)] dark:drop-shadow-[2px_2px_8px_rgba(0,0,0,0.3)]"
             viewBox="0 0 20 20"
             fill="none"
           >

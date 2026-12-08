@@ -63,7 +63,7 @@ export function CustomerCardGrid({
         return (
           <div
             key={cust.id}
-            className="group relative rounded-3xl bg-card p-5 border-none shadow-[0_8px_24px_-4px_rgba(0,0,0,0.06),0_16px_40px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.45),0_18px_50px_-8px_rgba(0,0,0,0.35)] space-y-4 hover:scale-[1.01] transition-all"
+            className="group relative rounded-3xl bg-card p-5 border-none admin-card space-y-4"
           >
             {/* Top Identity Row */}
             <div className="flex items-start justify-between gap-3">

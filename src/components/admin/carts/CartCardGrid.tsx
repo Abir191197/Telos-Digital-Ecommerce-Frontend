@@ -38,7 +38,7 @@ export function CartCardGrid({ carts, onInspect }: CartCardGridProps) {
         return (
           <div
             key={cart.id}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-card border-none p-5 transition-all duration-300 hover:-translate-y-1 shadow-[0_8px_24px_-4px_rgba(0,0,0,0.06),0_16px_40px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.45),0_18px_50px_-8px_rgba(0,0,0,0.35)] hover:shadow-[0_16px_36px_-6px_rgba(245,158,11,0.12),0_20px_50px_-10px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_16px_36px_-6px_rgba(245,158,11,0.18),0_20px_50px_-10px_rgba(0,0,0,0.5)] space-y-4"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-card border-none p-5 admin-card space-y-4"
           >
             {/* Top row: Status + Amount */}
             <div className="flex items-center justify-between gap-2">

@@ -85,27 +85,24 @@ export function RevenueChartCard() {
 
   return (
     <div className="group relative overflow-hidden rounded-2xl bg-card p-4 sm:p-6 border-none admin-card flex flex-col justify-between h-full gap-4">
-      {/* Subtle top edge glow on hover */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
       {/* Header bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-amber-600 dark:text-amber-400">
               <Activity className="h-4 w-4" />
             </div>
             <h3 className="text-base font-bold text-foreground tracking-tight">
               Revenue Analytics
             </h3>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-primary/10 text-amber-600 dark:text-amber-400">
               <TrendingUp className="h-3 w-3" />
               {pace}
             </span>
           </div>
           <p className="text-xs text-muted-foreground mt-1">
             Total {viewMode === "daily" ? "7-Day Sales" : "Annual Sales"}:{" "}
-            <span className="text-foreground font-bold">{formatBdt(totalRevenue)}</span>
+            <span className="text-foreground font-bold tabular-nums">{formatBdt(totalRevenue)}</span>
           </p>
         </div>
 
@@ -114,7 +111,7 @@ export function RevenueChartCard() {
           {/* Legend tags */}
           <div className="hidden md:flex items-center gap-3 text-[11px] font-medium text-muted-foreground mr-1">
             <div className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-cyan-500 shadow-xs shadow-cyan-500/50" />
+              <span className="h-2 w-2 rounded-full bg-amber-500" />
               <span>Current</span>
             </div>
             <div className="flex items-center gap-1.5">
@@ -162,13 +159,13 @@ export function RevenueChartCard() {
       {/* Compact Header Metric Strip */}
       <div className="flex items-center justify-between text-xs pt-0.5 border-b border-border/30 pb-2">
         <div className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-cyan-500 animate-pulse" />
+          <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
           <span className="text-muted-foreground">
             Point: <strong className="text-foreground">{activePoint.label}</strong>
           </span>
         </div>
-        <div className="flex items-center gap-2 font-mono">
-          <span className="font-bold text-cyan-600 dark:text-cyan-400">
+        <div className="flex items-center gap-2 font-mono tabular-nums">
+          <span className="font-bold text-amber-600 dark:text-amber-400">
             ৳{activePoint.revenue.toLocaleString()}
           </span>
           <span className="text-[11px] font-normal text-muted-foreground">
@@ -177,7 +174,7 @@ export function RevenueChartCard() {
         </div>
       </div>
 
-      {/* Neon Cyan/Indigo Wave SVG Canvas */}
+      {/* Revenue Wave SVG Canvas */}
       <div className="relative w-full overflow-hidden flex-1 min-h-[240px] pt-1">
         {dataset.length === 0 ? (
           <div className="flex h-full min-h-[220px] flex-col items-center justify-center text-center p-6">
@@ -192,15 +189,10 @@ export function RevenueChartCard() {
             preserveAspectRatio="none"
           >
             <defs>
-              <linearGradient id="cyberCyanGlow" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.32" />
-                <stop offset="50%" stopColor="#3b82f6" stopOpacity="0.12" />
-                <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.0" />
+              <linearGradient id="revenueAreaFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.18" />
+                <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.0" />
               </linearGradient>
-
-              <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#06b6d4" floodOpacity="0.35" />
-              </filter>
             </defs>
 
             {[0.25, 0.5, 0.75].map((ratio) => {
@@ -232,17 +224,16 @@ export function RevenueChartCard() {
 
             <path
               d={primaryArea}
-              fill="url(#cyberCyanGlow)"
+              fill="url(#revenueAreaFill)"
             />
 
             <path
               d={primaryLine}
               fill="none"
-              stroke="#06b6d4"
-              strokeWidth="3"
+              stroke="#f59e0b"
+              strokeWidth="2.5"
               strokeLinecap="round"
-              filter="url(#neonGlow)"
-              className="transition-all duration-300"
+              className="transition-colors duration-200"
             />
 
             {points.map((p, idx) => {
@@ -259,8 +250,8 @@ export function RevenueChartCard() {
                       y1={paddingTop}
                       x2={p.x}
                       y2={height - paddingBottom}
-                      stroke="#06b6d4"
-                      strokeOpacity="0.45"
+                      stroke="#f59e0b"
+                      strokeOpacity="0.4"
                       strokeWidth="1.5"
                       strokeDasharray="3 3"
                     />
@@ -270,21 +261,20 @@ export function RevenueChartCard() {
                     <circle
                       cx={p.x}
                       cy={p.y}
-                      r="9"
-                      fill="#06b6d4"
-                      fillOpacity="0.25"
-                      className="animate-pulse"
+                      r="8"
+                      fill="#f59e0b"
+                      fillOpacity="0.18"
                     />
                   )}
 
                   <circle
                     cx={p.x}
                     cy={p.y}
-                    r={isHovered ? "5" : "3.5"}
-                    fill={isHovered ? "#06b6d4" : "#ffffff"}
-                    stroke="#06b6d4"
-                    strokeWidth="2.5"
-                    className="transition-all duration-150 shadow-xs"
+                    r={isHovered ? "4.5" : "3"}
+                    fill={isHovered ? "#f59e0b" : "hsl(var(--card))"}
+                    stroke="#f59e0b"
+                    strokeWidth="2"
+                    className="transition-colors duration-150"
                   />
 
                   <text
@@ -292,9 +282,9 @@ export function RevenueChartCard() {
                     y={height - 12}
                     textAnchor="middle"
                     className={cn(
-                      "text-[12px] transition-all select-none",
+                      "text-[12px] transition-colors select-none",
                       isHovered
-                        ? "fill-cyan-500 dark:fill-cyan-400 font-bold"
+                        ? "fill-amber-600 dark:fill-amber-400 font-bold"
                         : "fill-muted-foreground font-medium"
                     )}
                   >

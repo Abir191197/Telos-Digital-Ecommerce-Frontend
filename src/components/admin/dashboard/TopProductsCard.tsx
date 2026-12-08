@@ -25,14 +25,11 @@ export function TopProductsCard() {
 
   return (
     <div className="group relative overflow-hidden rounded-2xl bg-card p-5 sm:p-6 border-none admin-card space-y-4 flex flex-col justify-between h-full">
-      {/* Subtle top edge glow on hover */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-orange-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
       <div>
         {/* Header with Date Filter */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-border/40">
           <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-orange-500/10 text-orange-500 shrink-0">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-amber-600 dark:text-amber-400 shrink-0">
               <Flame className="h-4 w-4" />
             </div>
             <div>

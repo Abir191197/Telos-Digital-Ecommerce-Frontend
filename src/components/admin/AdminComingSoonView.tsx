@@ -91,14 +91,14 @@ export function AdminComingSoonView({
       </div>
 
       {/* Hero Notice Card */}
-      <div className="rounded-3xl border border-amber-500/30 bg-gradient-to-br from-amber-500/[0.06] via-card to-card p-6 sm:p-8 shadow-sm space-y-4">
+      <div className="rounded-3xl border-none bg-card p-6 sm:p-8 admin-card space-y-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-          <div className="h-14 w-14 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0 shadow-xs">
+          <div className="h-14 w-14 rounded-2xl bg-primary/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
             <Clock className="h-7 w-7" />
           </div>
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <h2 className="text-base sm:text-lg font-black text-foreground">
+              <h2 className="text-base sm:text-lg font-bold text-foreground">
                 Store Administration Paused For Now
               </h2>
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-zinc-950">
@@ -130,8 +130,8 @@ export function AdminComingSoonView({
       {/* Planned Capabilities Grid */}
       <div className="space-y-3">
         <div className="flex items-center gap-2">
-          <Layers className="h-4 w-4 text-amber-500" />
-          <h3 className="text-xs sm:text-sm font-black text-foreground uppercase tracking-wider">
+          <Layers className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+          <h3 className="text-xs sm:text-sm font-semibold text-foreground">
             Planned Store Administration Features
           </h3>
         </div>
@@ -142,18 +142,18 @@ export function AdminComingSoonView({
             return (
               <div
                 key={item.title}
-                className="rounded-2xl border border-border/70 bg-card p-5 space-y-2.5 transition-all hover:border-amber-500/40"
+                className="rounded-2xl border-none bg-card p-5 space-y-2.5 admin-card"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <div className="h-9 w-9 rounded-xl bg-muted text-foreground flex items-center justify-center">
-                      <Icon className="h-4 w-4 text-amber-500" />
+                      <Icon className="h-4 w-4 text-amber-600 dark:text-amber-400" />
                     </div>
                     <span className="text-sm font-bold text-foreground">
                       {item.title}
                     </span>
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border">
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-muted text-muted-foreground">
                     {item.status}
                   </span>
                 </div>

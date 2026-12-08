@@ -73,7 +73,7 @@ export function CategoryLivePreviewCard({
         {/* MODE 1: Storefront Grid Card (matches CategoryCardItem) */}
         {previewTab === "card" && (
           <div className="space-y-4">
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-background border-none shadow-[0_8px_24px_-4px_rgba(0,0,0,0.08),0_16px_40px_-8px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.5),0_18px_50px_-8px_rgba(0,0,0,0.35)] hover:shadow-[0_16px_36px_-8px_rgba(245,158,11,0.15)] transition-all duration-300">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-background border-none admin-card">
               {/* Visual Category Cover Image / Banner */}
               <div className="relative block h-36 w-full overflow-hidden bg-muted/20">
                 <Image

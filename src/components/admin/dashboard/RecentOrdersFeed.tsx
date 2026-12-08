@@ -46,21 +46,21 @@ export function RecentOrdersFeed({ orders: initialOrders }: RecentOrdersFeedProp
     switch (status) {
       case "delivered":
         return (
-          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 text-[10px] font-semibold">
             <CheckCircle2 className="h-3 w-3" />
             Delivered
           </span>
         );
       case "shipped":
         return (
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 px-2 py-0.5 text-[10px] font-semibold">
             <Truck className="h-3 w-3" />
             In Transit
           </span>
         );
       case "cancelled":
         return (
-          <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 px-2 py-0.5 text-[10px] font-semibold">
             Cancelled
           </span>
         );
@@ -68,7 +68,7 @@ export function RecentOrdersFeed({ orders: initialOrders }: RecentOrdersFeedProp
       case "processing":
       default:
         return (
-          <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-400 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-400 px-2 py-0.5 text-[10px] font-semibold">
             <Clock className="h-3 w-3" />
             Active
           </span>
@@ -89,15 +89,12 @@ export function RecentOrdersFeed({ orders: initialOrders }: RecentOrdersFeedProp
 
   return (
     <div className="group relative overflow-hidden rounded-2xl bg-card p-5 sm:p-6 border-none admin-card flex flex-col justify-between h-full gap-4">
-      {/* Subtle top edge glow on hover */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-blue-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
       {/* Top Header & Metrics Section */}
       <div>
         {/* Header Bar with Filter */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/40 pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-500/10 text-blue-500 shrink-0">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 text-amber-600 dark:text-amber-400 shrink-0">
               <ShoppingBag className="h-4 w-4" />
             </div>
             <div>
@@ -105,8 +102,8 @@ export function RecentOrdersFeed({ orders: initialOrders }: RecentOrdersFeedProp
                 <h3 className="text-base font-bold text-foreground tracking-tight">
                   Recent Orders
                 </h3>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                   Live Feed
                 </span>
               </div>
@@ -135,17 +132,17 @@ export function RecentOrdersFeed({ orders: initialOrders }: RecentOrdersFeedProp
 
         {/* Live Metrics Quick Strip (Fills top of card) */}
         <div className="grid grid-cols-3 gap-2 pt-3 pb-2">
-          <div className="p-2 rounded-xl bg-muted/30 border border-border/20 flex flex-col">
-            <span className="text-[10px] text-muted-foreground font-medium uppercase">Filtered Volume</span>
-            <span className="font-mono font-bold text-xs text-foreground mt-0.5">৳{totalSettled.toLocaleString()}</span>
+          <div className="p-2 rounded-xl bg-muted/30 flex flex-col">
+            <span className="text-[10px] text-muted-foreground font-medium">Filtered Volume</span>
+            <span className="font-mono font-bold text-xs text-foreground mt-0.5 tabular-nums">৳{totalSettled.toLocaleString()}</span>
           </div>
-          <div className="p-2 rounded-xl bg-muted/30 border border-border/20 flex flex-col">
-            <span className="text-[10px] text-muted-foreground font-medium uppercase">In-Queue</span>
-            <span className="font-mono font-bold text-xs text-cyan-600 dark:text-cyan-400 mt-0.5">{activeCount} Orders</span>
+          <div className="p-2 rounded-xl bg-muted/30 flex flex-col">
+            <span className="text-[10px] text-muted-foreground font-medium">In-Queue</span>
+            <span className="font-mono font-bold text-xs text-amber-600 dark:text-amber-400 mt-0.5 tabular-nums">{activeCount} Orders</span>
           </div>
-          <div className="p-2 rounded-xl bg-muted/30 border border-border/20 flex flex-col">
-            <span className="text-[10px] text-muted-foreground font-medium uppercase">Delivered</span>
-            <span className="font-mono font-bold text-xs text-emerald-600 dark:text-emerald-400 mt-0.5">{deliveredCount} Fulfilled</span>
+          <div className="p-2 rounded-xl bg-muted/30 flex flex-col">
+            <span className="text-[10px] text-muted-foreground font-medium">Delivered</span>
+            <span className="font-mono font-bold text-xs text-emerald-600 dark:text-emerald-400 mt-0.5 tabular-nums">{deliveredCount} Fulfilled</span>
           </div>
         </div>
 

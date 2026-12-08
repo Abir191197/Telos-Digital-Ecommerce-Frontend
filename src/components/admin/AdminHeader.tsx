@@ -117,7 +117,7 @@ export function AdminHeader() {
   ];
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between lg:justify-end border-none bg-sidebar/95 backdrop-blur-md px-4 sm:px-6 transition-colors shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06),0_12px_48px_-12px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_30px_-4px_rgba(0,0,0,0.45),0_12px_60px_-10px_rgba(0,0,0,0.35)]">
+    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between lg:justify-end border-none bg-sidebar/95 backdrop-blur-md px-4 sm:px-6 transition-colors shadow-[0_1px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_1px_16px_rgba(0,0,0,0.35)]">
       {/* Mobile Brand Logo on Mobile Only */}
       <Link
         href={ROUTES.DASHBOARD}
@@ -250,18 +250,18 @@ export function AdminHeader() {
                 <Link
                   href={ROUTES.ADMIN_PROFILE}
                   onClick={() => setShowProfileMenu(false)}
-                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold text-foreground hover:bg-amber-500/10 hover:text-amber-500 transition-colors"
+                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold text-foreground hover:bg-primary/10 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
                 >
-                  <ShieldCheck className="h-4 w-4 text-amber-500" />
+                  <ShieldCheck className="h-4 w-4 text-amber-600 dark:text-amber-400" />
                   <span>Admin Profile & Security</span>
                 </Link>
 
                 <Link
                   href={ROUTES.ACTIVITY}
                   onClick={() => setShowProfileMenu(false)}
-                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold text-foreground hover:bg-amber-500/10 hover:text-amber-500 transition-colors"
+                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold text-foreground hover:bg-primary/10 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
                 >
-                  <History className="h-4 w-4 text-amber-500" />
+                  <History className="h-4 w-4 text-amber-600 dark:text-amber-400" />
                   <span>Activity &amp; Audit Logs</span>
                 </Link>
 

@@ -60,24 +60,16 @@ export function CartKpiStrip({
         return (
           <div
             key={c.title}
-            className="group relative overflow-hidden shrink-0 w-[72vw] max-w-[280px] snap-start sm:w-auto sm:max-w-none rounded-3xl bg-card p-4 sm:p-5 admin-card border border-border/40 sm:border-none flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05),0_10px_24px_-4px_rgba(0,0,0,0.08),0_20px_48px_-8px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_12px_-2px_rgba(0,0,0,0.5),0_12px_30px_-4px_rgba(0,0,0,0.6),0_24px_60px_-8px_rgba(0,0,0,0.7)]"
+            className="group relative overflow-hidden shrink-0 w-[72vw] max-w-[280px] snap-start sm:w-auto sm:max-w-none rounded-3xl bg-card p-4 sm:p-5 admin-card border-none flex flex-col justify-between"
           >
-            {/* Top Hover Gradient Shimmer */}
-            <div
-              className={cn(
-                "pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300",
-                c.shimmer
-              )}
-            />
-
             {/* Top Row: Title & Icon */}
             <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground/90 leading-tight">
+              <span className="text-xs font-medium text-muted-foreground leading-tight">
                 {c.title}
               </span>
               <div
                 className={cn(
-                  "flex h-9 w-9 items-center justify-center rounded-2xl shrink-0 shadow-xs transition-transform duration-200 group-hover:scale-105",
+                  "flex h-9 w-9 items-center justify-center rounded-2xl shrink-0",
                   c.iconBg
                 )}
               >
@@ -89,7 +81,7 @@ export function CartKpiStrip({
             <div className="space-y-1.5 my-auto">
               <div
                 className={cn(
-                  "text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-none font-mono flex items-baseline gap-1.5 flex-wrap",
+                  "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-none font-mono tabular-nums flex items-baseline gap-1.5 flex-wrap",
                   c.valueClass
                 )}
               >
@@ -104,15 +96,15 @@ export function CartKpiStrip({
             <div className="mt-4 pt-3 border-t border-border/40 flex items-center justify-between gap-2">
               <span
                 className={cn(
-                  "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border border-transparent flex items-center gap-1",
+                  "text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1",
                   c.pillClass
                 )}
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-current opacity-70 animate-pulse" />
+                <span className="h-1.5 w-1.5 rounded-full bg-current opacity-70" />
                 {c.pillText}
               </span>
 
-              <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground/40 group-hover:text-amber-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground/40 group-hover:text-amber-500 transition-colors duration-150" />
             </div>
           </div>
         );

@@ -24,7 +24,7 @@ export function InventoryAlertList({ products }: InventoryAlertListProps) {
   const getHeaderBadge = () => {
     if (criticalCount > 0) {
       return (
-        <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-2.5 py-0.5 rounded-full animate-pulse">
+        <span className="text-[10px] font-semibold text-rose-600 dark:text-rose-400 bg-rose-500/10 px-2.5 py-0.5 rounded-full">
           {criticalCount} Critical (≤ 5)
         </span>
       );
@@ -45,14 +45,11 @@ export function InventoryAlertList({ products }: InventoryAlertListProps) {
 
   return (
     <div className="group relative overflow-hidden rounded-2xl bg-card p-5 sm:p-6 border-none admin-card flex flex-col justify-between h-full gap-4">
-      {/* Subtle top edge glow on hover */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-amber-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
       {/* Top Header Section */}
       <div>
         <div className="flex items-center justify-between border-b border-border/40 pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500 shrink-0">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 text-amber-600 dark:text-amber-400 shrink-0">
               <AlertTriangle className="h-4 w-4" />
             </div>
             <div>
@@ -69,13 +66,13 @@ export function InventoryAlertList({ products }: InventoryAlertListProps) {
 
         {/* Quick Inventory Health Strip */}
         <div className="grid grid-cols-2 gap-2 pt-3 pb-2">
-          <div className="p-2 rounded-xl bg-muted/30 border border-border/20 flex items-center justify-between">
+          <div className="p-2 rounded-xl bg-muted/30 flex items-center justify-between">
             <span className="text-[11px] text-muted-foreground font-medium">Catalog Monitored</span>
-            <span className="font-mono font-bold text-xs text-foreground">{totalCatalog} items</span>
+            <span className="font-mono font-bold text-xs text-foreground tabular-nums">{totalCatalog} items</span>
           </div>
-          <div className="p-2 rounded-xl bg-muted/30 border border-border/20 flex items-center justify-between">
+          <div className="p-2 rounded-xl bg-muted/30 flex items-center justify-between">
             <span className="text-[11px] text-muted-foreground font-medium">In-Stock Rate</span>
-            <span className="font-mono font-bold text-xs text-emerald-600 dark:text-emerald-400">98.4%</span>
+            <span className="font-mono font-bold text-xs text-emerald-600 dark:text-emerald-400 tabular-nums">98.4%</span>
           </div>
         </div>
 
@@ -95,7 +92,7 @@ export function InventoryAlertList({ products }: InventoryAlertListProps) {
               return (
                 <div
                   key={prod.id}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-muted/30 hover:bg-muted/60 transition-all gap-3 border border-border/20"
+                  className="flex items-center justify-between p-2.5 rounded-xl bg-muted/30 hover:bg-muted/60 transition-colors gap-3"
                 >
                   {/* Thumbnail & Name */}
                   <div className="flex items-center gap-2.5 min-w-0 flex-1">

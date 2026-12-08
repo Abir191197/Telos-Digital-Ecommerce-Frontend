@@ -23,18 +23,11 @@ export function DispatchCardItem({
   const isUnassigned = !order.trackingNumber || !order.courierName;
 
   return (
-    <div
-      className={cn(
-        "group relative admin-card rounded-2xl bg-card p-4 sm:p-5 border-none flex flex-col justify-between gap-4 cursor-default transition-all duration-300 hover:-translate-y-0.5",
-        isUnassigned
-          ? "shadow-[0_0_24px_rgba(245,158,11,0.12)]"
-          : "shadow-[0_0_24px_rgba(59,130,246,0.1)]"
-      )}
-    >
+    <div className="group relative admin-card rounded-2xl bg-card p-4 sm:p-5 border-none flex flex-col justify-between gap-4 cursor-default">
       {/* Status Bar Left Accent */}
       <div
         className={cn(
-          "absolute top-4 left-0 w-1.5 h-8 rounded-r-full transition-all duration-300 group-hover:h-12",
+          "absolute top-4 left-0 w-1.5 h-8 rounded-r-full transition-[height] duration-200 group-hover:h-11",
           isUnassigned ? "bg-amber-500" : "bg-blue-500"
         )}
       />

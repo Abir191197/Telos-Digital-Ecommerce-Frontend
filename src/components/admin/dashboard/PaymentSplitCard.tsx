@@ -35,8 +35,6 @@ export function PaymentSplitCard() {
 
   return (
     <div className="group relative overflow-hidden rounded-2xl bg-card p-4 sm:p-5 border-none admin-card flex flex-col justify-between h-full gap-4">
-      {/* Subtle top edge glow on hover */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-pink-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       <div>
         {/* Header with Date Filter Dropdown */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2 border-b border-border/40">

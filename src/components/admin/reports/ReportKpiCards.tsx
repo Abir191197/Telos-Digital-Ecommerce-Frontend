@@ -25,10 +25,10 @@ export function ReportKpiCards({ cards }: ReportKpiCardsProps) {
         return (
           <div
             key={idx}
-            className="admin-card rounded-2xl bg-card border-none p-4.5 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow"
+            className="admin-card rounded-2xl bg-card border-none p-4.5 flex flex-col justify-between"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+              <span className="text-xs font-medium text-muted-foreground">
                 {card.label}
               </span>
               <div className="h-8 w-8 rounded-xl bg-muted/60 flex items-center justify-center text-foreground shrink-0">
@@ -37,7 +37,7 @@ export function ReportKpiCards({ cards }: ReportKpiCardsProps) {
             </div>
 
             <div className="mt-3">
-              <div className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
+              <div className="text-xl sm:text-2xl font-bold text-foreground tracking-tight tabular-nums">
                 {card.value}
               </div>
               {card.subtitle && (

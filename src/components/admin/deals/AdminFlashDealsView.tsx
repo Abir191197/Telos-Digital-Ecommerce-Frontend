@@ -33,17 +33,17 @@ function DealsKpiGrid({
   return (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
       {/* Total in Flash Deals */}
-      <div className="rounded-3xl border border-amber-500/20 bg-card p-5 shadow-xs">
+      <div className="rounded-3xl border-none bg-card p-5 admin-card">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+          <span className="text-xs font-medium text-muted-foreground">
             Total Flash Deals
           </span>
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 text-amber-600 dark:text-amber-400">
             <Zap className="h-4 w-4" />
           </div>
         </div>
         <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-2xl sm:text-3xl font-black text-foreground">
+          <span className="text-2xl sm:text-3xl font-bold text-foreground tabular-nums">
             {flashCount}
           </span>
           <span className="text-xs text-muted-foreground">active promotions</span>
@@ -54,17 +54,17 @@ function DealsKpiGrid({
       </div>
 
       {/* Featured on Homepage (12 Limit) */}
-      <div className="rounded-3xl border border-orange-500/30 bg-gradient-to-br from-amber-500/5 via-orange-500/5 to-transparent p-5 shadow-xs">
+      <div className="rounded-3xl border-none bg-card p-5 admin-card">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-orange-600 dark:text-orange-400 uppercase tracking-wider">
+          <span className="text-xs font-medium text-amber-600 dark:text-amber-400">
             Featured on Homepage
           </span>
-          <span className="rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-600 dark:text-orange-400 px-2.5 py-0.5 text-[10px] font-black">
+          <span className="rounded-full bg-primary/10 text-amber-600 dark:text-amber-400 px-2.5 py-0.5 text-[10px] font-semibold">
             {homepageFeaturedCount} / {MAX_HOMEPAGE_FEATURED} Max
           </span>
         </div>
         <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-2xl sm:text-3xl font-black text-foreground">
+          <span className="text-2xl sm:text-3xl font-bold text-foreground tabular-nums">
             {homepageFeaturedCount}
           </span>
           <span className="text-xs text-muted-foreground">
@@ -74,7 +74,7 @@ function DealsKpiGrid({
         <div className="mt-2.5">
           <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-amber-500 to-orange-500 transition-all duration-500"
+              className="h-full rounded-full bg-amber-500 transition-[width] duration-300"
               style={{ width: `${(homepageFeaturedCount / MAX_HOMEPAGE_FEATURED) * 100}%` }}
             />
           </div>
@@ -82,9 +82,9 @@ function DealsKpiGrid({
       </div>
 
       {/* Total Catalog Items */}
-      <div className="rounded-3xl border border-border bg-card p-5 shadow-xs">
+      <div className="rounded-3xl border-none bg-card p-5 admin-card">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+          <span className="text-xs font-medium text-muted-foreground">
             Catalog Items
           </span>
           <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-muted text-muted-foreground">
@@ -92,7 +92,7 @@ function DealsKpiGrid({
           </div>
         </div>
         <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-2xl sm:text-3xl font-black text-foreground">
+          <span className="text-2xl sm:text-3xl font-bold text-foreground tabular-nums">
             {totalCount}
           </span>
           <span className="text-xs text-muted-foreground">eligible products</span>

@@ -29,19 +29,19 @@ function SourceBadge({ source }: { source?: OrderSource }) {
 }
 
 export function OrderCardItem({ order, getStatusBadge, onPrintInvoice }: OrderCardItemProps) {
-  const statusAccents: Record<OrderStatus, { bar: string; glow: string }> = {
-    delivered: { bar: "bg-emerald-500", glow: "shadow-[0_0_20px_rgba(16,185,129,0.12)]" },
-    shipped: { bar: "bg-blue-500", glow: "shadow-[0_0_20px_rgba(59,130,246,0.12)]" },
-    processing: { bar: "bg-amber-500", glow: "shadow-[0_0_20px_rgba(245,158,11,0.12)]" },
-    pending: { bar: "bg-zinc-400 dark:bg-zinc-600", glow: "shadow-[0_0_20px_rgba(113,113,122,0.1)]" },
-    cancelled: { bar: "bg-rose-500", glow: "shadow-[0_0_20px_rgba(244,63,94,0.12)]" },
+  const statusAccents: Record<OrderStatus, { bar: string }> = {
+    delivered: { bar: "bg-emerald-500" },
+    shipped: { bar: "bg-blue-500" },
+    processing: { bar: "bg-amber-500" },
+    pending: { bar: "bg-zinc-400 dark:bg-zinc-600" },
+    cancelled: { bar: "bg-rose-500" },
   };
   const accent = statusAccents[order.status] || statusAccents.pending;
   const items = `${order.itemCount} ${order.itemCount === 1 ? "item" : "items"}`;
 
   return (
-    <Link href={`/dashboard/orders/${order.orderNumber}`} className={cn("group relative admin-card rounded-2xl bg-card p-4 sm:p-5 border-none flex flex-col justify-between gap-4 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.99]", accent.glow)}>
-      <div className={cn("absolute top-4 left-0 w-1 h-7 rounded-r-full transition-all duration-300 group-hover:h-10", accent.bar)} />
+    <Link href={`/dashboard/orders/${order.orderNumber}`} className="group relative admin-card rounded-2xl bg-card p-4 sm:p-5 border-none flex flex-col justify-between gap-4 cursor-pointer active:scale-[0.99]">
+      <div className={cn("absolute top-4 left-0 w-1 h-7 rounded-r-full transition-[height] duration-200 group-hover:h-10", accent.bar)} />
       <div className="flex items-center justify-between gap-2 pl-2">
         <div className="flex items-baseline gap-2">
           <span className="font-mono font-black text-sm sm:text-base text-foreground tracking-tight">#{order.orderNumber}</span>

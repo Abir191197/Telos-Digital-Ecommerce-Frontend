@@ -28,7 +28,7 @@ const REPORT_CARDS: ReportCardProps[] = [
     href: "/dashboard/reports/profit",
     icon: TrendingUp,
     tag: "Financial",
-    accent: "from-emerald-500/20 to-emerald-500/5 text-emerald-500 border-emerald-500/20",
+    accent: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
   },
   {
     title: "Stock Valuation",
@@ -36,7 +36,7 @@ const REPORT_CARDS: ReportCardProps[] = [
     href: "/dashboard/reports/stock",
     icon: Boxes,
     tag: "Warehouse Asset",
-    accent: "from-blue-500/20 to-blue-500/5 text-blue-500 border-blue-500/20",
+    accent: "bg-primary/10 text-amber-600 dark:text-amber-400",
   },
   {
     title: "Low-Stock Alerts",
@@ -44,7 +44,7 @@ const REPORT_CARDS: ReportCardProps[] = [
     href: "/dashboard/reports/low-stock",
     icon: AlertTriangle,
     tag: "Supply Chain",
-    accent: "from-amber-500/20 to-amber-500/5 text-amber-500 border-amber-500/20",
+    accent: "bg-primary/10 text-amber-600 dark:text-amber-400",
   },
   {
     title: "Transaction Audit",
@@ -52,7 +52,7 @@ const REPORT_CARDS: ReportCardProps[] = [
     href: "/dashboard/reports/transactions",
     icon: CreditCard,
     tag: "Payment Ledger",
-    accent: "from-purple-500/20 to-purple-500/5 text-purple-500 border-purple-500/20",
+    accent: "bg-primary/10 text-amber-600 dark:text-amber-400",
   },
   {
     title: "Sales & Revenue",
@@ -60,7 +60,7 @@ const REPORT_CARDS: ReportCardProps[] = [
     href: "/dashboard/reports/sales",
     icon: ShoppingBag,
     tag: "Executive Sales",
-    accent: "from-amber-500/20 to-amber-500/5 text-amber-500 border-amber-500/20",
+    accent: "bg-primary/10 text-amber-600 dark:text-amber-400",
   },
 ];
 
@@ -83,7 +83,7 @@ export function ReportsOverviewView() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-muted-foreground bg-card border border-border/50 px-3 py-1.5 rounded-xl">
+        <div className="flex items-center gap-2 text-xs text-muted-foreground bg-card px-3 py-1.5 rounded-xl shadow-xs">
           <ShieldCheck className="h-4 w-4 text-emerald-500" />
           <span>Deterministic Audit Standard</span>
         </div>
@@ -97,21 +97,21 @@ export function ReportsOverviewView() {
             <Link
               key={card.href}
               href={card.href}
-              className="group admin-card rounded-2xl bg-card border border-border/50 p-6 flex flex-col justify-between hover:border-amber-500/40 hover:shadow-lg transition-all"
+              className="group admin-card border-none rounded-2xl bg-card p-6 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <div
-                    className={`h-11 w-11 rounded-2xl bg-gradient-to-br ${card.accent} flex items-center justify-center border shrink-0`}
+                    className={`h-11 w-11 rounded-2xl ${card.accent} flex items-center justify-center shrink-0`}
                   >
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-muted text-muted-foreground">
+                  <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-muted text-muted-foreground">
                     {card.tag}
                   </span>
                 </div>
 
-                <h3 className="text-base font-bold text-foreground mt-4 group-hover:text-amber-500 transition-colors">
+                <h3 className="text-base font-bold text-foreground mt-4 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
                   {card.title}
                 </h3>
                 <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
@@ -119,7 +119,7 @@ export function ReportsOverviewView() {
                 </p>
               </div>
 
-              <div className="flex items-center justify-between pt-4 mt-4 border-t border-border/40 text-xs font-bold text-foreground group-hover:text-amber-500">
+              <div className="flex items-center justify-between pt-4 mt-4 border-t border-border/40 text-xs font-semibold text-foreground group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
                 <span>View Full Report</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </div>

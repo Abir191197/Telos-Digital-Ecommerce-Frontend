@@ -44,9 +44,9 @@ export function CustomerKpiStrip({ summary, isLoading }: CustomerKpiStripProps) 
       value: summary?.newThisMonth ?? 0,
       subtext: "Joined in the current cycle",
       icon: UserPlus,
-      color: "text-sky-500",
-      bg: "bg-sky-500/10 dark:bg-sky-500/15",
-      border: "border-sky-500/20",
+      color: "text-amber-600 dark:text-amber-400",
+      bg: "bg-primary/10 dark:bg-primary/15",
+      border: "",
     },
   ];
 
@@ -57,14 +57,14 @@ export function CustomerKpiStrip({ summary, isLoading }: CustomerKpiStripProps) 
         return (
           <div
             key={idx}
-            className="group relative overflow-hidden rounded-3xl bg-card p-4 sm:p-5 border-none shadow-[0_8px_24px_-4px_rgba(0,0,0,0.06),0_16px_40px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.45),0_18px_50px_-8px_rgba(0,0,0,0.35)] transition-all hover:scale-[1.01]"
+            className="group relative overflow-hidden rounded-3xl bg-card p-4 sm:p-5 border-none admin-card"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="space-y-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                <span className="text-xs font-medium text-muted-foreground">
                   {card.title}
                 </span>
-                <div className="text-2xl sm:text-3xl font-black tracking-tight text-foreground">
+                <div className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground tabular-nums">
                   {isLoading ? (
                     <div className="h-8 w-16 bg-muted/60 animate-pulse rounded-lg" />
                   ) : (
@@ -72,7 +72,7 @@ export function CustomerKpiStrip({ summary, isLoading }: CustomerKpiStripProps) 
                   )}
                 </div>
               </div>
-              <div className={cn("p-2.5 sm:p-3 rounded-2xl border", card.bg, card.border)}>
+              <div className={cn("p-2.5 sm:p-3 rounded-2xl", card.bg)}>
                 <Icon className={cn("h-5 w-5 sm:h-6 sm:w-6", card.color)} />
               </div>
             </div>

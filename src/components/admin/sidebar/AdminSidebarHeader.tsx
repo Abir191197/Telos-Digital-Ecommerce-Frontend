@@ -50,7 +50,7 @@ export function AdminSidebarHeader({
       </div>
 
       {/* On Desktop: Standard Brand Header with Collapse Toggle */}
-      <div className="hidden lg:flex h-16 items-center justify-between px-3.5 rounded-br-2xl bg-gradient-to-br from-sidebar via-sidebar to-muted/60 border-b border-r border-border/70 shadow-sm">
+      <div className="hidden lg:flex h-16 items-center justify-between px-3.5 rounded-br-2xl bg-sidebar border-b border-r border-border/60">
         <Link
           href={ROUTES.DASHBOARD}
           className="flex items-center gap-2.5 overflow-hidden group min-w-0"
@@ -60,12 +60,12 @@ export function AdminSidebarHeader({
           {isOpen && (
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5 leading-none">
-                <span className="font-extrabold text-[14px] tracking-tight text-zinc-900 dark:text-zinc-50 truncate">
+                <span className="font-bold text-[14px] tracking-tight text-zinc-900 dark:text-zinc-50 truncate">
                   Telos Admin
                 </span>
               </div>
-              <p className="text-[11.5px] font-semibold text-zinc-600 dark:text-zinc-400 truncate flex items-center gap-1.5 mt-1 tracking-tight">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-xs shadow-emerald-500/50" />
+              <p className="text-[11.5px] font-medium text-muted-foreground truncate flex items-center gap-1.5 mt-1 tracking-tight">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 Store Active
               </p>
             </div>
@@ -76,7 +76,7 @@ export function AdminSidebarHeader({
         <button
           type="button"
           onClick={onToggleSidebar}
-          className="flex h-8 w-8 items-center justify-center rounded-xl bg-muted dark:bg-zinc-800 text-foreground shadow-xs border border-border/80 hover:bg-foreground hover:text-background transition-all duration-200 cursor-pointer"
+          className="flex h-8 w-8 items-center justify-center rounded-xl bg-muted dark:bg-zinc-800 text-foreground border border-border/60 hover:bg-foreground hover:text-background transition-colors duration-150 cursor-pointer"
           aria-label={isOpen ? "Collapse sidebar" : "Expand sidebar"}
           title={isOpen ? "Collapse sidebar" : "Expand sidebar"}
         >

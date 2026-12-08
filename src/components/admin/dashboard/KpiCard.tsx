@@ -50,10 +50,7 @@ export function KpiCard({
   }, [rawValue]);
 
   return (
-    <div className="group relative overflow-hidden rounded-2xl bg-card p-3.5 sm:p-5 lg:p-6 border border-border/40 sm:border-none admin-card cursor-default flex flex-col justify-between h-full transition-all">
-      {/* Subtle top hover shimmer light */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-primary/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
+    <div className="group relative overflow-hidden rounded-2xl bg-card p-3.5 sm:p-5 lg:p-6 border-none admin-card cursor-default flex flex-col justify-between h-full transition-shadow">
       {/* ── MOBILE VIEW ONLY: Clean Non-Breaking Vertical Hierarchy ── */}
       <div className="flex sm:hidden flex-col justify-between h-full space-y-2">
         {/* Row 1: Title */}
@@ -96,7 +93,7 @@ export function KpiCard({
       <div className="hidden sm:block">
         {/* Top row: Label + Icon */}
         <div className="flex items-center justify-between mb-3">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">
+          <span className="text-xs font-medium text-muted-foreground">
             {title}
           </span>
           <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-muted/60 text-muted-foreground">
@@ -106,7 +103,7 @@ export function KpiCard({
 
         {/* Hero Number */}
         <div className="space-y-2">
-          <div className="text-3xl lg:text-4xl font-black tracking-tight text-foreground leading-none tabular-nums">
+          <div className="text-3xl lg:text-4xl font-bold tracking-tight text-foreground leading-none tabular-nums">
             {prefix}
             {displayValue.toLocaleString()}
             {suffix}

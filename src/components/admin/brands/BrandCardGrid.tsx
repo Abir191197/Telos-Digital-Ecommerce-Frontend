@@ -29,7 +29,7 @@ export function BrandCardGrid({
         return (
           <div
             key={brand.id}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-card border-none p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 shadow-[0_10px_30px_-5px_rgba(0,0,0,0.06),0_20px_50px_-10px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_35px_-5px_rgba(0,0,0,0.5),0_25px_60px_-10px_rgba(0,0,0,0.4)] hover:shadow-[0_20px_45px_-5px_rgba(245,158,11,0.12),0_25px_65px_-10px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_20px_50px_-5px_rgba(245,158,11,0.18),0_25px_70px_-10px_rgba(0,0,0,0.6)]"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-card border-none p-5 sm:p-6 admin-card"
           >
             <div>
               {/* Header: Logo / Default Icon + Tagline / Badge */}
