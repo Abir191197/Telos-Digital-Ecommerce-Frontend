@@ -106,7 +106,6 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         title: "Flash Deals",
         href: ROUTES.ADMIN_FLASH_DEALS,
         icon: Flame,
-        badge: "Live",
       },
     ],
   },
@@ -168,17 +167,14 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
           {
             title: "Banners & Promos",
             href: "/dashboard/customizations?tab=banners",
-            badge: "Later",
           },
           {
             title: "Homepage Layout",
             href: "/dashboard/customizations?tab=homepage",
-            badge: "Later",
           },
           {
             title: "Theme Accent",
             href: "/dashboard/customizations?tab=theme",
-            badge: "Later",
           },
         ],
       },
@@ -189,22 +185,18 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
           {
             title: "Store Profile",
             href: "/dashboard/settings?tab=profile",
-            badge: "Later",
           },
           {
             title: "Shipping & Delivery",
             href: "/dashboard/settings?tab=shipping",
-            badge: "Later",
           },
           {
             title: "Tax & Currencies",
             href: "/dashboard/settings?tab=tax",
-            badge: "Later",
           },
           {
             title: "Staff & Permissions",
             href: "/dashboard/settings?tab=staff",
-            badge: "Later",
           },
         ],
       },

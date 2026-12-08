@@ -3,6 +3,7 @@ import Link from "next/link";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { Logo } from "@/components/common";
 import { ROUTES } from "@/constants";
+import { cn } from "@/lib/utils";
 
 interface AdminSidebarHeaderProps {
   isOpen: boolean;
@@ -50,21 +51,26 @@ export function AdminSidebarHeader({
       </div>
 
       {/* On Desktop: Standard Brand Header with Collapse Toggle */}
-      <div className="hidden lg:flex h-16 items-center justify-between px-3.5 rounded-br-2xl bg-sidebar border-b border-r border-border/60">
+      <div
+        className={cn(
+          "hidden lg:flex h-16 items-center bg-sidebar border-b border-border/50",
+          isOpen ? "justify-between px-3.5" : "justify-center gap-1.5 px-2"
+        )}
+      >
         <Link
           href={ROUTES.DASHBOARD}
           className="flex items-center gap-2.5 overflow-hidden group min-w-0"
         >
-          <Logo size={36} showText={false} />
+          <Logo size={isOpen ? 34 : 26} showText={false} />
 
           {isOpen && (
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5 leading-none">
-                <span className="font-bold text-[14px] tracking-tight text-zinc-900 dark:text-zinc-50 truncate">
+                <span className="font-heading font-semibold text-[15px] tracking-tight text-sidebar-foreground truncate">
                   Telos Admin
                 </span>
               </div>
-              <p className="text-[11.5px] font-medium text-muted-foreground truncate flex items-center gap-1.5 mt-1 tracking-tight">
+              <p className="text-[11px] font-medium text-muted-foreground truncate flex items-center gap-1.5 mt-1 tracking-tight">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 Store Active
               </p>
@@ -76,14 +82,17 @@ export function AdminSidebarHeader({
         <button
           type="button"
           onClick={onToggleSidebar}
-          className="flex h-8 w-8 items-center justify-center rounded-xl bg-muted dark:bg-zinc-800 text-foreground border border-border/60 hover:bg-foreground hover:text-background transition-colors duration-150 cursor-pointer"
+          className={cn(
+            "flex items-center justify-center rounded-lg bg-sidebar-accent/80 text-muted-foreground hover:text-foreground hover:bg-sidebar-accent transition-colors duration-150 cursor-pointer shrink-0",
+            isOpen ? "h-8 w-8" : "h-7 w-7"
+          )}
           aria-label={isOpen ? "Collapse sidebar" : "Expand sidebar"}
           title={isOpen ? "Collapse sidebar" : "Expand sidebar"}
         >
           {isOpen ? (
-            <ChevronLeft className="h-4 w-4 stroke-[2.4]" />
+            <ChevronLeft className="h-4 w-4 stroke-[1.8]" />
           ) : (
-            <ChevronRight className="h-4 w-4 stroke-[2.4]" />
+            <ChevronRight className="h-3.5 w-3.5 stroke-[1.8]" />
           )}
         </button>
       </div>

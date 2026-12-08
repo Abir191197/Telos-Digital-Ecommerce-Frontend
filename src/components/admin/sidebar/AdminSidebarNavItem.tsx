@@ -34,16 +34,19 @@ export function AdminSidebarNavItem({
         href={item.href || (item.children ? item.children[0].href : "#")}
         onClick={onCloseMobile}
         className={cn(
-          "relative flex h-10 w-10 mx-auto items-center justify-center rounded-xl transition-all duration-150",
+          "relative flex h-9 w-10 mx-auto items-center justify-center rounded-xl transition-colors duration-150",
           isItemActive
-            ? "bg-foreground text-background font-bold shadow-sm"
-            : "text-zinc-800 dark:text-zinc-200 hover:bg-muted hover:text-foreground"
+            ? "bg-card shadow-xs dark:bg-white/[0.08] dark:shadow-none text-foreground"
+            : "text-muted-foreground hover:bg-sidebar-accent/70 hover:text-foreground"
         )}
         title={item.badge ? `${item.title} (${item.badge})` : item.title}
       >
-        <item.icon className="h-5 w-5 shrink-0 stroke-[2.2]" />
+        {isItemActive && (
+          <span className="absolute left-0 top-1/2 -translate-y-1/2 h-4 w-[3px] rounded-r-full bg-amber-500" />
+        )}
+        <item.icon className="h-4 w-4 shrink-0 stroke-[1.8]" />
         {item.badge && (
-          <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-amber-500 ring-2 ring-sidebar" />
+          <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-amber-500" />
         )}
       </Link>
     );
@@ -51,34 +54,36 @@ export function AdminSidebarNavItem({
 
   // Expanded Item without children
   if (!hasChildren) {
-    const isSpecialBadge = item.badge?.toLowerCase().includes("soon") || item.badge?.toLowerCase().includes("later");
     return (
       <Link
         href={item.href || "#"}
         onClick={onCloseMobile}
         className={cn(
-          "group flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold tracking-tight transition-all duration-150",
+          "relative group flex items-center gap-3 rounded-xl px-3 py-1.5 text-[13px] tracking-tight transition-colors duration-150",
           isItemActive
-            ? "bg-foreground text-background font-bold shadow-sm"
-            : "text-zinc-900 dark:text-zinc-100 hover:bg-muted"
+            ? "bg-card shadow-xs dark:bg-white/[0.07] dark:shadow-none text-foreground font-semibold"
+            : "font-medium text-sidebar-foreground/80 hover:bg-sidebar-accent/70 hover:text-foreground"
         )}
       >
+        {isItemActive && (
+          <span className="absolute left-0 top-1/2 -translate-y-1/2 h-4 w-[3px] rounded-r-full bg-amber-500" />
+        )}
         <item.icon
           className={cn(
-            "h-5 w-5 shrink-0 stroke-[2.2] transition-colors",
+            "h-4 w-4 shrink-0 stroke-[1.8] transition-colors",
             isItemActive
-              ? "text-background"
-              : "text-zinc-700 dark:text-zinc-300 group-hover:text-foreground"
+              ? "text-foreground"
+              : "text-muted-foreground group-hover:text-foreground"
           )}
         />
-        <span className="truncate flex-1 font-semibold">{item.title}</span>
+        <span className="truncate flex-1">{item.title}</span>
         {item.badge && (
           <span
             className={cn(
-              "px-1.5 py-0.5 text-[10px] font-semibold tracking-tight rounded-full",
+              "font-mono tabular-nums text-[11px] font-medium shrink-0",
               isItemActive
-                ? "bg-background/20 text-background"
-                : "bg-muted text-muted-foreground border border-border/80"
+                ? "text-amber-600 dark:text-amber-400"
+                : "text-muted-foreground"
             )}
           >
             {item.badge}
@@ -95,34 +100,29 @@ export function AdminSidebarNavItem({
         type="button"
         onClick={() => onToggleExpand(item.title)}
         className={cn(
-          "w-full group flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold tracking-tight transition-all duration-150 cursor-pointer text-left",
+          "w-full group flex items-center gap-3 rounded-xl px-3 py-1.5 text-[13px] tracking-tight transition-colors duration-150 cursor-pointer text-left",
           isItemActive
-            ? "text-foreground font-bold bg-muted"
-            : "text-zinc-900 dark:text-zinc-100 hover:bg-muted"
+            ? "text-foreground font-semibold bg-sidebar-accent/60"
+            : "font-medium text-sidebar-foreground/80 hover:bg-sidebar-accent/70 hover:text-foreground"
         )}
       >
         <item.icon
           className={cn(
-            "h-5 w-5 shrink-0 stroke-[2.2] transition-colors",
+            "h-4 w-4 shrink-0 stroke-[1.8] transition-colors",
             isItemActive
               ? "text-foreground"
-              : "text-zinc-700 dark:text-zinc-300 group-hover:text-foreground"
+              : "text-muted-foreground group-hover:text-foreground"
           )}
         />
-        <span className="truncate flex-1 font-semibold">{item.title}</span>
+        <span className="truncate flex-1">{item.title}</span>
         {item.badge && (
-          <span
-            className={cn(
-              "px-2 py-0.5 text-[10px] font-semibold tracking-tight rounded-full mr-1",
-              "bg-muted text-muted-foreground border border-border/80"
-            )}
-          >
+          <span className="font-mono tabular-nums text-[11px] font-medium text-muted-foreground mr-1 shrink-0">
             {item.badge}
           </span>
         )}
         <ChevronDown
           className={cn(
-            "h-4 w-4 stroke-[2.2] transition-transform duration-200 text-zinc-600 dark:text-zinc-400 group-hover:text-foreground",
+            "h-3.5 w-3.5 stroke-[1.8] transition-transform duration-200 text-muted-foreground group-hover:text-foreground",
             isItemOpen && "rotate-180"
           )}
         />
@@ -130,7 +130,7 @@ export function AdminSidebarNavItem({
 
       {/* Sub-menu drawer */}
       {isItemOpen && (
-        <div className="pl-5 pr-1 py-1 space-y-1 border-l-2 border-border ml-5 mt-0.5">
+        <div className="pl-5 pr-0.5 py-0.5 space-y-0.5">
           {item.children!.map((sub) => {
             const isSubActive = isSubRouteActive(sub.href);
             return (
@@ -139,20 +139,28 @@ export function AdminSidebarNavItem({
                 href={sub.href}
                 onClick={onCloseMobile}
                 className={cn(
-                  "flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium tracking-tight transition-colors",
+                  "relative flex items-center justify-between gap-2 rounded-lg pl-4 pr-2.5 py-1.5 text-[12.5px] tracking-tight transition-colors",
                   isSubActive
-                    ? "bg-foreground text-background font-semibold shadow-xs"
-                    : "text-zinc-700 dark:text-zinc-300 hover:text-foreground hover:bg-muted"
+                    ? "bg-card shadow-xs dark:bg-white/[0.07] dark:shadow-none text-foreground font-semibold"
+                    : "font-medium text-muted-foreground hover:text-foreground hover:bg-sidebar-accent/70"
                 )}
               >
-                <span className="truncate">{sub.title}</span>
+                <span className="flex items-center gap-2 min-w-0">
+                  <span
+                    className={cn(
+                      "h-1.5 w-1.5 rounded-full shrink-0 transition-colors",
+                      isSubActive ? "bg-amber-500" : "bg-transparent"
+                    )}
+                  />
+                  <span className="truncate">{sub.title}</span>
+                </span>
                 {sub.badge && (
                   <span
                     className={cn(
-                      "px-1.5 py-0.5 text-[10px] font-semibold tracking-tight rounded-full",
+                      "font-mono tabular-nums text-[11px] font-medium shrink-0",
                       isSubActive
-                        ? "bg-background/25 text-background"
-                        : "bg-muted text-muted-foreground border border-border/80"
+                        ? "text-amber-600 dark:text-amber-400"
+                        : "text-muted-foreground"
                     )}
                   >
                     {sub.badge}

@@ -135,9 +135,9 @@ export function AdminSidebar() {
       {/* Seamless Liquid Shadow Sidebar */}
       <aside
         className={cn(
-          "fixed top-0 left-0 z-40 flex flex-col border-none bg-sidebar text-sidebar-foreground transition-[width,transform] duration-300 select-none",
-          "shadow-[1px_0_12px_rgba(0,0,0,0.04)] dark:shadow-[1px_0_16px_rgba(0,0,0,0.35)]",
-          "bottom-16 lg:bottom-0 border-r border-border/70 lg:border-r-0",
+          "fixed top-0 left-0 z-40 flex flex-col bg-sidebar text-sidebar-foreground transition-[width,transform] duration-300 select-none",
+          "shadow-[1px_0_12px_rgba(0,0,0,0.04)] lg:shadow-none border-r border-border/50",
+          "bottom-16 lg:bottom-0",
           isOpen ? "lg:w-64" : "lg:w-20",
           isMobileOpen
             ? "translate-x-0 w-72"
@@ -152,14 +152,14 @@ export function AdminSidebar() {
         />
 
         {/* Hierarchical Navigation List */}
-        <nav className="relative flex-1 space-y-5 px-3 pt-4 pb-4 mt-2 overflow-y-auto subpixel-antialiased sidebar-scrollbar">
+        <nav className="relative flex-1 space-y-4 px-2.5 pt-3 pb-3 mt-1 overflow-y-auto subpixel-antialiased sidebar-scrollbar">
           {dynamicNavGroups.map((section) => (
-            <div key={section.group} className="space-y-1">
+            <div key={section.group} className="space-y-0.5">
               {(isOpen || isMobileOpen) && (
-                <div className="flex items-center justify-between gap-2 px-3 pb-1 text-[11px] font-semibold text-muted-foreground">
+                <div className="flex items-center justify-between gap-2 px-3 pb-1 text-[11px] font-medium text-muted-foreground/75">
                   <span className="truncate">{section.group}</span>
                   {section.badge && (
-                    <span className="text-[9px] px-2 py-0.5 rounded-full font-semibold tracking-normal bg-muted text-muted-foreground border border-border/80 shrink-0 whitespace-nowrap">
+                    <span className="text-[10px] font-medium text-muted-foreground/70 shrink-0 whitespace-nowrap">
                       {section.badge}
                     </span>
                   )}

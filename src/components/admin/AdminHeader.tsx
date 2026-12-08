@@ -117,7 +117,7 @@ export function AdminHeader() {
   ];
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between lg:justify-end border-none bg-sidebar/95 backdrop-blur-md px-4 sm:px-6 transition-colors shadow-[0_1px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_1px_16px_rgba(0,0,0,0.35)]">
+    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between lg:justify-end border-b border-border/50 bg-sidebar/95 backdrop-blur-md px-4 sm:px-6 transition-colors">
       {/* Mobile Brand Logo on Mobile Only */}
       <Link
         href={ROUTES.DASHBOARD}
