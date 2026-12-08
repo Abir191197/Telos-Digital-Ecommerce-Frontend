@@ -283,4 +283,41 @@ html {
   display: none; /* Chrome, Safari, Opera */
 }
 
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #18181b !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body:has(#invoice-print-portal) > *:not(#invoice-print-portal) {
+    display: none !important;
+  }
+
+  #invoice-print-portal {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    overflow: visible !important;
+  }
+
+  #invoice-print-portal * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
 
