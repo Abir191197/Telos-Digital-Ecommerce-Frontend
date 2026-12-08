@@ -4,7 +4,7 @@ import React from "react";
 
 export function ProfileTabSkeleton() {
   return (
-    <div className="space-y-4 sm:space-y-6 max-w-4xl animate-pulse">
+    <div className="space-y-4 sm:space-y-6 animate-pulse">
       {/* ── 1. Main Profile Info Card Skeleton ── */}
       <div className="rounded-2xl border-none admin-card bg-card p-4 sm:p-8 space-y-6">
         {/* Top bar: Avatar + Name + Action */}

@@ -25,7 +25,7 @@ export function BrandsPageSkeleton() {
             </div>
 
             {/* Search Bar Skeleton */}
-            <div className="h-9 w-full sm:w-72 rounded-full bg-card border border-border/60" />
+            <div className="h-9 w-full sm:w-72 rounded-full bg-card storefront-surface" />
           </div>
         </section>
 
@@ -35,7 +35,7 @@ export function BrandsPageSkeleton() {
             {Array.from({ length: 12 }).map((_, i) => (
               <div
                 key={i}
-                className="flex flex-col items-center justify-between p-4 sm:p-5 h-[185px] sm:h-[205px] rounded-3xl bg-card border border-border/50 shadow-xs">
+                className="flex flex-col items-center justify-between p-4 sm:p-5 h-[185px] sm:h-[205px] rounded-3xl bg-card storefront-surface">
                 {/* Logo Capsule Skeleton */}
                 <div className="flex h-16 w-full items-center justify-center">
                   <div className="h-9 w-24 rounded-xl bg-muted/60" />
@@ -58,7 +58,7 @@ export function BrandsPageSkeleton() {
         <div className="space-y-12 sm:space-y-16">
           {[0, 1, 2].map((sectionIdx) => (
             <section key={sectionIdx} className="container px-3 sm:px-6 space-y-6 sm:space-y-7">
-              <div className="flex items-center justify-between pb-4 mb-5 border-b border-border/50">
+              <div className="flex items-center justify-between pb-4 border-b border-border/50">
                 <div className="flex items-center gap-2">
                     <div className="h-8 w-8 rounded-xl bg-amber-500/15" />
                     <div className="space-y-1">

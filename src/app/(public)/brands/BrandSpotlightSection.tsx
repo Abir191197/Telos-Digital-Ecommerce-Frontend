@@ -22,15 +22,15 @@ export function BrandSpotlightSection({
   return (
     <section aria-label={`Featured brand: ${brand.name}`} className="space-y-6 sm:space-y-7">
       {/* Header */}
-      <div className="flex items-center justify-between pb-4 mb-5 border-b border-border/40">
-        <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border/40">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
             <Award className="h-4 w-4" />
           </span>
           <div>
-            <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-foreground flex items-center gap-2">
-              Featured Brand: {brand.name}
-              <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 bg-gradient-to-r from-amber-500/20 to-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/25 shadow-2xs backdrop-blur-md">
+            <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-foreground flex flex-wrap items-center gap-2">
+              <span>Featured Brand: {brand.name}</span>
+              <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400 bg-amber-500/15 px-2.5 py-0.5 rounded-full">
                 Official Partner
               </span>
             </h2>
@@ -42,7 +42,7 @@ export function BrandSpotlightSection({
 
         <Link
           href={ROUTES.BRAND_DETAIL(brand.slug)}
-          className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold text-xs shadow-xs hover:shadow-md transition-all duration-200 group">
+          className="inline-flex self-start sm:self-auto items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs shadow-xs transition-all duration-200 group shrink-0">
           <span>View All {brand.name}</span>
           <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
         </Link>
@@ -58,7 +58,7 @@ export function BrandSpotlightSection({
           />
 
           <div className="relative z-10 flex flex-col items-center">
-            <div className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500/20 to-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 text-[9px] font-bold text-amber-600 dark:text-amber-400 backdrop-blur-md shadow-2xs mb-4">
+            <div className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-400 mb-4">
               <ShieldCheck className="h-3 w-3" />
               <span>Authorized Flagship</span>
             </div>

@@ -59,7 +59,7 @@ export function HeroSlideShowcase({
     <div className="md:col-span-5 flex justify-center">
       <m.div
         variants={cardSlideVariants}
-        className="relative w-full max-w-[320px] rounded-[32px] bg-white/40 dark:bg-zinc-900/45 backdrop-blur-2xl p-5 storefront-card border border-white/60 dark:border-white/15 hover:bg-white/50 dark:hover:bg-zinc-900/55 group"
+        className="relative w-full max-w-[320px] rounded-[32px] bg-white/45 dark:bg-zinc-900/50 backdrop-blur-2xl p-5 storefront-card border-0 hover:bg-white/55 dark:hover:bg-zinc-900/60 group"
       >
         {/* Ambient Glow Pedestal behind product */}
         <div
@@ -67,14 +67,14 @@ export function HeroSlideShowcase({
           className="pointer-events-none absolute top-12 left-1/2 -translate-x-1/2 h-44 w-44 rounded-full bg-gradient-to-tr from-amber-400/30 to-rose-400/20 blur-2xl group-hover:scale-110 transition-transform duration-700"
         />
 
-        {/* Top Bar: Live Store Badge & Slide Pill Indicators */}
+        {/* Top Bar: Store Badge & Tag Pill */}
         <div className="relative z-10 flex items-center justify-between gap-2 pb-3">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-zinc-800 px-3 py-1 text-[11px] font-bold text-zinc-800 dark:text-zinc-200 shadow-xs border border-zinc-200/60 dark:border-zinc-700">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-white/90 dark:bg-zinc-800/90 px-3 py-1 text-[11px] font-semibold text-zinc-800 dark:text-zinc-200 shadow-xs">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
             <span>{activeSlide.shopName}</span>
           </div>
 
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 font-bold px-2.5 py-0.5 text-[10px]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 font-semibold px-2.5 py-0.5 text-[11px]">
             <Tag className="h-3 w-3" />
             <span>{activeSlide.tag}</span>
           </span>
@@ -98,10 +98,10 @@ export function HeroSlideShowcase({
               {activeSlide.imageAlt}
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="text-xl font-black tracking-tight text-zinc-950 dark:text-white">
+              <span className="text-xl font-bold tracking-tight tabular-nums text-zinc-950 dark:text-white">
                 {activeSlide.price}
               </span>
-              <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+              <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
                 In Stock
               </span>
             </div>
@@ -109,8 +109,8 @@ export function HeroSlideShowcase({
 
           <Link
             href={activeSlide.ctaLink}
-            aria-label="View product details"
-            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-zinc-950 font-bold px-4 py-2 text-xs shadow-sm transition-all hover:scale-105 active:scale-95 group/btn"
+            aria-label={`Explore ${activeSlide.imageAlt}`}
+            className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold px-4 py-2 text-xs shadow-sm hover:-translate-y-0.5 active:scale-95 transition-all group/btn"
           >
             <span>Explore</span>
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 stroke-[2.5]" />
@@ -118,20 +118,25 @@ export function HeroSlideShowcase({
         </div>
 
         {/* Thumbnail / Indicator Dots Bar */}
-        <div className="relative z-10 flex items-center justify-center gap-1.5 pt-3">
+        <div className="relative z-10 flex items-center justify-center gap-0.5 pt-3">
           {slides.map((slide, i) => (
             <button
               key={slide.id}
               type="button"
               onClick={() => onSelectSlide(i)}
-              aria-label={`Slide ${i + 1}`}
-              className={cn(
-                "h-1.5 rounded-full transition-all duration-300 cursor-pointer",
-                i === currentSlideIndex
-                  ? "w-6 bg-amber-500"
-                  : "w-2 bg-zinc-300 dark:bg-zinc-700 hover:bg-zinc-400"
-              )}
-            />
+              aria-label={`Slide ${i + 1}: ${slide.badge}`}
+              aria-current={i === currentSlideIndex ? "true" : undefined}
+              className="flex items-center justify-center px-1 py-2 -my-2 cursor-pointer group/dot"
+            >
+              <span
+                className={cn(
+                  "h-1.5 rounded-full transition-all duration-300",
+                  i === currentSlideIndex
+                    ? "w-6 bg-amber-500"
+                    : "w-2 bg-zinc-300 dark:bg-zinc-700 group-hover/dot:bg-zinc-400"
+                )}
+              />
+            </button>
           ))}
         </div>
       </m.div>

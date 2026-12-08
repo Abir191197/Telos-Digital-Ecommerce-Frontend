@@ -112,35 +112,16 @@ export function HeroBanner({ autoSwipeDurationMs = 3800 }: HeroBannerProps) {
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
-              {/* Continuous Ambient Breathing Glow 1 */}
-              <m.div
+              {/* Static Ambient Glow 1 */}
+              <div
                 aria-hidden="true"
-                animate={{
-                  scale: [1, 1.18, 1],
-                  opacity: [0.18, 0.32, 0.18],
-                }}
-                transition={{
-                  duration: 8,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="pointer-events-none absolute -top-24 -left-20 h-80 w-80 rounded-full bg-amber-400/25 dark:bg-amber-500/15 blur-[90px]"
+                className="pointer-events-none absolute -top-24 -left-20 h-80 w-80 rounded-full bg-amber-400/25 dark:bg-amber-500/15 opacity-25 blur-[90px]"
               />
 
-              {/* Continuous Ambient Breathing Glow 2 */}
-              <m.div
+              {/* Static Ambient Glow 2 */}
+              <div
                 aria-hidden="true"
-                animate={{
-                  scale: [1.15, 1, 1.15],
-                  opacity: [0.25, 0.12, 0.25],
-                }}
-                transition={{
-                  duration: 9,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 1,
-                }}
-                className="pointer-events-none absolute -bottom-24 right-1/4 h-80 w-80 rounded-full bg-rose-400/20 dark:bg-rose-500/15 blur-[90px]"
+                className="pointer-events-none absolute -bottom-24 right-1/4 h-80 w-80 rounded-full bg-rose-400/20 dark:bg-rose-500/15 opacity-20 blur-[90px]"
               />
 
               <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center h-full">

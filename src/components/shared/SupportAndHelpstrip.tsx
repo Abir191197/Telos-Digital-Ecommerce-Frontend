@@ -8,7 +8,7 @@ import { ROUTES } from "@/constants";
 export function SupportAndHelpstrip() {
   return (
     <section aria-label="Customer Support Hub" className="w-full">
-      <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 p-6 sm:p-8 text-white shadow-lg">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 p-6 sm:p-8 text-white storefront-surface">
         {/* Subtle decorative glow */}
         <div
           aria-hidden="true"
@@ -31,7 +31,7 @@ export function SupportAndHelpstrip() {
                   9 AM – 10 PM Everyday
                 </span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white">
+              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
                 Need Help Choosing The Right Product?
               </h3>
               <p className="text-xs sm:text-sm text-zinc-400 max-w-xl">
@@ -51,7 +51,7 @@ export function SupportAndHelpstrip() {
 
             <Link
               href={ROUTES.CONTACT}
-              className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-800/80 hover:bg-zinc-800 px-4 py-3 text-xs sm:text-sm font-semibold text-white transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 px-4 py-3 text-xs sm:text-sm font-semibold text-white transition-colors"
             >
               <MessageCircle className="h-4 w-4 text-amber-400" />
               <span>Chat / FAQ</span>

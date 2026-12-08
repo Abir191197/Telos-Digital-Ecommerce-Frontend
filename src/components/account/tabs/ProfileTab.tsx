@@ -117,7 +117,7 @@ export function ProfileTab({ user, orders, onUpdateUser }: ProfileTabProps) {
   };
 
   return (
-    <div className="space-y-4 sm:space-y-6 max-w-4xl">
+    <div className="space-y-4 sm:space-y-6">
       {/* Personal Info & Avatar Card */}
       <ProfileInfoCard
         user={user}

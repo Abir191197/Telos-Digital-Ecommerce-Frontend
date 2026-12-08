@@ -180,7 +180,7 @@ export function BrandsPageView() {
                   <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
                     Official Brands
                   </h1>
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-gradient-to-r from-amber-500/20 to-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/25 shadow-2xs backdrop-blur-md">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400">
                     {brands.length}
                   </span>
                 </div>
@@ -198,7 +198,7 @@ export function BrandsPageView() {
                   placeholder="Search brands..."
                   value={searchQuery}
                   onChange={handleSearchChange}
-                  className="w-full pl-10 pr-10 py-2 rounded-full bg-card border border-border/60 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500/60 transition-all"
+                  className="w-full pl-10 pr-10 py-2 rounded-full bg-card storefront-surface text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/40 transition-all"
                 />
                 {searchQuery && (
                   <button
@@ -266,7 +266,7 @@ export function BrandsPageView() {
 
                       {/* Featured Badge */}
                       {brand.isFeaturedMarquee && (
-                        <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500/20 to-amber-500/10 border border-amber-500/25 px-2 py-0.5 text-[9px] sm:text-[10px] font-bold text-amber-600 dark:text-amber-400 backdrop-blur-md whitespace-nowrap shadow-2xs">
+                        <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-400 whitespace-nowrap">
                           <BadgeCheck className="h-2.5 w-2.5 shrink-0" />
                           <span>Featured</span>
                         </div>
@@ -311,7 +311,7 @@ export function BrandsPageView() {
                   ref={sentinelRef}
                   className="mt-8 flex flex-col items-center justify-center text-center">
                   {hasMore ? (
-                    <div className="flex items-center gap-2 py-2.5 px-5 rounded-full bg-card border border-border/70 shadow-2xs text-xs font-medium text-muted-foreground">
+                    <div className="flex items-center gap-2 py-2.5 px-5 rounded-full bg-card storefront-surface text-xs font-medium text-muted-foreground">
                       <Loader2 className="h-3.5 w-3.5 animate-spin text-amber-500" />
                       <span>Loading more brands...</span>
                     </div>
