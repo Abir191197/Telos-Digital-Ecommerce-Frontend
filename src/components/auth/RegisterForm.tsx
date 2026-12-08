@@ -9,6 +9,8 @@ import {
   useLoginMutation,
   useRegisterMutation,
 } from "@/services/api/auth/authApi";
+import { useAddToCartMutation } from "@/services/api/cart/cartApi";
+import { useAddToWishlistMutation } from "@/services/api/wishlist/wishlistApi";
 import Image from "next/image";
 import { Logo } from "@/components/common";
 import { GoogleAuthButton } from "./GoogleAuthButton";
@@ -66,6 +68,26 @@ export function RegisterForm() {
   const [registerCustomer, { isLoading: isRegisterLoading }] =
     useRegisterMutation();
   const [login, { isLoading: isLoginLoading }] = useLoginMutation();
+  const [addToCartMutation] = useAddToCartMutation();
+  const [addToWishlistMutation] = useAddToWishlistMutation();
+
+  const handlePendingAction = async () => {
+    if (!productId) return;
+    try {
+      if (action === "add-to-cart") {
+        const qty = quantityParam ? parseInt(quantityParam, 10) : 1;
+        await addToCartMutation({
+          productId,
+          quantity: isNaN(qty) ? 1 : qty,
+          variantId: variantIdParam || undefined,
+        }).unwrap();
+      } else if (action === "add-to-wishlist") {
+        await addToWishlistMutation({ productId }).unwrap();
+      }
+    } catch (err) {
+      console.error("Failed to execute pending action on register:", err);
+    }
+  };
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -102,6 +124,7 @@ export function RegisterForm() {
         password,
       }).unwrap();
       persistSession(response.data.accessToken, response.data.user);
+      await handlePendingAction();
       router.push(getRedirectUrl(ROUTES.HOME));
       router.refresh();
     } catch (error) {
@@ -201,11 +224,16 @@ export function RegisterForm() {
               )}
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-foreground">
+                <label
+                  htmlFor="register-name"
+                  className="text-xs font-medium text-foreground"
+                >
                   Full Name
                 </label>
                 <input
+                  id="register-name"
                   type="text"
+                  autoComplete="name"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -216,11 +244,16 @@ export function RegisterForm() {
 
               <div className="grid sm:grid-cols-2 gap-3.5">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-foreground">
+                  <label
+                    htmlFor="register-email"
+                    className="text-xs font-medium text-foreground"
+                  >
                     Email Address
                   </label>
                   <input
+                    id="register-email"
                     type="email"
+                    autoComplete="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -230,11 +263,16 @@ export function RegisterForm() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-foreground">
+                  <label
+                    htmlFor="register-phone"
+                    className="text-xs font-medium text-foreground"
+                  >
                     Mobile Number
                   </label>
                   <input
+                    id="register-phone"
                     type="tel"
+                    autoComplete="tel"
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
@@ -245,12 +283,17 @@ export function RegisterForm() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-foreground">
+                <label
+                  htmlFor="register-password"
+                  className="text-xs font-medium text-foreground"
+                >
                   Password
                 </label>
                 <div className="relative">
                   <input
+                    id="register-password"
                     type={showPassword ? "text" : "password"}
+                    autoComplete="new-password"
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}

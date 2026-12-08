@@ -17,7 +17,7 @@ export function PublishedReviewsList({ reviews }: PublishedReviewsListProps) {
 
   if (publishedReviews.length === 0) {
     return (
-      <div className="py-16 px-6 text-center rounded-2xl sm:rounded-3xl bg-card/60 dark:bg-muted/20 space-y-3">
+      <div className="py-16 px-6 text-center rounded-2xl bg-card/60 dark:bg-muted/20 space-y-3">
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground mx-auto">
           <History className="h-6 w-6 stroke-[1.8]" />
         </div>

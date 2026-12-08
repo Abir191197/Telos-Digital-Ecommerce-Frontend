@@ -24,6 +24,7 @@ export function OtpVerificationModal({
   const [isVerifying, setIsVerifying] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [infoMsg, setInfoMsg] = useState<string | null>(null);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   useEffect(() => {
@@ -31,6 +32,7 @@ export function OtpVerificationModal({
       setDigits(["", "", "", "", "", ""]);
       setIsSuccess(false);
       setError(null);
+      setInfoMsg(null);
       setCooldown(45);
       return;
     }
@@ -53,6 +55,7 @@ export function OtpVerificationModal({
     newDigits[index] = cleaned;
     setDigits(newDigits);
     setError(null);
+    setInfoMsg(null);
 
     if (cleaned && index < 5) {
       inputRefs.current[index + 1]?.focus();
@@ -103,16 +106,18 @@ export function OtpVerificationModal({
     if (cooldown > 0) return;
     setCooldown(45);
     setDigits(["", "", "", "", "", ""]);
-    setError("New OTP sent via SMS to " + phone);
+    setError(null);
+    setInfoMsg("New OTP sent via SMS to " + phone);
     inputRefs.current[0]?.focus();
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="w-full max-w-md rounded-3xl border border-border/80 bg-background p-6 sm:p-7 shadow-2xl space-y-5 text-center relative">
+      <div className="w-full max-w-md rounded-2xl border-none bg-card p-6 sm:p-7 shadow-2xl space-y-5 text-center relative">
         <button
           type="button"
           onClick={onClose}
+          aria-label="Close OTP dialog"
           className="absolute right-5 top-5 p-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
         >
           <X className="h-4 w-4" />
@@ -127,7 +132,7 @@ export function OtpVerificationModal({
         </div>
 
         <div className="space-y-1">
-          <h3 className="text-lg font-black text-foreground">
+          <h3 className="text-lg font-bold text-foreground">
             {isSuccess ? "Verification Successful!" : "Enter 6-Digit SMS Code"}
           </h3>
           <p className="text-xs text-muted-foreground max-w-xs mx-auto">
@@ -151,7 +156,7 @@ export function OtpVerificationModal({
               onChange={(e) => handleChange(idx, e.target.value)}
               onKeyDown={(e) => handleKeyDown(idx, e)}
               className={cn(
-                "h-12 w-11 sm:w-12 rounded-xl border text-center text-lg font-black text-foreground focus:outline-none transition-all shadow-xs",
+                "h-12 w-11 sm:w-12 rounded-xl border text-center text-lg font-bold text-foreground focus:outline-none transition-all shadow-xs",
                 digit
                   ? "border-amber-500 bg-amber-500/10"
                   : "border-border/80 bg-background focus:border-amber-500"
@@ -161,8 +166,14 @@ export function OtpVerificationModal({
         </div>
 
         {error && (
-          <p className="text-xs font-semibold text-amber-600 dark:text-amber-400">
+          <p className="text-xs font-semibold text-rose-600 dark:text-rose-400">
             {error}
+          </p>
+        )}
+
+        {infoMsg && (
+          <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+            {infoMsg}
           </p>
         )}
 
@@ -171,7 +182,7 @@ export function OtpVerificationModal({
             type="button"
             disabled={digits.some((d) => !d) || isVerifying || isSuccess}
             onClick={() => triggerVerify(digits.join(""))}
-            className="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-amber-500/20 active:scale-98 disabled:opacity-40 transition-all cursor-pointer"
+            className="w-full h-10 rounded-xl bg-foreground text-background hover:bg-amber-500 hover:text-zinc-950 text-xs sm:text-sm font-semibold active:scale-[0.98] disabled:opacity-40 transition-colors cursor-pointer"
           >
             {isVerifying ? "Verifying..." : isSuccess ? "Verified ✓" : "Verify & Continue"}
           </button>

@@ -205,7 +205,7 @@ export function PaymentsTab() {
       {showAddModal && (
         <div className="fixed inset-0 z-70 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in">
           <div
-            className="w-full max-w-md rounded-3xl border border-border/80 bg-card p-6 shadow-2xl space-y-5 animate-in zoom-in-95"
+            className="w-full max-w-md rounded-2xl border-none bg-card p-6 shadow-2xl space-y-5 animate-in zoom-in-95"
             role="dialog"
             aria-modal="true"
           >

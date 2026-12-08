@@ -54,6 +54,7 @@ export function TrackingTab({ orders }: TrackingTabProps) {
     return "";
   });
   const [copied, setCopied] = useState(false);
+  const [searchError, setSearchError] = useState<string | null>(null);
 
   useEffect(() => {
     if (paramOrderId) {
@@ -82,6 +83,7 @@ export function TrackingTab({ orders }: TrackingTabProps) {
     e.preventDefault();
     const clean = searchQuery.trim().toLowerCase();
     if (!clean) return;
+    setSearchError(null);
 
     const found = orders.find(
       (o) =>
@@ -94,7 +96,9 @@ export function TrackingTab({ orders }: TrackingTabProps) {
     if (found) {
       setSelectedOrder(found);
     } else {
-      alert(`No order found matching "${searchQuery}". Please check your order or tracking number.`);
+      setSearchError(
+        `No order found matching "${searchQuery}". Please check your order or tracking number.`
+      );
     }
   };
 
@@ -177,7 +181,10 @@ export function TrackingTab({ orders }: TrackingTabProps) {
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              if (searchError) setSearchError(null);
+            }}
             placeholder="Search by Order # (e.g. 1001) or Courier Tracking # (e.g. STE-...)"
             className="h-11 w-full rounded-2xl border border-border/80 bg-card pl-10 pr-24 text-xs sm:text-sm font-semibold text-foreground focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none shadow-xs"
           />
@@ -189,6 +196,12 @@ export function TrackingTab({ orders }: TrackingTabProps) {
             Track
           </button>
         </form>
+
+        {searchError && (
+          <p className="text-xs font-medium text-rose-600 dark:text-rose-400 px-1">
+            {searchError}
+          </p>
+        )}
       </div>
 
 

@@ -328,11 +328,16 @@ export function LoginForm() {
               )}
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-foreground">
+                <label
+                  htmlFor="login-identifier"
+                  className="text-xs font-medium text-foreground"
+                >
                   Email or Mobile Number
                 </label>
                 <input
+                  id="login-identifier"
                   type="text"
+                  autoComplete="username"
                   required
                   value={inputVal}
                   onChange={(e) => setInputVal(e.target.value)}
@@ -343,7 +348,10 @@ export function LoginForm() {
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-medium text-foreground">
+                  <label
+                    htmlFor="login-password"
+                    className="text-xs font-medium text-foreground"
+                  >
                     Password
                   </label>
                   <Link
@@ -355,7 +363,9 @@ export function LoginForm() {
                 </div>
                 <div className="relative">
                   <input
+                    id="login-password"
                     type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}

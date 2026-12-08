@@ -77,7 +77,7 @@ export function ReviewsTab({ reviews, onReviewUpdate }: ReviewsTabProps) {
   return (
     <div className="space-y-4 sm:space-y-6">
       {/* Header Bar with 2-State Segmented Control */}
-      <div className="sticky top-[80px] z-20 sm:static flex flex-col items-start gap-3.5 bg-card/95 sm:bg-muted/20 backdrop-blur-md sm:backdrop-blur-none p-2.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-border/70 sm:border-transparent shadow-xs sm:shadow-none transition-all">
+      <div className="sticky top-[80px] z-20 sm:static flex flex-col items-start gap-3.5 bg-card/95 sm:bg-muted/20 backdrop-blur-md sm:backdrop-blur-none p-2.5 sm:p-5 rounded-2xl border border-border/70 sm:border-transparent shadow-xs sm:shadow-none transition-all">
         <div className="hidden sm:block">
           <h3 className="text-base sm:text-lg font-bold text-foreground">
             Reviews &amp; Ratings

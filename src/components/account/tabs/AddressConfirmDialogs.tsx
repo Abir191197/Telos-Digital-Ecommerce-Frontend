@@ -30,7 +30,7 @@ export function AddressConfirmDialogs({
       {addressToConfirmSave && (
         <div className="fixed inset-0 z-70 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in">
           <div
-            className="w-full max-w-md rounded-3xl bg-card p-6 shadow-2xl space-y-4 animate-in zoom-in-95 border border-border/70 max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-md rounded-2xl bg-card p-6 shadow-2xl space-y-4 animate-in zoom-in-95 border-none max-h-[90vh] overflow-y-auto"
             role="alertdialog"
             aria-modal="true"
           >
@@ -106,7 +106,7 @@ export function AddressConfirmDialogs({
       {addressToDelete && (
         <div className="fixed inset-0 z-70 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in">
           <div
-            className="w-full max-w-md rounded-3xl bg-card p-6 shadow-2xl space-y-4 animate-in zoom-in-95 border border-border/70 max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-md rounded-2xl bg-card p-6 shadow-2xl space-y-4 animate-in zoom-in-95 border-none max-h-[90vh] overflow-y-auto"
             role="alertdialog"
             aria-modal="true"
           >

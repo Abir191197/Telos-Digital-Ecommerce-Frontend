@@ -239,7 +239,7 @@ export function AddressesTab({
           {[1, 2].map((i) => (
             <div
               key={i}
-              className="rounded-3xl p-6 space-y-4 border border-border/40 bg-card animate-pulse"
+              className="rounded-2xl p-6 space-y-4 border-none admin-card bg-card animate-pulse"
             >
               <div className="flex justify-between items-center">
                 <div className="h-5 w-16 bg-muted rounded-md" />

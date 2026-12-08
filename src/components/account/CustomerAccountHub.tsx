@@ -255,8 +255,8 @@ export function CustomerAccountHub() {
   if (!mounted) {
     return (
       <div className="container py-12 animate-pulse space-y-6">
-        <div className="h-32 rounded-3xl bg-muted/60" />
-        <div className="h-64 rounded-3xl bg-muted/40" />
+        <div className="h-32 rounded-2xl bg-muted/60" />
+        <div className="h-64 rounded-2xl bg-muted/40" />
       </div>
     );
   }
@@ -377,7 +377,7 @@ export function CustomerAccountHub() {
 
       {/* Floating Status Notification Toast */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-zinc-900/95 dark:bg-white/95 text-white dark:text-zinc-950 text-xs font-bold shadow-2xl border border-white/10 dark:border-zinc-800 animate-in slide-in-from-bottom-5 duration-300">
+        <div className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-zinc-900/95 dark:bg-white/95 text-white dark:text-zinc-950 text-xs font-semibold shadow-2xl border border-white/10 dark:border-zinc-800 animate-in slide-in-from-bottom-5 duration-300">
           <span>{toastMessage}</span>
         </div>
       )}

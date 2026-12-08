@@ -88,7 +88,7 @@ export function WriteReviewModal({
 
   return (
     <div className="fixed inset-0 z-70 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border-t sm:border border-border/80 bg-background shadow-2xl flex flex-col max-h-[85dvh] sm:max-h-[90vh] overflow-hidden relative animate-in slide-in-from-bottom sm:slide-in-from-bottom-0 sm:zoom-in-95">
+      <div className="w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border-t sm:border-none border-border/60 bg-card shadow-2xl flex flex-col max-h-[85dvh] sm:max-h-[90vh] overflow-hidden relative animate-in slide-in-from-bottom sm:slide-in-from-bottom-0 sm:zoom-in-95">
         {/* Fixed Header */}
         <div className="p-4 sm:p-5 border-b border-border/60 flex items-center justify-between shrink-0 bg-background">
           <div className="min-w-0 pr-2">

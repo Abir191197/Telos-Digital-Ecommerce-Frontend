@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import {
   User,
   Phone,
@@ -45,14 +45,16 @@ export function ProfileInfoCard({
   onCancel,
 }: ProfileInfoCardProps) {
   const avatarFileInputRef = useRef<HTMLInputElement | null>(null);
+  const [avatarError, setAvatarError] = useState<string | null>(null);
 
   const handleAvatarFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     if (file.size > 5 * 1024 * 1024) {
-      alert("Please choose an image under 5MB.");
+      setAvatarError("Please choose an image under 5MB.");
       return;
     }
+    setAvatarError(null);
     const reader = new FileReader();
     reader.onload = (event) => {
       if (typeof event.target?.result === "string") {
@@ -153,10 +155,10 @@ export function ProfileInfoCard({
         </div>
       )}
 
-      {profileError && (
-        <div className="mt-4 sm:mt-5 flex items-center gap-2 rounded-xl sm:rounded-2xl bg-rose-500/15 border border-rose-500/40 p-3 sm:p-3.5 text-xs font-bold text-rose-700 dark:text-rose-400 animate-in fade-in">
+      {(avatarError || profileError) && (
+        <div className="mt-4 sm:mt-5 flex items-center gap-2 rounded-xl bg-rose-500/15 border border-rose-500/40 p-3 sm:p-3.5 text-xs font-semibold text-rose-700 dark:text-rose-400 animate-in fade-in">
           <X className="h-4 w-4 shrink-0" />
-          <span>{profileError}</span>
+          <span>{avatarError || profileError}</span>
         </div>
       )}
 

@@ -6,7 +6,7 @@ export function OrdersTabSkeleton() {
   return (
     <div className="space-y-4 sm:space-y-6 animate-pulse">
       {/* ── 1. Top Header & Segmented Filter Bar Skeleton ── */}
-      <div className="flex flex-col items-start gap-3.5 bg-card/95 sm:bg-muted/20 p-2.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-border/40">
+      <div className="flex flex-col items-start gap-3.5 bg-card/95 sm:bg-muted/20 p-2.5 sm:p-5 rounded-2xl border border-border/40">
         <div className="hidden sm:block space-y-1.5">
           <div className="h-5 w-32 rounded-md bg-muted/70" />
           <div className="h-3.5 w-56 rounded bg-muted/40" />
@@ -27,7 +27,7 @@ export function OrdersTabSkeleton() {
         {[1, 2, 3].map((cardIdx) => (
           <div
             key={cardIdx}
-            className="rounded-2xl sm:rounded-3xl border border-border/40 dark:border-white/10 bg-card p-3.5 sm:p-5 space-y-3 shadow-sm"
+            className="rounded-2xl border-none admin-card bg-card p-3.5 sm:p-5 space-y-3"
           >
             {/* Header: Order #, Date, Status left; Total right */}
             <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-border/40">

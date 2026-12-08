@@ -24,11 +24,11 @@ export default function ForgotPasswordPage() {
   return (
     <div className="container flex min-h-[calc(100vh-14rem)] items-center justify-center py-12 px-4">
       <div className="w-full max-w-md space-y-6">
-        <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 text-card-foreground shadow-sm relative overflow-hidden">
+        <div className="rounded-2xl border-none bg-card p-6 sm:p-8 text-card-foreground admin-card relative overflow-hidden">
           {submitted ? (
             <div className="text-center py-6 space-y-4">
-              <div className="h-16 w-16 rounded-3xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 flex items-center justify-center mx-auto">
-                <CheckCircle2 className="h-9 w-9 stroke-[2.5]" />
+              <div className="h-14 w-14 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+                <CheckCircle2 className="h-8 w-8 stroke-[2.2]" />
               </div>
               <div className="space-y-1">
                 <h2 className="text-xl sm:text-2xl font-bold text-foreground">
@@ -43,7 +43,7 @@ export default function ForgotPasswordPage() {
               <div className="pt-3 space-y-2">
                 <Link
                   href={ROUTES.LOGIN}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs sm:text-sm font-semibold transition-colors"
+                  className="w-full h-10 inline-flex items-center justify-center gap-2 rounded-lg bg-foreground text-background hover:bg-amber-500 hover:text-zinc-950 text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <span>Return to Sign In</span>
                   <ArrowRight className="h-4 w-4" />
@@ -74,23 +74,28 @@ export default function ForgotPasswordPage() {
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="text-xs font-bold text-foreground">
-                    Registered Email:
+                  <label
+                    htmlFor="forgot-email"
+                    className="text-xs font-medium text-foreground"
+                  >
+                    Registered Email
                   </label>
                   <input
+                    id="forgot-email"
                     type="email"
+                    autoComplete="email"
                     required
                     placeholder="e.g. customer@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="mt-1 h-11 w-full rounded-xl border border-border/80 bg-background px-3 text-xs font-medium text-foreground focus:border-amber-500 focus:outline-none"
+                    className="mt-1.5 h-10 w-full rounded-lg border border-border bg-background px-3.5 text-xs sm:text-sm font-normal text-foreground focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={isSubmitting || !email}
-                  className="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs sm:text-sm font-semibold disabled:opacity-40 transition-colors cursor-pointer"
+                  className="w-full h-10 rounded-lg bg-foreground text-background hover:bg-amber-500 hover:text-zinc-950 text-xs sm:text-sm font-semibold disabled:opacity-40 transition-colors cursor-pointer"
                 >
                   {isSubmitting ? "Sending Link..." : "Send Reset Link"}
                 </button>

@@ -1,12 +1,12 @@
 import React from "react";
 import Link from "next/link";
-import { User, ChevronRight } from "lucide-react";
+import { User, ChevronRight, Zap, Tag, LayoutGrid, Headphones } from "lucide-react";
 import { ROUTES } from "@/constants";
 
 export function AccountUnauthenticatedState() {
   return (
     <div className="container max-w-lg mx-auto py-16 text-center space-y-4">
-      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-amber-500/10 text-amber-600 mx-auto">
+      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 mx-auto">
         <User className="h-8 w-8" />
       </div>
       <h2 className="text-xl font-bold text-foreground">
@@ -27,33 +27,45 @@ export function AccountUnauthenticatedState() {
       </div>
 
       {/* Guest Quick Exploration Links */}
-      <div className="pt-6 grid grid-cols-2 gap-2 text-left">
+      <div className="pt-6 grid grid-cols-2 gap-2.5 text-left">
         <Link
           href={ROUTES.FLASH_DEALS}
-          className="flex items-center justify-between p-3 rounded-2xl border border-border/40 bg-card hover:bg-muted/50 text-xs font-semibold text-foreground transition-colors"
+          className="flex items-center justify-between p-3.5 rounded-2xl border-none bg-card admin-surface hover:bg-muted/60 text-xs font-semibold text-foreground transition-colors"
         >
-          <span>⚡ Flash Deals</span>
+          <span className="inline-flex items-center gap-2">
+            <Zap className="h-3.5 w-3.5 text-amber-500" />
+            <span>Flash Deals</span>
+          </span>
           <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />
         </Link>
         <Link
           href={ROUTES.BRANDS}
-          className="flex items-center justify-between p-3 rounded-2xl border border-border/40 bg-card hover:bg-muted/50 text-xs font-semibold text-foreground transition-colors"
+          className="flex items-center justify-between p-3.5 rounded-2xl border-none bg-card admin-surface hover:bg-muted/60 text-xs font-semibold text-foreground transition-colors"
         >
-          <span>🏷️ All Brands</span>
+          <span className="inline-flex items-center gap-2">
+            <Tag className="h-3.5 w-3.5 text-amber-500" />
+            <span>All Brands</span>
+          </span>
           <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />
         </Link>
         <Link
           href={ROUTES.CATEGORIES}
-          className="flex items-center justify-between p-3 rounded-2xl border border-border/40 bg-card hover:bg-muted/50 text-xs font-semibold text-foreground transition-colors"
+          className="flex items-center justify-between p-3.5 rounded-2xl border-none bg-card admin-surface hover:bg-muted/60 text-xs font-semibold text-foreground transition-colors"
         >
-          <span>📦 All Categories</span>
+          <span className="inline-flex items-center gap-2">
+            <LayoutGrid className="h-3.5 w-3.5 text-amber-500" />
+            <span>All Categories</span>
+          </span>
           <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />
         </Link>
         <Link
           href={ROUTES.CONTACT}
-          className="flex items-center justify-between p-3 rounded-2xl border border-border/40 bg-card hover:bg-muted/50 text-xs font-semibold text-foreground transition-colors"
+          className="flex items-center justify-between p-3.5 rounded-2xl border-none bg-card admin-surface hover:bg-muted/60 text-xs font-semibold text-foreground transition-colors"
         >
-          <span>🎧 24/7 Support</span>
+          <span className="inline-flex items-center gap-2">
+            <Headphones className="h-3.5 w-3.5 text-amber-500" />
+            <span>24/7 Support</span>
+          </span>
           <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />
         </Link>
       </div>

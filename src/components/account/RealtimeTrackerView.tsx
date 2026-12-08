@@ -201,7 +201,7 @@ export function RealtimeTrackerView() {
                 </div>
               </>
             ) : (
-              <div className="rounded-3xl border border-border/80 bg-card p-10 text-center space-y-4 max-w-lg mx-auto">
+              <div className="rounded-2xl border border-border/80 bg-card p-10 text-center space-y-4 max-w-lg mx-auto">
                 <div className="h-14 w-14 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center mx-auto">
                   <Info className="h-7 w-7" />
                 </div>
@@ -227,7 +227,7 @@ export function RealtimeTrackerView() {
         ) : (
           /* ── Pristine Empty Hero Teaser (When no search yet) ── */
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-            <div className="rounded-3xl border border-border/60 bg-card/60 p-6 space-y-3">
+            <div className="rounded-2xl border border-border/60 bg-card/60 p-6 space-y-3">
               <div className="h-10 w-10 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center">
                 <Truck className="h-5 w-5" />
               </div>
@@ -237,7 +237,7 @@ export function RealtimeTrackerView() {
               </p>
             </div>
 
-            <div className="rounded-3xl border border-border/60 bg-card/60 p-6 space-y-3">
+            <div className="rounded-2xl border border-border/60 bg-card/60 p-6 space-y-3">
               <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
                 <ShieldCheck className="h-5 w-5" />
               </div>
@@ -247,7 +247,7 @@ export function RealtimeTrackerView() {
               </p>
             </div>
 
-            <div className="rounded-3xl border border-border/60 bg-card/60 p-6 space-y-3">
+            <div className="rounded-2xl border border-border/60 bg-card/60 p-6 space-y-3">
               <div className="h-10 w-10 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center">
                 <Package className="h-5 w-5" />
               </div>

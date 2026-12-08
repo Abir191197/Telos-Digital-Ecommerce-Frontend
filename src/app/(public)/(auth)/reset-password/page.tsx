@@ -52,11 +52,11 @@ export default function ResetPasswordPage() {
   return (
     <div className="container flex min-h-[calc(100vh-14rem)] items-center justify-center py-12 px-4">
       <div className="w-full max-w-md space-y-6">
-        <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 text-card-foreground shadow-sm relative overflow-hidden">
+        <div className="rounded-2xl border-none bg-card p-6 sm:p-8 text-card-foreground admin-card relative overflow-hidden">
           {isSuccess ? (
             <div className="text-center py-6 space-y-4">
-              <div className="h-16 w-16 rounded-3xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 flex items-center justify-center mx-auto">
-                <CheckCircle2 className="h-9 w-9 stroke-[2.5]" />
+              <div className="h-14 w-14 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+                <CheckCircle2 className="h-8 w-8 stroke-[2.2]" />
               </div>
               <div className="space-y-1">
                 <h2 className="text-xl sm:text-2xl font-bold text-foreground">
@@ -70,7 +70,7 @@ export default function ResetPasswordPage() {
               <div className="pt-3">
                 <Link
                   href={ROUTES.LOGIN}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs sm:text-sm font-semibold transition-colors"
+                  className="w-full h-10 inline-flex items-center justify-center gap-2 rounded-lg bg-foreground text-background hover:bg-amber-500 hover:text-zinc-950 text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <span>Go to Login</span>
                   <ArrowRight className="h-4 w-4" />
@@ -99,17 +99,22 @@ export default function ResetPasswordPage() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 {/* New Password */}
                 <div>
-                  <label className="text-xs font-bold text-foreground">
-                    New Password:
+                  <label
+                    htmlFor="reset-password"
+                    className="text-xs font-medium text-foreground"
+                  >
+                    New Password
                   </label>
-                  <div className="relative mt-1">
+                  <div className="relative mt-1.5">
                     <input
+                      id="reset-password"
                       type={showPassword ? "text" : "password"}
+                      autoComplete="new-password"
                       required
                       placeholder="Minimum 8 characters"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="h-11 w-full rounded-xl border border-border/80 bg-background px-3 pr-10 text-xs font-medium text-foreground focus:border-amber-500 focus:outline-none"
+                      className="h-10 w-full rounded-lg border border-border bg-background px-3.5 pr-10 text-xs sm:text-sm font-normal text-foreground focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none"
                     />
                     <button
                       type="button"
@@ -164,20 +169,25 @@ export default function ResetPasswordPage() {
 
                 {/* Confirm Password */}
                 <div>
-                  <label className="text-xs font-bold text-foreground">
-                    Confirm Password:
+                  <label
+                    htmlFor="reset-confirm-password"
+                    className="text-xs font-medium text-foreground"
+                  >
+                    Confirm Password
                   </label>
                   <input
+                    id="reset-confirm-password"
                     type="password"
+                    autoComplete="new-password"
                     required
                     placeholder="Repeat new password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     className={cn(
-                      "mt-1 h-11 w-full rounded-xl border bg-background px-3 text-xs font-medium text-foreground focus:outline-none",
+                      "mt-1.5 h-10 w-full rounded-lg border bg-background px-3.5 text-xs sm:text-sm font-normal text-foreground focus:outline-none focus:ring-1",
                       confirmPassword && confirmPassword !== password
-                        ? "border-rose-500"
-                        : "border-border/80 focus:border-amber-500"
+                        ? "border-rose-500 focus:ring-rose-500"
+                        : "border-border focus:border-amber-500 focus:ring-amber-500"
                     )}
                   />
                   {confirmPassword && confirmPassword !== password && (
@@ -195,7 +205,7 @@ export default function ResetPasswordPage() {
                     password !== confirmPassword ||
                     strength < 2
                   }
-                  className="w-full mt-2 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs sm:text-sm font-semibold disabled:opacity-40 transition-colors cursor-pointer"
+                  className="w-full mt-2 h-10 rounded-lg bg-foreground text-background hover:bg-amber-500 hover:text-zinc-950 text-xs sm:text-sm font-semibold disabled:opacity-40 transition-colors cursor-pointer"
                 >
                   {isSubmitting ? "Resetting Password..." : "Update Password"}
                 </button>

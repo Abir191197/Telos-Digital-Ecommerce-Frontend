@@ -91,7 +91,7 @@ export function WishlistTab({
       </div>
 
       {wishlistItems.length === 0 ? (
-        <div className="py-16 px-6 text-center rounded-3xl border border-border/80 dark:border-white/10 bg-card p-6 shadow-[0_6px_25px_-4px_rgba(0,0,0,0.08),0_2px_10px_-2px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.65)] space-y-3">
+        <div className="py-16 px-6 text-center rounded-2xl border-none admin-card bg-card p-6 space-y-3">
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 mx-auto">
             <Heart className="h-6 w-6 stroke-[1.8]" />
           </div>

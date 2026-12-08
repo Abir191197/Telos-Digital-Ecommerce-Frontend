@@ -6,7 +6,7 @@ export function AccountOverviewSkeleton() {
   return (
     <div className="flex flex-col space-y-6 animate-pulse">
       {/* ── 1. Profile Hero Card Skeleton ── */}
-      <div className="order-1 rounded-3xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+      <div className="order-1 rounded-2xl border-none admin-card bg-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <div className="h-16 w-16 shrink-0 rounded-2xl bg-muted/60" />
           <div className="space-y-2">
@@ -21,7 +21,7 @@ export function AccountOverviewSkeleton() {
       </div>
 
       {/* ── 2. Order Progress Card Skeleton ── */}
-      <div className="order-2 lg:order-1 rounded-3xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 p-5 sm:p-6.5 space-y-5 shadow-sm">
+      <div className="order-2 lg:order-1 rounded-2xl border-none admin-card bg-card p-5 sm:p-6.5 space-y-5">
         {/* Top details row */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/40 pb-4">
           <div className="flex items-center gap-3">
@@ -81,7 +81,7 @@ export function AccountOverviewSkeleton() {
       {/* ── 3. Bottom 2-Column Grid Skeleton (Address & Payment) ── */}
       <div className="order-3 lg:order-2 grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Address card skeleton */}
-        <div className="rounded-3xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 p-5 sm:p-6 space-y-4 shadow-sm">
+        <div className="rounded-2xl border-none admin-card bg-card p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between border-b border-border/40 pb-3">
             <div className="flex items-center gap-2">
               <div className="h-7 w-7 rounded-lg bg-muted/60" />
@@ -101,7 +101,7 @@ export function AccountOverviewSkeleton() {
         </div>
 
         {/* Payment card skeleton */}
-        <div className="rounded-3xl border border-border/40 dark:border-white/10 bg-gradient-to-br from-card via-card to-card/95 p-5 sm:p-6 space-y-4 shadow-sm">
+        <div className="rounded-2xl border-none admin-card bg-card p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between border-b border-border/40 pb-3">
             <div className="flex items-center gap-2">
               <div className="h-7 w-7 rounded-lg bg-muted/60" />

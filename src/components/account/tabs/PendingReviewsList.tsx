@@ -20,7 +20,7 @@ export function PendingReviewsList({
 
   if (pendingReviews.length === 0) {
     return (
-      <div className="py-16 px-6 text-center rounded-2xl sm:rounded-3xl bg-card/60 dark:bg-muted/20 space-y-3">
+      <div className="py-16 px-6 text-center rounded-2xl bg-card/60 dark:bg-muted/20 space-y-3">
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 mx-auto">
           <CheckCircle2 className="h-6 w-6 stroke-[1.8]" />
         </div>

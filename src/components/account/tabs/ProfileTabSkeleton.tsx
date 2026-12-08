@@ -6,7 +6,7 @@ export function ProfileTabSkeleton() {
   return (
     <div className="space-y-4 sm:space-y-6 max-w-4xl animate-pulse">
       {/* ── 1. Main Profile Info Card Skeleton ── */}
-      <div className="rounded-3xl border border-border/40 dark:border-white/10 bg-card p-4 sm:p-8 space-y-6 shadow-sm">
+      <div className="rounded-2xl border-none admin-card bg-card p-4 sm:p-8 space-y-6">
         {/* Top bar: Avatar + Name + Action */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5 border-b border-border/40 pb-5 sm:pb-6">
           <div className="flex items-center gap-3.5 sm:gap-4">
@@ -52,7 +52,7 @@ export function ProfileTabSkeleton() {
       </div>
 
       {/* ── 2. Password Security Card Skeleton ── */}
-      <div className="rounded-3xl border border-border/40 dark:border-white/10 bg-card p-4 sm:p-8 shadow-sm">
+      <div className="rounded-2xl border-none admin-card bg-card p-4 sm:p-8">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-xl bg-muted/60 shrink-0" />
