@@ -38,7 +38,7 @@ export function InventoryDesktopTable({
   onManageStock,
 }: InventoryDesktopTableProps) {
   return (
-    <div className="hidden md:block rounded-3xl border-none bg-card shadow-[0_10px_30px_-5px_rgba(0,0,0,0.06),0_20px_50px_-10px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_35px_-5px_rgba(0,0,0,0.5),0_25px_60px_-10px_rgba(0,0,0,0.4)]">
+    <div className="hidden md:block rounded-3xl border-none bg-card admin-surface">
       <div className="overflow-x-auto min-h-[340px]">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
@@ -193,7 +193,7 @@ export function InventoryDesktopTable({
                           </span>
                         ) : isCriticalLow ? (
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 px-3 py-1 text-xs font-bold border border-amber-500/20">
-                            <AlertTriangle className="h-3.5 w-3.5 animate-pulse" />
+                            <AlertTriangle className="h-3.5 w-3.5" />
                             {stock} units • Critical Low
                           </span>
                         ) : isModerate ? (

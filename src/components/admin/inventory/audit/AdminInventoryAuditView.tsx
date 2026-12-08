@@ -150,16 +150,16 @@ export function AdminInventoryAuditView() {
       )}
 
       {/* Top Header Banner */}
-      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-border/70 bg-gradient-to-br from-card via-card/95 to-muted/20 p-4 sm:p-7 shadow-xs">
+      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border-none bg-card p-4 sm:p-7 admin-surface">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
-              <span className="text-[10px] sm:text-[11px] font-mono font-bold tracking-widest text-amber-500 uppercase">
+              <span className="h-2 w-2 rounded-full bg-amber-500" />
+              <span className="text-[11px] font-mono font-semibold text-amber-600 dark:text-amber-400">
                 Compliance &amp; Warehouse Trail
               </span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 mt-0.5">
+            <h1 className="text-2xl font-bold tracking-tight text-foreground mt-0.5">
               Stock Inventory Audit Log
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">

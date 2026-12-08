@@ -63,7 +63,7 @@ export function CustomerDesktopTable({
   };
 
   return (
-    <div className="hidden md:block rounded-3xl border-none bg-card shadow-[0_10px_30px_-5px_rgba(0,0,0,0.06),0_20px_50px_-10px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_35px_-5px_rgba(0,0,0,0.5),0_25px_60px_-10px_rgba(0,0,0,0.4)]">
+    <div className="hidden md:block rounded-3xl border-none bg-card admin-surface">
       <div className="overflow-x-auto min-h-[360px]">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
@@ -241,7 +241,7 @@ export function CustomerDesktopTable({
                             className="fixed inset-0 z-40"
                             onClick={() => setActiveMenuId(null)}
                           />
-                          <div className="absolute right-4 top-12 z-50 w-48 rounded-2xl bg-popover p-1.5 border border-border shadow-xl backdrop-blur-md animate-in fade-in zoom-in-95">
+                          <div className="absolute right-4 top-12 z-50 w-48 rounded-2xl bg-popover p-1.5 border border-border shadow-md backdrop-blur-md animate-in fade-in zoom-in-95">
                             {/* View Profile */}
                             <button
                               type="button"

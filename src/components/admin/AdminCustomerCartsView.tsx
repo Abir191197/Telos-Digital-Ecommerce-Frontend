@@ -122,7 +122,7 @@ export function AdminCustomerCartsView() {
               Customer Active Carts &amp; Bag Audit
             </h1>
             <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               Live Sessions
             </span>
           </div>
@@ -147,7 +147,7 @@ export function AdminCustomerCartsView() {
             >
               <ShoppingCart className="h-3.5 w-3.5 text-amber-500" />
               <span>Active Carts ({carts.length})</span>
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             </Link>
           </div>
         </div>

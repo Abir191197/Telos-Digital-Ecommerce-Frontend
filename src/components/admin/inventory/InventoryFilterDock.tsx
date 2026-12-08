@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useRef, useEffect } from "react";
 import {
@@ -119,7 +119,7 @@ export function InventoryFilterDock({
             </button>
 
             {isSortOpen && (
-              <div className="absolute right-0 top-12 z-50 w-52 rounded-2xl border border-border/80 bg-popover/95 backdrop-blur-md p-1.5 shadow-xl animate-in fade-in-50 zoom-in-95">
+              <div className="absolute right-0 top-12 z-50 w-52 rounded-2xl border border-border/80 bg-popover/95 backdrop-blur-md p-1.5 shadow-md animate-in fade-in-50 zoom-in-95">
                 <div className="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground border-b border-border/40 mb-1">
                   Sort Items By
                 </div>

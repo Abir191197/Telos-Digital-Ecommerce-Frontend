@@ -40,7 +40,7 @@ export function FlashDealDesktopTable({
   onToggleHomepageFeatured,
 }: FlashDealDesktopTableProps) {
   return (
-    <div className="hidden md:block rounded-3xl border-none bg-card shadow-[0_10px_30px_-5px_rgba(0,0,0,0.06),0_20px_50px_-10px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_35px_-5px_rgba(0,0,0,0.5),0_25px_60px_-10px_rgba(0,0,0,0.4)]">
+    <div className="hidden md:block rounded-3xl border-none bg-card admin-surface">
       <div className="overflow-x-auto min-h-[340px]">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
@@ -236,7 +236,7 @@ export function FlashDealDesktopTable({
                         className={cn(
                           "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden",
                           isFeaturedOnHome
-                            ? "bg-gradient-to-r from-amber-500 to-orange-500"
+                            ? "bg-amber-500"
                             : "bg-zinc-200 dark:bg-zinc-800"
                         )}
                         role="switch"

@@ -238,7 +238,7 @@ export function AdminPaymentsView() {
 
         <div className="flex items-center gap-2">
           {pendingCount > 0 && (
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs font-bold animate-pulse">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs font-bold">
               <Clock className="h-4 w-4" />
               <span>{pendingCount} Pending Verification</span>
             </div>
@@ -256,9 +256,9 @@ export function AdminPaymentsView() {
 
       {/* Pending Action Alert Banner */}
       {hasMounted && pendingCount > 0 && (
-        <div className="rounded-3xl border border-amber-500/30 bg-amber-500/10 p-4 sm:p-5 flex items-center justify-between gap-3 text-xs">
+        <div className="rounded-3xl border-none bg-amber-500/10 p-4 sm:p-5 flex items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-3">
-            <Clock className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 animate-pulse" />
+            <Clock className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0" />
             <div>
               <p className="font-bold text-foreground">
                 {pendingCount} Transaction(s) Pending MFS / COD Confirmation

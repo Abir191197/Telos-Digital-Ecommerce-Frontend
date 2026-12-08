@@ -123,7 +123,7 @@ export function ActivityFilterDock({
           </button>
 
           {openDropdown === "category" && (
-            <div className="absolute right-0 mt-2 w-52 rounded-2xl border border-border/60 bg-popover p-1.5 shadow-xl z-50 animate-in fade-in zoom-in-95 duration-150">
+            <div className="absolute right-0 mt-2 w-52 rounded-2xl border border-border/60 bg-popover p-1.5 shadow-md z-50 animate-in fade-in zoom-in-95 duration-150">
               {CATEGORY_OPTIONS.map((opt) => (
                 <button
                   key={opt.id}
@@ -175,7 +175,7 @@ export function ActivityFilterDock({
           </button>
 
           {openDropdown === "severity" && (
-            <div className="absolute right-0 mt-2 w-48 rounded-2xl border border-border/60 bg-popover p-1.5 shadow-xl z-50 animate-in fade-in zoom-in-95 duration-150">
+            <div className="absolute right-0 mt-2 w-48 rounded-2xl border border-border/60 bg-popover p-1.5 shadow-md z-50 animate-in fade-in zoom-in-95 duration-150">
               {SEVERITY_OPTIONS.map((opt) => (
                 <button
                   key={opt.id}
@@ -223,7 +223,7 @@ export function ActivityFilterDock({
           </button>
 
           {openDropdown === "sort" && (
-            <div className="absolute right-0 mt-2 w-48 rounded-2xl border border-border/60 bg-popover p-1.5 shadow-xl z-50 animate-in fade-in zoom-in-95 duration-150">
+            <div className="absolute right-0 mt-2 w-48 rounded-2xl border border-border/60 bg-popover p-1.5 shadow-md z-50 animate-in fade-in zoom-in-95 duration-150">
               {SORT_OPTIONS.map((opt) => (
                 <button
                   key={opt.id}

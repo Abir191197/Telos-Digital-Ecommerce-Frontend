@@ -51,7 +51,7 @@ export function ProductDesktopTable({
   onRequestDelete,
 }: ProductDesktopTableProps) {
   return (
-    <div className="hidden md:block rounded-3xl border-none bg-card shadow-[0_10px_30px_-5px_rgba(0,0,0,0.06),0_20px_50px_-10px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_35px_-5px_rgba(0,0,0,0.5),0_25px_60px_-10px_rgba(0,0,0,0.4)]">
+    <div className="hidden md:block rounded-3xl border-none bg-card admin-surface">
       {/* min-h-[320px] ensures action dropdown popovers never trigger a vertical scrollbar when table has few items */}
       <div className="overflow-x-auto min-h-[320px]">
         <table className="w-full text-left border-collapse text-xs">
@@ -296,7 +296,7 @@ export function ProductDesktopTable({
 
                       {/* Action Dropdown Menu */}
                       {isMenuOpen && (
-                        <div className="absolute right-4 top-11 z-50 w-48 rounded-2xl border border-border/80 bg-popover/95 backdrop-blur-xl p-1.5 shadow-2xl animate-in fade-in zoom-in-95 duration-150 text-left space-y-0.5">
+                        <div className="absolute right-4 top-11 z-50 w-48 rounded-2xl border border-border/80 bg-popover/95 backdrop-blur-xl p-1.5 shadow-md animate-in fade-in zoom-in-95 duration-150 text-left space-y-0.5">
                           <Link
                             href={`/products/${prod.slug}`}
                             target="_blank"

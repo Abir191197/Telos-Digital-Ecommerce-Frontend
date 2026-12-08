@@ -91,7 +91,7 @@ export function ProductFilterDock({
           </button>
 
           {openDropdown === "category" && (
-            <div className="absolute right-0 top-full mt-1.5 w-64 rounded-2xl border border-border/70 bg-card/95 backdrop-blur-xl shadow-2xl p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
+            <div className="absolute right-0 top-full mt-1.5 w-64 rounded-2xl border border-border/70 bg-card/95 backdrop-blur-xl shadow-md p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
               <div className="px-2.5 py-1.5 border-b border-border/40 text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
                 Filter By Category
               </div>
@@ -172,7 +172,7 @@ export function ProductFilterDock({
           </button>
 
           {openDropdown === "stock" && (
-            <div className="absolute right-0 top-full mt-1.5 w-56 rounded-2xl border border-border/70 bg-card/95 backdrop-blur-xl shadow-2xl p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
+            <div className="absolute right-0 top-full mt-1.5 w-56 rounded-2xl border border-border/70 bg-card/95 backdrop-blur-xl shadow-md p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
               <div className="px-2.5 py-1.5 border-b border-border/40 text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
                 Stock Health
               </div>
@@ -246,7 +246,7 @@ export function ProductFilterDock({
           </button>
 
           {openDropdown === "sort" && (
-            <div className="absolute right-0 top-full mt-1.5 w-60 rounded-2xl border border-border/70 bg-card/95 backdrop-blur-xl shadow-2xl p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
+            <div className="absolute right-0 top-full mt-1.5 w-60 rounded-2xl border border-border/70 bg-card/95 backdrop-blur-xl shadow-md p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
               <div className="px-2.5 py-1.5 border-b border-border/40 text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
                 Sort Order
               </div>

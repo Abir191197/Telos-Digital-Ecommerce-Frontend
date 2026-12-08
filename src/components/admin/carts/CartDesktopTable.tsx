@@ -15,14 +15,14 @@ interface CartDesktopTableProps {
 export function CartDesktopTable({ carts, onInspect }: CartDesktopTableProps) {
   if (carts.length === 0) {
     return (
-      <div className="hidden md:block p-12 text-center text-muted-foreground text-xs rounded-3xl bg-card border-none shadow-[0_8px_24px_-4px_rgba(0,0,0,0.06),0_16px_40px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.45),0_18px_50px_-8px_rgba(0,0,0,0.35)]">
+      <div className="hidden md:block p-12 text-center text-muted-foreground text-xs rounded-3xl bg-card border-none admin-surface">
         No customer shopping carts match the selected criteria.
       </div>
     );
   }
 
   return (
-    <div className="hidden md:block rounded-3xl bg-card border-none overflow-hidden shadow-[0_8px_24px_-4px_rgba(0,0,0,0.06),0_16px_40px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.45),0_18px_50px_-8px_rgba(0,0,0,0.35)]">
+    <div className="hidden md:block rounded-3xl bg-card border-none overflow-hidden admin-surface">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs">
           <thead>

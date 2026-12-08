@@ -110,7 +110,7 @@ export function CartFilterDock({
           </button>
 
           {openDropdown === "status" && (
-            <div className="absolute right-0 mt-2 w-52 rounded-2xl border border-border/60 bg-popover p-1.5 shadow-xl z-50 animate-in fade-in zoom-in-95 duration-150">
+            <div className="absolute right-0 mt-2 w-52 rounded-2xl border border-border/60 bg-popover p-1.5 shadow-md z-50 animate-in fade-in zoom-in-95 duration-150">
               {STATUS_OPTIONS.map((opt) => (
                 <button
                   key={opt.id}
@@ -158,7 +158,7 @@ export function CartFilterDock({
           </button>
 
           {openDropdown === "sort" && (
-            <div className="absolute right-0 mt-2 w-52 rounded-2xl border border-border/60 bg-popover p-1.5 shadow-xl z-50 animate-in fade-in zoom-in-95 duration-150">
+            <div className="absolute right-0 mt-2 w-52 rounded-2xl border border-border/60 bg-popover p-1.5 shadow-md z-50 animate-in fade-in zoom-in-95 duration-150">
               {SORT_OPTIONS.map((opt) => (
                 <button
                   key={opt.id}

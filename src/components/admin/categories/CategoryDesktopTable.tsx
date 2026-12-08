@@ -99,7 +99,7 @@ export function CategoryDesktopTable({
 
   return (
     <>
-      <div className="hidden md:block rounded-3xl bg-card border-none overflow-hidden shadow-[0_10px_30px_-5px_rgba(0,0,0,0.06),0_20px_50px_-10px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_35px_-5px_rgba(0,0,0,0.5),0_25px_60px_-10px_rgba(0,0,0,0.4)]">
+      <div className="hidden md:block rounded-3xl bg-card border-none overflow-hidden admin-surface">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
@@ -203,7 +203,7 @@ export function CategoryDesktopTable({
                           } ${togglingId === category.id ? "opacity-60 cursor-wait" : "active:scale-95"}`}
                           title={category.isActive !== false ? "Status: Active (Click to Deactivate)" : "Status: Inactive (Click to Activate)"}
                         >
-                          <span className={`h-1.5 w-1.5 rounded-full ${category.isActive !== false ? "bg-emerald-500 animate-pulse" : "bg-zinc-400"}`} />
+                          <span className={`h-1.5 w-1.5 rounded-full ${category.isActive !== false ? "bg-emerald-500" : "bg-zinc-400"}`} />
                           {category.isActive !== false ? "Active" : "Inactive"}
                         </button>
                       ) : (
@@ -252,7 +252,7 @@ export function CategoryDesktopTable({
             right: menuPos.right,
             zIndex: 9999,
           }}
-          className="w-48 rounded-xl border border-border bg-popover p-1 shadow-xl animate-in fade-in zoom-in-95 duration-150 text-left"
+          className="w-48 rounded-xl border border-border bg-popover p-1 shadow-md animate-in fade-in zoom-in-95 duration-150 text-left"
         >
           <Link
             href={`/category/${activeCategory.slug}`}

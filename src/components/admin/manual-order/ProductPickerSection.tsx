@@ -50,7 +50,7 @@ function VariantSelector({
         <ChevronDown className="h-3 w-3 shrink-0 text-muted-foreground" />
       </button>
       {open && (
-        <div className="absolute top-full left-0 mt-1 z-50 min-w-[200px] rounded-xl border border-border/70 bg-card shadow-2xl overflow-hidden py-1">
+        <div className="absolute top-full left-0 mt-1 z-50 min-w-[200px] rounded-xl border border-border/70 bg-card shadow-md overflow-hidden py-1">
           <button
             type="button"
             onClick={() => { onSelect(null); setOpen(false); }}
@@ -209,7 +209,7 @@ export function ProductPickerSection({ items, onItemsChange }: ProductPickerSect
         />
 
         {showDropdown && (
-          <div className="absolute top-full left-0 right-0 mt-1.5 z-40 rounded-2xl border border-border/60 bg-card shadow-xl overflow-hidden">
+          <div className="absolute top-full left-0 right-0 mt-1.5 z-40 rounded-2xl border border-border/60 bg-card shadow-md overflow-hidden">
             {isFetching ? (
               <div className="p-4 text-xs text-muted-foreground">Searching products...</div>
             ) : products.length === 0 ? (

@@ -64,7 +64,7 @@ export function OrderDetailHeader({ order, onOpenInvoice }: OrderDetailHeaderPro
       case "processing":
         return (
           <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-600 dark:text-amber-400 px-3 py-1 text-xs font-bold shadow-xs">
-            <Clock className="h-3.5 w-3.5 animate-pulse" />
+            <Clock className="h-3.5 w-3.5" />
             Processing & QC
           </span>
         );
@@ -80,8 +80,7 @@ export function OrderDetailHeader({ order, onOpenInvoice }: OrderDetailHeaderPro
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-border/70 bg-gradient-to-br from-card via-card/95 to-muted/30 p-4 sm:p-7 shadow-sm">
-      <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gradient-to-br from-amber-500/10 via-blue-500/10 to-transparent blur-3xl" />
+    <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border-none bg-card p-4 sm:p-7 admin-surface">
 
       <div className="relative flex flex-col xl:flex-row xl:items-center justify-between gap-4 sm:gap-5">
         {/* Left Title & Status */}

@@ -35,7 +35,7 @@ export function ReviewDesktopTable({
   onViewReview,
 }: ReviewDesktopTableProps) {
   return (
-    <div className="hidden md:block rounded-3xl bg-card border-none overflow-visible shadow-[0_8px_24px_-4px_rgba(0,0,0,0.06),0_16px_40px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.45),0_18px_50px_-8px_rgba(0,0,0,0.35)]">
+    <div className="hidden md:block rounded-3xl bg-card border-none overflow-visible admin-surface">
       <div className="overflow-x-visible">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
@@ -174,7 +174,7 @@ export function ReviewDesktopTable({
                       </button>
 
                       {isMenuOpen && (
-                        <div className="absolute right-4 top-10 z-40 w-44 rounded-2xl border border-border/80 bg-popover/95 backdrop-blur-xl p-1.5 shadow-2xl animate-in fade-in zoom-in-95 duration-150 text-left">
+                        <div className="absolute right-4 top-10 z-40 w-44 rounded-2xl border border-border/80 bg-popover/95 backdrop-blur-xl p-1.5 shadow-md animate-in fade-in zoom-in-95 duration-150 text-left">
                           {/* View Full Review in Modal */}
                           {onViewReview && (
                             <button
