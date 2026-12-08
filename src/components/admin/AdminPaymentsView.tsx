@@ -267,7 +267,7 @@ export function AdminPaymentsView() {
 
       {/* Pending Action Alert Banner */}
       {hasMounted && pendingCount > 0 && (
-        <div className="rounded-3xl border-none bg-amber-500/10 p-4 sm:p-5 flex items-center justify-between gap-3 text-xs">
+        <div className="rounded-2xl border-none bg-amber-500/10 p-4 flex items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-3">
             <Clock className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0" />
             <div>
@@ -323,7 +323,7 @@ export function AdminPaymentsView() {
 
       {/* Data Table with Loading State */}
       {isLoading ? (
-        <div className="rounded-3xl bg-card p-16 flex flex-col items-center justify-center gap-2 text-muted-foreground">
+        <div className="rounded-2xl bg-card border-none admin-surface p-16 flex flex-col items-center justify-center gap-2 text-muted-foreground">
           <Loader2 className="h-6 w-6 animate-spin text-amber-500" />
           <p className="text-xs font-semibold">Loading payment transactions...</p>
         </div>

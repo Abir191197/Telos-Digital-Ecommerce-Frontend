@@ -118,7 +118,7 @@ export function AdminProductsView() {
         )}
       >
         {paginatedProducts.length === 0 ? (
-          <div className="col-span-full rounded-2xl sm:rounded-3xl border border-border/70 bg-card p-12 text-center text-muted-foreground flex flex-col items-center justify-center">
+          <div className="col-span-full rounded-2xl border-none admin-surface bg-card p-12 text-center text-muted-foreground flex flex-col items-center justify-center">
             <Package className="h-10 w-10 text-muted-foreground/40 mb-3" />
             <p className="font-bold text-sm text-foreground">No products found</p>
             <p className="text-xs text-muted-foreground mt-0.5">

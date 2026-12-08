@@ -18,7 +18,7 @@ export function ProductFormActionsBar({
   return (
     <>
       {/* Desktop Action Card */}
-      <div className="hidden sm:flex items-center justify-between p-4.5 rounded-3xl border border-border/60 bg-card shadow-xs">
+      <div className="hidden sm:flex items-center justify-between p-4.5 rounded-2xl border-none bg-card admin-card">
         <div className="space-y-0.5">
           <h4 className="text-xs font-bold text-foreground">
             {isEditMode ? "Ready to update?" : "Ready to publish?"}

@@ -55,7 +55,7 @@ export function ProductDetailsFormCard({
   isLoadingTaxonomy = false,
 }: ProductDetailsFormCardProps) {
   return (
-    <div className="rounded-3xl border-none bg-card p-5 sm:p-7 shadow-[0_10px_30px_-5px_rgba(0,0,0,0.06),0_20px_50px_-10px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_35px_-5px_rgba(0,0,0,0.5),0_25px_60px_-10px_rgba(0,0,0,0.4)] space-y-6">
+    <div className="rounded-2xl border-none bg-card p-5 sm:p-6 admin-card space-y-6">
       {/* Section 1: Basic Info & Taxonomy */}
       <ProductBasicInfoSection
         values={values}

@@ -36,7 +36,7 @@ export function ReviewCardGrid({
 }: ReviewCardGridProps) {
   if (reviews.length === 0) {
     return (
-      <div className="p-12 text-center text-muted-foreground text-xs rounded-3xl bg-card">
+      <div className="p-12 text-center text-muted-foreground text-xs rounded-2xl bg-card border-none admin-surface">
         No customer reviews match the selected filter.
       </div>
     );

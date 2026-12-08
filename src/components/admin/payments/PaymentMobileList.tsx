@@ -23,7 +23,7 @@ export function PaymentMobileList({
 }: PaymentMobileListProps) {
   if (transactions.length === 0) {
     return (
-      <div className="block md:hidden p-8 text-center text-muted-foreground text-xs rounded-3xl bg-card">
+      <div className="block md:hidden p-8 text-center text-muted-foreground text-xs rounded-2xl bg-card border-none admin-surface">
         No payment transaction logs match the selected filter.
       </div>
     );
