@@ -20,7 +20,7 @@ export function StockAlertModal({
   if (!isOpen || issues.length === 0) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-70 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="relative w-full max-w-md rounded-3xl bg-card border border-rose-500/30 p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200">
         {/* Glow Header */}
         <div className="flex items-start gap-3.5">

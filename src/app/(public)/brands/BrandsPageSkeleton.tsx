@@ -2,16 +2,7 @@
 
 export function BrandsPageSkeleton() {
   return (
-    <div className="min-h-screen bg-background text-foreground pb-20 animate-pulse">
-      {/* ── Compact Header & Breadcrumb Skeleton ── */}
-      <div className="border-b border-border/40 bg-muted/20 py-3 mb-6">
-        <div className="container px-3 sm:px-6 flex items-center gap-2">
-          <div className="h-3 w-10 rounded bg-muted/60" />
-          <span className="text-border text-xs">/</span>
-          <div className="h-3 w-14 rounded bg-muted/80" />
-        </div>
-      </div>
-
+    <div className="min-h-screen bg-background text-foreground pt-6 sm:pt-8 pb-20 animate-pulse">
       <div className="space-y-12 sm:space-y-16 lg:space-y-20">
         {/* ── Page Header Bar Skeleton (Title, Count & Search) ── */}
         <section className="container px-3 sm:px-6">

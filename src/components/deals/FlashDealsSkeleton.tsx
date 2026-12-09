@@ -39,15 +39,6 @@ export function FlashDealCardSkeleton() {
 export function FlashDealsSkeleton() {
   return (
     <div className="min-h-screen bg-background text-foreground pb-20 animate-pulse">
-      {/* ── Breadcrumb Bar Skeleton ── */}
-      <div className="border-b border-border/60 bg-muted/20 py-3">
-        <div className="container px-3 sm:px-6 flex items-center gap-2">
-          <div className="h-3 w-10 rounded bg-muted/60" />
-          <span className="text-border text-xs">/</span>
-          <div className="h-3 w-18 rounded bg-muted/80" />
-        </div>
-      </div>
-
       {/* ── Compact Header Bar Skeleton with Countdown Pill ── */}
       <section className="container px-3 sm:px-6 pt-6 sm:pt-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border/50">

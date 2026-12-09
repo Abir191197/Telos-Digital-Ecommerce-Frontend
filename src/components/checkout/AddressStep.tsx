@@ -60,14 +60,14 @@ export function AddressStep({
   const hasMoreAddresses = savedAddresses.length > 2;
 
   return (
-    <div className="rounded-3xl border border-border/70 bg-card p-5 sm:p-6 shadow-xs dark:shadow-none space-y-4">
+    <div className="rounded-3xl bg-card p-5 sm:p-6 storefront-surface space-y-4">
       {/* ── 1. Card Header: Title + Action Links ── */}
       <div className="flex items-center justify-between border-b border-border/60 pb-3.5">
         <div className="flex items-center gap-2">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/10 text-amber-500">
             <MapPin className="h-4 w-4" />
           </span>
-          <h2 className="text-base font-black tracking-tight text-foreground">
+          <h2 className="text-base font-bold tracking-tight text-foreground">
             Delivery Address
           </h2>
         </div>
@@ -140,7 +140,7 @@ export function AddressStep({
                 <div>
                   <div className="flex items-center justify-between pb-2 border-b border-border/40">
                     <div className="flex items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-md bg-muted text-foreground text-[10px] font-bold uppercase tracking-wider">
+                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-muted text-foreground text-[10px] font-bold uppercase tracking-wider">
                         {getLabelIcon(addr.label)}
                         <span>{addr.label}</span>
                       </span>
@@ -229,7 +229,7 @@ export function AddressStep({
             <MapPin className="h-5 w-5" />
           </div>
           <div className="space-y-0.5">
-            <h3 className="text-sm font-black text-foreground">
+            <h3 className="text-sm font-bold text-foreground">
               No Delivery Address Added
             </h3>
             <p className="text-[11px] text-muted-foreground max-w-xs mx-auto">

@@ -85,10 +85,10 @@ export function PaymentStep({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl border border-border/70 bg-card p-5 sm:p-6 shadow-xs dark:shadow-none space-y-5">
+      <div className="rounded-3xl bg-card p-5 sm:p-6 storefront-surface space-y-5">
         {/* Header */}
         <div className="border-b border-border/50 pb-3.5">
-          <h2 className="text-base sm:text-lg font-black text-foreground tracking-tight flex items-center gap-2">
+          <h2 className="text-base sm:text-lg font-bold text-foreground tracking-tight flex items-center gap-2">
             <CreditCard className="h-5 w-5 text-amber-500" />
             <span>Select Payment Method</span>
           </h2>
@@ -149,11 +149,11 @@ export function PaymentStep({
 
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-xs sm:text-sm font-black text-foreground">
+                      <span className="text-xs sm:text-sm font-bold text-foreground">
                         {option.title}
                       </span>
                       {option.badge && (
-                        <span className="text-[9px] font-semibold text-muted-foreground bg-muted/80 border border-border/70 px-1.5 py-0.5 rounded-md">
+                        <span className="text-[10px] font-semibold text-muted-foreground bg-muted px-2 py-0.5 rounded-md">
                           {option.badge}
                         </span>
                       )}
@@ -163,7 +163,7 @@ export function PaymentStep({
 
                 <div className="shrink-0 flex items-center gap-2 pl-2">
                   {option.secondaryLogos && (
-                    <div className="hidden sm:flex items-center gap-1.5 bg-white px-2 py-0.5 rounded-lg border border-border/60">
+                    <div className="hidden sm:flex items-center gap-1.5 bg-white px-2 py-0.5 rounded-lg shadow-2xs">
                       {option.secondaryLogos.map((sLogo, idx) => (
                         <div key={idx} className="relative h-3.5 w-6">
                           <Image
@@ -211,7 +211,7 @@ export function PaymentStep({
           <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 sm:p-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/60 pb-3">
               <div>
-                <span className="text-xs font-black uppercase text-amber-600 dark:text-amber-400 tracking-wider">
+                <span className="text-xs font-bold uppercase text-amber-600 dark:text-amber-400 tracking-wider">
                   Direct MFS Payment ({currentMethod === "upay" ? "ROCKET" : currentMethod.toUpperCase()})
                 </span>
                 <p className="text-[11px] text-muted-foreground">
@@ -287,13 +287,13 @@ export function PaymentStep({
                 </span>
               </div>
               <div className="flex items-center gap-1.5 text-[10px] font-bold text-muted-foreground">
-                <span className="px-2 py-0.5 rounded bg-background border border-border">VISA</span>
-                <span className="px-2 py-0.5 rounded bg-background border border-border">Mastercard</span>
-                <span className="px-2 py-0.5 rounded bg-background border border-border">AMEX</span>
+                <span className="px-2 py-0.5 rounded bg-muted">VISA</span>
+                <span className="px-2 py-0.5 rounded bg-muted">Mastercard</span>
+                <span className="px-2 py-0.5 rounded bg-muted">AMEX</span>
               </div>
             </div>
             <p className="text-[11px] text-muted-foreground leading-relaxed">
-              Upon clicking Place Order, a simulated 3D Secure gateway will process your payment securely with bank-grade encryption.
+              Upon clicking Confirm Order, you will be redirected to the SSLCommerz 3D Secure gateway to complete your payment safely.
             </p>
           </div>
         )}

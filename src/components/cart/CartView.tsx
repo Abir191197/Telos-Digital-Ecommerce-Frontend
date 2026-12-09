@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCartStore, useWishlistStore, useAuthStore } from "@/stores";
 import { useMounted } from "@/hooks";
 import { ROUTES } from "@/constants";
-import { ChevronRight, Trash2, ArrowLeft, Loader2 } from "lucide-react";
+import { Trash2, ArrowLeft, Loader2 } from "lucide-react";
 
 import {
   useGetMyCartQuery,
@@ -203,23 +203,6 @@ export function CartView() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* ── Breadcrumb Navigation ── */}
-      <nav aria-label="Breadcrumb" className="border-b border-border/50 bg-muted/20">
-        <div className="container py-3.5">
-          <ol className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <li>
-              <Link href={ROUTES.HOME} className="hover:text-amber-500 transition-colors">
-                Home
-              </Link>
-            </li>
-            <ChevronRight className="h-3 w-3 shrink-0 text-muted-foreground/50" />
-            <li className="font-semibold text-foreground">Shopping Bag</li>
-          </ol>
-        </div>
-      </nav>
-
-
-
       {/* ── Main Stage ── */}
       <main className="container py-6 sm:py-8 space-y-6">
         {/* Page Header with Cart Summary */}

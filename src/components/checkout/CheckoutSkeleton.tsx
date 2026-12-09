@@ -10,7 +10,7 @@ export function CheckoutSkeleton() {
           {/* Left Column: Delivery Address & Payment Skeletons */}
           <div className="lg:col-span-7 space-y-6">
             {/* Address Card Skeleton */}
-            <div className="rounded-3xl border border-border/70 bg-card p-5 sm:p-6 shadow-xs dark:shadow-none space-y-4">
+            <div className="rounded-3xl bg-card p-5 sm:p-6 storefront-surface space-y-4">
               <div className="flex items-center justify-between border-b border-border/60 pb-3.5">
                 <div className="flex items-center gap-2">
                   <div className="h-7 w-7 rounded-lg bg-amber-500/15" />
@@ -33,7 +33,7 @@ export function CheckoutSkeleton() {
             </div>
 
             {/* Payment Method Skeleton */}
-            <div className="rounded-3xl border border-border/70 bg-card p-5 sm:p-6 shadow-xs dark:shadow-none space-y-4">
+            <div className="rounded-3xl bg-card p-5 sm:p-6 storefront-surface space-y-4">
               <div className="flex items-center gap-2 border-b border-border/60 pb-3.5">
                 <div className="h-7 w-7 rounded-lg bg-amber-500/15" />
                 <div className="h-5 w-40 rounded-md bg-muted/80" />
@@ -51,7 +51,7 @@ export function CheckoutSkeleton() {
 
           {/* Right Column: Order Summary Skeleton */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="rounded-3xl border border-border/70 bg-card p-5 sm:p-6 shadow-xs dark:shadow-none space-y-4">
+            <div className="rounded-3xl bg-card p-5 sm:p-6 storefront-surface space-y-4">
               <div className="flex items-center justify-between border-b border-border/60 pb-3.5">
                 <div className="space-y-1">
                   <div className="h-5 w-32 rounded bg-muted/80" />

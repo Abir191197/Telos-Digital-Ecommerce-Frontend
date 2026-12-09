@@ -5,15 +5,6 @@ import React from "react";
 export function AboutSkeleton() {
   return (
     <div className="min-h-screen bg-background text-foreground pb-20 animate-pulse">
-      {/* ── Breadcrumb Bar Skeleton ── */}
-      <div className="border-b border-border/60 bg-muted/20 py-3">
-        <div className="container px-3 sm:px-6 flex items-center gap-2">
-          <div className="h-3 w-10 rounded bg-muted/60" />
-          <span className="text-border text-xs">/</span>
-          <div className="h-3 w-40 rounded bg-muted/80" />
-        </div>
-      </div>
-
       {/* ── Operations Metrics Skeleton (4 cards) ── */}
       <section className="border-b border-border/60 bg-muted/20 py-10 sm:py-14">
         <div className="container px-4 sm:px-6">

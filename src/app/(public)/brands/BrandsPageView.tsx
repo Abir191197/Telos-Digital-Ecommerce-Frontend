@@ -152,24 +152,7 @@ export function BrandsPageView() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground pb-20">
-      {/* ── Compact Header & Breadcrumb ── */}
-      <div className="border-b border-border/40 bg-muted/20 py-3 mb-6">
-        <div className="container px-3 sm:px-6">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <Link
-              href={ROUTES.HOME}
-              className="hover:text-foreground transition-colors">
-              Home
-            </Link>
-            <span className="text-border">/</span>
-            <span className="font-semibold text-foreground">Brands</span>
-          </nav>
-        </div>
-      </div>
-
+    <div className="min-h-screen bg-background text-foreground pt-6 sm:pt-8 pb-20">
       <LazyMotion features={domAnimation}>
         <div className="space-y-12 sm:space-y-16 lg:space-y-20">
                   {/* Page Header Bar (Title, Count & Search) */}

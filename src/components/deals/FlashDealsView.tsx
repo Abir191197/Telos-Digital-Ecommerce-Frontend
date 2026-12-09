@@ -4,7 +4,6 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import {
   Flame,
-  ChevronRight,
   ArrowRight,
   Bell,
   CheckCircle2,
@@ -128,19 +127,6 @@ export function FlashDealsView() {
   return (
     <LazyMotion features={domAnimation}>
       <div className="min-h-screen bg-background text-foreground pb-20 selection:bg-amber-500 selection:text-zinc-950">
-        {/* ── Breadcrumb Bar ── */}
-        <div className="border-b border-border/60 bg-muted/20 py-3">
-          <div className="container px-3 sm:px-6">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <Link href={ROUTES.HOME} className="hover:text-foreground transition-colors">
-                Home
-              </Link>
-              <ChevronRight className="h-3.5 w-3.5 text-border" />
-              <span className="font-semibold text-foreground">Flash Deals</span>
-            </nav>
-          </div>
-        </div>
-
         {/* ── Compact Header Bar with Live Countdown ── */}
         <section className="container px-3 sm:px-6 pt-6 sm:pt-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border/50">

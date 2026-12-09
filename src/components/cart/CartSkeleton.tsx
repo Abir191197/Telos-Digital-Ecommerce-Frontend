@@ -5,15 +5,6 @@ import React from "react";
 export function CartSkeleton() {
   return (
     <div className="min-h-screen bg-background text-foreground animate-pulse">
-      {/* ── Breadcrumb Skeleton ── */}
-      <div className="border-b border-border/50 bg-muted/20 py-3.5">
-        <div className="container flex items-center gap-2">
-          <div className="h-3 w-12 rounded bg-muted/60" />
-          <span className="text-muted-foreground/30 text-xs">/</span>
-          <div className="h-3 w-24 rounded bg-muted/80" />
-        </div>
-      </div>
-
       {/* ── Main Container ── */}
       <main className="container py-6 sm:py-8 space-y-6">
         {/* Header Skeleton */}

@@ -1,4 +1,3 @@
-export * from "./CheckoutHeader";
 export * from "./StepIndicator";
 export * from "./AddressStep";
 export * from "./AddressSelectionModal";
