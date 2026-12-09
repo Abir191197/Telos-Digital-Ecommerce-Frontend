@@ -1,6 +1,7 @@
 "use client";
 
 import { FlashDealCard } from "@/components/deals/FlashDealCard";
+import { FlashCountdownTimer } from "@/components/shared";
 import { ROUTES } from "@/constants";
 import { useGetProductsQuery } from "@/services/api/products/productApi";
 import type { Product } from "@/types/ecommerce.types";
@@ -136,24 +137,11 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
                     Flash Deals
                   </h2>
                   {/* Crisp Segmented Countdown Timer */}
-                  <div className="inline-flex items-center gap-1.5 rounded-xl bg-muted/60 dark:bg-zinc-900/90 border border-border/70 px-2.5 py-1 text-xs">
-                    <span className="text-[11px] font-medium text-muted-foreground">
-                      Ends in
-                    </span>
-                    <div className="flex items-center gap-1 font-mono font-semibold tabular-nums text-[11px]">
-                      <span className="rounded bg-zinc-950 text-white dark:bg-zinc-800 px-1.5 py-0.5">
-                        {String(timeLeft.hours).padStart(2, "0")}
-                      </span>
-                      <span className="text-muted-foreground">:</span>
-                      <span className="rounded bg-zinc-950 text-white dark:bg-zinc-800 px-1.5 py-0.5">
-                        {String(timeLeft.minutes).padStart(2, "0")}
-                      </span>
-                      <span className="text-muted-foreground">:</span>
-                      <span className="rounded bg-amber-500 text-zinc-950 px-1.5 py-0.5 font-bold">
-                        {String(timeLeft.seconds).padStart(2, "0")}
-                      </span>
-                    </div>
-                  </div>
+                  <FlashCountdownTimer
+                    hours={timeLeft.hours}
+                    minutes={timeLeft.minutes}
+                    seconds={timeLeft.seconds}
+                  />
                 </div>
                 <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
                   Up to 35% discount with direct BD express courier
