@@ -153,6 +153,7 @@ export function BestSellersLeaderboard({ initialProducts }: BestSellersLeaderboa
                     <Link href={productUrl} className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-muted/40 block">
                       <ProductImageDisplay
                         src={product.thumbnail}
+                        images={product.images}
                         alt={product.name}
                         fill
                         sizes="80px"

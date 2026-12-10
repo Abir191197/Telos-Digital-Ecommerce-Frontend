@@ -106,6 +106,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
         <Link href={productUrl} className="relative block h-full w-full">
           <ProductImageDisplay
             src={product.thumbnail}
+            images={product.images}
             alt={product.name}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"

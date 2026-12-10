@@ -150,6 +150,7 @@ export function FlashDealCard({
         <Link href={productUrl} className="relative block h-full w-full">
           <ProductImageDisplay
             src={product.thumbnail}
+            images={product.images}
             alt={product.name}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"

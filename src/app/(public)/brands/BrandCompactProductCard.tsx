@@ -74,6 +74,7 @@ export function BrandCompactProductCard({
         <Link href={productUrl} className="relative block h-full w-full">
           <ProductImageDisplay
             src={product.thumbnail}
+            images={product.images}
             alt={product.name}
             fill
             sizes="80px"
