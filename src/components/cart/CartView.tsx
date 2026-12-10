@@ -19,6 +19,7 @@ import { useGetProductsQuery } from "@/services/api/products/productApi";
 import {
   formatCartApiError,
   isCartItemNotFoundError,
+  isUuid,
   resolveServerCartItemId,
 } from "@/lib/cart-helpers";
 import type { CartItem } from "@/types/cart.types";
@@ -108,7 +109,7 @@ export function CartView() {
       cartResponse?.data?.items
     );
     updateQuantity(id, qty);
-    if (serverId) {
+    if (user && serverId) {
       try {
         await updateCartItemMutation({ id: serverId, quantity: qty }).unwrap();
       } catch (err) {
@@ -130,7 +131,7 @@ export function CartView() {
       cartResponse?.data?.items
     );
     removeItem(id);
-    if (serverId) {
+    if (user && serverId) {
       try {
         await removeCartItemMutation(serverId).unwrap();
       } catch (err) {
@@ -147,11 +148,13 @@ export function CartView() {
   const handleClearCart = async () => {
     clearCart();
     setShowClearConfirm(false);
-    try {
-      await clearCartMutation().unwrap();
-    } catch (err) {
-      if (!isCartItemNotFoundError(err)) {
-        console.warn("Failed to clear cart on server:", formatCartApiError(err));
+    if (user) {
+      try {
+        await clearCartMutation().unwrap();
+      } catch (err) {
+        if (!isCartItemNotFoundError(err)) {
+          console.warn("Failed to clear cart on server:", formatCartApiError(err));
+        }
       }
     }
   };
@@ -164,19 +167,23 @@ export function CartView() {
   const handleMoveBackToCart = async (product: Product) => {
     addItem(product, 1);
     removeFromWishlist(product.id);
-    try {
-      await addToCartMutation({ productId: product.id, quantity: 1 }).unwrap();
-    } catch (err) {
-      console.error("Failed to add to cart on server:", err);
+    if (user && isUuid(product.id)) {
+      try {
+        await addToCartMutation({ productId: product.id, quantity: 1 }).unwrap();
+      } catch (err) {
+        console.error("Failed to add to cart on server:", err);
+      }
     }
   };
 
   const handleAddCrossSell = async (product: Product) => {
     addItem(product, 1);
-    try {
-      await addToCartMutation({ productId: product.id, quantity: 1 }).unwrap();
-    } catch (err) {
-      console.error("Failed to add accessory to server cart:", err);
+    if (user && isUuid(product.id)) {
+      try {
+        await addToCartMutation({ productId: product.id, quantity: 1 }).unwrap();
+      } catch (err) {
+        console.error("Failed to add accessory to server cart:", err);
+      }
     }
   };
 
@@ -192,12 +199,10 @@ export function CartView() {
     if (!mounted) return;
     if (user?.role === "admin") {
       router.replace(ROUTES.DASHBOARD);
-    } else if (!user) {
-      router.replace(`${ROUTES.LOGIN}?callbackUrl=${encodeURIComponent(ROUTES.CART)}`);
     }
   }, [mounted, user, router]);
 
-  if (!mounted || user?.role === "admin" || !user) {
+  if (!mounted || user?.role === "admin") {
     return <CartSkeleton />;
   }
 

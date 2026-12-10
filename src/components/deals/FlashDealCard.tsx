@@ -21,6 +21,7 @@ import { useCartStore, useWishlistStore, useAuthStore } from "@/stores";
 import { useMounted } from "@/hooks";
 import { cn } from "@/lib/utils";
 import { useAddToCartMutation } from "@/services/api/cart/cartApi";
+import { isUuid } from "@/lib/cart-helpers";
 import {
   useAddToWishlistMutation,
   useRemoveWishlistItemMutation,
@@ -94,9 +95,6 @@ export function FlashDealCard({
 
   const savingsAmount = originalPrice - product.price;
 
-  const isUuid = (id?: string) =>
-    Boolean(id && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id));
-
   const handleAddToCart = async (e: React.MouseEvent) => {
     e.preventDefault();
     if (isAdmin) {
@@ -104,17 +102,9 @@ export function FlashDealCard({
       return;
     }
 
-    if (!isAuthenticated) {
-      const redirectUrl = `/login?callbackUrl=${encodeURIComponent(
-        pathname
-      )}&action=add-to-cart&productId=${product.id}&quantity=1`;
-      router.push(redirectUrl);
-      return;
-    }
-
     setIsAdding(true);
     addItem(product, 1);
-    if (isUuid(product.id)) {
+    if (isAuthenticated && isUuid(product.id)) {
       try {
         await addToCartMutation({ productId: product.id, quantity: 1 }).unwrap();
       } catch (err) {

@@ -8,6 +8,7 @@ import { ROUTES } from "@/constants";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAddToCartMutation } from "@/services/api/cart/cartApi";
 import { useAddToWishlistMutation } from "@/services/api/wishlist/wishlistApi";
+import { syncGuestCartToServer } from "@/lib/cart-helpers";
 
 const setAuthCookies = (accessToken: string, role: string) => {
   document.cookie = `accessToken=${encodeURIComponent(
@@ -94,6 +95,20 @@ export function GoogleAuthButton({
       const { accessToken, user } = response.data;
       setAuth(mapBackendUserToCustomerUser(user), accessToken);
       setAuthCookies(accessToken, user.role);
+
+      const isAdminUser =
+        user.role === "SUPER_ADMIN" ||
+        user.role === "ADMIN" ||
+        user.role === "admin";
+      if (!isAdminUser) {
+        await syncGuestCartToServer(
+          user.id,
+          (payload) => addToCartMutation(payload).unwrap(),
+          action === "add-to-cart" && productId
+            ? { productId, variantId: variantIdParam || undefined }
+            : undefined,
+        );
+      }
 
       await handlePendingAction();
 

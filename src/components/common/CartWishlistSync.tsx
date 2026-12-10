@@ -1,7 +1,12 @@
 "use client";
 
-import { useGetMyCartQuery } from "@/services/api/cart/cartApi";
+import { useAddToCartMutation, useGetMyCartQuery } from "@/services/api/cart/cartApi";
 import { useGetMyWishlistQuery } from "@/services/api/wishlist/wishlistApi";
+import {
+  clearGuestSyncState,
+  hasUnsyncedGuestItems,
+  syncGuestCartToServer,
+} from "@/lib/cart-helpers";
 import { useAuthStore } from "@/stores/auth.store";
 import { useCartStore } from "@/stores/cart.store";
 import { useWishlistStore } from "@/stores/wishlist.store";
@@ -21,21 +26,51 @@ export function CartWishlistSync() {
     user?.role !== "admin" &&
     !pathname?.startsWith("/dashboard");
 
-  const { data: cartResponse } = useGetMyCartQuery(undefined, {
+  const { data: cartResponse, refetch: refetchCart } = useGetMyCartQuery(undefined, {
     skip: !isCustomerSession,
     refetchOnMountOrArgChange: true,
   });
+
+  const [addToCartMutation] = useAddToCartMutation();
 
   const { data: wishlistResponse } = useGetMyWishlistQuery(undefined, {
     skip: !isCustomerSession,
     refetchOnMountOrArgChange: true,
   });
 
+  useEffect(() => {
+    if (!isAuthenticated) {
+      clearGuestSyncState();
+    }
+  }, [isAuthenticated]);
+
+  useEffect(() => {
+    if (!isCustomerSession || !user?.id) return;
+    if (!hasUnsyncedGuestItems(user.id)) return;
+
+    let cancelled = false;
+    syncGuestCartToServer(user.id, (payload) =>
+      addToCartMutation(payload).unwrap(),
+    ).then((synced) => {
+      if (!cancelled && synced) {
+        refetchCart();
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isCustomerSession, user?.id, addToCartMutation, refetchCart]);
+
   // Note: auth.store logout() handles clearing cart & wishlist on sign out.
   // Do NOT wipe them synchronously here before auth store hydrates from localStorage on refresh!
 
   useEffect(() => {
     if (isCustomerSession && cartResponse?.data?.items) {
+      // Wait for any local guest items to finish merging into server cart before hydrating
+      if (hasUnsyncedGuestItems(user?.id)) {
+        return;
+      }
       const serverItems: CartItem[] = cartResponse.data.items.map((it) => {
         const productThumbnail =
           it.product.thumbnail ||
@@ -89,7 +124,7 @@ export function CartWishlistSync() {
 
       useCartStore.getState().setServerItems(serverItems);
     }
-  }, [isCustomerSession, cartResponse]);
+  }, [isCustomerSession, cartResponse, user?.id]);
 
   useEffect(() => {
     if (isCustomerSession && wishlistResponse?.data?.items) {

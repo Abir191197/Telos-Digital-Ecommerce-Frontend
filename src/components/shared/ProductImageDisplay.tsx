@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { ImageIcon } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, getSafeImageSrc } from "@/lib/utils";
 
 interface ProductImageDisplayProps {
   src?: string | null;
@@ -37,9 +37,9 @@ export function ProductImageDisplay({
     setHasError(false);
   }, [src]);
 
-  const isValidSrc = Boolean(src && typeof src === "string" && src.trim().length > 0);
+  const safeSrc = getSafeImageSrc(src);
 
-  if (!isValidSrc || hasError) {
+  if (!safeSrc || hasError) {
     return (
       <div
         className={cn(
@@ -55,11 +55,15 @@ export function ProductImageDisplay({
     );
   }
 
-  const isRemote = src!.startsWith("http://") || src!.startsWith("https://");
+  const isRemote =
+    safeSrc.startsWith("http://") ||
+    safeSrc.startsWith("https://") ||
+    safeSrc.startsWith("data:") ||
+    safeSrc.startsWith("blob:");
 
   return (
     <Image
-      src={src!}
+      src={safeSrc}
       alt={alt}
       fill={fill}
       width={!fill ? width : undefined}

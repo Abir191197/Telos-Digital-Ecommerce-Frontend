@@ -27,6 +27,7 @@ interface ProductActionsProps {
   onQuantityChange: (qty: number) => void;
   isAdding: boolean;
   onAddToCart: () => void;
+  onBuyNow?: () => void;
   onOpenNotifyStock: () => void;
   isAdmin?: boolean;
 }
@@ -41,6 +42,7 @@ export function ProductActions({
   onQuantityChange,
   isAdding,
   onAddToCart,
+  onBuyNow,
   onOpenNotifyStock,
   isAdmin = false,
 }: ProductActionsProps) {
@@ -269,19 +271,14 @@ export function ProductActions({
             </Button>
 
             <Button
-              asChild
+              type="button"
               variant="default"
               size="lg"
-              className="w-full h-11 rounded-xl font-semibold bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors"
+              onClick={onBuyNow}
+              className="w-full h-11 rounded-xl font-semibold bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors cursor-pointer"
             >
-              <Link
-                href={`/checkout?directProduct=${product.slug}&qty=${quantity}${
-                  selectedVariant ? `&variantId=${selectedVariant.id}` : ""
-                }`}
-              >
-                <Zap className="h-4 w-4 text-amber-400 dark:text-amber-600" />
-                <span>Buy Now</span>
-              </Link>
+              <Zap className="h-4 w-4 text-amber-400 dark:text-amber-600" />
+              <span>Buy Now</span>
             </Button>
           </div>
         </div>

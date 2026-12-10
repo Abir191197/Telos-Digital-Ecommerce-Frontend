@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image, { type ImageProps } from "next/image";
 import { ImageIcon } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, getSafeImageSrc } from "@/lib/utils";
 
 export interface AppImageProps extends Omit<ImageProps, "src" | "alt"> {
   src?: string | null;
@@ -38,9 +38,9 @@ export function AppImage({
     setHasError(false);
   }, [src]);
 
-  const isValidSrc = Boolean(src && typeof src === "string" && src.trim().length > 0);
+  const safeSrc = getSafeImageSrc(src);
 
-  if (!isValidSrc || hasError) {
+  if (!safeSrc || hasError) {
     return (
       <div
         className={cn(
@@ -57,11 +57,15 @@ export function AppImage({
     );
   }
 
-  const isRemote = src!.startsWith("http://") || src!.startsWith("https://");
+  const isRemote =
+    safeSrc.startsWith("http://") ||
+    safeSrc.startsWith("https://") ||
+    safeSrc.startsWith("data:") ||
+    safeSrc.startsWith("blob:");
 
   return (
     <Image
-      src={src!}
+      src={safeSrc}
       alt={alt}
       fill={fill}
       width={!fill ? width : undefined}

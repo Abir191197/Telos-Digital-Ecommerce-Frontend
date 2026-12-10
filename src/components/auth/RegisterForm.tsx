@@ -11,6 +11,7 @@ import {
 } from "@/services/api/auth/authApi";
 import { useAddToCartMutation } from "@/services/api/cart/cartApi";
 import { useAddToWishlistMutation } from "@/services/api/wishlist/wishlistApi";
+import { syncGuestCartToServer } from "@/lib/cart-helpers";
 import Image from "next/image";
 import { Logo } from "@/components/common";
 import { GoogleAuthButton } from "./GoogleAuthButton";
@@ -124,6 +125,13 @@ export function RegisterForm() {
         password,
       }).unwrap();
       persistSession(response.data.accessToken, response.data.user);
+      await syncGuestCartToServer(
+        response.data.user.id,
+        (payload) => addToCartMutation(payload).unwrap(),
+        action === "add-to-cart" && productId
+          ? { productId, variantId: variantIdParam || undefined }
+          : undefined,
+      );
       await handlePendingAction();
       router.push(getRedirectUrl(ROUTES.HOME));
       router.refresh();

@@ -8,6 +8,7 @@ import { LazyMotion, domAnimation, m, type Variants } from "framer-motion";
 import { ROUTES } from "@/constants";
 import { useCartStore, useWishlistStore, useRecentlyViewedStore, useAuthStore } from "@/stores";
 import { useAddToCartMutation } from "@/services/api/cart/cartApi";
+import { isUuid } from "@/lib/cart-helpers";
 import {
   useAddToWishlistMutation,
   useRemoveWishlistItemMutation,
@@ -55,6 +56,7 @@ export function ProductView({ product, relatedProducts = [] }: ProductViewProps)
 
   // Stores
   const addItem = useCartStore((state) => state.addItem);
+  const closeCart = useCartStore((state) => state.closeCart);
   const toggleWishlist = useWishlistStore((state) => state.toggleItem);
   const isInWishlistStore = useWishlistStore((state) => state.isInWishlist(product.id));
   const isWishlisted = mounted ? isInWishlistStore : false;
@@ -104,24 +106,40 @@ export function ProductView({ product, relatedProducts = [] }: ProductViewProps)
 
   const handleAddToCart = async () => {
     if (isAdmin) return;
-    if (!isAuthenticated) {
-      const redirectUrl = `/login?callbackUrl=${encodeURIComponent(pathname)}&action=add-to-cart&productId=${product.id}&quantity=${quantity}${selectedVariant ? `&variantId=${selectedVariant.id}` : ""}`;
-      router.push(redirectUrl);
-      return;
-    }
 
     setIsAdding(true);
     addItem(product, quantity, selectedVariant);
-    try {
-      await addToCartMutation({
-        productId: product.id,
-        quantity,
-        variantId: selectedVariant?.id,
-      }).unwrap();
-    } catch (err) {
-      console.error("Failed to add to cart on server:", err);
+    if (isAuthenticated && isUuid(product.id)) {
+      try {
+        await addToCartMutation({
+          productId: product.id,
+          quantity,
+          variantId: selectedVariant?.id,
+        }).unwrap();
+      } catch (err) {
+        console.error("Failed to add to cart on server:", err);
+      }
     }
     setTimeout(() => setIsAdding(false), 900);
+  };
+
+  const handleBuyNow = async () => {
+    if (isAdmin) return;
+
+    addItem(product, quantity, selectedVariant);
+    closeCart();
+    if (isAuthenticated && isUuid(product.id)) {
+      try {
+        await addToCartMutation({
+          productId: product.id,
+          quantity,
+          variantId: selectedVariant?.id,
+        }).unwrap();
+      } catch (err) {
+        console.error("Failed to add to cart on server:", err);
+      }
+    }
+    router.push(ROUTES.CHECKOUT);
   };
 
   const handleToggleWishlist = async () => {
@@ -218,6 +236,7 @@ export function ProductView({ product, relatedProducts = [] }: ProductViewProps)
                 onQuantityChange={setQuantity}
                 isAdding={isAdding}
                 onAddToCart={handleAddToCart}
+                onBuyNow={handleBuyNow}
                 onOpenNotifyStock={() => setShowNotifyStock(true)}
                 isAdmin={isAdmin}
               />

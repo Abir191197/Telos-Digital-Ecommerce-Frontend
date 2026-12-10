@@ -8,7 +8,6 @@ import type { NextRequest } from "next/server";
 // Routes that require authentication
 const protectedPaths = [
   "/account",
-  "/cart",
   "/checkout",
   "/dashboard",
   "/clients",

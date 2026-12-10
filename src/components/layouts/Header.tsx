@@ -30,7 +30,7 @@ export function Header() {
   const storeLogout = useAuthStore((state) => state.logout);
 
   const user = mounted ? authUser : null;
-  const cartCount = mounted && user ? rawCartCount : 0;
+  const cartCount = mounted ? (user?.role === "admin" ? 0 : rawCartCount) : 0;
   const wishlistCount = mounted && user ? rawWishlistCount : 0;
 
   const router = useRouter();

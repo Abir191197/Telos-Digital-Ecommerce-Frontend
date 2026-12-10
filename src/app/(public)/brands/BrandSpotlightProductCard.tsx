@@ -19,6 +19,7 @@ import { useCartStore, useWishlistStore, useAuthStore } from "@/stores";
 import { useMounted } from "@/hooks";
 import { cn } from "@/lib/utils";
 import { useAddToCartMutation } from "@/services/api/cart/cartApi";
+import { isUuid } from "@/lib/cart-helpers";
 import {
   useAddToWishlistMutation,
   useRemoveWishlistItemMutation,
@@ -52,14 +53,6 @@ export function BrandSpotlightProductCard({
   const [removeWishlistItemMutation] = useRemoveWishlistItemMutation();
   const [isAdding, setIsAdding] = React.useState(false);
 
-  const isUuid = (id?: string) =>
-    Boolean(
-      id &&
-        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-          id
-        )
-    );
-
   const handleAddToCart = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -68,15 +61,9 @@ export function BrandSpotlightProductCard({
       return;
     }
 
-    if (!isAuthenticated) {
-      const redirectUrl = `/login?callbackUrl=${encodeURIComponent(pathname)}&action=add-to-cart&productId=${product.id}&quantity=1`;
-      router.push(redirectUrl);
-      return;
-    }
-
     setIsAdding(true);
     addItem(product, 1);
-    if (isUuid(product.id)) {
+    if (isAuthenticated && isUuid(product.id)) {
       try {
         await addToCartMutation({ productId: product.id, quantity: 1 }).unwrap();
       } catch (err: any) {

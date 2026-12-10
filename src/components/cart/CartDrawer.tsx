@@ -187,7 +187,7 @@ export function CartDrawer() {
         {/* Line Items Scroll Area */}
         <div className="flex-1 overflow-y-auto px-4 py-3 scrollbar-thin">
           {items.length === 0 ? (
-            <DrawerEmpty onCloseCart={closeCart} isAuthenticated={isAuthenticated} />
+            <DrawerEmpty onCloseCart={closeCart} />
           ) : (
             <div className="space-y-3">
               {items.map((item) => (
