@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useCallback, useEffect } from "react";
-import { LazyMotion, domAnimation, m, type Variants } from "framer-motion";
 import { ROUTES } from "@/constants";
 import { Flame, Zap, Sparkles } from "lucide-react";
 import { HeroSlideShowcase, type HeroSlide } from "./HeroSlideShowcase";
@@ -71,17 +70,6 @@ interface HeroBannerProps {
   autoSwipeDurationMs?: number;
 }
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.1,
-    },
-  },
-};
-
 export function HeroBanner({ autoSwipeDurationMs = 3800 }: HeroBannerProps) {
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -99,19 +87,15 @@ export function HeroBanner({ autoSwipeDurationMs = 3800 }: HeroBannerProps) {
   const activeSlide = HERO_SLIDES[currentSlideIndex];
 
   return (
-    <LazyMotion features={domAnimation}>
-      <div className="w-full pt-4">
-        <div className="container px-3 sm:px-6">
-          <div className="flex flex-col lg:flex-row gap-4 items-stretch justify-center">
-            {/* Main Featured Hero Card */}
-            <m.div
-              initial="hidden"
-              animate="visible"
-              variants={containerVariants}
-              className="flex-1 min-w-0 relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl bg-[#fbf8f3]/80 dark:bg-zinc-900/70 backdrop-blur-xl text-zinc-900 dark:text-white p-4 sm:p-8 lg:p-12 storefront-surface border-0 transition-all"
-              onMouseEnter={() => setIsPaused(true)}
-              onMouseLeave={() => setIsPaused(false)}
-            >
+    <div className="w-full pt-4">
+      <div className="container px-3 sm:px-6">
+        <div className="flex flex-col lg:flex-row gap-4 items-stretch justify-center">
+          {/* Main Featured Hero Card */}
+          <div
+            className="flex-1 min-w-0 relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#fcfaf6] via-[#fbf8f3] to-[#f6efe5] dark:from-zinc-900/85 dark:via-zinc-900/80 dark:to-zinc-950/90 backdrop-blur-xl text-zinc-900 dark:text-white p-4 sm:p-8 lg:p-12 storefront-surface border-0 transition-all"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
               {/* Static Ambient Glow 1 */}
               <div
                 aria-hidden="true"
@@ -136,13 +120,12 @@ export function HeroBanner({ autoSwipeDurationMs = 3800 }: HeroBannerProps) {
                   onSelectSlide={(index) => setCurrentSlideIndex(index)}
                 />
               </div>
-            </m.div>
+            </div>
 
             {/* Right Side 2 Action & Guarantee Cards */}
             <HeroSidePromoCards />
           </div>
         </div>
       </div>
-    </LazyMotion>
   );
 }

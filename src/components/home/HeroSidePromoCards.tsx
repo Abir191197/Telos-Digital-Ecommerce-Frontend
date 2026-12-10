@@ -32,7 +32,7 @@ const PROMO_CARDS: PromoCardConfig[] = [
     badgeClass:
       "bg-rose-500/15 text-rose-800 dark:bg-rose-400/15 dark:text-rose-200",
     iconBgClass: "from-rose-600 to-rose-700",
-    ctaHoverClass: "hover:bg-rose-600 dark:hover:bg-rose-600",
+    ctaHoverClass: "group-hover:bg-rose-600 dark:group-hover:bg-rose-600",
   },
   {
     id: "express",
@@ -48,7 +48,7 @@ const PROMO_CARDS: PromoCardConfig[] = [
     badgeClass:
       "bg-blue-500/15 text-blue-800 dark:bg-blue-400/15 dark:text-blue-200",
     iconBgClass: "from-blue-600 to-blue-700",
-    ctaHoverClass: "hover:bg-blue-600 dark:hover:bg-blue-600",
+    ctaHoverClass: "group-hover:bg-blue-600 dark:group-hover:bg-blue-600",
   },
 ];
 
@@ -59,8 +59,9 @@ export function HeroSidePromoCards() {
         const Icon = card.icon;
         return (
           <div key={card.id} className="lg:flex-1 min-h-0">
-            <div
-              className={`relative h-full w-full flex flex-col justify-between gap-4 overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br ${card.cardBgClass} p-4 sm:p-6 lg:p-5 xl:p-6 border-0 storefront-card group`}
+            <Link
+              href={card.href}
+              className={`relative h-full w-full flex flex-col justify-between gap-4 overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br ${card.cardBgClass} p-4 sm:p-6 lg:p-5 xl:p-6 border-0 storefront-card active:scale-[0.99] group`}
             >
               {/* Subtle background glow blob on hover */}
               <div
@@ -81,7 +82,7 @@ export function HeroSidePromoCards() {
               <div className="relative z-10 mt-auto space-y-4">
                 <div className="flex flex-col items-start gap-2">
                   <span
-                    className={`inline-flex items-center px-2 py-1 rounded-full ${card.badgeClass} text-[10px] font-bold uppercase tracking-wider leading-none`}
+                    className={`inline-flex items-center px-2.5 py-1 rounded-full ${card.badgeClass} text-[10px] font-bold uppercase tracking-wider leading-none`}
                   >
                     {card.badge}
                   </span>
@@ -97,16 +98,15 @@ export function HeroSidePromoCards() {
                 </div>
 
                 <div>
-                  <Link
-                    href={card.href}
-                    className={`inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-full bg-white dark:bg-zinc-900 px-3 sm:px-4 text-[11px] sm:text-xs font-bold text-zinc-900 dark:text-zinc-100 shadow-sm ${card.ctaHoverClass} hover:text-white border-0 transition-all duration-200 active:scale-95 group/btn`}
+                  <span
+                    className={`inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-full bg-white dark:bg-zinc-900 px-3 sm:px-4 text-[11px] sm:text-xs font-bold text-zinc-900 dark:text-zinc-100 shadow-sm ${card.ctaHoverClass} group-hover:text-white border-0 transition-all duration-200`}
                   >
                     <span>{card.ctaLabel}</span>
-                    <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover/btn:translate-x-1" />
-                  </Link>
+                    <ArrowRight className="h-3.5 w-3.5 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </span>
                 </div>
               </div>
-            </div>
+            </Link>
           </div>
         );
       })}

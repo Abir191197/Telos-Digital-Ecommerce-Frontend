@@ -4,21 +4,6 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ROUTES } from "@/constants";
-import { m, type Variants } from "framer-motion";
-
-const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: easeCurve,
-    },
-  },
-};
 
 const TRUST_METRICS = [
   { value: "COD", label: "Pay on Delivery" },
@@ -32,40 +17,28 @@ export function HeroContentBlock() {
       {/* Copy Group: Badge + H1 tightly coupled (8px), Subtitle (16px) */}
       <div className="space-y-4">
         <div className="space-y-2">
-          <m.div
-            variants={itemVariants}
-            className="inline-flex items-center gap-2 rounded-full bg-amber-500/15 dark:bg-amber-400/15 px-3 py-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider leading-none text-amber-800 dark:text-amber-300 backdrop-blur-md"
-          >
+          <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/15 dark:bg-amber-400/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider leading-none text-amber-800 dark:text-amber-300 backdrop-blur-md">
             <span className="inline-flex rounded-full h-2 w-2 bg-amber-600 dark:bg-amber-400" />
             <span>Bangladesh&apos;s Marketplace</span>
-          </m.div>
+          </div>
 
-          <m.h1
-            variants={itemVariants}
-            className="text-2xl xs:text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12] text-zinc-950 dark:text-white"
-          >
+          <h1 className="text-2xl xs:text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12] text-zinc-950 dark:text-white">
             Next-Gen Shopping <br className="hidden sm:inline" />
             with{" "}
             <span className="bg-gradient-to-r from-amber-700 via-amber-600 to-orange-700 dark:from-amber-400 dark:via-amber-300 dark:to-amber-500 bg-clip-text text-transparent inline-block font-extrabold">
               Telos Cart
             </span>
-          </m.h1>
+          </h1>
         </div>
 
-        <m.p
-          variants={itemVariants}
-          className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 max-w-md leading-relaxed font-medium"
-        >
+        <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 max-w-md leading-relaxed font-medium">
           Authentic Tech, Curated Lifestyle &amp; Instant COD Delivery across 64
           districts
-        </m.p>
+        </p>
       </div>
 
       {/* Trust Guarantee Strip */}
-      <m.div
-        variants={itemVariants}
-        className="flex flex-wrap items-center gap-4 sm:gap-6"
-      >
+      <div className="flex flex-wrap items-center gap-4 sm:gap-6">
         {TRUST_METRICS.map((metric, index) => (
           <React.Fragment key={metric.value}>
             {index > 0 && (
@@ -84,13 +57,10 @@ export function HeroContentBlock() {
             </div>
           </React.Fragment>
         ))}
-      </m.div>
+      </div>
 
       {/* CTA Action Buttons (44px accessible touch targets) */}
-      <m.div
-        variants={itemVariants}
-        className="flex flex-wrap items-center gap-3 sm:gap-4"
-      >
+      <div className="flex flex-wrap items-center gap-3 sm:gap-4">
         <Link
           href={ROUTES.PRODUCTS}
           className="inline-flex h-11 items-center gap-3 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold pl-5 pr-1.5 text-xs sm:text-sm shadow-sm active:scale-95 transition-all group"
@@ -107,7 +77,7 @@ export function HeroContentBlock() {
         >
           <span>Browse Categories</span>
         </Link>
-      </m.div>
+      </div>
     </div>
   );
 }
