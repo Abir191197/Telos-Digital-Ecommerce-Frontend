@@ -40,18 +40,26 @@ export interface AdminCategoriesListViewProps {
 }
 
 export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesListViewProps = {}) {
-  const { data: categoriesResponse, isLoading, isError } = useGetCategoriesQuery({
-    limit: 100,
-  });
-  const [deleteCategory] = useDeleteCategoryMutation();
-  const [updateCategory] = useUpdateCategoryMutation();
-  const [togglingCategoryId, setTogglingCategoryId] = useState<string | null>(null);
-  const categories = categoriesResponse?.data || [];
   const [searchTerm, setSearchTerm] = useState("");
   const [filterFeatured, setFilterFeatured] = useState<"all" | "featured">("all");
   const [viewMode, setViewMode] = useState<"table" | "card">("table");
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const PAGE_SIZE = 10;
+
+  const { data: categoriesResponse, isLoading, isError } = useGetCategoriesQuery({
+    page: currentPage,
+    limit: PAGE_SIZE,
+    searchTerm: searchTerm || undefined,
+    isFeaturedHomepage: filterFeatured === "featured" ? true : undefined,
+  });
+  const [deleteCategory] = useDeleteCategoryMutation();
+  const [updateCategory] = useUpdateCategoryMutation();
+  const [togglingCategoryId, setTogglingCategoryId] = useState<string | null>(null);
+  const categories = categoriesResponse?.data || [];
+  const totalItems = categoriesResponse?.meta?.total || 0;
+  const totalPages = categoriesResponse?.meta?.totalPage || 1;
 
 
   // Confirmation Dialog State
@@ -64,9 +72,6 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
     onConfirm: () => {},
   });
 
-  const [currentPage, setCurrentPage] = useState(1);
-  const PAGE_SIZE = 10;
-
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -76,26 +81,10 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
     }, 2800);
   };
 
-  const filteredCategories = categories.filter((c) => {
-    const matchSearch =
-      c.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      c.slug.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      c.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      (c.description && c.description.toLowerCase().includes(searchTerm.toLowerCase()));
-    const matchFeatured = filterFeatured === "all" || c.featured;
-    return matchSearch && matchFeatured;
-  });
-
   // Reset to page 1 whenever filters or search change
   useEffect(() => {
     setCurrentPage(1);
   }, [searchTerm, filterFeatured]);
-
-  const totalPages = Math.max(1, Math.ceil(filteredCategories.length / PAGE_SIZE));
-  const paginatedCategories = filteredCategories.slice(
-    (currentPage - 1) * PAGE_SIZE,
-    currentPage * PAGE_SIZE
-  );
 
   const getNumericCategoryId = (id: string, index: number) => {
     // If id already has numbers (e.g. cat-172644..., cat-001, etc.)
@@ -212,7 +201,7 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
               Manage Categories
             </h1>
             <span className="text-xs text-muted-foreground font-medium tabular-nums">
-              &bull; {categories.length} Total
+              &bull; {totalItems} Total
             </span>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -233,27 +222,27 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <KpiCard
           title="Total Categories"
-          rawValue={categories.length}
+          rawValue={totalItems}
           change="Storefront aisles"
           isPositive={true}
           icon={FolderTree}
         />
         <KpiCard
-          title="Featured Aisles"
+          title="Featured Aisles (Page)"
           rawValue={categories.filter((c) => c.featured).length}
           change="Highlighted on home"
           isPositive={true}
           icon={Sparkles}
         />
         <KpiCard
-          title="Active Categories"
+          title="Active (Page)"
           rawValue={categories.filter((c) => c.isActive !== false).length}
           change="Visible on storefront"
           isPositive={true}
           icon={CheckCircle2}
         />
         <KpiCard
-          title="Catalog Items"
+          title="Catalog Items (Page)"
           rawValue={categories.reduce((sum, c) => sum + (c.itemCount || 0), 0)}
           change="Linked products"
           isPositive={true}
@@ -297,7 +286,7 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              All ({categories.length})
+              All ({totalItems})
             </button>
             <button
               type="button"
@@ -345,7 +334,7 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
       </div>
 
       {/* Empty State */}
-      {filteredCategories.length === 0 ? (
+      {categories.length === 0 ? (
         <div className="rounded-2xl border-none bg-card p-12 text-center space-y-3 admin-card">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-500 border border-amber-500/20">
             <FolderTree className="h-6 w-6" />
@@ -367,7 +356,7 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
           {/* Mobile view: Always Card View */}
           <div className="block md:hidden">
             <CategoryCardGrid
-              categories={paginatedCategories}
+              categories={categories}
               getNumericId={getNumericCategoryId}
               formatDate={formatCategoryDate}
               onDelete={handleDeleteRequest}
@@ -380,7 +369,7 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
           <div className="hidden md:block">
             {viewMode === "table" ? (
               <CategoryDesktopTable
-                categories={paginatedCategories}
+                categories={categories}
                 currentPage={currentPage}
                 pageSize={PAGE_SIZE}
                 activeMenuId={activeMenuId}
@@ -393,7 +382,7 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
               />
             ) : (
               <CategoryCardGrid
-                categories={paginatedCategories}
+                categories={categories}
                 getNumericId={getNumericCategoryId}
                 formatDate={formatCategoryDate}
                 onDelete={handleDeleteRequest}
@@ -404,12 +393,12 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
           </div>
 
           {/* Shared Pagination Footer */}
-          {filteredCategories.length > 0 && (
+          {totalItems > 0 && (
             <CategoryPagination
               currentPage={currentPage}
               totalPages={totalPages}
               pageSize={PAGE_SIZE}
-              totalItems={filteredCategories.length}
+              totalItems={totalItems}
               itemLabel="categories"
               onPageChange={setCurrentPage}
             />
@@ -444,7 +433,7 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
                   : "bg-muted/40 border-border/50 text-foreground"
               }`}
             >
-              All ({categories.length})
+              All ({totalItems})
             </button>
             <button
               type="button"

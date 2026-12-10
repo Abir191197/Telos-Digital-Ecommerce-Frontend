@@ -39,7 +39,7 @@ export function useCategoryEditor({
   const [currentView, setCurrentView] = useState<"create" | "list">(initialTab);
 
   const { data: allCategoriesResponse } = useGetCategoriesQuery(
-    { limit: 200 },
+    { limit: 100 },
     { skip: !categorySlug }
   );
   const resolvedId = categorySlug
