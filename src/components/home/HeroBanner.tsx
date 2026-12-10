@@ -108,7 +108,7 @@ export function HeroBanner({ autoSwipeDurationMs = 3800 }: HeroBannerProps) {
               initial="hidden"
               animate="visible"
               variants={containerVariants}
-              className="flex-1 min-w-0 relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl bg-[#fbf8f3]/80 dark:bg-zinc-900/70 backdrop-blur-xl text-zinc-900 dark:text-white p-6 sm:p-9 lg:p-10 storefront-surface border-0 transition-all"
+              className="flex-1 min-w-0 relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl bg-[#fbf8f3]/80 dark:bg-zinc-900/70 backdrop-blur-xl text-zinc-900 dark:text-white p-4 sm:p-8 lg:p-12 storefront-surface border-0 transition-all"
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
@@ -124,7 +124,7 @@ export function HeroBanner({ autoSwipeDurationMs = 3800 }: HeroBannerProps) {
                 className="pointer-events-none absolute -bottom-24 right-1/4 h-80 w-80 rounded-full bg-rose-400/20 dark:bg-rose-500/15 opacity-20 blur-[90px]"
               />
 
-              <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center h-full">
+              <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center flex-1">
                 {/* Left Content Column */}
                 <HeroContentBlock />
 
