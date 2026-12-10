@@ -4,7 +4,7 @@ import React, { useId } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ProductImageDisplay } from "@/components/shared";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   Heart,
   ShoppingCart,
@@ -41,7 +41,6 @@ export function FlashDealCard({
   itemsLeft: customItemsLeft,
 }: FlashDealCardProps) {
   const router = useRouter();
-  const pathname = usePathname();
   const mounted = useMounted();
   const progressId = useId();
 
@@ -119,17 +118,9 @@ export function FlashDealCard({
     e.stopPropagation();
     if (isAdmin) return;
 
-    if (!isAuthenticated) {
-      const redirectUrl = `/login?callbackUrl=${encodeURIComponent(
-        pathname
-      )}&action=add-to-wishlist&productId=${product.id}`;
-      router.push(redirectUrl);
-      return;
-    }
-
     const willBeWishlisted = !isWishlisted;
-    toggleWishlist(product);
-    if (isUuid(product.id)) {
+    toggleWishlist(product, !isAuthenticated);
+    if (isAuthenticated && isUuid(product.id)) {
       try {
         if (willBeWishlisted) {
           await addToWishlistMutation({ productId: product.id }).unwrap();

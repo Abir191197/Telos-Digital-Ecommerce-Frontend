@@ -9,6 +9,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useAddToCartMutation } from "@/services/api/cart/cartApi";
 import { useAddToWishlistMutation } from "@/services/api/wishlist/wishlistApi";
 import { syncGuestCartToServer } from "@/lib/cart-helpers";
+import { syncGuestWishlistToServer } from "@/lib/wishlist-helpers";
 
 const setAuthCookies = (accessToken: string, role: string) => {
   document.cookie = `accessToken=${encodeURIComponent(
@@ -107,6 +108,11 @@ export function GoogleAuthButton({
           action === "add-to-cart" && productId
             ? { productId, variantId: variantIdParam || undefined }
             : undefined,
+        );
+        await syncGuestWishlistToServer(
+          user.id,
+          (payload) => addToWishlistMutation(payload).unwrap(),
+          action === "add-to-wishlist" ? productId : undefined,
         );
       }
 

@@ -6,7 +6,13 @@ import { useWishlistStore, useCartStore, useAuthStore } from "@/stores";
 import { useMounted } from "@/hooks";
 import { ROUTES } from "@/constants";
 import { useGetProductsQuery } from "@/services/api/products/productApi";
-import { useGetMyWishlistQuery } from "@/services/api/wishlist/wishlistApi";
+import {
+  useClearWishlistMutation,
+  useGetMyWishlistQuery,
+  useRemoveWishlistItemMutation,
+} from "@/services/api/wishlist/wishlistApi";
+import { useAddToCartMutation } from "@/services/api/cart/cartApi";
+import { isUuid } from "@/lib/cart-helpers";
 import { TrustGuaranteeCards, SupportAndHelpstrip } from "@/components/shared";
 import { LazyMotion, domAnimation, type Variants } from "framer-motion";
 import { Loader2, CheckCircle2 } from "lucide-react";
@@ -49,6 +55,10 @@ export function WishlistView() {
   const removeItem = useWishlistStore((state) => state.removeItem);
   const clearWishlist = useWishlistStore((state) => state.clearWishlist);
   const addToCart = useCartStore((state) => state.addItem);
+
+  const [removeWishlistItemMutation] = useRemoveWishlistItemMutation();
+  const [clearWishlistMutation] = useClearWishlistMutation();
+  const [addToCartMutation] = useAddToCartMutation();
 
   useEffect(() => {
     if (mounted && isAdmin) {
@@ -117,29 +127,76 @@ export function WishlistView() {
     return items.filter((p) => p.inStock && p.stock > 0).length;
   }, [items]);
 
+  const handleRemoveWishlistItem = async (productId: string) => {
+    removeItem(productId);
+    if (isCustomer && isUuid(productId)) {
+      try {
+        await removeWishlistItemMutation(productId).unwrap();
+      } catch (err) {
+        console.error("Failed to remove wishlist item on server:", err);
+      }
+    }
+  };
+
+  const handleClearWishlist = async () => {
+    clearWishlist();
+    if (isCustomer) {
+      try {
+        await clearWishlistMutation().unwrap();
+      } catch (err) {
+        console.error("Failed to clear wishlist on server:", err);
+      }
+    }
+  };
+
   // Handler: Move single item to cart
-  const handleMoveToCart = (product: Product) => {
+  const handleMoveToCart = async (product: Product) => {
     addToCart(product, 1);
     setAddedIds((prev) => ({ ...prev, [product.id]: true }));
     setTimeout(() => {
       setAddedIds((prev) => ({ ...prev, [product.id]: false }));
     }, 1200);
+    if (isCustomer && isUuid(product.id)) {
+      try {
+        await addToCartMutation({ productId: product.id, quantity: 1 }).unwrap();
+      } catch (err) {
+        console.error("Failed to add wishlist item to server cart:", err);
+      }
+    }
   };
 
-  const handleAddToCartWithQty = (product: Product, qty: number) => {
+  const handleAddToCartWithQty = async (product: Product, qty: number) => {
     addToCart(product, qty);
     setAddedIds((prev) => ({ ...prev, [product.id]: true }));
     setTimeout(() => {
       setAddedIds((prev) => ({ ...prev, [product.id]: false }));
     }, 1200);
+    if (isCustomer && isUuid(product.id)) {
+      try {
+        await addToCartMutation({ productId: product.id, quantity: qty }).unwrap();
+      } catch (err) {
+        console.error("Failed to add wishlist item to server cart:", err);
+      }
+    }
   };
 
   // Handler: Move all currently in-stock items to cart
-  const handleMoveAllToCart = () => {
+  const handleMoveAllToCart = async () => {
     const inStockItems = items.filter((p) => p.inStock && p.stock > 0);
     inStockItems.forEach((p) => addToCart(p, 1));
     setAllMoved(true);
     setTimeout(() => setAllMoved(false), 2000);
+    if (isCustomer) {
+      for (const p of inStockItems) {
+        if (isUuid(p.id)) {
+          try {
+            await addToCartMutation({ productId: p.id, quantity: 1 }).unwrap();
+          } catch (err) {
+            console.error("Failed to move wishlist item to server cart:", err);
+          }
+        }
+      }
+    }
   };
 
   const { data: serverProducts } = useGetProductsQuery({ limit: 20 });
@@ -224,7 +281,7 @@ export function WishlistView() {
           itemCount={items.length}
           viewMode={viewMode}
           onViewModeChange={setViewMode}
-          onClearWishlist={clearWishlist}
+          onClearWishlist={handleClearWishlist}
           inStockCount={inStockCount}
           allMoved={allMoved}
           onMoveAllToCart={handleMoveAllToCart}
@@ -235,7 +292,7 @@ export function WishlistView() {
           <WishlistCardGrid
             items={displayedItems}
             addedIds={addedIds}
-            onRemoveItem={removeItem}
+            onRemoveItem={handleRemoveWishlistItem}
             onMoveToCart={handleMoveToCart}
           />
         ) : (
@@ -244,7 +301,7 @@ export function WishlistView() {
             addedIds={addedIds}
             quantities={quantities}
             onUpdateQuantity={handleUpdateQuantity}
-            onRemoveItem={removeItem}
+            onRemoveItem={handleRemoveWishlistItem}
             onAddToCartWithQty={handleAddToCartWithQty}
           />
         )}

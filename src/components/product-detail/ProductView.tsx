@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { LazyMotion, domAnimation, m, type Variants } from "framer-motion";
 import { ROUTES } from "@/constants";
@@ -45,7 +45,6 @@ const sectionFadeUp: Variants = {
 export function ProductView({ product, relatedProducts = [] }: ProductViewProps) {
   const mounted = useMounted();
   const router = useRouter();
-  const pathname = usePathname();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const user = useAuthStore((state) => state.user);
   const isAdmin = user?.role === "admin";
@@ -144,20 +143,17 @@ export function ProductView({ product, relatedProducts = [] }: ProductViewProps)
 
   const handleToggleWishlist = async () => {
     if (isAdmin) return;
-    if (!isAuthenticated) {
-      const redirectUrl = `/login?callbackUrl=${encodeURIComponent(pathname)}&action=add-to-wishlist&productId=${product.id}`;
-      router.push(redirectUrl);
-      return;
-    }
-    toggleWishlist(product);
-    try {
-      if (isInWishlistStore) {
-        await removeWishlistItemMutation(product.id).unwrap();
-      } else {
-        await addToWishlistMutation({ productId: product.id }).unwrap();
+    toggleWishlist(product, !isAuthenticated);
+    if (isAuthenticated && isUuid(product.id)) {
+      try {
+        if (isInWishlistStore) {
+          await removeWishlistItemMutation(product.id).unwrap();
+        } else {
+          await addToWishlistMutation({ productId: product.id }).unwrap();
+        }
+      } catch (err) {
+        console.error("Failed to toggle wishlist on server:", err);
       }
-    } catch (err) {
-      console.error("Failed to toggle wishlist on server:", err);
     }
   };
 

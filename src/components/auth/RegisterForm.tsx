@@ -12,6 +12,7 @@ import {
 import { useAddToCartMutation } from "@/services/api/cart/cartApi";
 import { useAddToWishlistMutation } from "@/services/api/wishlist/wishlistApi";
 import { syncGuestCartToServer } from "@/lib/cart-helpers";
+import { syncGuestWishlistToServer } from "@/lib/wishlist-helpers";
 import Image from "next/image";
 import { Logo } from "@/components/common";
 import { GoogleAuthButton } from "./GoogleAuthButton";
@@ -131,6 +132,11 @@ export function RegisterForm() {
         action === "add-to-cart" && productId
           ? { productId, variantId: variantIdParam || undefined }
           : undefined,
+      );
+      await syncGuestWishlistToServer(
+        response.data.user.id,
+        (payload) => addToWishlistMutation(payload).unwrap(),
+        action === "add-to-wishlist" ? productId : undefined,
       );
       await handlePendingAction();
       router.push(getRedirectUrl(ROUTES.HOME));

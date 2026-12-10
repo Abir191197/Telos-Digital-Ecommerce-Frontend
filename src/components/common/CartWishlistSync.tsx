@@ -1,12 +1,20 @@
 "use client";
 
 import { useAddToCartMutation, useGetMyCartQuery } from "@/services/api/cart/cartApi";
-import { useGetMyWishlistQuery } from "@/services/api/wishlist/wishlistApi";
+import {
+  useAddToWishlistMutation,
+  useGetMyWishlistQuery,
+} from "@/services/api/wishlist/wishlistApi";
 import {
   clearGuestSyncState,
   hasUnsyncedGuestItems,
   syncGuestCartToServer,
 } from "@/lib/cart-helpers";
+import {
+  clearGuestWishlistSyncState,
+  hasUnsyncedGuestWishlistItems,
+  syncGuestWishlistToServer,
+} from "@/lib/wishlist-helpers";
 import { useAuthStore } from "@/stores/auth.store";
 import { useCartStore } from "@/stores/cart.store";
 import { useWishlistStore } from "@/stores/wishlist.store";
@@ -32,8 +40,9 @@ export function CartWishlistSync() {
   });
 
   const [addToCartMutation] = useAddToCartMutation();
+  const [addToWishlistMutation] = useAddToWishlistMutation();
 
-  const { data: wishlistResponse } = useGetMyWishlistQuery(undefined, {
+  const { data: wishlistResponse, refetch: refetchWishlist } = useGetMyWishlistQuery(undefined, {
     skip: !isCustomerSession,
     refetchOnMountOrArgChange: true,
   });
@@ -41,6 +50,7 @@ export function CartWishlistSync() {
   useEffect(() => {
     if (!isAuthenticated) {
       clearGuestSyncState();
+      clearGuestWishlistSyncState();
     }
   }, [isAuthenticated]);
 
@@ -127,7 +137,29 @@ export function CartWishlistSync() {
   }, [isCustomerSession, cartResponse, user?.id]);
 
   useEffect(() => {
+    if (!isCustomerSession || !user?.id) return;
+    if (!hasUnsyncedGuestWishlistItems(user.id)) return;
+
+    let cancelled = false;
+    syncGuestWishlistToServer(user.id, (payload) =>
+      addToWishlistMutation(payload).unwrap(),
+    ).then((synced) => {
+      if (!cancelled && synced) {
+        refetchWishlist();
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isCustomerSession, user?.id, addToWishlistMutation, refetchWishlist]);
+
+  useEffect(() => {
     if (isCustomerSession && wishlistResponse?.data?.items) {
+      // Wait for local guest wishlist items to finish merging before hydrating server list
+      if (hasUnsyncedGuestWishlistItems(user?.id)) {
+        return;
+      }
       const serverProducts: Product[] = wishlistResponse.data.items.map(
         (it) => {
           const itemStock = Number(it.product.stock) || 0;
@@ -153,7 +185,7 @@ export function CartWishlistSync() {
 
       useWishlistStore.getState().setServerItems(serverProducts);
     }
-  }, [isCustomerSession, wishlistResponse]);
+  }, [isCustomerSession, wishlistResponse, user?.id]);
 
   return null;
 }

@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { ProductImageDisplay } from "@/components/shared";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   Plus,
   Star,
@@ -28,7 +28,6 @@ export function BrandCompactProductCard({
   className,
 }: BrandCompactProductCardProps) {
   const router = useRouter();
-  const pathname = usePathname();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const user = useAuthStore((state) => state.user);
 

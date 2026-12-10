@@ -198,8 +198,7 @@ export const useCartStore = create<CartStore>()(
         const shipping = get().getShippingFee();
         return Math.max(0, subtotal - discount + shipping);
       },
-
-      getFreeShippingRemaining: () => {
+      getFreeShippingRemaining: () => {
         const subtotal = get().getSubtotal();
         return Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
       },

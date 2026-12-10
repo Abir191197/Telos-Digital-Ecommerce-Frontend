@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { ProductImageDisplay } from "@/components/shared";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   Heart,
   ShoppingCart,
@@ -35,7 +35,6 @@ export function BrandSpotlightProductCard({
   className,
 }: BrandSpotlightProductCardProps) {
   const router = useRouter();
-  const pathname = usePathname();
   const mounted = useMounted();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const user = useAuthStore((state) => state.user);
@@ -81,16 +80,10 @@ export function BrandSpotlightProductCard({
       return;
     }
 
-    if (!isAuthenticated) {
-      const redirectUrl = `/login?callbackUrl=${encodeURIComponent(pathname)}&action=add-to-wishlist&productId=${product.id}`;
-      router.push(redirectUrl);
-      return;
-    }
-
     const willBeWishlisted = !isWishlisted;
-    toggleWishlist(product);
+    toggleWishlist(product, !isAuthenticated);
 
-    if (isUuid(product.id)) {
+    if (isAuthenticated && isUuid(product.id)) {
       try {
         if (willBeWishlisted) {
           await addToWishlistMutation({ productId: product.id }).unwrap();

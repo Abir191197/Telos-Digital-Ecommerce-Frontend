@@ -31,7 +31,7 @@ export function Header() {
 
   const user = mounted ? authUser : null;
   const cartCount = mounted ? (user?.role === "admin" ? 0 : rawCartCount) : 0;
-  const wishlistCount = mounted && user ? rawWishlistCount : 0;
+  const wishlistCount = mounted ? (user?.role === "admin" ? 0 : rawWishlistCount) : 0;
 
   const router = useRouter();
 
