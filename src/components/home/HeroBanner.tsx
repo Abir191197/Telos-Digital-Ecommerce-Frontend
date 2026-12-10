@@ -100,15 +100,15 @@ export function HeroBanner({ autoSwipeDurationMs = 3800 }: HeroBannerProps) {
 
   return (
     <LazyMotion features={domAnimation}>
-      <div className="w-full pt-3 sm:pt-4">
+      <div className="w-full pt-4">
         <div className="container px-3 sm:px-6">
-          <div className="flex flex-col lg:flex-row gap-4 sm:gap-5 items-stretch justify-center">
+          <div className="flex flex-col lg:flex-row gap-4 items-stretch justify-center">
             {/* Main Featured Hero Card */}
             <m.div
               initial="hidden"
               animate="visible"
               variants={containerVariants}
-              className="flex-1 min-w-0 relative flex flex-col justify-between overflow-hidden rounded-[28px] sm:rounded-[36px] bg-[#fbf8f3]/80 dark:bg-zinc-900/70 backdrop-blur-xl text-zinc-900 dark:text-white p-6 sm:p-9 lg:p-10 storefront-surface border-0 transition-all"
+              className="flex-1 min-w-0 relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl bg-[#fbf8f3]/80 dark:bg-zinc-900/70 backdrop-blur-xl text-zinc-900 dark:text-white p-6 sm:p-9 lg:p-10 storefront-surface border-0 transition-all"
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
