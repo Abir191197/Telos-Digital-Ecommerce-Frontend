@@ -7,6 +7,7 @@ import {
   useGetAdminProductsQuery,
   useDeleteProductMutation,
 } from "@/services/api/products/productApi";
+import { useGetCategoriesQuery } from "@/services/api/categories/categoryApi";
 import { ConfirmationDialogState } from "./ProductConfirmDialog";
 
 export function useAdminProductsManager() {
@@ -45,7 +46,35 @@ export function useAdminProductsManager() {
 
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 12;
+  const itemsPerPage = 20;
+
+  const { data: categoriesResponse } = useGetCategoriesQuery({ limit: 100 });
+  const allCategoryItems = categoriesResponse?.data || [];
+  const selectedCategoryId = useMemo(() => {
+    if (categoryFilter === "all") return undefined;
+    return allCategoryItems.find(
+      (c) =>
+        c.name.toLowerCase() === categoryFilter.toLowerCase() ||
+        c.slug === categoryFilter
+    )?.id;
+  }, [allCategoryItems, categoryFilter]);
+
+  const mappedStockStatus =
+    stockStatusFilter === "in-stock"
+      ? "IN_STOCK"
+      : stockStatusFilter === "low-stock"
+      ? "LOW_STOCK"
+      : stockStatusFilter === "out-of-stock"
+      ? "OUT_OF_STOCK"
+      : undefined;
+
+  const sortConfig = useMemo(() => {
+    if (sortBy === "price-asc") return { sortBy: "price", sortOrder: "asc" as const };
+    if (sortBy === "price-desc") return { sortBy: "price", sortOrder: "desc" as const };
+    if (sortBy === "stock-asc") return { sortBy: "stock", sortOrder: "asc" as const };
+    if (sortBy === "stock-desc") return { sortBy: "stock", sortOrder: "desc" as const };
+    return { sortBy: "name", sortOrder: "asc" as const };
+  }, [sortBy]);
 
   // Real Backend Data
   const {
@@ -56,12 +85,17 @@ export function useAdminProductsManager() {
     page: currentPage,
     limit: itemsPerPage,
     searchTerm: searchQuery || undefined,
+    categoryId: selectedCategoryId,
+    stockStatus: mappedStockStatus,
+    sortBy: sortConfig.sortBy,
+    sortOrder: sortConfig.sortOrder,
   });
 
   const [deleteProductMutation] = useDeleteProductMutation();
 
   const products: Product[] = adminProductsResponse?.data || [];
   const backendTotal = adminProductsResponse?.meta?.total || products.length;
+  const totalPages = adminProductsResponse?.meta?.totalPage || 1;
 
   // Mobile Manage Sheet/Modal Product State
   const [managingProduct, setManagingProduct] = useState<Product | null>(null);
@@ -145,46 +179,18 @@ export function useAdminProductsManager() {
   }, [products, backendTotal]);
 
   const categories = useMemo(() => {
+    if (allCategoryItems.length > 0) {
+      return allCategoryItems.map((c) => c.name);
+    }
     const unique = new Set<string>();
     products.forEach((p) => {
       if (p.categoryName) unique.add(p.categoryName);
     });
     return Array.from(unique);
-  }, [products]);
+  }, [allCategoryItems, products]);
 
-  // Client Filter & Sort Logic
-  const filteredProducts = useMemo(() => {
-    return products
-      .filter((p) => {
-        const matchesCategory =
-          categoryFilter === "all" ||
-          p.categoryName?.toLowerCase() === categoryFilter.toLowerCase() ||
-          p.categorySlug === categoryFilter;
-
-        const matchesStock =
-          stockStatusFilter === "all" ||
-          (stockStatusFilter === "in-stock" && p.stock > 5) ||
-          (stockStatusFilter === "low-stock" && p.stock > 0 && p.stock <= 5) ||
-          (stockStatusFilter === "out-of-stock" && p.stock <= 0);
-
-        return matchesCategory && matchesStock;
-      })
-      .sort((a, b) => {
-        if (sortBy === "name") return a.name.localeCompare(b.name);
-        if (sortBy === "price-asc") return a.price - b.price;
-        if (sortBy === "price-desc") return b.price - a.price;
-        if (sortBy === "stock-asc") return a.stock - b.stock;
-        if (sortBy === "stock-desc") return b.stock - a.stock;
-        return 0;
-      });
-  }, [products, categoryFilter, stockStatusFilter, sortBy]);
-
-  // Pagination Slice
-  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / itemsPerPage));
-  const paginatedProducts = useMemo(() => {
-    const start = (currentPage - 1) * itemsPerPage;
-    return filteredProducts.slice(start, start + itemsPerPage);
-  }, [filteredProducts, currentPage, itemsPerPage]);
+  const filteredProducts = products;
+  const paginatedProducts = products;
 
   // Selection Handlers
   const handleToggleSelect = (id: string) => {

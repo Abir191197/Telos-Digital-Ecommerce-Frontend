@@ -160,7 +160,8 @@ export function AdminProductsView() {
       <ProductsPagination
         currentPage={currentPage}
         totalPages={totalPages}
-        totalFiltered={filteredProducts.length}
+        totalFiltered={metrics.total}
+        pageSize={20}
         paginatedCount={paginatedProducts.length}
         viewMode={viewMode}
         onPageChange={setCurrentPage}
