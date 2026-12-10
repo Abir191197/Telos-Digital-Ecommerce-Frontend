@@ -69,7 +69,7 @@ export function FlashDealsView() {
     return () => clearInterval(timer);
   }, []);
 
-  const { data: serverProducts, isLoading } = useGetProductsQuery({ limit: 100 });
+  const { data: serverProducts, isLoading } = useGetProductsQuery({ isFlashDeal: true, limit: 20 });
   const allProducts = serverProducts?.data || [];
 
   // Filter flash deal items or products with significant discount from real API

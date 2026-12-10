@@ -46,7 +46,7 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const PAGE_SIZE = 10;
+  const PAGE_SIZE = 20;
 
   const { data: categoriesResponse, isLoading, isError } = useGetCategoriesQuery({
     page: currentPage,
