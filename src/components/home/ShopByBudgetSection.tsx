@@ -46,12 +46,7 @@ export function ShopByBudgetSection({ initialProducts }: ShopByBudgetSectionProp
   const isLoading = rtkLoading && !initialProducts;
 
   const budgetProducts = React.useMemo(() => {
-    const under15k = allProducts.filter((p) => Number(p.price) <= 15000);
-    if (under15k.length >= 5) {
-      return under15k.slice(0, 10);
-    }
-    // If few products are under 15k, sort by lowest price to offer best budget choices
-    return [...allProducts].sort((a, b) => Number(a.price) - Number(b.price)).slice(0, 10);
+    return allProducts.slice(0, 10);
   }, [allProducts]);
 
   if (budgetProducts.length === 0 && !isLoading) return null;
