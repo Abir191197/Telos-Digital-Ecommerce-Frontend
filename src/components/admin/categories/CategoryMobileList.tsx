@@ -98,7 +98,7 @@ export function CategoryMobileList({
             {/* Actions: Big, accessible buttons */}
             <div className="flex items-center justify-between pt-2 border-t border-border/40 gap-2">
               <Link
-                href={`/category/${category.slug}`}
+                href={`/categories/${category.slug}`}
                 target="_blank"
                 className="text-xs font-semibold text-muted-foreground hover:text-foreground flex items-center gap-1 py-1.5 px-2 rounded-lg"
               >

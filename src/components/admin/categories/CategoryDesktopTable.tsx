@@ -255,7 +255,7 @@ export function CategoryDesktopTable({
           className="w-48 rounded-xl border border-border bg-popover p-1 shadow-md animate-in fade-in zoom-in-95 duration-150 text-left"
         >
           <Link
-            href={`/category/${activeCategory.slug}`}
+            href={`/categories/${activeCategory.slug}`}
             target="_blank"
             onClick={() => {
               setActiveMenuId(null);

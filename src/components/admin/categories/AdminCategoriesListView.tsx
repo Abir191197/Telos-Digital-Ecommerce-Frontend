@@ -149,7 +149,7 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
     setConfirmDialog({
       isOpen: true,
       title: "Delete Category?",
-      message: `Are you sure you want to delete "${category.name}" (/category/${category.slug})? If it has active child categories, the backend will block the delete.`,
+      message: `Are you sure you want to delete "${category.name}" (/categories/${category.slug})? If it has active child categories, the backend will block the delete.`,
       confirmLabel: "Delete Category",
       variant: "danger",
       onConfirm: async () => {

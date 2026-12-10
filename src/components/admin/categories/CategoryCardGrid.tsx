@@ -119,7 +119,7 @@ export function CategoryCardGrid({
               {/* Action Buttons */}
               <div className="pt-2.5 border-t border-border/40 flex items-center justify-between gap-2">
                 <Link
-                  href={`/category/${category.slug}`}
+                  href={`/categories/${category.slug}`}
                   target="_blank"
                   className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors cursor-pointer"
                   title="View Storefront Preview"
