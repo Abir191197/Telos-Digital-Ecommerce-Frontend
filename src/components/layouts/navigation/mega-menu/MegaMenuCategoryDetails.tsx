@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AppImage } from "@/components/shared";
 import { ArrowRight } from "lucide-react";
 import { ROUTES } from "@/constants";
-import type { Category, Product, Subcategory } from "@/types/ecommerce.types";
+import type { Category, Product } from "@/types/ecommerce.types";
 
 interface MegaMenuCategoryDetailsProps {
   activeCategory: Category;
@@ -43,25 +43,6 @@ export function MegaMenuCategoryDetails({
             <span>View All</span>
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 stroke-[2.5]" />
           </Link>
-        </div>
-
-        {/* Subcategories Pills */}
-        <div className="mt-3">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
-            Popular Subcategories
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {activeCategory?.subcategories.slice(0, 6).map((sub: Subcategory) => (
-              <Link
-                key={sub.id}
-                href={ROUTES.CATEGORY_DETAIL(activeCategory?.slug || "")}
-                onClick={onClose}
-                className="rounded-lg bg-card border border-border/70 shadow-2xs px-2.5 py-1 text-xs font-semibold text-foreground/90 hover:bg-amber-500/15 hover:border-amber-500/35 hover:text-amber-600 dark:hover:text-amber-400 transition-all duration-150 active:scale-95"
-              >
-                {sub.name}
-              </Link>
-            ))}
-          </div>
         </div>
 
         {/* Category Products Quick Grid */}

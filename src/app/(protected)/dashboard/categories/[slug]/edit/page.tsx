@@ -3,7 +3,7 @@ import { CreateCategoryView } from "@/components/admin";
 
 export const metadata: Metadata = {
   title: "Edit Category | Admin Portal",
-  description: "Edit category details, image, icon, homepage visibility, and subcategories.",
+  description: "Edit category details, image, icon, and homepage visibility.",
 };
 
 interface EditCategoryPageProps {

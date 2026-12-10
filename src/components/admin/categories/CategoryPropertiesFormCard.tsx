@@ -79,38 +79,14 @@ export interface CategoryPropertiesFormCardProps {
     key: K,
     value: CategoryFormValues[K]
   ) => void;
-  subcategories: string[];
-  onAddSubcategory: (name: string) => void;
-  onRemoveSubcategory: (index: number) => void;
 }
 
 export function CategoryPropertiesFormCard({
   values,
   onChange,
-  subcategories,
-  onAddSubcategory,
-  onRemoveSubcategory,
 }: CategoryPropertiesFormCardProps) {
-  const [subcategoryInput, setSubcategoryInput] = React.useState("");
-
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onChange("name", e.target.value);
-  };
-
-  const handleAddSubcategory = () => {
-    const trimmed = subcategoryInput.trim();
-    if (!trimmed || subcategories.some((item) => item.toLowerCase() === trimmed.toLowerCase())) {
-      return;
-    }
-    onAddSubcategory(trimmed);
-    setSubcategoryInput("");
-  };
-
-  const handleSubcategoryKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      handleAddSubcategory();
-    }
   };
 
   return (
@@ -211,56 +187,6 @@ export function CategoryPropertiesFormCard({
             placeholder="High-performance wearables, fitness trackers, and smart luxury accessories with official warranty..."
             className="w-full px-3.5 py-2.5 rounded-xl border border-border/80 bg-background text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/30 transition-all resize-none leading-relaxed"
           />
-        </div>
-
-        {/* Subcategories */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <label className="text-xs font-bold text-foreground">Sub Categories</label>
-            <span className="text-[11px] text-muted-foreground">
-              {subcategories.length} added
-            </span>
-          </div>
-
-          <div className="flex gap-2">
-            <input
-              type="text"
-              value={subcategoryInput}
-              onChange={(e) => setSubcategoryInput(e.target.value)}
-              onKeyDown={handleSubcategoryKeyDown}
-              placeholder="e.g. Men Shoes, Women Shoes, Sneakers"
-              className="flex-1 px-3.5 py-2 rounded-xl border border-border/80 bg-background text-xs text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-amber-500"
-            />
-            <button
-              type="button"
-              onClick={handleAddSubcategory}
-              disabled={!subcategoryInput.trim()}
-              className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold disabled:opacity-50 transition-all flex items-center gap-1 cursor-pointer"
-            >
-              <Plus className="h-3.5 w-3.5" />
-              <span>Add</span>
-            </button>
-          </div>
-
-          {subcategories.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 pt-1.5">
-              {subcategories.map((sub, index) => (
-                <span
-                  key={`${sub}-${index}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-muted border border-border/70 text-xs font-semibold text-foreground"
-                >
-                  <span>{sub}</span>
-                  <button
-                    type="button"
-                    onClick={() => onRemoveSubcategory(index)}
-                    className="p-0.5 rounded-full hover:bg-destructive/20 hover:text-destructive transition-colors cursor-pointer"
-                  >
-                    <X className="h-3 w-3" />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
         </div>
 
         {/* Bottom Options: Featured + Active + Sort Order */}

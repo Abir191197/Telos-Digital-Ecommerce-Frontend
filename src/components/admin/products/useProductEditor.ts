@@ -23,7 +23,6 @@ export const DEFAULT_PRODUCT_FORM_VALUES: ProductFormValues = {
   title: "",
   brandId: "",
   categoryId: "",
-  subCategoryId: "",
   shortDesc: "",
   price: "",
   costPrice: "",
@@ -130,10 +129,6 @@ export function useProductEditor({ productId, productSlug }: UseProductEditorPar
         (existingProduct as any).categoryId ||
         (existingProduct as any).category?.id ||
         "";
-      const existingSubCategoryId =
-        (existingProduct as any).subCategoryId ||
-        (existingProduct as any).subCategory?.id ||
-        "";
       const existingHasVariants = Boolean(
         (existingProduct as any).hasVariants ||
           ((existingProduct as any).variants && (existingProduct as any).variants.length > 0)
@@ -155,7 +150,6 @@ export function useProductEditor({ productId, productSlug }: UseProductEditorPar
         title: existingProduct.name,
         brandId: existingBrandId,
         categoryId: existingCategoryId,
-        subCategoryId: existingSubCategoryId,
         shortDesc: existingProduct.shortDescription || "",
         price: existingProduct.price || "",
         costPrice: existingCost,
@@ -323,7 +317,6 @@ export function useProductEditor({ productId, productSlug }: UseProductEditorPar
     payloadFormData.append("stock", String(numericStock));
     payloadFormData.append("categoryId", formValues.categoryId);
     if (formValues.brandId) payloadFormData.append("brandId", formValues.brandId);
-    if (formValues.subCategoryId) payloadFormData.append("subCategoryId", formValues.subCategoryId);
 
     if (formValues.shortDesc) payloadFormData.append("shortDescription", formValues.shortDesc.trim());
     if (formValues.description) payloadFormData.append("description", formValues.description.trim());

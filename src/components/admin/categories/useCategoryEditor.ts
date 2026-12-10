@@ -59,7 +59,6 @@ export function useCategoryEditor({
   const isEditMode = Boolean(editingCategory);
 
   const [formValues, setFormValues] = useState<CategoryFormValues>(DEFAULT_CATEGORY_FORM_VALUES);
-  const [subcategories, setSubcategories] = useState<string[]>([]);
   const [bannerUrl, setBannerUrl] = useState<string | null>(null);
   const [selectedBannerFile, setSelectedBannerFile] = useState<File | null>(null);
   const [bannerError, setBannerError] = useState<string | null>(null);
@@ -82,7 +81,6 @@ export function useCategoryEditor({
       setBannerUrl(editingCategory.image || null);
       setBannerImageUrl(editingCategory.image || null);
       setSelectedBannerFile(null);
-      setSubcategories(editingCategory.subcategories?.map((sub) => sub.name) || []);
     }
   }, [editingCategory]);
 
@@ -128,14 +126,6 @@ export function useCategoryEditor({
     setBannerImageUrl(null);
   };
 
-  const handleAddSubcategory = (name: string) => {
-    setSubcategories((prev) => [...prev, name]);
-  };
-
-  const handleRemoveSubcategory = (index: number) => {
-    setSubcategories((prev) => prev.filter((_, i) => i !== index));
-  };
-
   const handleResetForm = () => {
     if (editingCategory) {
       setFormValues({
@@ -148,13 +138,11 @@ export function useCategoryEditor({
       setBannerUrl(editingCategory.image || null);
       setBannerImageUrl(editingCategory.image || null);
       setSelectedBannerFile(null);
-      setSubcategories(editingCategory.subcategories?.map((sub) => sub.name) || []);
     } else {
       setFormValues(DEFAULT_CATEGORY_FORM_VALUES);
       setBannerUrl(null);
       setBannerImageUrl(null);
       setSelectedBannerFile(null);
-      setSubcategories([]);
     }
     setSuccessToast(false);
     setFormError(null);
@@ -191,10 +179,6 @@ export function useCategoryEditor({
         name: formValues.name.trim(),
         description: formValues.description.trim(),
         icon: normalizeCategoryIconName(formValues.icon),
-        subCategories: subcategories.map((name) => ({
-          name,
-          isActive: true,
-        })),
         isActive: formValues.isActive,
         isFeaturedHomepage: formValues.featured,
         image: selectedBannerFile,
@@ -226,7 +210,6 @@ export function useCategoryEditor({
         await createCategory(payload).unwrap();
 
         setFormValues(DEFAULT_CATEGORY_FORM_VALUES);
-        setSubcategories([]);
         setBannerUrl(null);
         setBannerImageUrl(null);
         setSelectedBannerFile(null);
@@ -270,9 +253,6 @@ export function useCategoryEditor({
     setCurrentView,
     formValues,
     handleFieldChange,
-    subcategories,
-    handleAddSubcategory,
-    handleRemoveSubcategory,
     bannerUrl,
     bannerError,
     setBannerError,

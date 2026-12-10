@@ -33,7 +33,6 @@ export function CategoryDetailView({
   const recentlyViewed = mounted ? rawRecentlyViewed : [];
 
   const IconComponent = getCategoryIcon(category.icon);
-  const subcategories = category.subcategories || [];
 
   return (
     <LazyMotion features={domAnimation}>

@@ -54,7 +54,6 @@ export function ProductCardItem({
       : (product as any).costPrice !== undefined
       ? Number((product as any).costPrice)
       : null;
-  const subCat = product.subCategoryName || (product as any).subCategory?.name;
   const brandName = product.brand || (product as any).brand?.name || "Brand";
 
   return (
@@ -113,7 +112,6 @@ export function ProductCardItem({
             <div className="flex items-center justify-between gap-2 text-[11px]">
               <span className="truncate text-muted-foreground font-medium">
                 {product.categoryName}
-                {subCat ? ` · ${subCat}` : ""}
               </span>
               <span className="font-medium text-amber-600 dark:text-amber-400 shrink-0 truncate max-w-[90px]">
                 {brandName}
@@ -239,11 +237,10 @@ export function ProductCardItem({
             </span>
           </div>
 
-          {/* Bottom Overlay Info: Category, Subcategory and SKU */}
+          {/* Bottom Overlay Info: Category and SKU */}
           <div className="absolute bottom-2.5 inset-x-3 flex items-center justify-between text-[10px] text-white/90 pointer-events-none">
             <span className="font-medium truncate max-w-[65%]">
               {product.categoryName}
-              {subCat ? ` · ${subCat}` : ""}
             </span>
             <span className="font-mono opacity-80">SKU: {product.sku || "N/A"}</span>
           </div>

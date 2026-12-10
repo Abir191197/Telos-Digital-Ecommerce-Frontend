@@ -149,13 +149,6 @@ export function ProductInfo({
           {product.categoryName}
         </Link>
 
-        {product.subCategoryName && (
-          <>
-            <span className="text-border">•</span>
-            <span>{product.subCategoryName}</span>
-          </>
-        )}
-
         {activeSku && (
           <>
             <span className="text-border">•</span>

@@ -30,10 +30,6 @@ export function CategoryEditModal({
   const [fileError, setFileError] = useState<string | null>(null);
   const [showUrlInput, setShowUrlInput] = useState(false);
   const [featured, setFeatured] = useState(Boolean(category.featured));
-  const [subcategories, setSubcategories] = useState<string[]>(
-    category.subcategories?.map((s) => s.name) || []
-  );
-  const [subInput, setSubInput] = useState("");
 
   const handleNameChange = (val: string) => {
     setName(val);
@@ -42,18 +38,6 @@ export function CategoryEditModal({
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/(^-|-$)/g, "");
     setSlug(autoSlug);
-  };
-
-  const handleAddSub = () => {
-    const trimmed = subInput.trim();
-    if (trimmed && !subcategories.includes(trimmed)) {
-      setSubcategories([...subcategories, trimmed]);
-      setSubInput("");
-    }
-  };
-
-  const handleRemoveSub = (idx: number) => {
-    setSubcategories(subcategories.filter((_, i) => i !== idx));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -67,12 +51,6 @@ export function CategoryEditModal({
       icon: normalizeCategoryIconName(icon),
       image: image.trim() || undefined,
       featured,
-      subcategories: subcategories.map((sub, idx) => ({
-        id: `sub-${category.id}-${idx}`,
-        name: sub,
-        slug: sub.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-        itemCount: 0,
-      })),
     });
     onClose();
   };
@@ -166,7 +144,7 @@ export function CategoryEditModal({
             setShowUrlInput={setShowUrlInput}
           />
 
-          {/* Description, Icon Picker, Featured Toggle, Subcategories */}
+          {/* Description, Icon Picker, Featured Toggle */}
           <CategoryEditProperties
             description={description}
             setDescription={setDescription}
@@ -174,11 +152,6 @@ export function CategoryEditModal({
             setIcon={setIcon}
             featured={featured}
             setFeatured={setFeatured}
-            subcategories={subcategories}
-            subInput={subInput}
-            setSubInput={setSubInput}
-            onAddSub={handleAddSub}
-            onRemoveSub={handleRemoveSub}
           />
         </form>
 

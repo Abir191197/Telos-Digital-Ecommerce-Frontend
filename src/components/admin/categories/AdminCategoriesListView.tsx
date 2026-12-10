@@ -216,7 +216,7 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
             </span>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Organize catalog taxonomy, nested subcategories, and storefront highlights.
+            Organize catalog taxonomy and storefront category highlights.
           </p>
         </div>
 
@@ -246,15 +246,11 @@ export function AdminCategoriesListView({ onSwitchToCreate }: AdminCategoriesLis
           icon={Sparkles}
         />
         <KpiCard
-          title="Subcategories"
-          rawValue={categories.reduce(
-            (sum, c) =>
-              sum + (c.subcategories?.length ?? c.subCategories?.length ?? 0),
-            0
-          )}
-          change="Nested sections"
+          title="Active Categories"
+          rawValue={categories.filter((c) => c.isActive !== false).length}
+          change="Visible on storefront"
           isPositive={true}
-          icon={Layers}
+          icon={CheckCircle2}
         />
         <KpiCard
           title="Catalog Items"

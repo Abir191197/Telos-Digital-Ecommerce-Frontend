@@ -23,7 +23,6 @@ export type ProductFormPayload = {
   stock?: number;
   lowStockThreshold?: number;
   categoryId: string;
-  subCategoryId?: string;
   brandId?: string;
 
   // Storefront Badge
@@ -67,7 +66,6 @@ export type ProductQueryParams = {
   limit?: number;
   searchTerm?: string;
   categoryId?: string;
-  subCategoryId?: string;
   brandId?: string;
   minPrice?: number;
   maxPrice?: number;
@@ -186,9 +184,6 @@ export const normalizeProduct = (item: any): Product => {
     categoryId: item.categoryId || item.category?.id || "",
     categorySlug: item.category?.slug || item.categorySlug || "general",
     categoryName: item.category?.name || item.categoryName || "General",
-    subCategoryId: item.subCategoryId || item.subCategory?.id || undefined,
-    subCategoryName: item.subCategory?.name || item.subCategoryName || undefined,
-    subCategorySlug: item.subCategory?.slug || undefined,
     brandId: item.brandId || item.brand?.id || undefined,
     costPrice: item.costPrice !== null && item.costPrice !== undefined ? Number(item.costPrice) : undefined,
     price,
@@ -249,7 +244,6 @@ export const buildProductFormData = (payload: ProductFormPayload): FormData => {
   appendOptional(formData, "stock", payload.stock);
   appendOptional(formData, "lowStockThreshold", payload.lowStockThreshold);
   appendOptional(formData, "categoryId", payload.categoryId);
-  appendOptional(formData, "subCategoryId", payload.subCategoryId);
   appendOptional(formData, "brandId", payload.brandId);
 
   appendOptional(formData, "showStorefrontBadge", payload.showStorefrontBadge);

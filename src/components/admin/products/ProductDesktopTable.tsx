@@ -98,7 +98,6 @@ export function ProductDesktopTable({
                     : (prod as any).costPrice !== undefined
                     ? Number((prod as any).costPrice)
                     : null;
-                const subCat = prod.subCategoryName || (prod as any).subCategory?.name;
                 const brandName = prod.brand || (prod as any).brand?.name || "-";
                 const profitMargin =
                   costPrice !== null && sellingPrice > costPrice
@@ -172,18 +171,12 @@ export function ProductDesktopTable({
                       </span>
                     </td>
 
-                    {/* Category & Subcategory */}
+                    {/* Category */}
                     <td className="py-3.5 px-4">
                       <div className="flex flex-col">
                         <span className="font-semibold text-foreground whitespace-nowrap">
                           {prod.categoryName || "Uncategorized"}
                         </span>
-                        {subCat && (
-                          <span className="text-[11px] text-muted-foreground flex items-center gap-1 font-medium mt-0.5 whitespace-nowrap">
-                            <span>↳</span>
-                            <span>{subCat}</span>
-                          </span>
-                        )}
                       </div>
                     </td>
 

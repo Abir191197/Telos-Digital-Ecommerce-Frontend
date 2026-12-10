@@ -1,6 +1,6 @@
 import { baseApi } from "@/lib/rtk-query/baseApi";
 import type { ApiResponse } from "@/types/api.types";
-import type { Category, Subcategory } from "@/types/ecommerce.types";
+import type { Category } from "@/types/ecommerce.types";
 import { normalizeCategoryIconName } from "@/components/categories/categoryConfig";
 
 type BackendMeta = {
@@ -18,7 +18,6 @@ export type CategoryFormPayload = {
   name?: string;
   description?: string;
   icon?: string;
-  subCategories?: Array<{ name: string; description?: string; isActive?: boolean }>;
   isActive?: boolean;
   isFeaturedHomepage?: boolean;
   removeImage?: boolean;
@@ -36,26 +35,15 @@ export type CategoryQueryParams = {
   sortOrder?: "asc" | "desc";
 };
 
-const normalizeSubcategory = (subCategory: Subcategory): Subcategory => ({
-  ...subCategory,
-  itemCount: subCategory.itemCount || 0,
-});
-
 export const normalizeCategory = (category: Category): Category => {
-  const subCategories = (category.subCategories || category.subcategories || []).map(
-    normalizeSubcategory,
-  );
-
   return {
     ...category,
     description: category.description || "",
     icon: normalizeCategoryIconName(category.icon),
-    itemCount: subCategories.length,
+    itemCount: category.itemCount ?? 0,
     featured: category.featured ?? Boolean(category.isFeaturedHomepage),
     isFeaturedHomepage:
       category.isFeaturedHomepage ?? Boolean(category.featured),
-    subcategories: subCategories,
-    subCategories,
   };
 };
 
@@ -78,9 +66,6 @@ const buildCategoryFormData = (payload: CategoryFormPayload) => {
     "icon",
     payload.icon ? normalizeCategoryIconName(payload.icon) : undefined
   );
-  if (payload.subCategories) {
-    formData.append("subCategories", JSON.stringify(payload.subCategories));
-  }
   appendOptional(formData, "isActive", payload.isActive);
   appendOptional(
     formData,

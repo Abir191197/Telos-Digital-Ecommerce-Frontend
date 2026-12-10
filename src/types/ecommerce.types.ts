@@ -12,20 +12,8 @@ export interface Category {
   featured: boolean;
   isActive?: boolean;
   isFeaturedHomepage?: boolean;
-  subcategories: Subcategory[];
-  subCategories?: Subcategory[];
   createdAt?: string;
   updatedAt?: string;
-}
-
-export interface Subcategory {
-  id: string;
-  categoryId?: string;
-  slug: string;
-  name: string;
-  description?: string | null;
-  isActive?: boolean;
-  itemCount: number;
 }
 
 export interface ProductVariant {
@@ -74,9 +62,6 @@ export interface Product {
   categoryId: string;
   categorySlug: string;
   categoryName: string;
-  subCategoryId?: string;
-  subCategoryName?: string;
-  subCategorySlug?: string;
   brandId?: string;
   costPrice?: number;
   price: number;

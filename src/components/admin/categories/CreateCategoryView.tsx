@@ -34,9 +34,6 @@ export function CreateCategoryView({
     setCurrentView,
     formValues,
     handleFieldChange,
-    subcategories,
-    handleAddSubcategory,
-    handleRemoveSubcategory,
     bannerUrl,
     bannerError,
     setBannerError,
@@ -56,7 +53,7 @@ export function CreateCategoryView({
     return (
       <PageLoader
         title="Loading Category Details..."
-        description="Fetching category properties, subcategories, and banner configuration."
+        description="Fetching category properties and banner configuration."
         badgeText="Category Editor"
       />
     );
@@ -118,9 +115,6 @@ export function CreateCategoryView({
               <CategoryPropertiesFormCard
                 values={formValues}
                 onChange={handleFieldChange}
-                subcategories={subcategories}
-                onAddSubcategory={handleAddSubcategory}
-                onRemoveSubcategory={handleRemoveSubcategory}
               />
 
               <CategoryFormActions
@@ -141,7 +135,6 @@ export function CreateCategoryView({
               itemCount={0}
               featured={formValues.featured}
               description={formValues.description}
-              subcategories={subcategories}
             />
           </div>
         </div>

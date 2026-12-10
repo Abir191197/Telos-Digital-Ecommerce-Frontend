@@ -15,11 +15,6 @@ interface CategoryEditPropertiesProps {
   setIcon: (icon: string) => void;
   featured: boolean;
   setFeatured: (feat: boolean) => void;
-  subcategories: string[];
-  subInput: string;
-  setSubInput: (val: string) => void;
-  onAddSub: () => void;
-  onRemoveSub: (idx: number) => void;
 }
 
 export function CategoryEditProperties({
@@ -29,11 +24,6 @@ export function CategoryEditProperties({
   setIcon,
   featured,
   setFeatured,
-  subcategories,
-  subInput,
-  setSubInput,
-  onAddSub,
-  onRemoveSub,
 }: CategoryEditPropertiesProps) {
   const SelectedIcon = getCategoryIcon(icon);
 
@@ -117,56 +107,6 @@ export function CategoryEditProperties({
             }`}
           />
         </button>
-      </div>
-
-      {/* Subcategories */}
-      <div className="space-y-2.5">
-        <label className="text-xs font-bold text-foreground">
-          Subcategories / Taxonomies
-        </label>
-        <div className="flex gap-2">
-          <input
-            type="text"
-            value={subInput}
-            onChange={(e) => setSubInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                onAddSub();
-              }
-            }}
-            placeholder="e.g. Wireless Earbuds"
-            className="flex-1 px-3.5 py-2 rounded-xl border border-border/80 bg-background text-xs text-foreground focus:outline-none focus:border-amber-500"
-          />
-          <button
-            type="button"
-            onClick={onAddSub}
-            className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            <span>Add</span>
-          </button>
-        </div>
-
-        {subcategories.length > 0 && (
-          <div className="flex flex-wrap gap-2 pt-1">
-            {subcategories.map((sub, idx) => (
-              <span
-                key={idx}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-muted/60 border border-border/70 text-xs font-medium text-foreground"
-              >
-                <span>{sub}</span>
-                <button
-                  type="button"
-                  onClick={() => onRemoveSub(idx)}
-                  className="p-0.5 hover:text-rose-500 transition-colors cursor-pointer"
-                >
-                  <X className="h-3 w-3" />
-                </button>
-              </span>
-            ))}
-          </div>
-        )}
       </div>
     </>
   );

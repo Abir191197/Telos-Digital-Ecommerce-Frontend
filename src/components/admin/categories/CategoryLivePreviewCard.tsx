@@ -12,7 +12,6 @@ export interface CategoryLivePreviewCardProps {
   itemCount: number;
   featured: boolean;
   description: string;
-  subcategories: string[];
 }
 
 export function CategoryLivePreviewCard({
@@ -22,7 +21,6 @@ export function CategoryLivePreviewCard({
   itemCount,
   featured,
   description,
-  subcategories,
 }: CategoryLivePreviewCardProps) {
   const [previewTab, setPreviewTab] = useState<"card" | "banner">("card");
 
@@ -116,25 +114,6 @@ export function CategoryLivePreviewCard({
               </div>
             </div>
 
-            {/* Subcategories tags preview if any */}
-            {subcategories.length > 0 && (
-              <div className="p-3.5 rounded-2xl bg-muted/30 border-none shadow-2xs space-y-1.5">
-                <div className="flex items-center gap-1.5 text-[11px] font-bold text-muted-foreground">
-                  <Layers className="h-3 w-3 text-amber-500" />
-                  <span>Subcategories Included ({subcategories.length})</span>
-                </div>
-                <div className="flex flex-wrap gap-1">
-                  {subcategories.map((sub, idx) => (
-                    <span
-                      key={idx}
-                      className="text-[10px] font-semibold bg-background px-2.5 py-0.5 rounded-md border-none shadow-2xs text-foreground"
-                    >
-                      {sub}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
         )}
 

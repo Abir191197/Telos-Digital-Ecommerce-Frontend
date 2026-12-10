@@ -233,7 +233,7 @@ export function QuickCategoryBar() {
                       {cat.name}
                     </span>
                     <span className="text-[10px] sm:text-[11px] font-medium text-muted-foreground/80">
-                      {(cat.subcategories || []).length} items
+                      {cat.itemCount || 0} items
                     </span>
                   </div>
                 </Link>

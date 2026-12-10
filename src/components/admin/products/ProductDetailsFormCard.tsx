@@ -21,7 +21,6 @@ export interface ProductFormValues {
   title: string;
   brandId: string;
   categoryId: string;
-  subCategoryId: string;
   shortDesc: string;
   price: number | ""; // 1. Selling Price
   costPrice: number | ""; // 2. Purchase Price
