@@ -34,6 +34,7 @@ export function AdminOrdersView() {
     currentPage,
     setCurrentPage,
     pageSize,
+    totalCount,
     totalPages,
     metrics,
     orderCounts,
@@ -112,7 +113,7 @@ export function AdminOrdersView() {
         <OrdersPaginationBar
           currentPage={currentPage}
           totalPages={totalPages}
-          totalCount={filteredOrders.length}
+          totalCount={totalCount}
           pageSize={pageSize}
           onPageChange={setCurrentPage}
           className="col-span-full"
@@ -133,7 +134,7 @@ export function AdminOrdersView() {
         <OrdersPaginationBar
           currentPage={currentPage}
           totalPages={totalPages}
-          totalCount={filteredOrders.length}
+          totalCount={totalCount}
           pageSize={pageSize}
           onPageChange={setCurrentPage}
           className="hidden md:flex mt-auto"

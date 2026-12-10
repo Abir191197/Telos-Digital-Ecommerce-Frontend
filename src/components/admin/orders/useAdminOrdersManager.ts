@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Order, OrderListItem } from "@/types/order.types";
 import {
   useGetAllOrdersQuery,
+  useGetOrderStatsQuery,
   useLazyGetOrderByIdQuery,
 } from "@/services/api/orders/orderApi";
 
@@ -17,12 +18,19 @@ export function useAdminOrdersManager() {
   const [sourceFilter, setSourceFilter] = useState<string>("all");
   const [invoiceModalOrder, setInvoiceModalOrder] = useState<Order | null>(null);
   const [isPreparingInvoice, setIsPreparingInvoice] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 20;
   const { data: backendOrdersData, isLoading } = useGetAllOrdersQuery({
+    page: currentPage,
+    limit: pageSize,
     searchTerm: searchQuery || undefined,
     status: statusFilter !== "all" ? statusFilter.toUpperCase() : undefined,
     source: sourceFilter !== "all" ? (sourceFilter as any) : undefined,
   });
+  const { data: orderStatsData } = useGetOrderStatsQuery();
   const orders = backendOrdersData?.data ?? [];
+  const totalCount = backendOrdersData?.meta?.total ?? orders.length;
+  const totalPages = backendOrdersData?.meta?.totalPage ?? 1;
   const [getOrderById] = useLazyGetOrderByIdQuery();
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [fabPosition, setFabPosition] = useState({ x: 16, y: 90 });
@@ -61,34 +69,29 @@ export function useAdminOrdersManager() {
     }
   }, [searchParams]);
 
-  const [currentPage, setCurrentPage] = useState(1);
-  const pageSize = 6;
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, statusFilter, sourceFilter]);
+
+  const stats = orderStatsData?.data;
   const metrics = useMemo(() => ({
-    totalVolume: orders.reduce((sum, order) => sum + order.total, 0),
-    pendingCount: orders.filter((order) => order.status === "pending" || order.status === "processing").length,
-    inTransitCount: orders.filter((order) => order.status === "shipped").length,
-    completedCount: orders.filter((order) => order.status === "delivered").length,
-  }), [orders]);
+    totalVolume: stats?.totalRevenue ?? orders.reduce((sum, order) => sum + order.total, 0),
+    pendingCount: stats
+      ? stats.pendingOrders + stats.processingOrders
+      : orders.filter((order) => order.status === "pending" || order.status === "processing").length,
+    inTransitCount: stats?.shippedOrders ?? orders.filter((order) => order.status === "shipped").length,
+    completedCount: stats?.deliveredOrders ?? orders.filter((order) => order.status === "delivered").length,
+  }), [stats, orders]);
   const orderCounts = useMemo(() => ({
-    all: orders.length,
-    pending: orders.filter((order) => order.status === "pending").length,
-    processing: orders.filter((order) => order.status === "processing").length,
+    all: stats?.totalOrders ?? totalCount,
+    pending: stats?.pendingOrders ?? orders.filter((order) => order.status === "pending").length,
+    processing: stats?.processingOrders ?? orders.filter((order) => order.status === "processing").length,
     shipped: metrics.inTransitCount,
     delivered: metrics.completedCount,
-    cancelled: orders.filter((order) => order.status === "cancelled").length,
-  }), [orders, metrics]);
-  const filteredOrders = useMemo(() => orders.filter((order) => {
-    const query = searchQuery.toLowerCase().trim();
-    const matchesSource = sourceFilter === "all" || order.source === sourceFilter;
-    return (statusFilter === "all" || order.status === statusFilter) && matchesSource && (!query ||
-      order.orderNumber.toLowerCase().includes(query) ||
-      order.shippingAddress.name.toLowerCase().includes(query) ||
-      order.shippingAddress.phone.includes(query) ||
-      order.shippingAddress.city.toLowerCase().includes(query) ||
-      order.trackingNumber?.toLowerCase().includes(query));
-  }), [orders, statusFilter, sourceFilter, searchQuery]);
-  const totalPages = Math.ceil(filteredOrders.length / pageSize) || 1;
-  const paginatedOrders = useMemo(() => filteredOrders.slice((currentPage - 1) * pageSize, currentPage * pageSize), [filteredOrders, currentPage]);
+    cancelled: stats?.cancelledOrders ?? orders.filter((order) => order.status === "cancelled").length,
+  }), [stats, totalCount, orders, metrics]);
+  const filteredOrders = orders;
+  const paginatedOrders = orders;
 
   const handlePrintInvoice = async (order: OrderListItem) => {
     setIsPreparingInvoice(true);
@@ -104,7 +107,7 @@ export function useAdminOrdersManager() {
     orders, isLoading, viewMode, setViewMode, searchQuery, setSearchQuery,
     statusFilter, setStatusFilter, invoiceModalOrder, setInvoiceModalOrder,
     isPreparingInvoice, handlePrintInvoice, currentPage, setCurrentPage, pageSize,
-    totalPages, metrics, orderCounts, filteredOrders, paginatedOrders,
+    totalCount, totalPages, metrics, orderCounts, filteredOrders, paginatedOrders,
     showMobileFilters, setShowMobileFilters, fabPosition, handlePointerDown,
     handlePointerMove, handlePointerUp,
   };
