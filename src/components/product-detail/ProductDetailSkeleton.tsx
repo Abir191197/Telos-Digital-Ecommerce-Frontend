@@ -63,7 +63,7 @@ export function ProductDetailSkeleton() {
                 <div className="flex items-center gap-2.5">
                   <div className="h-9 w-32 rounded-xl bg-muted/80" />
                   <div className="h-5 w-16 rounded bg-muted/40" />
-                  <div className="h-5 w-16 rounded-full bg-emerald-500/20" />
+                  <div className="h-5 w-16 rounded-full bg-rose-500/20" />
                 </div>
                 <div className="h-4 w-20 rounded bg-muted/40" />
               </div>
@@ -71,7 +71,7 @@ export function ProductDetailSkeleton() {
               <div className="space-y-2">
                 <div className="h-3 w-24 rounded bg-muted/60" />
                 <div className="flex flex-wrap gap-2">
-                  <div className="h-8 w-24 rounded-full bg-amber-500/15" />
+                  <div className="h-8 w-24 rounded-full bg-muted/50" />
                   <div className="h-8 w-20 rounded-full bg-muted/50" />
                   <div className="h-8 w-24 rounded-full bg-muted/50" />
                 </div>

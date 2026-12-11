@@ -54,11 +54,14 @@ export function ProductActions({
 }: ProductActionsProps) {
   const variants = product.variants || [];
   const tags = (product.tags || []).filter(Boolean).slice(0, 4);
+  const REDUNDANT_SPEC_KEY =
+    /^(brand|category|shipping|delivery|dispatch|return|returns|warranty|availability)$/i;
+
   const specHighlights =
     variants.length === 0 && tags.length === 0
       ? Object.entries(product.specifications || {})
-          .filter(([, val]) => {
-            if (!val) return false;
+          .filter(([key, val]) => {
+            if (!val || REDUNDANT_SPEC_KEY.test(key.trim())) return false;
             const trimmed = String(val).trim();
             return trimmed.length > 0 && trimmed.length <= 28;
           })
@@ -109,7 +112,7 @@ export function ProductActions({
             )}
 
             {discountPercent > 0 && (
-              <span className="self-center inline-flex items-center rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-400 px-2.5 py-0.5 text-xs font-bold tracking-tight tabular-nums">
+              <span className="self-center inline-flex items-center rounded-full bg-rose-600 text-white dark:bg-rose-500 px-2.5 py-0.5 text-xs font-bold tracking-tight tabular-nums">
                 {discountPercent}% OFF
               </span>
             )}
@@ -177,15 +180,10 @@ export function ProductActions({
               Highlights
             </span>
             <div className="flex flex-wrap gap-2">
-              {tags.map((tag, idx) => (
+              {tags.map((tag) => (
                 <span
                   key={tag}
-                  className={cn(
-                    "inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold border",
-                    idx === 0
-                      ? "border-amber-500/50 bg-amber-500/10 text-amber-800 dark:text-amber-300"
-                      : "border-border/80 bg-card/60 text-foreground"
-                  )}
+                  className="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold border border-border/80 bg-card/70 text-foreground"
                 >
                   {tag}
                 </span>
@@ -198,15 +196,10 @@ export function ProductActions({
               Key Specs
             </span>
             <div className="flex flex-wrap gap-2">
-              {specHighlights.map(([key, val], idx) => (
+              {specHighlights.map(([key, val]) => (
                 <span
                   key={key}
-                  className={cn(
-                    "inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold border",
-                    idx === 0
-                      ? "border-amber-500/40 bg-amber-500/10 text-amber-900 dark:text-amber-300"
-                      : "border-border/80 bg-card/60 text-foreground"
-                  )}
+                  className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold border border-border/80 bg-card/70 text-foreground"
                 >
                   <span className="text-zinc-500 dark:text-zinc-400 font-medium">{key}:</span>
                   <span>{String(val)}</span>

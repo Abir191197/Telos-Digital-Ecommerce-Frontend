@@ -80,7 +80,9 @@ export function ProductSpecifications({
               </h3>
             </div>
             <dl className="divide-y divide-border/60 text-xs">
-              {Object.entries(product.specifications || {}).map(([key, val]) => (
+              {Object.entries(product.specifications || {})
+                .filter(([key, val]) => Boolean(val) && !/^(shipping|delivery|dispatch)$/i.test(key.trim()))
+                .map(([key, val]) => (
                 <div key={key} className="grid grid-cols-3 px-4 py-2.5">
                   <dt className="font-semibold text-muted-foreground col-span-1">
                     {key}

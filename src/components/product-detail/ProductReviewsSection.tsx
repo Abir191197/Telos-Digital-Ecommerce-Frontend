@@ -10,7 +10,6 @@ import {
   Check,
   ChevronDown,
   Loader2,
-  MessageSquare,
   Star,
   X,
 } from "lucide-react";
@@ -184,6 +183,10 @@ export function ProductReviewsSection({
     };
   }, [hasMore, isLoadingMore, filteredAndSortedReviews.length]);
 
+  if (reviews.length === 0) {
+    return null;
+  }
+
   return (
     <m.section
       id="reviews"
@@ -303,20 +306,7 @@ export function ProductReviewsSection({
         </div>
 
         {/* 1-Column Editorial Review Feed */}
-        {reviews.length === 0 ? (
-          <div className="border-t border-border/50 py-8 text-center space-y-2.5">
-            <div className="h-10 w-10 rounded-2xl bg-amber-500/12 text-amber-700 dark:text-amber-400 flex items-center justify-center mx-auto">
-              <MessageSquare className="h-5 w-5" />
-            </div>
-            <h3 className="text-sm font-bold text-foreground">
-              No Customer Reviews Yet
-            </h3>
-            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-md mx-auto leading-relaxed">
-              Verified buyers can rate and review this product directly from their
-              Account Orders tab after delivery.
-            </p>
-          </div>
-        ) : filteredAndSortedReviews.length === 0 ? (
+        {filteredAndSortedReviews.length === 0 ? (
           <div className="border-t border-border/50 py-8 text-center space-y-2.5">
             <p className="text-sm font-bold text-foreground">
               No matching reviews found

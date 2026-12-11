@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Star, ArrowUpRight, Edit3, Share2, Heart, Check } from "lucide-react";
+import { Star, ArrowUpRight, Edit3, Share2, Heart, Check, ShieldCheck } from "lucide-react";
 import { ROUTES } from "@/constants";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/auth.store";
@@ -169,21 +169,28 @@ export function ProductInfo({
         {product.name}
       </h1>
 
-      {/* Row 3: 5-Star Rating + Reviews Jump Link (Left) & Category Pill (Right) */}
+      {/* Row 3: Reviews Jump Link (when reviews exist) or Positive Warranty Cue + Category Pill */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <a
-          href="#reviews"
-          className="group inline-flex items-center gap-2 text-xs sm:text-sm text-foreground hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
-        >
-          <ProductStarStrip rating={reviewCount > 0 ? displayRating : 0} />
-          <span className="font-bold tabular-nums">
-            {reviewCount.toLocaleString()}
+        {reviewCount > 0 ? (
+          <a
+            href="#reviews"
+            className="group inline-flex items-center gap-2 text-xs sm:text-sm text-foreground hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
+          >
+            <ProductStarStrip rating={displayRating} />
+            <span className="font-bold tabular-nums">
+              {reviewCount.toLocaleString()}
+            </span>
+            <span className="text-zinc-600 dark:text-zinc-400 font-medium group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors">
+              {reviewCount === 1 ? "Review" : "Reviews"}
+            </span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+        ) : (
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+            <span>{product.warranty || "Official BD Warranty"}</span>
           </span>
-          <span className="text-zinc-600 dark:text-zinc-400 font-medium group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors">
-            {reviewCount === 1 ? "Review" : "Reviews"}
-          </span>
-          <ArrowUpRight className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </a>
+        )}
 
         {product.categoryName && (
           <Link

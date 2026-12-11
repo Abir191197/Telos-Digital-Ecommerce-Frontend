@@ -1,5 +1,5 @@
 import React from "react";
-import { ShieldCheck, Zap, CheckCircle2, Headphones } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Headphones } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface TrustGuaranteeCardsProps {
@@ -9,63 +9,38 @@ interface TrustGuaranteeCardsProps {
 interface GuaranteeItem {
   icon: React.ComponentType<{ className?: string }>;
   title: string;
-  badge: string;
-  badgeClass: string;
-  iconBgClass: string;
-  gradient: string;
-  hoverShadowClass: string;
   description: string;
-  tags: string[];
+  highlights: string[];
 }
 
 const GUARANTEE_ITEMS: GuaranteeItem[] = [
   {
     icon: ShieldCheck,
     title: "100% Genuine BD Warranty",
-    badge: "Official Importer",
-    badgeClass: "bg-emerald-500/20 text-emerald-800 dark:text-emerald-300",
-    iconBgClass: "bg-emerald-500 text-white",
-    gradient: "linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0.06) 50%, rgba(16, 185, 129, 0.02) 100%)",
-    hoverShadowClass: "hover:border-emerald-500/40",
     description:
-      "Direct authorized regional inventory with verified IMEI/serial tracking, sealed factory packages, and official brand service coverage.",
-    tags: ["Original Box & Seal", "Official Invoicing", "1-2 Yr Service"],
+      "Authorized regional inventory with verifiable IMEI/serial tracking, sealed retail packaging, and official brand service coverage.",
+    highlights: ["Original Box & Seal", "Official Invoice", "1–2 Yr Service"],
   },
   {
-    icon: Zap,
-    title: "Express 24-48h Dispatch",
-    badge: "Dhaka Metro Fast",
-    badgeClass: "bg-amber-500/20 text-amber-800 dark:text-amber-300",
-    iconBgClass: "bg-amber-500 text-white",
-    gradient: "linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(245, 158, 11, 0.06) 50%, rgba(245, 158, 11, 0.02) 100%)",
-    hoverShadowClass: "hover:border-amber-500/40",
+    icon: Truck,
+    title: "Express 24–48h Dispatch",
     description:
-      "Same-day dispatch for orders placed before 2 PM. Real-time SMS tracking updates and safe tamper-evident transit packaging.",
-    tags: ["Dhaka: 24h", "Nationwide: 48-72h", "Cash On Delivery"],
+      "Same-day dispatch for orders placed before 2 PM with SMS tracking updates and tamper-evident transit packaging.",
+    highlights: ["Dhaka: 24h", "Nationwide: 48–72h", "Cash On Delivery"],
   },
   {
-    icon: CheckCircle2,
+    icon: RotateCcw,
     title: "7-Day Hassle-Free Return",
-    badge: "Zero Risk",
-    badgeClass: "bg-blue-500/20 text-blue-800 dark:text-blue-300",
-    iconBgClass: "bg-blue-500 text-white",
-    gradient: "linear-gradient(135deg, rgba(59, 130, 246, 0.16) 0%, rgba(59, 130, 246, 0.06) 50%, rgba(59, 130, 246, 0.02) 100%)",
-    hoverShadowClass: "hover:border-blue-500/40",
     description:
-      "Found manufacturing defect or wrong item received? Doorstep reverse pickup arranged within 48 hours without friction.",
-    tags: ["Doorstep Pickup", "Instant Replacement", "bKash/Bank Refund"],
+      "Manufacturing defect or wrong item received? Doorstep reverse pickup arranged within 48 hours without friction.",
+    highlights: ["Doorstep Pickup", "Instant Replacement", "bKash / Bank Refund"],
   },
   {
     icon: Headphones,
     title: "Dedicated Tech Consultants",
-    badge: "Dhaka Team",
-    badgeClass: "bg-purple-500/20 text-purple-800 dark:text-purple-300",
-    iconBgClass: "bg-purple-500 text-white",
-    gradient: "linear-gradient(135deg, rgba(168, 85, 247, 0.16) 0%, rgba(168, 85, 247, 0.06) 50%, rgba(168, 85, 247, 0.02) 100%)",
-    hoverShadowClass: "hover:border-purple-500/40",
     description:
-      "Direct phone and WhatsApp technical consultations. We help you choose the right model before purchasing and assist after setup.",
-    tags: ["Real Humans", "WhatsApp Direct", "9 AM – 10 PM"],
+      "Direct phone and WhatsApp guidance from our Dhaka specialists to help you compare models and set up your device.",
+    highlights: ["Real Humans", "WhatsApp Direct", "9 AM – 10 PM"],
   },
 ];
 
@@ -75,53 +50,39 @@ export function TrustGuaranteeCards({ className }: TrustGuaranteeCardsProps) {
       aria-label="Authenticity & Service Guarantees"
       className={cn("w-full", className)}
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {GUARANTEE_ITEMS.map((item) => {
           const Icon = item.icon;
           return (
             <div
               key={item.title}
-              style={{ background: item.gradient }}
-              className="group relative flex items-start gap-4 rounded-3xl p-5 sm:p-6 storefront-card hover:-translate-y-0.5"
+              className="flex items-start gap-4 rounded-2xl sm:rounded-3xl bg-card/70 dark:bg-card/50 border border-border/50 shadow-[0_1px_3px_rgba(0,0,0,0.03)] p-5 sm:p-6 transition-colors hover:bg-card"
             >
-              <div
-                className={cn(
-                  "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-colors duration-200",
-                  item.iconBgClass
-                )}
-              >
-                <Icon className="h-6 w-6" />
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/12 text-amber-700 dark:text-amber-400">
+                <Icon className="h-5 w-5" />
               </div>
 
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-sm sm:text-base font-bold tracking-tight text-foreground">
-                    {item.title}
-                  </h3>
-                  <span
-                    className={cn(
-                      "shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wide",
-                      item.badgeClass
-                    )}
-                  >
-                    {item.badge}
-                  </span>
-                </div>
+                <h3 className="text-sm sm:text-base font-bold tracking-tight text-foreground leading-snug">
+                  {item.title}
+                </h3>
 
-                <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
+                <p className="mt-1.5 text-xs sm:text-[13px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
                   {item.description}
                 </p>
 
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {item.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-lg bg-background/80 dark:bg-background/60 px-2 py-0.5 text-[10px] font-medium text-foreground/85 shadow-2xs backdrop-blur-xs"
-                    >
-                      {tag}
-                    </span>
+                <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                  {item.highlights.map((label, idx) => (
+                    <React.Fragment key={label}>
+                      {idx > 0 && (
+                        <span aria-hidden="true" className="text-border">
+                          •
+                        </span>
+                      )}
+                      <span>{label}</span>
+                    </React.Fragment>
                   ))}
-                </div>
+                </p>
               </div>
             </div>
           );
