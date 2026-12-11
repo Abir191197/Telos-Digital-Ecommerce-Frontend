@@ -2,10 +2,11 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Star, ArrowUpRight, Edit3, Share2, Heart, Check, ShieldCheck } from "lucide-react";
+import { Star, ArrowDownRight, Edit3, Share2, Heart, Check, ShieldCheck } from "lucide-react";
 import { ROUTES } from "@/constants";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/auth.store";
+import { useGetProductReviewsQuery } from "@/services/api/reviews/reviewApi";
 import type { Product, ProductVariant } from "@/types/ecommerce.types";
 
 interface ProductInfoProps {
@@ -77,8 +78,26 @@ export function ProductInfo({
     setIsAdmin(Boolean(hasAdminStoreRole || hasAdminCookie));
   }, [isAuthenticated, user]);
 
-  const displayRating = product.rating ?? 0;
-  const reviewCount = product.reviewCount ?? product.reviews?.length ?? 0;
+  const { data: reviewsData } = useGetProductReviewsQuery(product.id, {
+    skip: !product?.id,
+  });
+
+  const liveReviews = reviewsData?.data ?? product.reviews;
+  const reviewCount = liveReviews
+    ? liveReviews.length
+    : (product.reviewCount ?? 0);
+  const displayRating =
+    typeof reviewsData?.averageRating === "number"
+      ? reviewsData.averageRating
+      : (product.rating ?? 0);
+
+  const handleJumpToReviews = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const el = document.getElementById("reviews");
+    if (el) {
+      e.preventDefault();
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
     <div className="space-y-2 pb-4 border-b border-border/60">
@@ -174,7 +193,8 @@ export function ProductInfo({
         {reviewCount > 0 ? (
           <a
             href="#reviews"
-            className="group inline-flex items-center gap-2 text-xs sm:text-sm text-foreground hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
+            onClick={handleJumpToReviews}
+            className="group inline-flex items-center gap-2 rounded-md text-xs sm:text-sm text-foreground hover:text-amber-700 dark:hover:text-amber-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/40"
           >
             <ProductStarStrip rating={displayRating} />
             <span className="font-bold tabular-nums">
@@ -183,7 +203,7 @@ export function ProductInfo({
             <span className="text-zinc-600 dark:text-zinc-400 font-medium group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors">
               {reviewCount === 1 ? "Review" : "Reviews"}
             </span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowDownRight className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
           </a>
         ) : (
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">

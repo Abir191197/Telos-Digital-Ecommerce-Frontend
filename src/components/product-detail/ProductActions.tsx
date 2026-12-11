@@ -112,7 +112,7 @@ export function ProductActions({
             )}
 
             {discountPercent > 0 && (
-              <span className="self-center inline-flex items-center rounded-full bg-rose-600 text-white dark:bg-rose-500 px-2.5 py-0.5 text-xs font-bold tracking-tight tabular-nums">
+              <span className="self-center inline-flex items-center rounded-full bg-zinc-900 text-amber-400 dark:bg-amber-500 dark:text-zinc-950 px-2.5 py-0.5 text-xs font-bold tracking-tight tabular-nums">
                 {discountPercent}% OFF
               </span>
             )}

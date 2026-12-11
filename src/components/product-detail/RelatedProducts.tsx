@@ -26,7 +26,7 @@ export function RelatedProducts({
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-60px" }}
-      className="mt-14 pt-10 border-t border-border/70 space-y-6"
+      className="mt-14 pt-10 border-t border-border/60"
     >
       <SectionHeader
         eyebrow="More In This Category"
@@ -35,7 +35,6 @@ export function RelatedProducts({
           href: ROUTES.CATEGORY_DETAIL(categorySlug),
           label: "View All",
         }}
-        className="mb-0"
       />
 
       <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4">

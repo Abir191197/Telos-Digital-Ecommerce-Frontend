@@ -20,7 +20,7 @@ export function BrandSpotlightSection({
   if (!products.length) return null;
 
   return (
-    <section aria-label={`Featured brand: ${brand.name}`} className="space-y-6 sm:space-y-7">
+    <section aria-label={`Featured brand: ${brand.name}`}>
       {/* Header */}
       <SectionHeader
         eyebrow="Official Partner"
@@ -32,7 +32,7 @@ export function BrandSpotlightSection({
           label: `View All ${brand.name}`,
           mobileLabel: "View All",
         }}
-        className="mb-0 pb-4 border-b border-border/40"
+        className="pb-4 border-b border-border/40"
       />
 
       {/* Brand Showcase Card (1 Col) + 3 Product Columns (3 stacked compact cards each = 9 slots) */}

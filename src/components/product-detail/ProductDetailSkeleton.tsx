@@ -63,7 +63,7 @@ export function ProductDetailSkeleton() {
                 <div className="flex items-center gap-2.5">
                   <div className="h-9 w-32 rounded-xl bg-muted/80" />
                   <div className="h-5 w-16 rounded bg-muted/40" />
-                  <div className="h-5 w-16 rounded-full bg-rose-500/20" />
+                  <div className="h-5 w-16 rounded-full bg-zinc-900/20 dark:bg-amber-500/25" />
                 </div>
                 <div className="h-4 w-20 rounded bg-muted/40" />
               </div>
@@ -98,74 +98,87 @@ export function ProductDetailSkeleton() {
           </div>
         </div>
 
-        {/* 📄 Specifications & Description Skeleton 📄 */}
-        <div className="mt-14 pt-10 border-t border-border/70 space-y-6">
-          <div className="space-y-2">
-            <div className="h-3 w-24 rounded bg-amber-500/20" />
-            <div className="h-7 w-64 rounded-xl bg-muted/70" />
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {/* Description Lines (7 cols) */}
-            <div className="lg:col-span-7 space-y-3">
-              <div className="h-4 w-full rounded bg-muted/50" />
-              <div className="h-4 w-11/12 rounded bg-muted/50" />
-              <div className="h-4 w-4/5 rounded bg-muted/50" />
-              <div className="h-4 w-5/6 rounded bg-muted/50" />
-              <div className="h-28 rounded-2xl bg-card/60 border border-border/60 mt-4" />
+        {/* 📄 Cardless 2-Col Details & Specifications Skeleton 📄 */}
+        <div className="mt-14 pt-10 border-t border-border/60">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            {/* Left Narrative Column (7 cols) */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="space-y-3">
+                <div className="h-6 w-36 rounded-lg bg-muted/80" />
+                <div className="h-3.5 w-full rounded bg-muted/50" />
+                <div className="h-3.5 w-11/12 rounded bg-muted/50" />
+                <div className="h-3.5 w-4/5 rounded bg-muted/50" />
+              </div>
+              <div className="space-y-2">
+                <div className="h-4 w-32 rounded bg-muted/70" />
+                <div className="h-3.5 w-2/3 rounded bg-muted/40" />
+                <div className="h-3.5 w-3/4 rounded bg-muted/40" />
+              </div>
+              <div className="space-y-2 pt-2 border-t border-border/40">
+                <div className="h-5 w-40 rounded-lg bg-muted/80" />
+                <div className="h-3.5 w-full rounded bg-muted/50" />
+                <div className="h-3.5 w-5/6 rounded bg-muted/40" />
+              </div>
             </div>
 
-            {/* Spec Attributes Table (5 cols) */}
-            <div className="lg:col-span-5 rounded-3xl border border-border/70 bg-card p-5 space-y-3">
-              <div className="h-4 w-32 rounded bg-muted/60 mb-2" />
-              {[...Array(5)].map((_, i) => (
-                <div key={i} className="flex justify-between py-2 border-b border-border/40">
-                  <div className="h-3 w-24 rounded bg-muted/40" />
-                  <div className="h-3 w-32 rounded bg-muted/60" />
+            {/* Right Cardless Specs & Brand Column (5 cols) */}
+            <div className="lg:col-span-5 space-y-6">
+              <div className="space-y-3">
+                <div className="h-6 w-32 rounded-lg bg-muted/80" />
+                <div className="divide-y divide-border/40">
+                  {[...Array(5)].map((_, i) => (
+                    <div key={i} className="flex items-center gap-4 py-2.5">
+                      <div className="h-3.5 w-24 rounded bg-muted/50 shrink-0" />
+                      <div className="h-3.5 w-36 rounded bg-muted/70" />
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
+              <div className="space-y-2 pt-2 border-t border-border/40">
+                <div className="h-5 w-24 rounded bg-muted/80" />
+                <div className="h-3.5 w-full rounded bg-muted/50" />
+                <div className="h-3.5 w-5/6 rounded bg-muted/40" />
+              </div>
             </div>
           </div>
         </div>
 
-        {/* ⭐ Reviews Section Skeleton (Unified Soft Tinted Sheet + Narrow Top Layer) ⭐ */}
-        <div className="mt-14">
-          <div className="rounded-2xl sm:rounded-3xl bg-card/60 dark:bg-card/45 border border-border/50 px-5 sm:px-7 py-5 sm:py-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5">
-              <div className="space-y-1.5">
-                <div className="h-6 w-24 rounded-lg bg-muted/80" />
-                <div className="h-4 w-44 rounded bg-amber-500/20" />
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                <div className="h-8 w-32 rounded-full bg-muted/50" />
-                <div className="h-8 w-24 rounded-full bg-muted/50" />
-                <div className="h-8 w-32 rounded-full bg-muted/50" />
-              </div>
+        {/* ⭐ Reviews Section Skeleton (Cardless Editorial Rows) ⭐ */}
+        <div className="mt-14 pt-10 border-t border-border/60">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5">
+            <div className="space-y-1.5">
+              <div className="h-6 w-24 rounded-lg bg-muted/80" />
+              <div className="h-4 w-44 rounded bg-amber-500/20" />
             </div>
 
-            <div className="border-t border-border/50 divide-y divide-border/50">
-              {[...Array(2)].map((_, i) => (
-                <div
-                  key={i}
-                  className="py-5 flex flex-col md:flex-row gap-4 md:gap-8 items-start"
-                >
-                  <div className="w-full md:w-52 shrink-0 space-y-2">
-                    <div className="flex items-center gap-2.5">
-                      <div className="h-9 w-9 rounded-full bg-muted/70" />
-                      <div className="h-3.5 w-24 rounded bg-muted/80" />
-                    </div>
-                    <div className="h-3.5 w-20 rounded bg-amber-500/20" />
-                    <div className="h-3 w-16 rounded bg-muted/40" />
+            <div className="flex flex-wrap gap-2">
+              <div className="h-8 w-32 rounded-full bg-muted/50" />
+              <div className="h-8 w-24 rounded-full bg-muted/50" />
+              <div className="h-8 w-32 rounded-full bg-muted/50" />
+            </div>
+          </div>
+
+          <div className="border-t border-border/50 divide-y divide-border/50">
+            {[...Array(2)].map((_, i) => (
+              <div
+                key={i}
+                className="py-5 flex flex-col md:flex-row gap-4 md:gap-8 items-start"
+              >
+                <div className="w-full md:w-52 shrink-0 space-y-2">
+                  <div className="flex items-center gap-2.5">
+                    <div className="h-9 w-9 rounded-full bg-muted/70" />
+                    <div className="h-3.5 w-24 rounded bg-muted/80" />
                   </div>
-                  <div className="flex-1 w-full min-w-0 space-y-2">
-                    <div className="h-4 w-56 rounded bg-muted/80" />
-                    <div className="h-3.5 w-full rounded bg-muted/50" />
-                    <div className="h-3.5 w-5/6 rounded bg-muted/50" />
-                  </div>
+                  <div className="h-3.5 w-20 rounded bg-amber-500/20" />
+                  <div className="h-3 w-16 rounded bg-muted/40" />
                 </div>
-              ))}
-            </div>
+                <div className="flex-1 w-full min-w-0 space-y-2">
+                  <div className="h-4 w-56 rounded bg-muted/80" />
+                  <div className="h-3.5 w-full rounded bg-muted/50" />
+                  <div className="h-3.5 w-5/6 rounded bg-muted/50" />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
