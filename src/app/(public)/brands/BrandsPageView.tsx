@@ -155,21 +155,19 @@ export function BrandsPageView() {
     <div className="min-h-screen bg-background text-foreground pt-6 sm:pt-8 pb-20">
       <LazyMotion features={domAnimation}>
         <div className="space-y-12 sm:space-y-16 lg:space-y-20">
-                  {/* Page Header Bar (Title, Count & Search) */}
+          {/* Page Header Bar (Title, Count Eyebrow & Search) */}
           <section className="container px-3 sm:px-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border/50">
-              <div>
-                <div className="flex items-center gap-2">
-                  <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
-                    Official Brands
-                  </h1>
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400">
-                    {brands.length}
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-                  Authorized partners with genuine Bangladesh warranty &
-                  certified dealer support.
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-border/50">
+              <div className="min-w-0 flex-1">
+                <span className="mb-1 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider leading-none text-amber-700 dark:text-amber-400 tabular-nums">
+                  <BadgeCheck className="h-3.5 w-3.5 shrink-0" />
+                  <span>{brands.length} Authorized Partners</span>
+                </span>
+                <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight text-foreground leading-tight">
+                  Official Brands
+                </h1>
+                <p className="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-snug line-clamp-2">
+                  Authorized partners with genuine Bangladesh warranty &amp; certified dealer support.
                 </p>
               </div>
 

@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { BrandLogoDisplay } from "@/components/shared";
+import { BrandLogoDisplay, SectionHeader } from "@/components/shared";
 import { ROUTES } from "@/constants";
 import { Award, ShieldCheck, ArrowRight, Store } from "lucide-react";
 import { BrandCompactProductCard } from "./BrandCompactProductCard";
@@ -22,31 +22,18 @@ export function BrandSpotlightSection({
   return (
     <section aria-label={`Featured brand: ${brand.name}`} className="space-y-6 sm:space-y-7">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border/40">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
-            <Award className="h-4 w-4" />
-          </span>
-          <div>
-            <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-foreground flex flex-wrap items-center gap-2">
-              <span>Featured Brand: {brand.name}</span>
-              <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400 bg-amber-500/15 px-2.5 py-0.5 rounded-full">
-                Official Partner
-              </span>
-            </h2>
-            <p className="text-xs text-muted-foreground">
-              Explore official flagship hardware with genuine Bangladesh warranty.
-            </p>
-          </div>
-        </div>
-
-        <Link
-          href={ROUTES.BRAND_DETAIL(brand.slug)}
-          className="inline-flex self-start sm:self-auto items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs shadow-xs transition-all duration-200 group shrink-0">
-          <span>View All {brand.name}</span>
-          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-        </Link>
-      </div>
+      <SectionHeader
+        eyebrow="Official Partner"
+        eyebrowIcon={<Award className="h-3.5 w-3.5 shrink-0" />}
+        title={`Featured Brand: ${brand.name}`}
+        subtitle="Explore official flagship hardware with genuine Bangladesh warranty."
+        action={{
+          href: ROUTES.BRAND_DETAIL(brand.slug),
+          label: `View All ${brand.name}`,
+          mobileLabel: "View All",
+        }}
+        className="mb-0 pb-4 border-b border-border/40"
+      />
 
       {/* Brand Showcase Card (1 Col) + 3 Product Columns (3 stacked compact cards each = 9 slots) */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-3.5 sm:gap-5 items-stretch">

@@ -7,22 +7,13 @@ import { ChevronRight, Award, ShieldCheck, Package } from "lucide-react";
 import { useGetBrandBySlugQuery, useGetBrandsQuery } from "@/services/api/brands/brandApi";
 import { useGetProductsQuery } from "@/services/api/products/productApi";
 import { ProductCard } from "@/components/common";
-import { TrustGuaranteeCards, SupportAndHelpstrip, BrandLogoDisplay } from "@/components/shared";
+import { TrustGuaranteeCards, SupportAndHelpstrip, BrandLogoDisplay, SectionActionLink } from "@/components/shared";
 import { LazyMotion, domAnimation, m, type Variants } from "framer-motion";
 import { BrandDetailSkeleton } from "./BrandDetailSkeleton";
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
-
-const heroFadeUp: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
-  },
-};
 
 const cardVariants: Variants = {
   hidden: { opacity: 0, y: 16 },
@@ -61,9 +52,9 @@ export function BrandDetailView({ params }: Props) {
   return (
     <div className="min-h-screen bg-background text-foreground pb-16">
       {/* ── Breadcrumb Navigation ── */}
-      <div className="border-b border-border/40 bg-muted/20 py-3 mb-6">
+      <div className="border-b border-border/40 bg-muted/20 py-2.5 mb-4 sm:mb-6">
         <div className="container px-3 sm:px-6">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400">
             <Link href={ROUTES.HOME} className="hover:text-foreground transition-colors">
               Home
             </Link>
@@ -78,36 +69,40 @@ export function BrandDetailView({ params }: Props) {
       </div>
 
       <LazyMotion features={domAnimation}>
-        <div className="space-y-8 sm:space-y-10">
-          {/* ── Compact Brand Header Bar ── */}
+        <div className="space-y-6 sm:space-y-10">
+          {/* ── Unified Compact Brand Header Bar (logo height locked to text stack) ── */}
           <section className="container px-3 sm:px-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border/50">
-              <div className="flex items-center gap-4">
-                {/* Brand Logo Capsule */}
-                <div className="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-2xl bg-card border border-border/50 shadow-xs p-2">
+            <div className="flex items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-border/50">
+              <div className="flex items-stretch gap-3 sm:gap-4 min-w-0 flex-1">
+                {/* Brand Logo Capsule — stretches to exact text-stack height */}
+                <div className="flex w-15 sm:w-[76px] self-stretch shrink-0 items-center justify-center rounded-2xl bg-card storefront-surface border-0 p-2.5 sm:p-3">
                   <BrandLogoDisplay
                     name={brand.name}
                     slug={brand.slug}
                     image={brand.image}
-                    className="h-8 sm:h-9 max-w-[60px] object-contain"
+                    className="h-8 sm:h-10 max-w-full object-contain"
                   />
                 </div>
 
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
-                      {brand.name}
-                    </h1>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 text-xs font-bold text-amber-600 dark:text-amber-400">
-                      <Award className="h-3 w-3" />
+                <div className="flex flex-col justify-between min-w-0 flex-1 py-0.5">
+                  {/* Unified Borderless Eyebrow Meta (WCAG AA+) */}
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider leading-none">
+                    <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-400">
+                      <Award className="h-3 w-3 shrink-0" />
                       <span>Official Store</span>
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                      <ShieldCheck className="h-3 w-3" />
-                      <span>Official BD Warranty</span>
+                    <span aria-hidden="true" className="text-border">•</span>
+                    <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
+                      <ShieldCheck className="h-3 w-3 shrink-0" />
+                      <span>BD Warranty</span>
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+
+                  <h1 className="mt-1 text-xl sm:text-3xl font-extrabold tracking-tight text-foreground leading-none truncate">
+                    {brand.name}
+                  </h1>
+
+                  <p className="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-snug line-clamp-2">
                     {brand.description ||
                       brand.tagline ||
                       "Authorized dealer products with genuine distributor packaging and warranty."}
@@ -115,25 +110,22 @@ export function BrandDetailView({ params }: Props) {
                 </div>
               </div>
 
-              {/* Product Count Pill */}
-              <div className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full bg-muted/60 px-3.5 py-1 text-xs font-semibold text-muted-foreground">
-                <Package className="h-3.5 w-3.5 text-amber-500" />
-                <span>{brandProducts.length} Products</span>
+              {/* Single Clean Count Pill (right-aligned on both mobile & desktop) */}
+              <div className="inline-flex items-center gap-1.5 shrink-0 rounded-full bg-secondary/80 dark:bg-zinc-800/80 px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-foreground tabular-nums">
+                <Package className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+                <span>
+                  {brandProducts.length}{" "}
+                  <span className="hidden sm:inline">
+                    {brandProducts.length === 1 ? "Product" : "Products"}
+                  </span>
+                </span>
               </div>
             </div>
           </section>
 
-
           {/* ── Brand Products Grid ── */}
-          <section className="container px-3 sm:px-6">
-            <div className="flex items-center justify-between mb-5">
-              <h2 className="text-lg sm:text-xl font-bold text-foreground">
-                {brand.name} Products
-              </h2>
-              <span className="text-sm text-muted-foreground">
-                {brandProducts.length} {brandProducts.length === 1 ? "item" : "items"}
-              </span>
-            </div>
+          <section className="container px-3 sm:px-6" aria-label={`${brand.name} Products`}>
+            <h2 className="sr-only">{brand.name} Products</h2>
 
             {prodsLoading ? (
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 animate-pulse">
@@ -198,23 +190,21 @@ export function BrandDetailView({ params }: Props) {
           {otherBrands.length > 0 && (
             <section className="container px-3 sm:px-6">
               <div className="rounded-3xl bg-card p-6 sm:p-8 storefront-surface space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-border/50">
-                  <div>
-                    <h3 className="text-base sm:text-lg font-bold text-foreground tracking-tight">
+                <div className="flex items-end justify-between gap-3 pb-4 border-b border-border/50">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-base sm:text-lg font-extrabold text-foreground tracking-tight leading-tight">
                       Explore Other Brands
                     </h3>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400 leading-snug line-clamp-2">
                       Discover more official brand stores with authorized warranty.
                     </p>
                   </div>
 
-                  <Link
+                  <SectionActionLink
                     href={ROUTES.BRANDS}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-muted/60 hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 px-3.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors cursor-pointer self-start sm:self-auto"
-                  >
-                    <span>View All Brands</span>
-                    <ChevronRight className="h-3.5 w-3.5 text-amber-500" />
-                  </Link>
+                    label="View All Brands"
+                    mobileLabel="View All"
+                  />
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">

@@ -9,8 +9,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { ROUTES } from "@/constants";
-import { FlashCountdownTimer } from "@/components/shared";
-import { ProductCard } from "@/components/common";
+import { FlashCountdownTimer, SectionActionLink } from "@/components/shared";
 import { FlashDealCard } from "./FlashDealCard";
 import { FlashDealsSkeleton, FlashDealCardSkeleton } from "./FlashDealsSkeleton";
 import { useGetProductsQuery } from "@/services/api/products/productApi";
@@ -128,32 +127,38 @@ export function FlashDealsView() {
     <LazyMotion features={domAnimation}>
       <div className="min-h-screen bg-background text-foreground pb-20 selection:bg-amber-500 selection:text-zinc-950">
         {/* ── Compact Header Bar with Live Countdown ── */}
-        <section className="container px-3 sm:px-6 pt-6 sm:pt-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border/50">
-            <div>
-              <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-zinc-950 text-amber-400 border border-zinc-800 dark:bg-amber-500/15 dark:border-amber-500/25">
-                  <Flame className="h-4 w-4 fill-amber-400" />
-                </div>
-                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+        <section className="container px-3 sm:px-6 pt-4 sm:pt-8">
+          <div className="flex items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-border/50">
+            <div className="flex items-stretch gap-3 sm:gap-4 min-w-0 flex-1">
+              <div className="flex w-12 sm:w-14 self-stretch shrink-0 items-center justify-center rounded-2xl border-0 bg-zinc-950 text-amber-400 dark:bg-amber-500/15">
+                <Flame className="h-5 w-5 sm:h-6 sm:w-6 fill-amber-400" />
+              </div>
+              <div className="flex flex-col justify-between min-w-0 flex-1 py-0.5">
+                <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider leading-none text-amber-700 dark:text-amber-400">
+                  <span>{allFlashProducts.length} Live Offers</span>
+                </span>
+                <h1 className="mt-1 text-xl sm:text-3xl font-extrabold tracking-tight text-foreground leading-none">
                   Flash Deals
                 </h1>
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/25">
-                  {allFlashProducts.length} Live
-                </span>
+                <p className="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-snug line-clamp-1 sm:line-clamp-2">
+                  Limited-time price markdowns with official Bangladesh warranty.
+                </p>
               </div>
-              <p className="hidden sm:block text-xs sm:text-sm text-muted-foreground mt-1">
-                Limited-time price markdowns with official Bangladesh warranty.
-              </p>
             </div>
 
-            {/* Desktop Countdown Timer (Synced with Home Page Style) */}
-            <FlashCountdownTimer
-              hours={timeLeft.hours}
-              minutes={timeLeft.minutes}
-              seconds={timeLeft.seconds}
-              className="hidden sm:inline-flex"
-            />
+            <div className="flex items-center gap-3 shrink-0">
+              <FlashCountdownTimer
+                hours={timeLeft.hours}
+                minutes={timeLeft.minutes}
+                seconds={timeLeft.seconds}
+                className="hidden sm:inline-flex"
+              />
+              <SectionActionLink
+                href={ROUTES.PRODUCTS}
+                label="Full Catalog"
+                mobileLabel="Catalog"
+              />
+            </div>
           </div>
         </section>
 
@@ -168,25 +173,8 @@ export function FlashDealsView() {
         </div>
 
         {/* ── Flash Deals Infinite Grid ── */}
-        <section className="container px-3 sm:px-6 py-4 sm:py-8">
-          <div className="hidden sm:flex items-center justify-between mb-6">
-            <div>
-              <h2 className="text-lg sm:text-xl font-bold tracking-tight text-foreground">
-                Active Promotions ({allFlashProducts.length})
-              </h2>
-              <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-                Showing {displayedProducts.length} of {allFlashProducts.length} promotional items.
-              </p>
-            </div>
-
-            <Link
-              href={ROUTES.PRODUCTS}
-              className="inline-flex items-center gap-1.5 rounded-full bg-secondary/80 hover:bg-secondary px-4 py-2 text-xs font-bold text-foreground transition-all shrink-0 group"
-            >
-              <span>Full Catalog</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 text-amber-500" />
-            </Link>
-          </div>
+        <section className="container px-3 sm:px-6 py-4 sm:py-6" aria-label="Active Promotions">
+          <h2 className="sr-only">Active Promotions ({allFlashProducts.length})</h2>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
             {displayedProducts.map((product) => (

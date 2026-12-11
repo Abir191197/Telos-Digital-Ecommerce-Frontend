@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Category, Product } from "@/types/ecommerce.types";
 import { CatalogView } from "@/components/catalog";
-import { TrustGuaranteeCards, SupportAndHelpstrip, AppImage } from "@/components/shared";
+import { TrustGuaranteeCards, SupportAndHelpstrip, AppImage, SectionActionLink } from "@/components/shared";
 import { ROUTES } from "@/constants";
 import { LazyMotion, domAnimation } from "framer-motion";
 import {
@@ -63,28 +63,26 @@ export function CategoryDetailView({
         {sisterCategories.length > 0 && (
           <section className="container px-3 sm:px-6">
             <div className="rounded-3xl bg-card p-6 sm:p-8 storefront-surface space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-border/50">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+              <div className="flex items-end justify-between gap-3 pb-4 border-b border-border/50">
+                <div className="flex items-center gap-3 min-w-0 flex-1">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
                     <Compass className="h-5 w-5" />
                   </div>
-                  <div>
-                    <h3 className="text-base sm:text-lg font-bold text-foreground tracking-tight">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-base sm:text-lg font-extrabold text-foreground tracking-tight leading-tight">
                       Explore Other Aisles
                     </h3>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400 leading-snug line-clamp-2">
                       Discover companion gear, certified tech ecosystems, and official lifestyle categories.
                     </p>
                   </div>
                 </div>
 
-                <Link
+                <SectionActionLink
                   href={ROUTES.CATEGORIES}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-muted/60 hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 px-3.5 py-1.5 text-xs font-bold text-muted-foreground transition-all cursor-pointer self-start sm:self-auto shadow-2xs"
-                >
-                  <span>Browse All 25 Categories</span>
-                  <ChevronRight className="h-3.5 w-3.5 text-amber-500" />
-                </Link>
+                  label="All Categories"
+                  mobileLabel="View All"
+                />
               </div>
 
               {/* Rich Visual Cards Grid with Real Imagery & Ambient Liquid Shadow */}
