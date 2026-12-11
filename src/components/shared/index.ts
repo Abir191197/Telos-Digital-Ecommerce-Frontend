@@ -7,3 +7,4 @@ export { ProductImageDisplay } from "./ProductImageDisplay";
 export { AppImage, type AppImageProps } from "./AppImage";
 export { FlashCountdownTimer } from "./FlashCountdownTimer";
 export { BackToTopButton } from "./BackToTopButton";
+export { FloatingCartButton } from "./FloatingCartButton";

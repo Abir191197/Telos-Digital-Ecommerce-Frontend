@@ -3,7 +3,7 @@ import { Header } from "@/components/layouts/Header";
 import { Footer } from "@/components/layouts/Footer";
 import { MobileBottomNav } from "@/components/layouts/MobileBottomNav";
 import { CartDrawer } from "@/components/cart";
-import { BackToTopButton } from "@/components/shared";
+import { BackToTopButton, FloatingCartButton } from "@/components/shared";
 
 export default function PublicLayout({
   children,
@@ -17,6 +17,7 @@ export default function PublicLayout({
       <Footer />
       <MobileBottomNav />
       <CartDrawer />
+      <FloatingCartButton />
       <BackToTopButton />
     </div>
   );

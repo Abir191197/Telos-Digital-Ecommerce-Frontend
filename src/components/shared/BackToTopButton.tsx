@@ -93,11 +93,12 @@ export function BackToTopButton() {
       aria-hidden={!isVisible}
       tabIndex={isVisible ? 0 : -1}
       className={cn(
-        "fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full",
-        "bg-white/95 dark:bg-zinc-800/95 text-zinc-900 dark:text-zinc-100 backdrop-blur-md",
-        "ring-1 ring-black/10 dark:ring-white/15 shadow-[0_8px_24px_rgba(0,0,0,0.22)]",
-        "hover:bg-amber-500 hover:text-zinc-950 hover:ring-amber-400/50 dark:hover:bg-amber-500 dark:hover:text-zinc-950",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 active:scale-95",
+        "fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 flex h-12 w-12 items-center justify-center rounded-2xl border-0",
+        "bg-white/25 dark:bg-white/20 text-white backdrop-blur-xl backdrop-saturate-150",
+        "shadow-[inset_0_1px_1px_rgba(255,255,255,0.65),0_10px_28px_-6px_rgba(15,23,42,0.16)]",
+        "dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_12px_32px_-6px_rgba(0,0,0,0.55)]",
+        "hover:bg-white/40 dark:hover:bg-white/30 hover:text-amber-300",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/70 active:scale-95",
         "transition-all duration-300 ease-out cursor-pointer group",
         isVisible
           ? "opacity-100 translate-y-0 pointer-events-auto"
