@@ -79,34 +79,32 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
   if (isLoading) {
     return (
       <section aria-label="Flash Deals" className="w-full animate-pulse">
-        <div className="rounded-3xl border border-border/50 bg-card p-4 sm:p-6 lg:p-7 shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-border/50">
-            <div className="flex items-center gap-3">
-              <div className="h-12 w-12 rounded-2xl bg-muted/60 shrink-0" />
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <div className="h-6 w-32 bg-muted/70 rounded-lg" />
-                  <div className="h-5 w-24 bg-muted/50 rounded-full" />
-                </div>
-                <div className="h-3.5 w-48 bg-muted/40 rounded" />
+        <div className="flex items-end justify-between gap-4 mb-5">
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-2xl bg-muted/70 shrink-0" />
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <div className="h-6 w-32 bg-muted/70 rounded-lg" />
+                <div className="h-5 w-24 bg-muted/50 rounded-full" />
               </div>
+              <div className="h-3.5 w-48 bg-muted/40 rounded" />
             </div>
-            <div className="h-8 w-24 bg-muted/60 rounded-full" />
           </div>
-          <div className="flex gap-2.5 sm:gap-4 overflow-hidden pt-5 pb-3">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <div
-                key={`flash-skeleton-${i}`}
-                className="w-[calc(50vw-28px)] min-w-[155px] max-w-[190px] sm:w-[235px] sm:max-w-none md:w-[250px] shrink-0 h-[260px] sm:h-[340px] rounded-2xl sm:rounded-3xl bg-muted/30 border border-border/40 p-2 sm:p-3 flex flex-col justify-between">
-                <div className="aspect-square w-full rounded-xl sm:rounded-2xl bg-muted/60" />
-                <div className="space-y-1.5 sm:space-y-2 mt-2">
-                  <div className="h-3 sm:h-3.5 w-3/4 bg-muted/70 rounded" />
-                  <div className="h-2.5 sm:h-3 w-1/2 bg-muted/50 rounded" />
-                </div>
-                <div className="h-7 sm:h-8 w-full bg-muted/60 rounded-full" />
+          <div className="h-9 w-24 bg-muted/60 rounded-full shrink-0" />
+        </div>
+        <div className="flex gap-2.5 sm:gap-4 overflow-hidden py-2">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <div
+              key={`flash-skeleton-${i}`}
+              className="w-[calc(50vw-28px)] min-w-[155px] max-w-[190px] sm:w-[235px] sm:max-w-none md:w-[250px] shrink-0 h-[260px] sm:h-[340px] rounded-2xl sm:rounded-3xl bg-card storefront-surface p-2 sm:p-3 flex flex-col justify-between">
+              <div className="aspect-square w-full rounded-xl sm:rounded-2xl bg-muted/60" />
+              <div className="space-y-1.5 sm:space-y-2 mt-2">
+                <div className="h-3 sm:h-3.5 w-3/4 bg-muted/70 rounded" />
+                <div className="h-2.5 sm:h-3 w-1/2 bg-muted/50 rounded" />
               </div>
-            ))}
-          </div>
+              <div className="h-7 sm:h-8 w-full bg-muted/60 rounded-full" />
+            </div>
+          ))}
         </div>
       </section>
     );
@@ -122,9 +120,9 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="relative rounded-3xl bg-gradient-to-br from-amber-500/[0.06] via-card to-card p-4 sm:p-6 lg:p-7 storefront-surface">
-          {/* Header with Title, Live Countdown & Right-Aligned View All Link */}
-          <div className="flex items-end justify-between gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-border/60">
+        >
+          {/* Header with Title, Live Countdown & Right-Aligned View All Link (Flush on Canvas) */}
+          <div className="flex items-end justify-between gap-3 sm:gap-4 mb-4 sm:mb-5">
             {/* Left Info: Flame Icon, Title, Live Countdown Ticker & Subtitle */}
             <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
               <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border-0 bg-zinc-950 text-amber-400 dark:bg-amber-500/15 shrink-0">
@@ -153,9 +151,9 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
           </div>
 
           {/* Smooth Slow Marquee Track with Hover-Pause */}
-          <div className="relative mt-4 sm:mt-5 overflow-hidden py-3">
+          <div className="relative overflow-hidden py-2">
             <div
-              className="flex gap-2.5 sm:gap-4 select-none animate-marquee pb-4 pt-2"
+              className="flex gap-2.5 sm:gap-4 select-none animate-marquee pb-3 pt-1"
               style={{
                 animationDuration: `${Math.max(35, flashProducts.length * 8)}s`,
               }}>
