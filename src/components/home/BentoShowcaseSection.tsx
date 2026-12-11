@@ -55,7 +55,7 @@ const BENTO_ITEMS: BentoItem[] = [
     image:
       "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=1200&q=80",
     gridSpan:
-      "col-span-1 sm:col-span-2 lg:col-span-7 lg:row-span-2 min-h-[320px] sm:min-h-[420px] lg:min-h-[440px]",
+      "col-span-1 sm:col-span-2 lg:col-span-2 lg:row-span-2 xl:col-span-3 xl:row-span-2 min-h-[320px] sm:min-h-[420px] lg:min-h-[440px]",
     featured: true,
   },
   {
@@ -67,7 +67,7 @@ const BENTO_ITEMS: BentoItem[] = [
     href: ROUTES.CATEGORY_DETAIL("smartphones-tablets"),
     image:
       "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80",
-    gridSpan: "col-span-1 lg:col-span-5 min-h-[212px]",
+    gridSpan: "col-span-1 lg:col-span-1 xl:col-span-2 min-h-[212px]",
   },
   {
     title: "AMOLED Smartwatches",
@@ -78,7 +78,7 @@ const BENTO_ITEMS: BentoItem[] = [
     href: ROUTES.CATEGORY_DETAIL("smartwatches-wearables"),
     image:
       "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80",
-    gridSpan: "col-span-1 lg:col-span-5 min-h-[212px]",
+    gridSpan: "col-span-1 lg:col-span-1 xl:col-span-2 min-h-[212px]",
   },
 ];
 
@@ -98,13 +98,13 @@ export function BentoShowcaseSection() {
           }}
         />
 
-        {/* Clean 3-Tile Asymmetric Editorial Grid (12 cols, 16px 8pt gap) */}
+        {/* Clean 3-Tile Asymmetric Editorial Grid (locks to 3-col lg / 5-col xl product grid below, 16px gap) */}
         <m.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.12 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4"
         >
           {BENTO_ITEMS.map((item) => (
             <m.div
@@ -124,8 +124,8 @@ export function BentoShowcaseSection() {
                     fill
                     sizes={
                       item.featured
-                        ? "(max-width: 1024px) 100vw, 58vw"
-                        : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 42vw"
+                        ? "(max-width: 1024px) 100vw, 60vw"
+                        : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
                     }
                     className="object-cover scale-[1.02] transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                   />
