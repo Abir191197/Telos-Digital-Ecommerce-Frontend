@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Star, Share2, Heart, Edit3, Check } from "lucide-react";
+import { Star, ArrowUpRight, Edit3, Share2, Heart, Check } from "lucide-react";
 import { ROUTES } from "@/constants";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/auth.store";
@@ -17,9 +17,37 @@ interface ProductInfoProps {
   showShareToast: boolean;
 }
 
+function ProductStarStrip({ rating }: { rating: number }) {
+  return (
+    <div
+      className="inline-flex items-center gap-0.5"
+      aria-label={`${rating.toFixed(1)} out of 5 stars`}
+      role="img"
+    >
+      {[1, 2, 3, 4, 5].map((star) => {
+        const fillRatio = Math.max(0, Math.min(1, rating - (star - 1)));
+        const fillPercent = Math.round(fillRatio * 100);
+
+        return (
+          <span key={star} className="relative inline-flex h-4 w-4 shrink-0">
+            <Star className="h-4 w-4 fill-zinc-200 text-zinc-200 dark:fill-zinc-700 dark:text-zinc-700" />
+            {fillPercent > 0 && (
+              <span
+                className="absolute inset-0 overflow-hidden"
+                style={{ width: `${fillPercent}%` }}
+              >
+                <Star className="h-4 w-4 fill-amber-500 text-amber-500" />
+              </span>
+            )}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
 export function ProductInfo({
   product,
-  selectedVariant,
   isWishlisted,
   onToggleWishlist,
   onShare,
@@ -49,35 +77,40 @@ export function ProductInfo({
     setIsAdmin(Boolean(hasAdminStoreRole || hasAdminCookie));
   }, [isAuthenticated, user]);
 
-  const activeSku = selectedVariant?.sku || product.sku;
+  const displayRating = product.rating ?? 0;
+  const reviewCount = product.reviewCount ?? product.reviews?.length ?? 0;
 
   return (
-    <div className="space-y-3">
-      {/* Top Eyebrow & Utility Actions */}
+    <div className="space-y-2 pb-4 border-b border-border/60">
+      {/* Row 1: Brand Eyebrow (Left) + Share, Wishlist & Admin Edit Icons (Top-Right) */}
       <div className="flex items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2 min-w-0">
+        <div className="flex items-center gap-2 min-w-0">
           {product.brand && (
             <Link
-              href={product.brandSlug ? ROUTES.BRAND_DETAIL(product.brandSlug) : ROUTES.PRODUCTS}
-              className="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400 hover:underline truncate"
+              href={
+                product.brandSlug
+                  ? ROUTES.BRAND_DETAIL(product.brandSlug)
+                  : ROUTES.PRODUCTS
+              }
+              className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 hover:underline truncate"
             >
-              {product.brand} Official
+              {product.brand}
             </Link>
           )}
 
           {product.badge && (
-            <span className="inline-flex items-center rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide">
+            <span className="inline-flex items-center rounded-full bg-amber-500/12 text-amber-800 dark:text-amber-300 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide shrink-0">
               {product.badge}
             </span>
           )}
         </div>
 
-        {/* Share, Wishlist & Admin Edit Controls */}
+        {/* Top-Right Utility Controls: Admin Edit, Share & Wishlist Icon */}
         <div className="flex items-center gap-1.5 shrink-0">
           {isAdmin && (
             <Link
               href={`/dashboard/products/${product.slug}/edit`}
-              className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer mr-1"
+              className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 px-3 py-1 text-xs font-bold transition-colors mr-1"
               title="Edit product in Admin Dashboard"
             >
               <Edit3 className="h-3.5 w-3.5" />
@@ -91,14 +124,16 @@ export function ProductInfo({
             aria-label="Share product"
             title={showShareToast ? "Link copied" : "Share product"}
             className={cn(
-              "inline-flex h-8 items-center justify-center rounded-full border border-border/70 bg-card text-muted-foreground hover:text-foreground hover:border-border transition-colors cursor-pointer",
-              showShareToast ? "px-2.5 gap-1 text-emerald-600 dark:text-emerald-400 border-emerald-500/40" : "w-8"
+              "inline-flex h-8 items-center justify-center rounded-full border border-border/70 bg-card/80 hover:bg-card text-zinc-600 dark:text-zinc-400 hover:text-foreground transition-colors cursor-pointer",
+              showShareToast
+                ? "px-2.5 gap-1 text-emerald-700 dark:text-emerald-400 border-emerald-500/40"
+                : "w-8"
             )}
           >
             {showShareToast ? (
               <>
                 <Check className="h-3.5 w-3.5" />
-                <span className="text-[11px] font-medium">Copied</span>
+                <span className="text-[11px] font-semibold">Copied</span>
               </>
             ) : (
               <Share2 className="h-3.5 w-3.5" />
@@ -110,61 +145,55 @@ export function ProductInfo({
               type="button"
               onClick={onToggleWishlist}
               aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+              title={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
               className={cn(
-                "flex h-8 w-8 items-center justify-center rounded-full border border-border/70 bg-card transition-colors cursor-pointer",
+                "flex h-8 w-8 items-center justify-center rounded-full border bg-card/80 hover:bg-card transition-colors cursor-pointer",
                 isWishlisted
-                  ? "text-rose-600 border-rose-500/30 bg-rose-500/5"
-                  : "text-muted-foreground hover:text-rose-600 hover:border-border"
+                  ? "text-rose-600 border-rose-500/40 bg-rose-500/10"
+                  : "border-border/70 text-zinc-600 dark:text-zinc-400 hover:text-rose-600"
               )}
             >
-              <Heart className={cn("h-3.5 w-3.5", isWishlisted && "fill-rose-600 text-rose-600")} />
+              <Heart
+                className={cn(
+                  "h-3.5 w-3.5",
+                  isWishlisted && "fill-rose-600 text-rose-600"
+                )}
+              />
             </button>
           )}
         </div>
       </div>
 
-      {/* Product Title */}
-      <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground leading-[1.18]">
+      {/* Row 2: Crisp Product Title */}
+      <h1 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-foreground leading-snug">
         {product.name}
       </h1>
 
-      {/* Rating Anchor, Category & SKU Line */}
-      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground">
+      {/* Row 3: 5-Star Rating + Reviews Jump Link (Left) & Category Pill (Right) */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <a
           href="#reviews"
-          className="inline-flex items-center gap-1.5 font-medium text-foreground hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+          className="group inline-flex items-center gap-2 text-xs sm:text-sm text-foreground hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
         >
-          <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
-          <span className="font-semibold tabular-nums">{(product.rating || 5.0).toFixed(1)}</span>
-          <span className="text-muted-foreground underline decoration-border underline-offset-4">
-            ({product.reviewCount || 0} {product.reviewCount === 1 ? "review" : "reviews"})
+          <ProductStarStrip rating={reviewCount > 0 ? displayRating : 0} />
+          <span className="font-bold tabular-nums">
+            {reviewCount.toLocaleString()}
           </span>
+          <span className="text-zinc-600 dark:text-zinc-400 font-medium group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors">
+            {reviewCount === 1 ? "Review" : "Reviews"}
+          </span>
+          <ArrowUpRight className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </a>
 
-        <span className="text-border">•</span>
-        <Link
-          href={ROUTES.CATEGORY_DETAIL(product.categorySlug)}
-          className="hover:text-foreground transition-colors"
-        >
-          {product.categoryName}
-        </Link>
-
-        {activeSku && (
-          <>
-            <span className="text-border">•</span>
-            <span className="font-mono text-[11px] text-muted-foreground/80">
-              SKU: {activeSku}
-            </span>
-          </>
+        {product.categoryName && (
+          <Link
+            href={ROUTES.CATEGORY_DETAIL(product.categorySlug)}
+            className="inline-flex items-center rounded-full border border-border/80 bg-card/60 hover:bg-card px-3 py-1 text-xs font-semibold text-foreground transition-colors"
+          >
+            {product.categoryName}
+          </Link>
         )}
       </div>
-
-      {/* Short Lead Description */}
-      {product.shortDescription && (
-        <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 pt-0.5">
-          {product.shortDescription}
-        </p>
-      )}
     </div>
   );
 }

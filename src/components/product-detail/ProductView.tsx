@@ -202,17 +202,17 @@ export function ProductView({ product, relatedProducts = [] }: ProductViewProps)
 
         {/* Main Product Stage */}
         <div className="container px-3 sm:px-6 py-5 sm:py-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
-            {/* Left Column: Media Gallery (6 cols on lg, sticky) */}
-            <div className="lg:col-span-6 lg:sticky lg:top-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-10 items-stretch">
+            {/* Left Column: Media Gallery (6 cols on lg, height dynamically matches right column) */}
+            <div className="lg:col-span-6">
               <ProductGallery
                 product={product}
                 activeImageUrl={activeImageUrl}
               />
             </div>
 
-            {/* Right Column: Editorial Header + Structured Buy Box (6 cols on lg) */}
-            <div className="lg:col-span-6 flex flex-col justify-start space-y-5">
+            {/* Right Column: Clean Editorial Buying Hub (6 cols on lg) */}
+            <div className="lg:col-span-6 flex flex-col">
               <ProductInfo
                 product={product}
                 selectedVariant={selectedVariant}
@@ -234,6 +234,8 @@ export function ProductView({ product, relatedProducts = [] }: ProductViewProps)
                 onAddToCart={handleAddToCart}
                 onBuyNow={handleBuyNow}
                 onOpenNotifyStock={() => setShowNotifyStock(true)}
+                isWishlisted={isWishlisted}
+                onToggleWishlist={handleToggleWishlist}
                 isAdmin={isAdmin}
               />
             </div>
@@ -270,11 +272,12 @@ export function ProductView({ product, relatedProducts = [] }: ProductViewProps)
 
           {/* Authenticity & Service Guarantee 4-Card Strip */}
           <m.section
+            id="service-guarantees"
             variants={sectionFadeUp}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}
-            className="mt-14"
+            className="scroll-mt-28 mt-14"
           >
             <TrustGuaranteeCards />
           </m.section>

@@ -110,10 +110,10 @@ export function ProductGallery({
   const hasMultipleImages = images.length > 1;
 
   return (
-    <div className="w-full">
-      {/* Mobile View: Clean Swipeable Stage */}
+    <div className="w-full lg:h-full">
+      {/* Mobile View: Clean Swipeable Stage (4:3 to prevent excessive vertical overhead) */}
       <div
-        className="block lg:hidden relative aspect-square w-full overflow-hidden rounded-2xl border border-border/60 bg-muted/20 select-none touch-pan-y"
+        className="block lg:hidden relative aspect-[4/3] sm:aspect-[5/4] w-full overflow-hidden rounded-2xl border border-border/60 bg-card/60 dark:bg-muted/20 select-none touch-pan-y"
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
@@ -137,7 +137,7 @@ export function ProductGallery({
                 handlePrevImage();
               }
             }}
-            className="absolute inset-0 h-full w-full"
+            className="absolute inset-0 h-full w-full p-2"
           >
             <ProductImageDisplay
               src={images[activeImageIndex] || product.thumbnail}
@@ -145,7 +145,7 @@ export function ProductGallery({
               fill
               priority
               sizes="100vw"
-              className="object-cover object-center select-none pointer-events-none"
+              className="object-contain object-center select-none pointer-events-none"
             />
           </m.div>
         </AnimatePresence>
@@ -189,42 +189,44 @@ export function ProductGallery({
         )}
       </div>
 
-      {/* Desktop View: Left Vertical Thumbnail Rail + Clean Main Stage */}
+      {/* Desktop View: Left Vertical Thumbnail Rail + Dynamic Height-Matched Main Stage */}
       <div
         className={cn(
-          "hidden lg:grid gap-3.5 items-start",
+          "hidden lg:grid gap-4 items-stretch h-full min-h-[380px]",
           hasMultipleImages ? "grid-cols-[72px_1fr]" : "grid-cols-1"
         )}
       >
         {hasMultipleImages && (
-          <div className="flex flex-col gap-2.5 max-h-[540px] overflow-y-auto no-scrollbar">
-            {images.map((img, idx) => (
-              <button
-                key={img + idx}
-                type="button"
-                onClick={() => selectImage(idx)}
-                className={cn(
-                  "relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-xl transition-colors cursor-pointer border-2 bg-muted/20",
-                  activeImageIndex === idx
-                    ? "border-amber-500 opacity-100"
-                    : "border-border/60 hover:border-border opacity-65 hover:opacity-100"
-                )}
-              >
-                <ProductImageDisplay
-                  src={img}
-                  alt={`Thumbnail ${idx + 1}`}
-                  fill
-                  sizes="72px"
-                  className="object-cover object-center"
-                  fallbackIconSize={18}
-                />
-              </button>
-            ))}
+          <div className="relative h-full">
+            <div className="lg:absolute lg:inset-0 flex flex-col gap-2.5 overflow-y-auto no-scrollbar">
+              {images.map((img, idx) => (
+                <button
+                  key={img + idx}
+                  type="button"
+                  onClick={() => selectImage(idx)}
+                  className={cn(
+                    "relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-xl transition-colors cursor-pointer border-2 bg-card/60 dark:bg-muted/20",
+                    activeImageIndex === idx
+                      ? "border-amber-500 opacity-100"
+                      : "border-border/60 hover:border-border opacity-65 hover:opacity-100"
+                  )}
+                >
+                  <ProductImageDisplay
+                    src={img}
+                    alt={`Thumbnail ${idx + 1}`}
+                    fill
+                    sizes="72px"
+                    className="object-contain object-center p-1"
+                    fallbackIconSize={18}
+                  />
+                </button>
+              ))}
+            </div>
           </div>
         )}
 
-        {/* Main Stage Image */}
-        <div className="group relative aspect-square w-full overflow-hidden rounded-2xl bg-muted/15 border border-border/60">
+        {/* Main Stage Image (dynamically matches right-column height via lg:h-full) */}
+        <div className="group relative w-full h-full min-h-[380px] overflow-hidden rounded-2xl bg-card/60 dark:bg-muted/20 border border-border/60">
           <AnimatePresence initial={false} custom={slideDirection}>
             <m.div
               key={activeImageIndex}
@@ -233,15 +235,15 @@ export function ProductGallery({
               initial="enter"
               animate="center"
               exit="exit"
-              className="absolute inset-0 h-full w-full"
+              className="absolute inset-0 h-full w-full p-4"
             >
               <ProductImageDisplay
                 src={images[activeImageIndex] || product.thumbnail}
                 alt={product.name}
                 fill
                 priority
-                sizes="(max-width: 1280px) 55vw, 600px"
-                className="object-cover object-center select-none"
+                sizes="(max-width: 1280px) 50vw, 560px"
+                className="object-contain object-center select-none"
                 fallbackIconSize={48}
               />
             </m.div>

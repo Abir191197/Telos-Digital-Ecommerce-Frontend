@@ -22,105 +22,78 @@ export function ProductDetailSkeleton() {
 
       {/* 🌟 Main Product Stage Skeleton 🌟 */}
       <div className="container px-3 sm:px-6 py-4 sm:py-6 lg:py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-10 items-start">
-          {/* Left Column: Media Gallery Skeleton (6 cols on lg) */}
-          <div className="lg:col-span-6 space-y-3 lg:sticky lg:top-20">
-            {/* Main Stage Image Area */}
-            <div className="relative aspect-square w-full rounded-3xl bg-muted/50 border border-border/60 overflow-hidden shadow-xs flex items-center justify-center">
-              <div className="h-20 w-20 rounded-2xl bg-muted/80" />
-              {/* Floating quick action badges top right */}
-              <div className="absolute top-3.5 right-3.5 flex flex-col gap-2">
-                <div className="h-9 w-9 rounded-full bg-background/80 border border-border/40" />
-                <div className="h-9 w-9 rounded-full bg-background/80 border border-border/40" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-10 items-stretch">
+          {/* Left Column: Media Gallery Skeleton (height synced with right column) */}
+          <div className="lg:col-span-6">
+            <div className="hidden lg:grid grid-cols-[72px_1fr] gap-4 h-full min-h-[380px]">
+              <div className="flex flex-col gap-2.5">
+                {[...Array(3)].map((_, i) => (
+                  <div
+                    key={i}
+                    className="h-[72px] w-[72px] rounded-xl bg-muted/50 border border-border/60 shrink-0"
+                  />
+                ))}
               </div>
+              <div className="w-full h-full min-h-[380px] rounded-2xl bg-card/60 border border-border/60" />
             </div>
-
-            {/* Thumbnail selector rail */}
-            <div className="flex gap-2 overflow-hidden py-0.5">
-              {[...Array(5)].map((_, i) => (
-                <div
-                  key={i}
-                  className="h-14 w-14 sm:h-16 sm:w-16 rounded-xl bg-muted/50 border border-border/60 shrink-0"
-                />
-              ))}
-            </div>
+            <div className="block lg:hidden aspect-[4/3] w-full rounded-2xl bg-card/60 border border-border/60" />
           </div>
 
-          {/* Right Column: Buying Hub Skeleton (6 cols on lg) */}
-          <div className="lg:col-span-6 flex flex-col justify-start space-y-4">
-            <div className="space-y-4">
-              {/* Brand, Badges & SKU Row */}
-              <div className="flex items-center justify-between gap-2.5">
-                <div className="flex items-center gap-2">
-                  <div className="h-5 w-24 rounded-full bg-amber-500/10 border border-amber-500/20" />
-                  <div className="h-5 w-18 rounded-full bg-rose-500/10" />
-                  <div className="h-4 w-20 rounded-md bg-muted/40" />
+          {/* Right Column: Flat Editorial Buying Hub Skeleton (6 cols on lg) */}
+          <div className="lg:col-span-6 flex flex-col justify-start">
+            {/* Top Identity Band */}
+            <div className="space-y-2 pb-4 border-b border-border/60">
+              <div className="flex items-center justify-between gap-3">
+                <div className="h-3.5 w-24 rounded bg-amber-500/20" />
+                <div className="flex items-center gap-1.5">
+                  <div className="h-8 w-8 rounded-full bg-muted/50" />
+                  <div className="h-8 w-8 rounded-full bg-muted/50" />
                 </div>
               </div>
+              <div className="h-8 w-11/12 rounded-xl bg-muted/80" />
+              <div className="flex items-center justify-between gap-3 pt-1">
+                <div className="h-4 w-44 rounded bg-amber-500/20" />
+                <div className="h-7 w-24 rounded-full bg-muted/50" />
+              </div>
+            </div>
 
-              {/* Product Title Skeleton */}
+            {/* Price Row, Pills, Copy, Qty, 50/50 CTAs & Service Strip */}
+            <div className="pt-4 space-y-4">
+              <div className="flex items-baseline justify-between gap-3 pb-4 border-b border-border/50">
+                <div className="flex items-center gap-2.5">
+                  <div className="h-9 w-32 rounded-xl bg-muted/80" />
+                  <div className="h-5 w-16 rounded bg-muted/40" />
+                  <div className="h-5 w-16 rounded-full bg-emerald-500/20" />
+                </div>
+                <div className="h-4 w-20 rounded bg-muted/40" />
+              </div>
+
               <div className="space-y-2">
-                <div className="h-7 sm:h-8 w-11/12 rounded-xl bg-muted/80" />
-                <div className="h-7 sm:h-8 w-3/5 rounded-xl bg-muted/70" />
-              </div>
-
-              {/* Ratings & Meta Row */}
-              <div className="flex items-center gap-2.5">
-                <div className="h-5 w-12 rounded-md bg-amber-500/15" />
-                <div className="h-3.5 w-24 rounded bg-muted/50" />
-                <div className="h-2.5 w-2.5 rounded-full bg-muted/30" />
-                <div className="h-3.5 w-24 rounded bg-muted/50" />
-              </div>
-
-              {/* Compact Pricing & Stock Strip */}
-              <div className="p-4 rounded-2xl bg-card border border-border/70 shadow-2xs flex items-center justify-between">
-                <div className="flex items-baseline gap-2.5">
-                  <div className="h-8 sm:h-9 w-32 rounded-xl bg-muted/80" />
-                  <div className="h-5 w-20 rounded-lg bg-muted/40" />
+                <div className="h-3 w-24 rounded bg-muted/60" />
+                <div className="flex flex-wrap gap-2">
+                  <div className="h-8 w-24 rounded-full bg-amber-500/15" />
+                  <div className="h-8 w-20 rounded-full bg-muted/50" />
+                  <div className="h-8 w-24 rounded-full bg-muted/50" />
                 </div>
-                <div className="h-6 w-24 rounded-full bg-emerald-500/15" />
               </div>
 
-              {/* Short description skeleton */}
               <div className="space-y-2">
                 <div className="h-3.5 w-full rounded bg-muted/50" />
-                <div className="h-3.5 w-4/5 rounded bg-muted/50" />
+                <div className="h-3.5 w-11/12 rounded bg-muted/50" />
+                <div className="h-3.5 w-3/4 rounded bg-muted/40" />
               </div>
 
-              {/* Variant Selector Skeleton */}
-              <div className="space-y-2 pt-1">
-                <div className="flex justify-between items-center">
-                  <div className="h-3 w-24 rounded bg-muted/60" />
-                  <div className="h-3 w-16 rounded bg-muted/40" />
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <div className="h-8 w-24 rounded-xl bg-muted/60 border border-border/70" />
-                  <div className="h-8 w-20 rounded-xl bg-muted/40 border border-border/50" />
-                  <div className="h-8 w-28 rounded-xl bg-muted/40 border border-border/50" />
-                </div>
+              <div className="flex items-center justify-between gap-4 pt-1">
+                <div className="h-5 w-28 rounded bg-muted/60" />
+                <div className="h-9 w-36 rounded-xl bg-muted/50" />
               </div>
 
-              {/* Quantity & Actions Skeleton */}
-              <div className="pt-1 space-y-3">
-                {/* Quantity */}
-                <div className="flex items-center gap-3">
-                  <div className="h-3 w-14 rounded bg-muted/50" />
-                  <div className="h-9 w-24 rounded-xl bg-muted/40 border border-border/60" />
-                </div>
-
-                {/* Primary CTA Buttons */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                  <div className="h-11 rounded-2xl bg-amber-500/25" />
-                  <div className="h-11 rounded-2xl bg-muted/80" />
-                </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="h-11 rounded-xl bg-amber-500/30" />
+                <div className="h-11 rounded-xl bg-muted/80" />
               </div>
 
-              {/* Delivery & Trust Strip Skeleton */}
-              <div className="mt-5 grid grid-cols-3 gap-2 pt-4 border-t border-border/40">
-                <div className="h-12 rounded-xl bg-card border border-border/50" />
-                <div className="h-12 rounded-xl bg-card border border-border/50" />
-                <div className="h-12 rounded-xl bg-card border border-border/50" />
-              </div>
+              <div className="h-16 w-full rounded-2xl bg-card/65 border border-border/60" />
             </div>
           </div>
         </div>
