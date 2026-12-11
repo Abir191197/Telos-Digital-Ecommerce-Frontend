@@ -25,11 +25,11 @@ export function CatalogHeader({
   hasActiveFilters,
 }: CatalogHeaderProps) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border/40">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border/50">
       {/* Left: Product Count */}
       <div className="flex items-center gap-3">
-        <p className="text-xs sm:text-sm font-semibold text-muted-foreground">
-          Showing <strong className="text-foreground font-bold">{totalCount}</strong> verified products
+        <p className="text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
+          Showing <strong className="text-foreground font-bold tabular-nums">{totalCount}</strong> verified products
         </p>
       </div>
 
@@ -46,7 +46,12 @@ export function CatalogHeader({
               : "bg-card text-foreground hover:bg-muted"
           )}
         >
-          <SlidersHorizontal className="h-3.5 w-3.5 text-amber-500" />
+          <SlidersHorizontal
+            className={cn(
+              "h-3.5 w-3.5",
+              hasActiveFilters ? "text-zinc-950" : "text-amber-600 dark:text-amber-400"
+            )}
+          />
           <span>Filters</span>
           {hasActiveFilters && (
             <span className="flex h-4 w-4 items-center justify-center rounded-full bg-zinc-950 text-[10px] font-bold text-white">

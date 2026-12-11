@@ -268,17 +268,49 @@ export function CatalogView({
 
   return (
     <LazyMotion features={domAnimation}>
-      <div className="container px-3 sm:px-6 py-6 sm:py-10 space-y-8">
-        {/* Page Header / Intro */}
-        <CatalogIntroHeader
-          showHeader={showHeader}
-          title={title}
-          subtitle={subtitle}
-          category={category}
-        />
+      <div className="container px-3 sm:px-6 py-6 sm:py-8 space-y-6">
+        {/* Page Header + Full-Width Toolbar & Active Chips */}
+        <div className="space-y-4">
+          <CatalogIntroHeader
+            showHeader={showHeader}
+            title={title}
+            subtitle={subtitle}
+            category={category}
+          />
 
-        {/* Main Catalog Two-Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Full-Width Controls Bar (Count, Sort, Grid toggles) */}
+          <CatalogHeader
+            totalCount={filteredProducts.length}
+            sortBy={sortBy}
+            onSortChange={(s) => setSortBy(s)}
+            viewMode={viewMode}
+            onViewModeChange={(mode) => setViewMode(mode)}
+            onOpenMobileFilters={() => setIsMobileFilterOpen(true)}
+            hasActiveFilters={hasActiveFilters}
+          />
+
+          {/* Full-Width Dismissible Filter Chips Bar */}
+          <ActiveFiltersBar
+            searchQuery={searchQuery}
+            onClearSearch={() => handleSearchChange("")}
+            selectedBrands={selectedBrands}
+            onRemoveBrand={handleToggleBrand}
+            minPrice={minPrice}
+            maxPrice={maxPrice}
+            onClearPrice={() => handlePriceChange(undefined, undefined)}
+            selectedRating={selectedRating}
+            onClearRating={() => setSelectedRating(undefined)}
+            inStockOnly={inStockOnly}
+            onClearInStock={() => setInStockOnly(false)}
+            onSaleOnly={onSaleOnly}
+            onClearOnSale={() => setOnSaleOnly(false)}
+            onClearAll={handleResetAll}
+            totalFilteredCount={filteredProducts.length}
+          />
+        </div>
+
+        {/* Main Catalog Two-Column Layout (Sidebar & Row 1 Cards flush at top) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Faceted Filter Sidebar (Desktop) */}
           <aside className="hidden lg:block lg:col-span-3 sticky top-[150px] self-start rounded-3xl bg-card border-0 storefront-surface">
             <div className="p-5 max-h-[calc(100vh-175px)] overflow-y-auto overscroll-contain scrollbar-none">
@@ -312,37 +344,7 @@ export function CatalogView({
           </aside>
 
           {/* Right Column: Catalog Feed */}
-          <div ref={catalogFeedRef} className="lg:col-span-9 space-y-5 scroll-mt-24">
-            {/* Header Controls (Count, Sort, Grid toggles) */}
-            <CatalogHeader
-              totalCount={filteredProducts.length}
-              sortBy={sortBy}
-              onSortChange={(s) => setSortBy(s)}
-              viewMode={viewMode}
-              onViewModeChange={(mode) => setViewMode(mode)}
-              onOpenMobileFilters={() => setIsMobileFilterOpen(true)}
-              hasActiveFilters={hasActiveFilters}
-            />
-
-            {/* Dismissible Filter Chips Bar */}
-            <ActiveFiltersBar
-              searchQuery={searchQuery}
-              onClearSearch={() => handleSearchChange("")}
-              selectedBrands={selectedBrands}
-              onRemoveBrand={handleToggleBrand}
-              minPrice={minPrice}
-              maxPrice={maxPrice}
-              onClearPrice={() => handlePriceChange(undefined, undefined)}
-              selectedRating={selectedRating}
-              onClearRating={() => setSelectedRating(undefined)}
-              inStockOnly={inStockOnly}
-              onClearInStock={() => setInStockOnly(false)}
-              onSaleOnly={onSaleOnly}
-              onClearOnSale={() => setOnSaleOnly(false)}
-              onClearAll={handleResetAll}
-              totalFilteredCount={filteredProducts.length}
-            />
-
+          <div ref={catalogFeedRef} className="lg:col-span-9 scroll-mt-24">
             {/* Product Cards Feed or Loading Skeleton or Empty State */}
             {isLoading && allProducts.length === 0 ? (
               <CatalogGridSkeleton count={12} />

@@ -216,42 +216,35 @@ export function WishlistView() {
   if (isWishlistDataLoading || (mounted && isAdmin)) {
     return (
       <div className="container py-8 sm:py-12 space-y-8 animate-pulse">
-        {/* Header Skeleton */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 md:pb-6 border-b border-border/60">
-          <div className="space-y-2">
-            <div className="h-4 w-36 bg-muted/60 rounded-full" />
-            <div className="h-8 sm:h-10 w-48 sm:w-64 bg-muted/70 rounded-xl" />
-            <div className="h-4 w-72 sm:w-96 bg-muted/50 rounded" />
+        {/* Header Skeleton (Eyebrow + Title + Right-Aligned Controls) */}
+        <div className="flex items-end justify-between gap-3 sm:gap-4 pb-4 md:pb-6 border-b border-border/60">
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <div className="h-3 w-28 bg-amber-500/20 rounded" />
+            <div className="h-7 sm:h-9 w-48 sm:w-64 bg-muted/70 rounded-xl" />
+            <div className="h-3.5 w-72 sm:w-96 max-w-full bg-muted/50 rounded" />
           </div>
-          <div className="flex gap-2">
-            <div className="h-9 w-20 bg-muted/60 rounded-xl" />
-            <div className="h-9 w-32 bg-muted/60 rounded-xl" />
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="hidden sm:block h-9 w-20 bg-muted/60 rounded-xl" />
+            <div className="h-9 w-28 sm:w-32 bg-amber-500/20 rounded-full" />
           </div>
         </div>
 
-        {/* Wishlist Items List Skeleton */}
-        <div className="overflow-hidden rounded-3xl bg-card storefront-surface divide-y divide-border/60">
-          {Array.from({ length: 4 }).map((_, i) => (
+        {/* Wishlist Items Grid Skeleton (matches default WishlistCardGrid) */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-5">
+          {Array.from({ length: 5 }).map((_, i) => (
             <div
               key={`wishlist-skeleton-${i}`}
-              className="p-4 sm:p-5 flex flex-col lg:grid lg:grid-cols-12 gap-4 items-center justify-between">
-              <div className="w-full lg:col-span-5 flex items-center gap-4">
-                <div className="h-20 w-20 sm:h-22 sm:w-22 rounded-2xl bg-muted/60 shrink-0" />
-                <div className="space-y-2 flex-1">
-                  <div className="h-4 w-3/4 bg-muted/70 rounded" />
-                  <div className="h-3 w-1/3 bg-muted/50 rounded" />
-                  <div className="h-3 w-1/2 bg-muted/40 rounded" />
+              className="flex flex-col rounded-2xl sm:rounded-3xl bg-card storefront-surface overflow-hidden"
+            >
+              <div className="aspect-square w-full bg-muted/50" />
+              <div className="p-3.5 space-y-2.5">
+                <div className="h-3 w-16 rounded bg-muted/60" />
+                <div className="h-4 w-full rounded bg-muted/70" />
+                <div className="h-3.5 w-2/3 rounded bg-muted/50" />
+                <div className="pt-2 flex items-center justify-between gap-2">
+                  <div className="h-5 w-20 rounded bg-muted/80" />
+                  <div className="h-8 w-8 rounded-xl bg-amber-500/20" />
                 </div>
-              </div>
-              <div className="hidden lg:block lg:col-span-2 text-center">
-                <div className="h-6 w-20 bg-muted/60 rounded-full mx-auto" />
-              </div>
-              <div className="hidden lg:block lg:col-span-2 text-center">
-                <div className="h-5 w-24 bg-muted/70 rounded mx-auto" />
-              </div>
-              <div className="w-full lg:col-span-3 flex items-center justify-end gap-2">
-                <div className="h-9 w-28 bg-muted/60 rounded-full" />
-                <div className="h-9 w-9 bg-muted/40 rounded-full" />
               </div>
             </div>
           ))}

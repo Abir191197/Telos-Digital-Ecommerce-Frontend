@@ -7,16 +7,14 @@ export function CartSkeleton() {
     <div className="min-h-screen bg-background text-foreground animate-pulse">
       {/* ── Main Container ── */}
       <main className="container py-6 sm:py-8 space-y-6">
-        {/* Header Skeleton */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-border/60">
-          <div className="space-y-2">
-            <div className="flex items-center gap-3">
-              <div className="h-8 sm:h-9 w-44 rounded-xl bg-muted/80" />
-              <div className="h-6 w-16 rounded-full bg-amber-500/15" />
-            </div>
-            <div className="h-3.5 w-72 sm:w-96 rounded bg-muted/50" />
+        {/* Header Skeleton (Eyebrow + Title + Right-Aligned Action) */}
+        <div className="flex items-end justify-between gap-3 sm:gap-4 pb-4 border-b border-border/60">
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <div className="h-3 w-24 rounded bg-amber-500/20" />
+            <div className="h-7 sm:h-9 w-44 rounded-xl bg-muted/80" />
+            <div className="h-3.5 w-72 sm:w-96 max-w-full rounded bg-muted/50" />
           </div>
-          <div className="h-9 w-24 rounded-xl bg-muted/50 self-start sm:self-auto" />
+          <div className="h-9 w-24 rounded-xl bg-muted/50 shrink-0" />
         </div>
 
         {/* Content Grid (Table + Sidebar) */}

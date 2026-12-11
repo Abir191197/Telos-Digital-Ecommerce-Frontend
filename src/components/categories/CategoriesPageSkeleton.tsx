@@ -17,8 +17,13 @@ export function CategoriesPageSkeleton() {
             <div className="h-9 w-24 rounded-full bg-muted/50" />
           </div>
 
-          {/* Search Box */}
-          <div className="h-10 w-full md:w-72 rounded-2xl bg-card border border-border/60" />
+          {/* Search Box (rounded-full storefront-surface) */}
+          <div className="h-10 w-full md:w-72 rounded-full bg-card storefront-surface shrink-0" />
+        </div>
+
+        {/* Count Row Skeleton */}
+        <div className="mt-3 flex items-center justify-between">
+          <div className="h-3.5 w-40 rounded bg-muted/50" />
         </div>
       </div>
 

@@ -39,33 +39,28 @@ export function FlashDealCardSkeleton() {
 export function FlashDealsSkeleton() {
   return (
     <div className="min-h-screen bg-background text-foreground pb-20 animate-pulse">
-      {/* ── Compact Header Bar Skeleton with Countdown Pill ── */}
-      <section className="container px-3 sm:px-6 pt-6 sm:pt-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border/50">
-          <div>
-            <div className="flex items-center gap-2">
-              <div className="h-8 w-8 rounded-xl bg-amber-500/15" />
-              <div className="h-7 w-36 rounded-xl bg-muted/80" />
-              <div className="h-5 w-16 rounded-full bg-amber-500/20" />
+      {/* ── Compact Header Bar Skeleton (Stretched Icon + Eyebrow + Countdown & Action Pill) ── */}
+      <section className="container px-3 sm:px-6 pt-4 sm:pt-8">
+        <div className="flex items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-border/50">
+          <div className="flex items-stretch gap-3 sm:gap-4 min-w-0 flex-1">
+            <div className="w-12 sm:w-14 self-stretch shrink-0 rounded-2xl bg-muted/80" />
+            <div className="flex flex-col justify-between min-w-0 flex-1 py-0.5 space-y-1.5">
+              <div className="h-3 w-24 rounded bg-amber-500/20" />
+              <div className="h-7 sm:h-8 w-36 rounded-xl bg-muted/80" />
+              <div className="h-3.5 w-64 sm:w-80 max-w-full rounded bg-muted/50" />
             </div>
-            <div className="h-3.5 w-64 sm:w-80 rounded bg-muted/50 mt-2" />
           </div>
 
-          {/* Countdown Pill Skeleton */}
-          <div className="h-8 w-44 rounded-full bg-card border border-border/70 self-start sm:self-auto" />
+          {/* Right Countdown Pill + Action Pill Skeleton */}
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="hidden sm:block h-9 w-36 rounded-full bg-card storefront-surface" />
+            <div className="h-9 w-24 sm:w-32 rounded-full bg-muted/60" />
+          </div>
         </div>
       </section>
 
       {/* ── Flash Deals Grid Skeleton (10 cards matching FlashDealCard) ── */}
-      <section className="container px-3 sm:px-6 py-6 sm:py-8">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <div className="h-5 w-48 rounded bg-muted/80" />
-            <div className="h-3 w-36 rounded bg-muted/50 mt-1.5" />
-          </div>
-          <div className="h-8 w-28 rounded-full bg-muted/60" />
-        </div>
-
+      <section className="container px-3 sm:px-6 py-4 sm:py-6">
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
           {Array.from({ length: 10 }).map((_, i) => (
             <FlashDealCardSkeleton key={i} />

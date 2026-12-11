@@ -4,38 +4,36 @@ export function BrandsPageSkeleton() {
   return (
     <div className="min-h-screen bg-background text-foreground pt-6 sm:pt-8 pb-20 animate-pulse">
       <div className="space-y-12 sm:space-y-16 lg:space-y-20">
-        {/* ── Page Header Bar Skeleton (Title, Count & Search) ── */}
+        {/* ── Page Header Bar Skeleton (Eyebrow, Title & Search) ── */}
         <section className="container px-3 sm:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border/50">
-            <div>
-              <div className="flex items-center gap-2">
-                <div className="h-8 w-44 rounded-xl bg-muted/80" />
-                <div className="h-5 w-8 rounded-full bg-amber-500/20" />
-              </div>
-              <div className="h-3.5 w-72 sm:w-96 max-w-full rounded bg-muted/50 mt-2" />
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-border/50">
+            <div className="space-y-1.5">
+              <div className="h-3 w-36 rounded bg-amber-500/20" />
+              <div className="h-8 w-44 rounded-xl bg-muted/80" />
+              <div className="h-3.5 w-72 sm:w-96 max-w-full rounded bg-muted/50" />
             </div>
 
             {/* Search Bar Skeleton */}
-            <div className="h-9 w-full sm:w-72 rounded-full bg-card storefront-surface" />
+            <div className="h-10 w-full sm:w-72 rounded-full bg-card storefront-surface shrink-0" />
           </div>
         </section>
 
-        {/* ── Brands Grid Skeleton (12 cards matching 185px-205px brand cards) ── */}
+        {/* ── Brands Grid Skeleton (12 cards matching BrandStoreCard nested logo stage) ── */}
         <section className="container px-3 sm:px-6">
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
             {Array.from({ length: 12 }).map((_, i) => (
               <div
                 key={i}
-                className="flex flex-col items-center justify-between p-4 sm:p-5 h-[185px] sm:h-[205px] rounded-3xl bg-card storefront-surface">
-                {/* Logo Capsule Skeleton */}
-                <div className="flex h-16 w-full items-center justify-center">
-                  <div className="h-9 w-24 rounded-xl bg-muted/60" />
+                className="flex flex-col justify-between p-3 sm:p-4 h-[168px] sm:h-[184px] rounded-2xl sm:rounded-3xl bg-card storefront-surface">
+                {/* Recessed Logo Stage Skeleton */}
+                <div className="flex flex-1 w-full items-center justify-center rounded-xl sm:rounded-2xl bg-muted/40">
+                  <div className="h-7 w-20 rounded-lg bg-muted/60" />
                 </div>
 
-                {/* Brand Info & Button Row Skeleton */}
-                <div className="w-full flex items-center justify-between gap-2 pt-2 border-t border-border/40 mt-auto">
+                {/* Brand Info & Action Circle Row Skeleton */}
+                <div className="w-full flex items-center justify-between gap-2 pt-3 px-0.5">
                   <div className="flex-1 flex flex-col gap-1.5 min-w-0">
-                    <div className="h-4 w-20 rounded bg-muted/80" />
+                    <div className="h-3.5 w-20 rounded bg-muted/80" />
                     <div className="h-2.5 w-16 rounded bg-muted/50" />
                   </div>
                   <div className="h-7 w-7 rounded-full bg-muted/50 shrink-0" />
