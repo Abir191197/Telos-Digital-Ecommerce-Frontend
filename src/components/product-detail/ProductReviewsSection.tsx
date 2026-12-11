@@ -1,21 +1,72 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import { ROUTES } from "@/constants";
-import { cn } from "@/lib/utils";
+import React, { useState, useEffect, useMemo, useRef } from "react";
+import { cn, getSafeImageSrc } from "@/lib/utils";
 import { useGetProductReviewsQuery } from "@/services/api/reviews/reviewApi";
 import type { Product, ProductReview } from "@/types/ecommerce.types";
+import { AppImage } from "@/components/shared";
 import { m, type Variants } from "framer-motion";
-import { CheckCircle2, PackageCheck, MessageSquare, Star, Loader2 } from "lucide-react";
-import Link from "next/link";
+import {
+  Check,
+  ChevronDown,
+  Loader2,
+  MessageSquare,
+  Star,
+  X,
+} from "lucide-react";
 
 interface ProductReviewsSectionProps {
   product: Product;
   sectionFadeUp: Variants;
 }
 
+type ReviewSortOption = "newest" | "highest" | "lowest";
+
 const INITIAL_REVIEWS_BATCH = 5;
 const REVIEWS_BATCH_INCREMENT = 5;
+const COMMENT_PREVIEW_LIMIT = 360;
+
+function StarRating({
+  rating,
+  size = "md",
+}: {
+  rating: number;
+  size?: "sm" | "md";
+}) {
+  const iconClass = size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4";
+
+  return (
+    <div
+      className="inline-flex items-center gap-0.5"
+      aria-label={`${rating.toFixed(1)} out of 5 stars`}
+      role="img"
+    >
+      {[1, 2, 3, 4, 5].map((star) => {
+        const fillRatio = Math.max(0, Math.min(1, rating - (star - 1)));
+        const fillPercent = Math.round(fillRatio * 100);
+
+        return (
+          <span key={star} className={cn("relative inline-flex shrink-0", iconClass)}>
+            <Star
+              className={cn(
+                iconClass,
+                "fill-zinc-200 text-zinc-200 dark:fill-zinc-700 dark:text-zinc-700"
+              )}
+            />
+            {fillPercent > 0 && (
+              <span
+                className="absolute inset-0 overflow-hidden"
+                style={{ width: `${fillPercent}%` }}
+              >
+                <Star className={cn(iconClass, "fill-amber-500 text-amber-500")} />
+              </span>
+            )}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
 
 export function ProductReviewsSection({
   product,
@@ -26,23 +77,85 @@ export function ProductReviewsSection({
   });
 
   // Fallback to product.reviews if query hasn't loaded or product came with embedded reviews
-  const reviews: ProductReview[] = reviewsData?.data || product.reviews || [];
+  const reviews: ProductReview[] = useMemo(
+    () => reviewsData?.data || product.reviews || [],
+    [reviewsData?.data, product.reviews]
+  );
+
   const totalReviews =
     reviewsData?.totalReviews ?? product.reviewCount ?? reviews.length;
-  const averageRating = reviewsData?.averageRating ?? product.rating ?? 5.0;
 
-  // Rating breakdown percentages
-  const breakdown = reviewsData?.breakdown || { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
-  const getPercent = (count: number) =>
-    totalReviews > 0 ? Math.round((count / totalReviews) * 100) : 0;
+  const averageRating = useMemo(() => {
+    if (typeof reviewsData?.averageRating === "number") {
+      return reviewsData.averageRating;
+    }
+    if (reviews.length > 0) {
+      const sum = reviews.reduce((acc, rev) => acc + rev.rating, 0);
+      return sum / reviews.length;
+    }
+    return product.rating ?? 0;
+  }, [reviewsData?.averageRating, reviews, product.rating]);
+
+  // Rating breakdown counts for the compact Rating dropdown
+  const breakdown: Record<number, number> = useMemo(() => {
+    if (reviewsData?.breakdown) {
+      return reviewsData.breakdown;
+    }
+    const computed: Record<number, number> = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+    for (const rev of reviews) {
+      const bucket = Math.max(1, Math.min(5, Math.round(rev.rating)));
+      computed[bucket] = (computed[bucket] || 0) + 1;
+    }
+    return computed;
+  }, [reviewsData?.breakdown, reviews]);
+
+  // Compact filter & sort state
+  const [sortBy, setSortBy] = useState<ReviewSortOption>("newest");
+  const [selectedStar, setSelectedStar] = useState<number | null>(null);
+  const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
   // Infinite Scroll State
   const [visibleCount, setVisibleCount] = useState(INITIAL_REVIEWS_BATCH);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
-  const hasMore = visibleCount < reviews.length;
-  const visibleReviews = reviews.slice(0, visibleCount);
+  const hasActiveFilters = selectedStar !== null || verifiedOnly;
+
+  const filteredAndSortedReviews = useMemo(() => {
+    const filtered = reviews.filter((rev) => {
+      if (selectedStar !== null && Math.round(rev.rating) !== selectedStar) {
+        return false;
+      }
+      if (verifiedOnly && !rev.isVerifiedPurchase) {
+        return false;
+      }
+      return true;
+    });
+
+    const sorted = [...filtered];
+    sorted.sort((a, b) => {
+      if (sortBy === "highest") return b.rating - a.rating;
+      if (sortBy === "lowest") return a.rating - b.rating;
+      const dateA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+      const dateB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+      return dateB - dateA;
+    });
+    return sorted;
+  }, [reviews, selectedStar, verifiedOnly, sortBy]);
+
+  const handleResetFilters = () => {
+    setSelectedStar(null);
+    setVerifiedOnly(false);
+    setVisibleCount(INITIAL_REVIEWS_BATCH);
+  };
+
+  const toggleExpand = (id: string) => {
+    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const hasMore = visibleCount < filteredAndSortedReviews.length;
+  const visibleReviews = filteredAndSortedReviews.slice(0, visibleCount);
 
   useEffect(() => {
     if (!hasMore) return;
@@ -54,10 +167,10 @@ export function ProductReviewsSection({
           setIsLoadingMore(true);
           setTimeout(() => {
             setVisibleCount((prev) =>
-              Math.min(prev + REVIEWS_BATCH_INCREMENT, reviews.length)
+              Math.min(prev + REVIEWS_BATCH_INCREMENT, filteredAndSortedReviews.length)
             );
             setIsLoadingMore(false);
-          }, 400);
+          }, 350);
         }
       },
       { rootMargin: "200px" }
@@ -69,7 +182,7 @@ export function ProductReviewsSection({
     return () => {
       if (el) observer.unobserve(el);
     };
-  }, [hasMore, isLoadingMore, reviews.length]);
+  }, [hasMore, isLoadingMore, filteredAndSortedReviews.length]);
 
   return (
     <m.section
@@ -78,172 +191,259 @@ export function ProductReviewsSection({
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-60px" }}
-      className="scroll-mt-28 mt-14 pt-10 border-t border-border/70 space-y-8">
-      {/* Header with Verified Buyer Notice */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div className="space-y-1">
-          <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-            Customer Feedback & Ratings
-          </span>
-          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-            Verified Customer Reviews ({reviews.length})
-          </h2>
-        </div>
-      </div>
+      className="scroll-mt-28 mt-14"
+    >
+      {/* Unified Soft Tinted Reviews Sheet (Minimal Shadow, Compact Top Layer) */}
+      <div className="rounded-2xl sm:rounded-3xl bg-card/60 dark:bg-card/45 border border-border/50 shadow-[0_1px_3px_rgba(0,0,0,0.03)] px-5 sm:px-7 py-5 sm:py-6">
+        {/* Compact Narrow Top Header Layer (Summary Left + Filter Pills Right) */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5">
+          <div className="space-y-1">
+            <h2 className="text-lg sm:text-xl font-extrabold tracking-tight text-foreground leading-tight">
+              Reviews
+            </h2>
 
-      {/* Ratings Overview Card */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 rounded-3xl bg-card border border-border/70 shadow-xs">
-        {/* Left: Big Score (4 cols) */}
-        <div className="md:col-span-4 flex flex-col items-center justify-center text-center p-4 border-b md:border-b-0 md:border-r border-border/60">
-          <span className="text-5xl sm:text-6xl font-bold tracking-tight tabular-nums text-foreground">
-            {averageRating.toFixed(1)}
-          </span>
-          <div className="flex items-center gap-1 mt-2 text-amber-500">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <Star
-                key={star}
-                className={cn(
-                  "h-5 w-5",
-                  star <= Math.round(averageRating)
-                    ? "fill-amber-500 text-amber-500"
-                    : "fill-muted text-muted-foreground/30",
-                )}
-              />
-            ))}
-          </div>
-          <span className="mt-2 text-xs font-semibold text-muted-foreground">
-            Based on {totalReviews} verified{" "}
-            {totalReviews === 1 ? "review" : "reviews"}
-          </span>
-          <span className="mt-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-bold inline-flex items-center gap-1">
-            <CheckCircle2 className="h-3 w-3" /> 100% Genuine BD Purchases
-          </span>
-        </div>
-
-        {/* Right: Star Breakdown Progress Bars (8 cols) */}
-        <div className="md:col-span-8 flex flex-col justify-center space-y-2.5 px-0 md:px-4">
-          {[5, 4, 3, 2, 1].map((starCount) => {
-            const count = breakdown[starCount] || 0;
-            const percent = getPercent(count);
-            return (
-              <div key={starCount} className="flex items-center gap-3 text-xs">
-                <span className="w-12 font-bold text-muted-foreground flex items-center gap-1 shrink-0">
-                  <span>{starCount}</span>
-                  <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
-                </span>
-                <div className="flex-1 h-2.5 rounded-full bg-muted/60 overflow-hidden relative">
-                  <div
-                    className="h-full rounded-full bg-amber-500 transition-all duration-500"
-                    style={{ width: `${percent}%` }}
-                  />
-                </div>
-                <span className="w-10 text-right text-muted-foreground font-mono font-medium shrink-0">
-                  {percent}%
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Reviews List */}
-      <div className="space-y-4">
-        {reviews.length === 0 ? (
-          <div className="p-8 sm:p-12 text-center rounded-3xl border border-border/70 bg-card/50 space-y-3">
-            <div className="h-12 w-12 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center mx-auto">
-              <MessageSquare className="h-6 w-6" />
+            <div className="flex items-center gap-2">
+              <StarRating rating={totalReviews > 0 ? averageRating : 0} size="sm" />
+              <span className="text-sm font-bold text-foreground tabular-nums">
+                {totalReviews.toLocaleString()}
+              </span>
+              <span className="text-border" aria-hidden="true">•</span>
+              <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400 tabular-nums">
+                {totalReviews > 0 ? `${averageRating.toFixed(1)} out of 5` : "No ratings yet"}
+              </span>
             </div>
-            <h3 className="text-base font-bold text-foreground">
+          </div>
+
+          {/* Compact Pill Filter Row (Sort, Rating, Verified Purchases) */}
+          {reviews.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              {/* Sort Pill */}
+              <div className="relative inline-flex items-center">
+                <select
+                  value={sortBy}
+                  onChange={(e) => {
+                    setSortBy(e.target.value as ReviewSortOption);
+                    setVisibleCount(INITIAL_REVIEWS_BATCH);
+                  }}
+                  aria-label="Sort reviews"
+                  className="appearance-none h-8 rounded-full bg-secondary/75 hover:bg-secondary dark:bg-zinc-800/80 dark:hover:bg-zinc-800 pl-3 pr-7 text-xs font-semibold text-foreground transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/40"
+                >
+                  <option value="newest">Sort: Most Recent</option>
+                  <option value="highest">Sort: Highest Rated</option>
+                  <option value="lowest">Sort: Lowest Rated</option>
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-zinc-600 dark:text-zinc-400" />
+              </div>
+
+              {/* Rating Filter Pill */}
+              <div className="relative inline-flex items-center">
+                <select
+                  value={selectedStar ?? ""}
+                  onChange={(e) => {
+                    setSelectedStar(e.target.value ? Number(e.target.value) : null);
+                    setVisibleCount(INITIAL_REVIEWS_BATCH);
+                  }}
+                  aria-label="Filter by star rating"
+                  className={cn(
+                    "appearance-none h-8 rounded-full pl-3 pr-7 text-xs font-semibold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/40",
+                    selectedStar !== null
+                      ? "bg-amber-500 text-zinc-950"
+                      : "bg-secondary/75 hover:bg-secondary dark:bg-zinc-800/80 dark:hover:bg-zinc-800 text-foreground"
+                  )}
+                >
+                  <option value="">Rating: All</option>
+                  {[5, 4, 3, 2, 1].map((star) => (
+                    <option key={star} value={star}>
+                      {star} Stars ({breakdown[star] || 0})
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  className={cn(
+                    "pointer-events-none absolute right-2.5 h-3.5 w-3.5",
+                    selectedStar !== null
+                      ? "text-zinc-950"
+                      : "text-zinc-600 dark:text-zinc-400"
+                  )}
+                />
+              </div>
+
+              {/* Verified Purchases Toggle Pill */}
+              <button
+                type="button"
+                onClick={() => {
+                  setVerifiedOnly((prev) => !prev);
+                  setVisibleCount(INITIAL_REVIEWS_BATCH);
+                }}
+                aria-pressed={verifiedOnly}
+                className={cn(
+                  "inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors cursor-pointer",
+                  verifiedOnly
+                    ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950"
+                    : "bg-secondary/75 hover:bg-secondary dark:bg-zinc-800/80 dark:hover:bg-zinc-800 text-foreground"
+                )}
+              >
+                {verifiedOnly && <Check className="h-3.5 w-3.5 stroke-[2.5]" />}
+                <span>Verified Purchases</span>
+              </button>
+
+              {/* Clear Filters */}
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={handleResetFilters}
+                  className="inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-xs font-bold text-amber-700 dark:text-amber-400 hover:bg-amber-500/10 transition-colors cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                  <span>Clear</span>
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* 1-Column Editorial Review Feed */}
+        {reviews.length === 0 ? (
+          <div className="border-t border-border/50 py-8 text-center space-y-2.5">
+            <div className="h-10 w-10 rounded-2xl bg-amber-500/12 text-amber-700 dark:text-amber-400 flex items-center justify-center mx-auto">
+              <MessageSquare className="h-5 w-5" />
+            </div>
+            <h3 className="text-sm font-bold text-foreground">
               No Customer Reviews Yet
             </h3>
-            <p className="text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
-              Customers who have purchased and received this product can submit
-              their verified rating and review directly from their Account
-              Orders tab upon delivery.
+            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-md mx-auto leading-relaxed">
+              Verified buyers can rate and review this product directly from their
+              Account Orders tab after delivery.
             </p>
-            <div className="pt-1">
-              <Link
-                href={`${ROUTES.ACCOUNT}?tab=orders`}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-card hover:bg-muted text-xs font-bold text-foreground border border-border/70 transition-colors shadow-2xs">
-                <PackageCheck className="h-4 w-4 text-amber-500" />
-                <span>View Delivered Orders</span>
-              </Link>
-            </div>
+          </div>
+        ) : filteredAndSortedReviews.length === 0 ? (
+          <div className="border-t border-border/50 py-8 text-center space-y-2.5">
+            <p className="text-sm font-bold text-foreground">
+              No matching reviews found
+            </p>
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">
+              Try adjusting your rating or verified filter to see all customer feedback.
+            </p>
+            <button
+              type="button"
+              onClick={handleResetFilters}
+              className="inline-flex items-center gap-1.5 rounded-full bg-secondary/80 hover:bg-secondary px-4 py-1.5 text-xs font-bold text-foreground transition-colors cursor-pointer"
+            >
+              Show all reviews
+            </button>
           </div>
         ) : (
-          <div className="space-y-4">
-            {visibleReviews.map((rev) => (
-              <div
-                key={rev.id}
-                className="p-5 sm:p-6 rounded-2xl border border-border/70 bg-card space-y-3.5 hover:border-border transition-colors">
-                {/* Top Bar: Stars + Verified Badge + Date */}
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-1">
-                      {[1, 2, 3, 4, 5].map((s) => (
-                        <Star
-                          key={s}
-                          className={cn(
-                            "h-3.5 w-3.5",
-                            s <= rev.rating
-                              ? "fill-amber-500 text-amber-500"
-                              : "fill-muted text-muted-foreground/30",
-                          )}
-                        />
-                      ))}
+          <div className="border-t border-border/50 divide-y divide-border/50">
+            {visibleReviews.map((rev) => {
+              const authorName = rev.customer?.name || "Verified Customer";
+              const avatarSrc = getSafeImageSrc(rev.customer?.avatar);
+              const formattedDate = rev.createdAt
+                ? new Date(rev.createdAt).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                  })
+                : "Recently";
+
+              const comment = rev.comment || "";
+              const isLongComment = comment.length > COMMENT_PREVIEW_LIMIT;
+              const isExpanded = Boolean(expandedIds[rev.id]);
+              const displayedComment =
+                isLongComment && !isExpanded
+                  ? `${comment.slice(0, COMMENT_PREVIEW_LIMIT).trimEnd()}...`
+                  : comment;
+
+              return (
+                <article
+                  key={rev.id}
+                  className="py-5 first:pt-5 last:pb-1 flex flex-col md:flex-row gap-4 md:gap-8 items-start"
+                >
+                  {/* Left Author & Rating Meta Column */}
+                  <div className="w-full md:w-52 shrink-0 flex items-start justify-between md:flex-col gap-3 md:gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="relative h-9 w-9 shrink-0 rounded-full overflow-hidden bg-amber-500/15 text-amber-800 dark:text-amber-300 flex items-center justify-center font-bold text-xs uppercase select-none">
+                        {avatarSrc ? (
+                          <AppImage
+                            src={avatarSrc}
+                            alt={authorName}
+                            fill
+                            sizes="36px"
+                            fallbackIconSize={14}
+                            containerClassName="p-0"
+                            className="object-cover"
+                          />
+                        ) : (
+                          authorName[0]
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold text-foreground leading-tight truncate">
+                          {authorName}
+                        </p>
+                        {/* Mobile-only verified tag inline under name */}
+                        {rev.isVerifiedPurchase && (
+                          <span className="md:hidden mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                            <Check className="h-3 w-3 stroke-[2.5] shrink-0" />
+                            <span>Verified Purchase</span>
+                          </span>
+                        )}
+                      </div>
                     </div>
-                    {rev.isVerifiedPurchase && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 text-[10px] font-bold">
-                        <CheckCircle2 className="h-2.5 w-2.5" /> Verified Purchase
-                      </span>
+
+                    {/* Stars, Date, Verified (stacked cleanly on desktop, right-aligned on mobile) */}
+                    <div className="flex flex-col items-end md:items-start gap-1 shrink-0 md:pt-0.5">
+                      <StarRating rating={rev.rating} size="sm" />
+                      <time className="text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
+                        {formattedDate}
+                      </time>
+                      {rev.isVerifiedPurchase && (
+                        <span className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400 pt-0.5">
+                          <Check className="h-3.5 w-3.5 stroke-[2.5] shrink-0" />
+                          <span>Verified Purchase</span>
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Right Review Body Column (fills remaining width evenly) */}
+                  <div className="flex-1 min-w-0 space-y-1.5">
+                    {rev.title && (
+                      <h3 className="text-sm sm:text-[15px] font-bold text-foreground leading-snug">
+                        {rev.title}
+                      </h3>
+                    )}
+
+                    {comment && (
+                      <div className="space-y-1.5">
+                        <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed whitespace-pre-line">
+                          {displayedComment}
+                        </p>
+                        {isLongComment && (
+                          <button
+                            type="button"
+                            onClick={() => toggleExpand(rev.id)}
+                            className="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer"
+                          >
+                            {isExpanded ? "Show less" : "Read more"}
+                          </button>
+                        )}
+                      </div>
                     )}
                   </div>
-
-                  <span className="text-[11px] text-muted-foreground">
-                    {rev.createdAt
-                      ? new Date(rev.createdAt).toLocaleDateString("en-GB", {
-                          day: "numeric",
-                          month: "short",
-                          year: "numeric",
-                        })
-                      : "Recently"}
-                  </span>
-                </div>
-
-                {/* Title & Comment */}
-                <div className="space-y-1.5">
-                  {rev.title && (
-                    <h4 className="text-sm sm:text-base font-bold text-foreground leading-snug">
-                      {rev.title}
-                    </h4>
-                  )}
-                  {rev.comment && (
-                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed whitespace-pre-line">
-                      {rev.comment}
-                    </p>
-                  )}
-                </div>
-
-                {/* Reviewer Footnote */}
-                <div className="pt-2 border-t border-border/40 flex items-center gap-2.5 text-xs text-muted-foreground">
-                  <div className="h-6 w-6 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 flex items-center justify-center font-bold text-[10px] uppercase">
-                    {rev.customer?.name?.[0] || "C"}
-                  </div>
-                  <span className="font-semibold text-foreground">
-                    {rev.customer?.name || "Verified Customer"}
-                  </span>
-                </div>
-              </div>
-            ))}
+                </article>
+              );
+            })}
 
             {/* Infinite Scroll Sentinel / Loading Spinner */}
             {hasMore && (
               <div
                 ref={loadMoreRef}
-                className="py-6 flex flex-col items-center justify-center gap-2 text-muted-foreground">
+                className="py-5 flex flex-col items-center justify-center gap-2 text-zinc-600 dark:text-zinc-400"
+              >
                 <Loader2 className="h-5 w-5 animate-spin text-amber-500" />
                 <span className="text-xs font-medium">
-                  Loading more reviews ({visibleReviews.length} of {reviews.length})...
+                  Loading more reviews ({visibleReviews.length} of{" "}
+                  {filteredAndSortedReviews.length})...
                 </span>
               </div>
             )}

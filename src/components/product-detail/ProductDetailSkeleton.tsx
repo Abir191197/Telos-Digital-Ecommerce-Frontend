@@ -155,13 +155,45 @@ export function ProductDetailSkeleton() {
           </div>
         </div>
 
-        {/* ⭐ Reviews Section Skeleton ⭐ */}
-        <div className="mt-14 pt-10 border-t border-border/70 space-y-6">
-          <div className="space-y-2">
-            <div className="h-3 w-28 rounded bg-amber-500/20" />
-            <div className="h-7 w-56 rounded-xl bg-muted/70" />
+        {/* ⭐ Reviews Section Skeleton (Unified Soft Tinted Sheet + Narrow Top Layer) ⭐ */}
+        <div className="mt-14">
+          <div className="rounded-2xl sm:rounded-3xl bg-card/60 dark:bg-card/45 border border-border/50 px-5 sm:px-7 py-5 sm:py-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5">
+              <div className="space-y-1.5">
+                <div className="h-6 w-24 rounded-lg bg-muted/80" />
+                <div className="h-4 w-44 rounded bg-amber-500/20" />
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                <div className="h-8 w-32 rounded-full bg-muted/50" />
+                <div className="h-8 w-24 rounded-full bg-muted/50" />
+                <div className="h-8 w-32 rounded-full bg-muted/50" />
+              </div>
+            </div>
+
+            <div className="border-t border-border/50 divide-y divide-border/50">
+              {[...Array(2)].map((_, i) => (
+                <div
+                  key={i}
+                  className="py-5 flex flex-col md:flex-row gap-4 md:gap-8 items-start"
+                >
+                  <div className="w-full md:w-52 shrink-0 space-y-2">
+                    <div className="flex items-center gap-2.5">
+                      <div className="h-9 w-9 rounded-full bg-muted/70" />
+                      <div className="h-3.5 w-24 rounded bg-muted/80" />
+                    </div>
+                    <div className="h-3.5 w-20 rounded bg-amber-500/20" />
+                    <div className="h-3 w-16 rounded bg-muted/40" />
+                  </div>
+                  <div className="flex-1 w-full min-w-0 space-y-2">
+                    <div className="h-4 w-56 rounded bg-muted/80" />
+                    <div className="h-3.5 w-full rounded bg-muted/50" />
+                    <div className="h-3.5 w-5/6 rounded bg-muted/50" />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="h-36 rounded-3xl bg-card border border-border/70" />
         </div>
 
         {/* 📦 Related Products Skeleton 📦 */}
