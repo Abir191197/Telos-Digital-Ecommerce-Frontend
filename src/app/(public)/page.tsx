@@ -12,7 +12,9 @@ import {
   OfficialBrandsSection,
   SupportAndHelpstrip,
 } from "@/components/home";
-import { TrustGuaranteeCards } from "@/components/shared";
+import { TrustGuaranteeCards } from "@/components/shared/TrustGuaranteeCards";
+import { FlagshipCampaignBanner } from "@/components/home/FlagshipCampaignBanner";
+import { DualOfferCampaignCards } from "@/components/home/DualOfferCampaignCards";
 import { serverFetchProducts } from "@/lib/api/server-fetch";
 
 // ── ISR: Rebuild cached HTML every 60 seconds in the background ───────────────
@@ -57,6 +59,9 @@ export default async function HomePage() {
         {/* Dynamic Multi-Height & Multi-Weight Bento Lifestyle Showcase */}
         <BentoShowcaseSection />
 
+        {/* ── Campaign Banner 1: Pro Workstations Flagship Launch ── */}
+        <FlagshipCampaignBanner />
+
         {/* Shop By Budget Section (Under ৳5k, Under ৳15k, Under ৳35k, ৳35k+) */}
         <ShopByBudgetSection initialProducts={initialProducts} />
 
@@ -72,6 +77,9 @@ export default async function HomePage() {
           subtitle="Top performance laptops for creators, software developers, and professionals"
           limit={5}
         />
+
+        {/* ── Campaign Banner 2: Dual Audio Week + Welcome Privilege Offer Cards ── */}
+        <DualOfferCampaignCards />
 
         {/* Best Sellers Leaderboard (#1, #2, #3, #4) */}
         <BestSellersLeaderboard initialProducts={initialProducts} />
