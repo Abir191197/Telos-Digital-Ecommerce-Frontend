@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import { ProductCard } from "@/components/common";
 import { SectionHeader } from "@/components/shared";
 import { ROUTES } from "@/constants";
@@ -21,8 +21,10 @@ export function FeaturedProductsTabs({ initialProducts }: FeaturedProductsTabsPr
   const allProducts = serverProducts?.data ?? initialProducts ?? [];
   const isLoading = rtkLoading && !initialProducts;
 
-  const featuredProducts = React.useMemo(() => {
-    return allProducts.slice(0, 10);
+  const featuredProducts = useMemo(() => {
+    return [...allProducts]
+      .sort((a, b) => (a.isFeatured === b.isFeatured ? 0 : a.isFeatured ? -1 : 1))
+      .slice(0, 10);
   }, [allProducts]);
 
   return (
@@ -38,13 +40,13 @@ export function FeaturedProductsTabs({ initialProducts }: FeaturedProductsTabsPr
         }}
       />
 
-      {/* Product Grid: 2 cols on mobile, 3 on md, 5 on xl desktop */}
+      {/* Product Grid: 2 cols on mobile, 3 on sm, 5 on xl desktop */}
       {isLoading ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4 animate-pulse">
+        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-4 animate-pulse">
           {Array.from({ length: 10 }).map((_, i) => (
             <div
               key={`featured-skeleton-${i}`}
-              className="rounded-3xl border border-border/50 bg-card p-2.5 flex flex-col h-[340px] justify-between"
+              className="rounded-3xl border border-border/50 bg-card p-3 flex flex-col h-[340px] justify-between"
             >
               <div className="aspect-square w-full rounded-2xl bg-muted/60" />
               <div className="p-2 space-y-2">
@@ -57,7 +59,7 @@ export function FeaturedProductsTabs({ initialProducts }: FeaturedProductsTabsPr
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-4">
           {featuredProducts.map((product) => (
             <div key={product.id} className="transition-all duration-300">
               <ProductCard product={product} />
@@ -68,5 +70,3 @@ export function FeaturedProductsTabs({ initialProducts }: FeaturedProductsTabsPr
     </section>
   );
 }
-
-
