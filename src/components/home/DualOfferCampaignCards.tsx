@@ -84,25 +84,24 @@ export function DualOfferCampaignCards() {
             </div>
           </m.div>
 
-          {/* Card 2: Obsidian Editorial Category Campaign (Creator Cameras & Optics) */}
+          {/* Card 2: Anodized Graphite Editorial Category Campaign (Creator Cameras & Optics) */}
           <m.div
             variants={cardVariants}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border-0 bg-[#050506] text-white min-h-[250px] sm:min-h-[270px] storefront-card"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border-0 bg-[#18181b] text-white min-h-[250px] sm:min-h-[270px] storefront-card"
           >
-            {/* Right Uncropped Studio Camera Visual */}
+            {/* Right Uncropped Studio Camera Visual (mix-blend-lighten on #18181b + closest-side alpha mask) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 hidden sm:flex items-center justify-center w-[48%] pr-4"
+              className="pointer-events-none absolute inset-y-0 right-0 hidden sm:flex items-center justify-center w-[50%] pr-2 mix-blend-lighten"
             >
-              <div className="relative w-full aspect-[4/3]">
+              <div className="relative w-full aspect-[4/3] [mask-image:radial-gradient(closest-side,black_62%,transparent_100%)] [-webkit-mask-image:radial-gradient(closest-side,black_62%,transparent_100%)]">
                 <Image
                   src="/images/campaigns/cameras-optics.jpg"
                   alt=""
                   fill
-                  sizes="(max-width: 1024px) 50vw, 320px"
-                  className="object-contain object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  sizes="(max-width: 1024px) 50vw, 360px"
+                  className="object-contain object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                 />
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_58%,#050506_100%)]" />
               </div>
             </div>
 
