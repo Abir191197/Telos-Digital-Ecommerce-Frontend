@@ -54,12 +54,7 @@ export function CategoryDetailView({
           <CategoryRecentlyViewedSection products={recentlyViewed} />
         )}
 
-        {/* ── 4. BD Trust & Guarantee Strip ── */}
-        <section className="container px-3 sm:px-6">
-          <TrustGuaranteeCards />
-        </section>
-
-        {/* ── 5. Sister Aisles / Related Categories Strip (Rich Visual Redesign) ── */}
+        {/* ── 4. Sister Aisles / Related Categories Strip ── */}
         {sisterCategories.length > 0 && (
           <section className="container px-3 sm:px-6">
             <div className="rounded-3xl bg-card p-6 sm:p-8 storefront-surface space-y-6">
@@ -132,8 +127,13 @@ export function CategoryDetailView({
           </section>
         )}
 
-        {/* ── 6. Bottom Support & Dhaka Hotline CTA (Placed below All Strips) ── */}
-        <section className="container px-3 sm:px-6 pt-2">
+        {/* ── 5. 4 Trust & Guarantee Strip Cards (directly above Support CTA) ── */}
+        <section className="container px-3 sm:px-6">
+          <TrustGuaranteeCards />
+        </section>
+
+        {/* ── 6. Bottom Support & Dhaka Hotline CTA ── */}
+        <section className="container px-3 sm:px-6">
           <SupportAndHelpstrip />
         </section>
       </div>

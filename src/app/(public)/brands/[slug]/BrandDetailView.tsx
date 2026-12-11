@@ -3,11 +3,17 @@
 import React, { use } from "react";
 import Link from "next/link";
 import { ROUTES } from "@/constants";
-import { ChevronRight, Award, ShieldCheck, Package } from "lucide-react";
+import { ChevronRight, Award, ShieldCheck, Package, BadgeCheck } from "lucide-react";
 import { useGetBrandBySlugQuery, useGetBrandsQuery } from "@/services/api/brands/brandApi";
 import { useGetProductsQuery } from "@/services/api/products/productApi";
 import { ProductCard } from "@/components/common";
-import { TrustGuaranteeCards, SupportAndHelpstrip, BrandLogoDisplay, SectionActionLink } from "@/components/shared";
+import {
+  TrustGuaranteeCards,
+  SupportAndHelpstrip,
+  BrandLogoDisplay,
+  BrandStoreCard,
+  SectionHeader,
+} from "@/components/shared";
 import { LazyMotion, domAnimation, m, type Variants } from "framer-motion";
 import { BrandDetailSkeleton } from "./BrandDetailSkeleton";
 
@@ -181,67 +187,36 @@ export function BrandDetailView({ params }: Props) {
             )}
           </section>
 
-          {/* ── Trust & Guarantee Cards ── */}
-          <section className="container px-3 sm:px-6">
-            <TrustGuaranteeCards />
-          </section>
-
-          {/* ── Explore Other Brands ── */}
+          {/* ── Explore Other Brands (flat on canvas, unified cards) ── */}
           {otherBrands.length > 0 && (
-            <section className="container px-3 sm:px-6">
-              <div className="rounded-3xl bg-card p-6 sm:p-8 storefront-surface space-y-6">
-                <div className="flex items-end justify-between gap-3 pb-4 border-b border-border/50">
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-base sm:text-lg font-extrabold text-foreground tracking-tight leading-tight">
-                      Explore Other Brands
-                    </h3>
-                    <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400 leading-snug line-clamp-2">
-                      Discover more official brand stores with authorized warranty.
-                    </p>
-                  </div>
+            <section className="container px-3 sm:px-6" aria-label="Explore Other Brands">
+              <SectionHeader
+                eyebrow="Official Partners"
+                eyebrowIcon={<BadgeCheck className="h-3.5 w-3.5 shrink-0" />}
+                title="Explore Other Brands"
+                subtitle="Discover more official brand stores with authorized warranty."
+                action={{
+                  href: ROUTES.BRANDS,
+                  label: "View All Brands",
+                  mobileLabel: "View All",
+                }}
+              />
 
-                  <SectionActionLink
-                    href={ROUTES.BRANDS}
-                    label="View All Brands"
-                    mobileLabel="View All"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
-                  {otherBrands.map((otherBrand) => (
-                    <Link
-                      key={otherBrand.id}
-                      href={ROUTES.BRAND_DETAIL(otherBrand.slug)}
-                      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-card storefront-card hover:-translate-y-1 p-4"
-                    >
-                      {/* Brand Image */}
-                      <div className="relative h-16 sm:h-20 w-full flex items-center justify-center overflow-hidden mb-3">
-                        <BrandLogoDisplay
-                          name={otherBrand.name}
-                          slug={otherBrand.slug}
-                          image={otherBrand.image}
-                          className="h-10 sm:h-12 max-w-[90px] object-contain"
-                        />
-                      </div>
-
-                      {/* Brand Info */}
-                      <div>
-                        <span className="block text-xs font-bold text-foreground line-clamp-1 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
-                          {otherBrand.name}
-                        </span>
-                        <span className="block text-[11px] text-muted-foreground font-medium mt-0.5 line-clamp-1">
-                          {otherBrand.tagline || "Official Store"}
-                        </span>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                {otherBrands.map((otherBrand) => (
+                  <BrandStoreCard key={otherBrand.id} brand={otherBrand} />
+                ))}
               </div>
             </section>
           )}
 
-          {/* ── Support Strip ── */}
-          <section className="container px-3 sm:px-6 pt-2">
+          {/* ── 4 Trust & Guarantee Strip Cards (directly above Support CTA) ── */}
+          <section className="container px-3 sm:px-6">
+            <TrustGuaranteeCards />
+          </section>
+
+          {/* ── Support CTA Strip ── */}
+          <section className="container px-3 sm:px-6">
             <SupportAndHelpstrip />
           </section>
         </div>

@@ -9,3 +9,4 @@ export { FlashCountdownTimer } from "./FlashCountdownTimer";
 export { BackToTopButton } from "./BackToTopButton";
 export { FloatingCartButton } from "./FloatingCartButton";
 export { SectionHeader, SectionActionLink } from "./SectionHeader";
+export { BrandStoreCard } from "./BrandStoreCard";
