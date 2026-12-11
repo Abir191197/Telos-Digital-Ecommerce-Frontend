@@ -28,10 +28,22 @@ export function BackToTopButton() {
       return;
     }
 
+    const footer = document.querySelector("footer");
+    const hasVisibleFooter = Boolean(
+      footer && footer.getClientRects().length > 0
+    );
+    const mobileNavOffset = window.innerWidth < 768 ? 64 : 0;
+    const reachedFooterStart =
+      hasVisibleFooter && footer
+        ? footer.getBoundingClientRect().top <= viewportHeight - mobileNavOffset
+        : false;
+
     const remaining = docHeight - (scrollY + viewportHeight);
     const progress = scrollY / scrollable;
     setIsNearEnd(
-      remaining <= END_THRESHOLD_PX || progress >= END_PROGRESS_RATIO
+      reachedFooterStart ||
+        remaining <= END_THRESHOLD_PX ||
+        progress >= END_PROGRESS_RATIO
     );
   }, []);
 
