@@ -58,7 +58,7 @@ export function HeroSidePromoCards() {
       {PROMO_CARDS.map((card) => {
         const Icon = card.icon;
         return (
-          <div key={card.id} className="lg:flex-1 min-h-0">
+          <div key={card.id} className="h-full lg:flex-1 min-h-0">
             <Link
               href={card.href}
               className={`relative h-full w-full flex flex-col justify-between gap-4 overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br ${card.cardBgClass} p-4 sm:p-6 lg:p-5 xl:p-6 border-0 storefront-card active:scale-[0.99] group`}
@@ -79,7 +79,7 @@ export function HeroSidePromoCards() {
               </div>
 
               {/* Grounded Lower Stack: Badge + Title/Subtitle + CTA */}
-              <div className="relative z-10 mt-auto space-y-4">
+              <div className="relative z-10 mt-auto space-y-3 sm:space-y-4">
                 <div className="flex flex-col items-start gap-2">
                   <span
                     className={`inline-flex items-center px-2.5 py-1 rounded-full ${card.badgeClass} text-[10px] font-bold uppercase tracking-wider leading-none`}

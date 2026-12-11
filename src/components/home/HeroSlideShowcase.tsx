@@ -40,7 +40,7 @@ export function HeroSlideShowcase({
 }: HeroSlideShowcaseProps) {
   return (
     <div className="md:col-span-5 flex justify-center md:justify-end md:self-stretch">
-      <div className="relative w-full max-w-[304px] md:h-full flex flex-col justify-between rounded-2xl sm:rounded-3xl bg-white/45 dark:bg-zinc-900/50 backdrop-blur-2xl p-4 sm:p-6 storefront-card border-0 hover:bg-white/55 dark:hover:bg-zinc-900/60 group">
+      <div className="relative w-full md:max-w-[304px] md:h-full flex flex-col justify-between rounded-2xl sm:rounded-3xl bg-white/45 dark:bg-zinc-900/50 backdrop-blur-2xl p-4 sm:p-6 storefront-card border-0 hover:bg-white/55 dark:hover:bg-zinc-900/60 group">
         {/* Ambient Glow Pedestal behind product */}
         <div
           aria-hidden="true"
@@ -49,13 +49,13 @@ export function HeroSlideShowcase({
 
         {/* Top Bar: Store Badge & Tag Pill */}
         <div className="relative z-10 pointer-events-none flex items-center justify-between gap-2 pb-3">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-white/90 dark:bg-zinc-800/90 px-2.5 py-1 text-[10px] font-semibold leading-none text-zinc-800 dark:text-zinc-200 shadow-xs">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            <span>{activeSlide.shopName}</span>
+          <div className="inline-flex min-w-0 items-center gap-1.5 rounded-full bg-white/90 dark:bg-zinc-800/90 px-2.5 py-1 text-[10px] font-semibold leading-none text-zinc-800 dark:text-zinc-200 shadow-xs">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
+            <span className="truncate">{activeSlide.shopName}</span>
           </div>
 
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300 font-bold uppercase tracking-wider px-2.5 py-1 text-[10px] leading-none">
-            <Tag className="h-3 w-3" />
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500/15 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300 font-bold uppercase tracking-wider px-2.5 py-1 text-[10px] leading-none">
+            <Tag className="h-3 w-3 shrink-0" />
             <span>{activeSlide.tag}</span>
           </span>
         </div>
@@ -74,16 +74,16 @@ export function HeroSlideShowcase({
 
         {/* Glass Info & Dots Footer (stretched link covers whole card except z-20 dots) */}
         <div className="mt-3 pt-3 border-t border-zinc-200/70 dark:border-zinc-800">
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center justify-between gap-2 sm:gap-3">
             <div className="relative z-10 pointer-events-none min-w-0 flex-1 text-left">
               <div className="text-[12px] font-semibold text-zinc-700 dark:text-zinc-300 truncate">
                 {activeSlide.imageAlt}
               </div>
-              <div className="flex items-baseline gap-2">
-                <span className="text-xl font-bold tracking-tight tabular-nums text-zinc-950 dark:text-white">
+              <div className="flex items-baseline gap-1.5 sm:gap-2">
+                <span className="text-lg sm:text-xl font-bold tracking-tight tabular-nums text-zinc-950 dark:text-white">
                   {activeSlide.price}
                 </span>
-                <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                <span className="text-[10px] sm:text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
                   In Stock
                 </span>
               </div>
@@ -92,7 +92,7 @@ export function HeroSlideShowcase({
             <Link
               href={activeSlide.ctaLink}
               aria-label={`Explore ${activeSlide.imageAlt}`}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-amber-500 group-hover:bg-amber-400 text-zinc-950 font-bold px-4 text-xs shadow-sm active:scale-95 transition-all after:content-[''] after:absolute after:inset-0 after:z-10"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-amber-500 group-hover:bg-amber-400 text-zinc-950 font-bold px-3.5 sm:px-4 text-xs shadow-sm active:scale-95 transition-all after:content-[''] after:absolute after:inset-0 after:z-10"
             >
               <span className="relative z-10">Explore</span>
               <ArrowRight className="relative z-10 h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 stroke-[2.5]" />

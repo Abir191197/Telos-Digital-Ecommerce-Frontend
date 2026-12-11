@@ -108,7 +108,7 @@ export function HeroBanner({ autoSwipeDurationMs = 3800 }: HeroBannerProps) {
                 className="pointer-events-none absolute -bottom-24 right-1/4 h-80 w-80 rounded-full bg-rose-400/20 dark:bg-rose-500/15 opacity-20 blur-[90px]"
               />
 
-              <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center flex-1">
+              <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-8 items-center flex-1">
                 {/* Left Content Column */}
                 <HeroContentBlock />
 
