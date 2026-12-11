@@ -97,7 +97,9 @@ export function CatalogView({
   const availableBrands = useMemo(() => {
     const map = new Map<string, number>();
     allProducts.forEach((p) => {
-      map.set(p.brand, (map.get(p.brand) || 0) + 1);
+      const brandName = p.brand?.trim();
+      if (!brandName || /^(brand|unknown|n\/a|none)$/i.test(brandName)) return;
+      map.set(brandName, (map.get(brandName) || 0) + 1);
     });
     return Array.from(map.entries())
       .map(([name, count]) => ({ name, count }))
@@ -312,8 +314,8 @@ export function CatalogView({
         {/* Main Catalog Two-Column Layout (Sidebar & Row 1 Cards flush at top) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Faceted Filter Sidebar (Desktop) */}
-          <aside className="hidden lg:block lg:col-span-3 sticky top-[150px] self-start rounded-3xl bg-card border-0 storefront-surface">
-            <div className="p-5 max-h-[calc(100vh-175px)] overflow-y-auto overscroll-contain scrollbar-none">
+          <aside className="hidden lg:flex lg:flex-col lg:col-span-3 sticky top-[148px] self-start rounded-3xl bg-card border-0 storefront-surface max-h-[calc(100vh-164px)] overflow-hidden">
+            <div className="p-5 flex flex-col min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-none">
               <FilterSidebar
                 availableBrands={availableBrands}
                 selectedBrands={selectedBrands}
@@ -359,24 +361,24 @@ export function CatalogView({
                 skeletonCount={Math.min(BATCH_INCREMENT, filteredProducts.length - displayedProducts.length || BATCH_INCREMENT)}
               />
             )}
-
-            {/* Infinite Scroll Trigger Sentinel */}
-            {!isLoading && hasMore && (
-              <div
-                ref={loadMoreTriggerRef}
-                aria-hidden="true"
-                className="h-8 w-full pointer-events-none"
-              />
-            )}
-
-            {!isLoading && !hasMore && filteredProducts.length > INITIAL_BATCH_SIZE && (
-              <div className="py-8 flex items-center justify-center gap-1.5 text-xs font-medium text-muted-foreground border-t border-border/40 mt-6">
-                <CheckCircle2 className="h-4 w-4 text-amber-500" />
-                <span>All {filteredProducts.length} verified products loaded</span>
-              </div>
-            )}
           </div>
         </div>
+
+        {/* Full-Width Infinite Scroll Sentinel & Completion Bar (keeps Sidebar + Last Row flush) */}
+        {!isLoading && hasMore && (
+          <div
+            ref={loadMoreTriggerRef}
+            aria-hidden="true"
+            className="h-8 w-full pointer-events-none"
+          />
+        )}
+
+        {!isLoading && !hasMore && filteredProducts.length > INITIAL_BATCH_SIZE && (
+          <div className="pt-4 pb-1 flex items-center justify-end gap-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 border-t border-border/50">
+            <CheckCircle2 className="h-4 w-4 text-amber-500" />
+            <span>All {filteredProducts.length} verified products loaded</span>
+          </div>
+        )}
 
         {/* Mobile Filter Drawer Slide-over */}
         <CatalogMobileDrawer

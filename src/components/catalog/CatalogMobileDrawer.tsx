@@ -58,21 +58,32 @@ export function CatalogMobileDrawer({
 
       {/* Drawer panel */}
       <div className="relative ml-auto flex h-full w-full max-w-xs flex-col bg-background p-5 shadow-2xl overflow-y-auto">
-        <div className="flex items-center justify-between pb-3 border-b border-border/70 mb-4">
+        <div className="flex items-center justify-between pb-3.5 border-b border-border/50">
           <div className="flex items-center gap-2">
-            <SlidersHorizontal className="h-4 w-4 text-amber-500" />
-            <h3 className="text-sm font-black uppercase tracking-wider text-foreground">
-              Refine Catalog
+            <SlidersHorizontal className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+            <h3 className="text-sm font-extrabold tracking-tight text-foreground">
+              Filters
             </h3>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close filters"
-            className="p-1 rounded-lg text-muted-foreground hover:bg-muted"
-          >
-            <X className="h-5 w-5" />
-          </button>
+          <div className="flex items-center gap-2">
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={onResetAll}
+                className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer"
+              >
+                Reset
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close filters"
+              className="p-1 rounded-lg text-zinc-500 hover:text-foreground hover:bg-muted cursor-pointer"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
         </div>
 
         <FilterSidebar
@@ -91,6 +102,7 @@ export function CatalogMobileDrawer({
           onToggleOnSale={onToggleOnSale}
           onResetAll={onResetAll}
           hasActiveFilters={hasActiveFilters}
+          hideHeader
         />
 
         <div className="mt-8 pt-4 border-t border-border/40">
