@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { AppImage } from "@/components/shared";
+import { ProductImageDisplay } from "@/components/shared";
 import {
   Heart,
   LayoutList,
@@ -122,10 +122,12 @@ export function WishlistTab({
                   href={`/products/${item.slug || item.id}`}
                   className="relative h-18 w-18 sm:h-20 sm:w-20 shrink-0 rounded-2xl overflow-hidden bg-muted/40 shadow-2xs group cursor-pointer border border-border/40"
                 >
-                  <AppImage
+                  <ProductImageDisplay
                     src={item.thumbnail}
+                    images={item.images}
                     alt={item.name}
                     fill
+                    sizes="80px"
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                     fallbackIconSize={20}
                   />
@@ -196,10 +198,12 @@ export function WishlistTab({
                   href={`/products/${item.slug || item.id}`}
                   className="relative aspect-square w-full rounded-2xl overflow-hidden bg-muted/30 block group cursor-pointer shadow-2xs border border-border/40"
                 >
-                  <AppImage
+                  <ProductImageDisplay
                     src={item.thumbnail}
+                    images={item.images}
                     alt={item.name}
                     fill
+                    sizes="(max-width: 640px) 100vw, 33vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                     fallbackIconSize={24}
                   />

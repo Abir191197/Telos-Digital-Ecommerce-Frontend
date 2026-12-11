@@ -41,11 +41,12 @@ export function CartSavedForLaterShelf({
         {wishlistItems.slice(0, 4).map((savedProduct) => (
           <div
             key={savedProduct.id}
-            className="flex items-center gap-3 p-3 rounded-2xl bg-muted/20 border border-border/50 hover:border-amber-500/30 transition-colors"
+            className="group flex items-center gap-3 p-3 rounded-2xl bg-muted/20 border border-border/50 hover:border-amber-500/30 transition-colors"
           >
             <div className="relative h-14 w-14 shrink-0 rounded-xl overflow-hidden bg-background border border-border/50">
               <ProductImageDisplay
                 src={savedProduct.thumbnail}
+                images={savedProduct.images}
                 alt={savedProduct.name}
                 fill
                 sizes="56px"

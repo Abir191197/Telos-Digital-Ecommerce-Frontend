@@ -23,6 +23,25 @@ import type { Product, ProductVariant } from "@/types/ecommerce.types";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
+function resolveSyncedProductImages(
+  rawImages: unknown,
+  existingImages?: string[],
+  fallbackThumb?: string | null,
+): string[] {
+  if (Array.isArray(rawImages)) {
+    const serverUrls = rawImages
+      .map((img: unknown) =>
+        typeof img === "string" ? img : (img as { url?: string })?.url,
+      )
+      .filter((u: unknown): u is string => typeof u === "string" && u.length > 0);
+    if (serverUrls.length > 0) return serverUrls;
+  }
+  if (existingImages && existingImages.length > 0) {
+    return existingImages;
+  }
+  return fallbackThumb ? [fallbackThumb] : [];
+}
+
 export function CartWishlistSync() {
   const pathname = usePathname();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -81,10 +100,19 @@ export function CartWishlistSync() {
       if (hasUnsyncedGuestItems(user?.id)) {
         return;
       }
+      const existingCartItems = useCartStore.getState().items;
       const serverItems: CartItem[] = cartResponse.data.items.map((it) => {
         const productThumbnail =
           it.product.thumbnail ||
           "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=80";
+        const existingMatch = existingCartItems.find(
+          (ci) => ci.product.id === it.product.id
+        );
+        const resolvedImages = resolveSyncedProductImages(
+          (it.product as { images?: unknown }).images,
+          existingMatch?.product.images,
+          productThumbnail,
+        );
 
         const product: Product = {
           ...it.product,
@@ -92,7 +120,7 @@ export function CartWishlistSync() {
           description: (it.product as any).description || "",
           category: (it.product.category?.name || "General") as any,
           brand: (it.product.brand?.name || "Standard") as any,
-          images: productThumbnail ? [productThumbnail] : [],
+          images: resolvedImages,
           tags: [],
           isFeatured: false,
           isNew: false,
@@ -160,9 +188,19 @@ export function CartWishlistSync() {
       if (hasUnsyncedGuestWishlistItems(user?.id)) {
         return;
       }
+      const existingWishlistItems = useWishlistStore.getState().items;
       const serverProducts: Product[] = wishlistResponse.data.items.map(
         (it) => {
           const itemStock = Number(it.product.stock) || 0;
+          const existingMatch = existingWishlistItems.find(
+            (wi) => wi.id === it.product.id
+          );
+          const resolvedImages = resolveSyncedProductImages(
+            (it.product as { images?: unknown }).images,
+            existingMatch?.images,
+            it.product.thumbnail,
+          );
+
           return {
             ...it.product,
             stock: itemStock,
@@ -170,7 +208,7 @@ export function CartWishlistSync() {
             description: (it.product as any).description || "",
             category: (it.product.category?.name || "General") as any,
             brand: (it.product.brand?.name || "Standard") as any,
-            images: it.product.thumbnail ? [it.product.thumbnail] : [],
+            images: resolvedImages,
             tags: [],
             isFeatured: false,
             isNew: false,

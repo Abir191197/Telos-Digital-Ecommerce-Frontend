@@ -48,13 +48,14 @@ export function WishlistListRow({
           return (
             <div
               key={product.id}
-              className="p-3.5 sm:p-5 lg:px-6 lg:py-5 flex flex-col lg:grid lg:grid-cols-12 gap-3 lg:gap-4 items-stretch lg:items-center hover:bg-muted/15 transition-colors"
+              className="group p-3.5 sm:p-5 lg:px-6 lg:py-5 flex flex-col lg:grid lg:grid-cols-12 gap-3 lg:gap-4 items-stretch lg:items-center hover:bg-muted/15 transition-colors"
             >
               {/* 1. Product Details & Thumbnail (Col 4) */}
               <div className="w-full lg:col-span-4 flex items-start sm:items-center gap-3 sm:gap-4">
                 <div className="relative h-20 w-20 sm:h-22 sm:w-22 shrink-0 overflow-hidden rounded-2xl bg-muted/30 border border-border/40">
                   <ProductImageDisplay
                     src={product.thumbnail}
+                    images={product.images}
                     alt={product.name}
                     fill
                     sizes="88px"

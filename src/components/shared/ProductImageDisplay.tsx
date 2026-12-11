@@ -92,6 +92,11 @@ export function ProductImageDisplay({
 
     hoverTarget.addEventListener("mouseenter", handleEnter);
     hoverTarget.addEventListener("mouseleave", handleLeave);
+
+    if (hoverTarget.matches(":hover")) {
+      handleEnter();
+    }
+
     return () => {
       hoverTarget.removeEventListener("mouseenter", handleEnter);
       hoverTarget.removeEventListener("mouseleave", handleLeave);

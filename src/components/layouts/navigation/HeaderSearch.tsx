@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search, X, Loader2, ArrowRight } from "lucide-react";
 import { ROUTES } from "@/constants";
-import { AppImage } from "@/components/shared";
+import { ProductImageDisplay } from "@/components/shared";
 import { useGetProductsQuery } from "@/services/api/products/productApi";
 
 interface HeaderSearchProps {
@@ -135,10 +135,12 @@ export function HeaderSearch({
                       className="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-muted/60 transition-colors text-left group cursor-pointer"
                     >
                       <div className="relative h-11 w-11 shrink-0 rounded-lg overflow-hidden bg-muted/40 border border-border/40">
-                        <AppImage
+                        <ProductImageDisplay
                           src={product.thumbnail}
+                          images={product.images}
                           alt={product.name}
                           fill
+                          sizes="44px"
                           className="object-cover group-hover:scale-105 transition-transform"
                           fallbackIconSize={18}
                         />

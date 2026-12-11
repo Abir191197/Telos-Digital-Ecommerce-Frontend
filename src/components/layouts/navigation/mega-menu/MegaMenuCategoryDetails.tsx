@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { AppImage } from "@/components/shared";
+import { ProductImageDisplay } from "@/components/shared";
 import { ArrowRight } from "lucide-react";
 import { ROUTES } from "@/constants";
 import type { Category, Product } from "@/types/ecommerce.types";
@@ -59,8 +59,9 @@ export function MegaMenuCategoryDetails({
                 className="group flex flex-col rounded-2xl bg-card p-2 shadow-[0_4px_16px_-4px_rgba(0,0,0,0.06),0_2px_6px_-2px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.45),0_2px_8px_-2px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_26px_-6px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_14px_30px_-6px_rgba(0,0,0,0.65)] hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-muted/40">
-                  <AppImage
+                  <ProductImageDisplay
                     src={prod.thumbnail}
+                    images={prod.images}
                     alt={prod.name}
                     fill
                     sizes="(max-width: 768px) 50vw, 15vw"
