@@ -1,13 +1,12 @@
 "use client";
 
 import { FlashDealCard } from "@/components/deals/FlashDealCard";
-import { FlashCountdownTimer } from "@/components/shared";
+import { FlashCountdownTimer, SectionActionLink } from "@/components/shared";
 import { ROUTES } from "@/constants";
 import { useGetProductsQuery } from "@/services/api/products/productApi";
 import type { Product } from "@/types/ecommerce.types";
 import { LazyMotion, domAnimation, m, type Variants } from "framer-motion";
-import { ArrowRight, Flame } from "lucide-react";
-import Link from "next/link";
+import { Flame } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 const sectionVariants: Variants = {
@@ -124,16 +123,16 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
           className="relative rounded-3xl bg-gradient-to-br from-amber-500/[0.06] via-card to-card p-4 sm:p-6 lg:p-7 storefront-surface">
-          {/* Header with Title, Badge, Countdown & Controls */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-border/60">
+          {/* Header with Title, Live Countdown & Right-Aligned View All Link */}
+          <div className="flex items-end justify-between gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-border/60">
             {/* Left Info: Flame Icon, Title, Live Countdown Ticker & Subtitle */}
-            <div className="flex items-center gap-3 sm:gap-3.5">
-              <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-zinc-950 text-amber-400 border border-zinc-800 dark:bg-amber-500/15 dark:border-amber-500/25 shrink-0">
+            <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+              <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border-0 bg-zinc-950 text-amber-400 dark:bg-amber-500/15 shrink-0">
                 <Flame className="h-5 w-5 sm:h-6 sm:w-6 fill-amber-400 text-amber-400" />
               </div>
-              <div>
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h2 className="text-lg sm:text-2xl font-extrabold tracking-tight text-foreground leading-tight">
                     Flash Deals
                   </h2>
                   {/* Crisp Segmented Countdown Timer */}
@@ -143,21 +142,14 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
                     seconds={timeLeft.seconds}
                   />
                 </div>
-                <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
+                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1 leading-snug line-clamp-2">
                   Up to 35% discount with direct BD express courier
                 </p>
               </div>
             </div>
 
-            {/* Right Controls: Only Clean View All Link */}
-            <div className="flex items-center self-start sm:self-auto">
-              <Link
-                href={ROUTES.FLASH_DEALS}
-                className="inline-flex items-center gap-1.5 rounded-full bg-card hover:bg-muted/70 border border-border/80 hover:border-amber-500/40 px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors duration-200 group shrink-0 cursor-pointer">
-                <span>View All</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 text-amber-600 dark:text-amber-400" />
-              </Link>
-            </div>
+            {/* Right Controls: Unified Borderless Diagonal Arrow Link */}
+            <SectionActionLink href={ROUTES.FLASH_DEALS} label="View All" />
           </div>
 
           {/* Smooth Slow Marquee Track with Hover-Pause */}

@@ -2,10 +2,10 @@
 
 import { ROUTES } from "@/constants";
 import { useGetMarqueeBrandsQuery } from "@/services/api/brands/brandApi";
-import { ArrowRight, BadgeCheck } from "lucide-react";
+import { BadgeCheck } from "lucide-react";
 import Link from "next/link";
 import React from "react";
-import { BrandLogoDisplay } from "@/components/shared";
+import { BrandLogoDisplay, SectionHeader } from "@/components/shared";
 
 export function OfficialBrandsSection() {
   const { data: brands = [], isLoading } = useGetMarqueeBrandsQuery();
@@ -45,29 +45,17 @@ export function OfficialBrandsSection() {
       aria-label="Official Brand Stores"
       className="w-full overflow-hidden">
       {/* Header */}
-      <div className="flex items-end justify-between mb-5">
-        <div>
-          <div className="flex items-center gap-1.5 mb-1">
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold tracking-wider uppercase text-amber-500">
-              <BadgeCheck className="h-3.5 w-3.5" />
-              Direct Partnerships
-            </span>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground">
-            Official Brand Stores
-          </h2>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-            Authorized Bangladesh warranty and certified dealer support
-          </p>
-        </div>
-
-        <Link
-          href={ROUTES.BRANDS}
-          className="inline-flex items-center gap-1.5 rounded-full bg-secondary/80 hover:bg-secondary px-3.5 py-1.5 text-xs sm:text-sm font-medium text-foreground transition-colors shrink-0 group">
-          <span>All Brands</span>
-          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1 text-amber-500" />
-        </Link>
-      </div>
+      <SectionHeader
+        eyebrow="Direct Partnerships"
+        eyebrowIcon={<BadgeCheck className="h-3.5 w-3.5 shrink-0" />}
+        title="Official Brand Stores"
+        subtitle="Authorized Bangladesh warranty and certified dealer support"
+        action={{
+          href: ROUTES.BRANDS,
+          label: "All Brands",
+          mobileLabel: "View All",
+        }}
+      />
 
       {/* Infinite Marquee Track - unconstrained vertical padding for liquid shadow */}
       <div className="relative w-full overflow-visible py-2 pb-8 pt-2">

@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ProductImageDisplay } from "@/components/shared";
+import { ProductImageDisplay, SectionHeader } from "@/components/shared";
 import { Trophy, Star, TrendingUp, ArrowRight, ShoppingCart } from "lucide-react";
 import { ROUTES } from "@/constants";
 import { LazyMotion, domAnimation, m, type Variants } from "framer-motion";
@@ -70,30 +70,17 @@ export function BestSellersLeaderboard({ initialProducts }: BestSellersLeaderboa
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-end justify-between mb-5 sm:mb-6"
         >
-          <div>
-            <div className="flex items-center gap-1.5 mb-1">
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold tracking-wider uppercase text-amber-600 dark:text-amber-400">
-                <Trophy className="h-3 w-3" />
-                Customer Top Picks
-              </span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground">
-              Best Sellers Leaderboard
-            </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-              Most bought and highly-rated products across Bangladesh this week
-            </p>
-          </div>
-
-          <Link
-            href={ROUTES.PRODUCTS}
-            className="inline-flex items-center gap-1.5 rounded-full bg-secondary/80 hover:bg-secondary px-3.5 py-1.5 text-xs sm:text-sm font-medium text-foreground transition-colors shrink-0 group"
-          >
-            <span>View All</span>
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1 text-amber-500" />
-          </Link>
+          <SectionHeader
+            eyebrow="Customer Top Picks"
+            eyebrowIcon={<Trophy className="h-3.5 w-3.5 shrink-0" />}
+            title="Best Sellers Leaderboard"
+            subtitle="Most bought and highly-rated products across Bangladesh this week"
+            action={{
+              href: ROUTES.PRODUCTS,
+              label: "View All",
+            }}
+          />
         </m.div>
 
         {/* Leaderboard: 2 cols on mobile, 4 cols on desktop */}

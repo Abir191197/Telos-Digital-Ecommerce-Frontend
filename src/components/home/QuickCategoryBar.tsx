@@ -2,13 +2,12 @@
 
 import React, { useRef } from "react";
 import Link from "next/link";
-import { AppImage } from "@/components/shared";
+import { AppImage, SectionHeader } from "@/components/shared";
 import { m, LazyMotion, domAnimation, type Variants } from "framer-motion";
 import { ROUTES } from "@/constants";
 import { useGetCategoryTreeQuery } from "@/services/api/categories/categoryApi";
 import {
   LayoutGrid,
-  ArrowRight,
   ChevronLeft,
   ChevronRight,
   Sparkles,
@@ -136,24 +135,12 @@ export function QuickCategoryBar() {
     <LazyMotion features={domAnimation}>
       <section aria-label="Quick Categories" className="w-full relative">
         {/* Section Header */}
-        <div className="flex items-end justify-between mb-5 sm:mb-6">
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold tracking-wider uppercase text-amber-500">
-                <LayoutGrid className="h-3 w-3" />
-                Departments
-              </span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground">
-              Shop By Category
-            </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-              Browse handpicked gear, electronics, and lifestyle essentials
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            {/* Scroll navigation arrows for mobile/tablet horizontal scroll */}
+        <SectionHeader
+          eyebrow="Departments"
+          eyebrowIcon={<LayoutGrid className="h-3.5 w-3.5 shrink-0" />}
+          title="Shop By Category"
+          subtitle="Browse handpicked gear, electronics, and lifestyle essentials"
+          rightSlot={
             <div className="hidden sm:flex items-center gap-1.5 mr-1 lg:hidden">
               <button
                 type="button"
@@ -172,16 +159,13 @@ export function QuickCategoryBar() {
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
-
-            <Link
-              href={ROUTES.CATEGORIES}
-              className="inline-flex items-center gap-1.5 rounded-full bg-secondary/80 hover:bg-secondary px-3.5 py-1.5 text-xs sm:text-sm font-medium text-foreground transition-colors shrink-0 group"
-            >
-              <span>All Categories</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1 text-amber-500" />
-            </Link>
-          </div>
-        </div>
+          }
+          action={{
+            href: ROUTES.CATEGORIES,
+            label: "All Categories",
+            mobileLabel: "View All",
+          }}
+        />
 
         {/* Categories Rail / Grid with framer-motion scroll in-view */}
         <m.div

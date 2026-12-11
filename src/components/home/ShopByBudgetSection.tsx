@@ -1,10 +1,10 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { ProductCard } from "@/components/common";
+import { SectionHeader } from "@/components/shared";
 import { ROUTES } from "@/constants";
-import { Wallet, ArrowRight } from "lucide-react";
+import { Wallet } from "lucide-react";
 import { LazyMotion, domAnimation, m, type Variants } from "framer-motion";
 import { useGetProductsQuery } from "@/services/api/products/productApi";
 import type { Product } from "@/types/ecommerce.types";
@@ -59,30 +59,18 @@ export function ShopByBudgetSection({ initialProducts }: ShopByBudgetSectionProp
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-end justify-between mb-5 sm:mb-6"
         >
-          <div>
-            <div className="flex items-center gap-1.5 mb-1">
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold tracking-wider uppercase text-emerald-600 dark:text-emerald-400">
-                <Wallet className="h-3 w-3" />
-                Best Value Deals
-              </span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground">
-              Shop By Budget
-            </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-              Discover verified tech, audio, and gadgets tailored to your budget
-            </p>
-          </div>
-
-          <Link
-            href={ROUTES.PRODUCTS}
-            className="inline-flex items-center gap-1.5 rounded-full bg-secondary/80 hover:bg-secondary px-3.5 py-1.5 text-xs sm:text-sm font-medium text-foreground transition-colors shrink-0 group"
-          >
-            <span>View All</span>
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1 text-amber-500" />
-          </Link>
+          <SectionHeader
+            eyebrow="Best Value Deals"
+            eyebrowIcon={<Wallet className="h-3.5 w-3.5 shrink-0" />}
+            eyebrowClassName="text-emerald-700 dark:text-emerald-400"
+            title="Shop By Budget"
+            subtitle="Discover verified tech, audio, and gadgets tailored to your budget"
+            action={{
+              href: ROUTES.PRODUCTS,
+              label: "View All",
+            }}
+          />
         </m.div>
 
         {/* Products Grid: 2-col on mobile, 3 on md, 5-col on xl desktop */}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Layers } from "lucide-react";
 import { m, LazyMotion, domAnimation, type Variants } from "framer-motion";
+import { SectionHeader } from "@/components/shared";
 import { ROUTES } from "@/constants";
 import { cn } from "@/lib/utils";
 
@@ -124,33 +125,18 @@ export function BentoShowcaseSection() {
   return (
     <LazyMotion features={domAnimation}>
       <section aria-label="Curated Lifestyle Collections" className="w-full">
-        {/* Section Header (8-pt rhythm) */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground">
-                Featured Collections &amp; Lifestyle
-              </h2>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 dark:bg-amber-400/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider leading-none text-amber-800 dark:text-amber-300">
-                <Layers className="h-3 w-3 shrink-0" />
-                <span>Hand-Picked</span>
-              </span>
-            </div>
-            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-              Dynamic curated hubs tailored for work, gaming, sound, and mobility
-            </p>
-          </div>
-
-          <Link
-            href={ROUTES.CATEGORIES}
-            className="inline-flex h-10 sm:h-11 items-center gap-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold pl-4 sm:pl-5 pr-1.5 text-xs sm:text-sm shadow-sm transition-all duration-200 self-start sm:self-auto shrink-0 group active:scale-95"
-          >
-            <span>All 250+ Categories</span>
-            <span className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-zinc-950 text-amber-400 transition-transform duration-200 group-hover:translate-x-0.5">
-              <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 stroke-[2.5]" />
-            </span>
-          </Link>
-        </div>
+        {/* Section Header (8-pt rhythm, unified with storefront) */}
+        <SectionHeader
+          eyebrow="Hand-Picked"
+          eyebrowIcon={<Layers className="h-3.5 w-3.5 shrink-0" />}
+          title="Featured Collections & Lifestyle"
+          subtitle="Dynamic curated hubs tailored for work, gaming, sound, and mobility"
+          action={{
+            href: ROUTES.CATEGORIES,
+            label: "All 250+ Categories",
+            mobileLabel: "View All",
+          }}
+        />
 
         {/* Multi-Height & Multi-Weight Bento Grid (12 Columns, 16px 8-pt gap) */}
         <m.div

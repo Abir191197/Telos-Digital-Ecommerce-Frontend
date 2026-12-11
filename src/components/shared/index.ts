@@ -8,3 +8,4 @@ export { AppImage, type AppImageProps } from "./AppImage";
 export { FlashCountdownTimer } from "./FlashCountdownTimer";
 export { BackToTopButton } from "./BackToTopButton";
 export { FloatingCartButton } from "./FloatingCartButton";
+export { SectionHeader, SectionActionLink } from "./SectionHeader";
