@@ -7,7 +7,7 @@ import { useState } from "react";
 
 export function TopUtilityBar() {
   const [copied, setCopied] = useState(false);
-  const VOUCHER_CODE = "TELOS20";
+  const VOUCHER_CODE = "WELCOME500";
 
   const handleCopyVoucher = async () => {
     try {
@@ -41,10 +41,10 @@ export function TopUtilityBar() {
         <div className="hidden md:flex items-center gap-2 overflow-hidden text-center truncate text-xs sm:text-sm">
           <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/20 px-2.5 py-0.5 text-xs font-semibold text-amber-300 tracking-wide">
             <Tag className="h-3 w-3" />
-            HOT DEAL
+            WELCOME OFFER
           </span>
           <span className="truncate text-zinc-200 flex items-center gap-1.5">
-            Free delivery on orders over ৳2,000 | Use code
+            Free express delivery over ৳5,000 · Use code
             <button
               type="button"
               onClick={handleCopyVoucher}
@@ -65,7 +65,7 @@ export function TopUtilityBar() {
                 </>
               )}
             </button>
-            for 20% OFF
+            for ৳500 OFF
           </span>
         </div>
 

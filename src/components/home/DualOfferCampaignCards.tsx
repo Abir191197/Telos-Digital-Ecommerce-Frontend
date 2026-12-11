@@ -1,13 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Check, Copy, Headphones, Ticket } from "lucide-react";
+import { ArrowUpRight, Camera, Headphones } from "lucide-react";
 import { LazyMotion, domAnimation, m, type Variants } from "framer-motion";
 import { ROUTES } from "@/constants";
-
-const PROMO_CODE = "WELCOME500";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -27,19 +25,6 @@ const cardVariants: Variants = {
 };
 
 export function DualOfferCampaignCards() {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyCode = async () => {
-    try {
-      await navigator.clipboard.writeText(PROMO_CODE);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  };
-
   return (
     <LazyMotion features={domAnimation}>
       <m.section
@@ -54,7 +39,7 @@ export function DualOfferCampaignCards() {
           {/* Card 1: Warm Sand Editorial Category Campaign (Audio Week) */}
           <m.div
             variants={cardVariants}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#f5efe6] dark:bg-zinc-900 min-h-[250px] sm:min-h-[270px] storefront-card"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border-0 bg-[#f5efe6] dark:bg-zinc-900 min-h-[250px] sm:min-h-[270px] storefront-card"
           >
             {/* Right Studio Visual */}
             <div
@@ -72,7 +57,7 @@ export function DualOfferCampaignCards() {
               <div className="absolute inset-0 bg-gradient-to-r from-[#f5efe6] via-[#f5efe6]/90 sm:via-[#f5efe6]/55 to-transparent dark:from-zinc-900 dark:via-zinc-900/90 sm:dark:via-zinc-900/60 dark:to-transparent" />
             </div>
 
-            <div className="relative z-10 flex flex-col justify-between h-full p-6 sm:p-8 max-w-sm space-y-5">
+            <div className="relative z-10 flex flex-col justify-between h-full p-6 sm:p-8 max-w-sm space-y-6">
               <div className="space-y-2">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400">
                   <Headphones className="h-3.5 w-3.5 shrink-0" />
@@ -99,56 +84,52 @@ export function DualOfferCampaignCards() {
             </div>
           </m.div>
 
-          {/* Card 2: Obsidian Interactive Voucher & Free Express Delivery Card */}
+          {/* Card 2: Obsidian Editorial Category Campaign (Creator Cameras & Optics) */}
           <m.div
             variants={cardVariants}
-            className="relative flex flex-col justify-between overflow-hidden rounded-3xl bg-zinc-950 text-white min-h-[250px] sm:min-h-[270px] p-6 sm:p-8"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border-0 bg-[#050506] text-white min-h-[250px] sm:min-h-[270px] storefront-card"
           >
-            {/* Subtle Ambient Warm Glow */}
+            {/* Right Uncropped Studio Camera Visual */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-amber-500/15 blur-3xl"
-            />
-
-            <div className="relative z-10 space-y-2 max-w-md">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-400">
-                <Ticket className="h-3.5 w-3.5 shrink-0" />
-                <span>Sitewide Welcome Privilege</span>
-              </span>
-              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-tight">
-                ৳500 Instant Off + Free Express Delivery
-              </h3>
-              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                Apply code at checkout on orders over ৳5,000. Enjoy 24h Dhaka
-                express courier and nationwide insured delivery.
-              </p>
+              className="pointer-events-none absolute inset-y-0 right-0 hidden sm:flex items-center justify-center w-[48%] pr-4"
+            >
+              <div className="relative w-full aspect-[4/3]">
+                <Image
+                  src="/images/campaigns/cameras-optics.jpg"
+                  alt=""
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 320px"
+                  className="object-contain object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_58%,#050506_100%)]" />
+              </div>
             </div>
 
-            <div className="relative z-10 flex flex-wrap items-center gap-2.5 pt-5">
-              <button
-                type="button"
-                onClick={handleCopyCode}
-                aria-label={`Copy promo code ${PROMO_CODE}`}
-                className="inline-flex h-10 items-center gap-2 rounded-full border border-dashed border-amber-400/50 bg-amber-500/12 hover:bg-amber-500/20 px-4 font-mono text-xs font-bold text-amber-300 transition-colors cursor-pointer"
-              >
-                <span>{PROMO_CODE}</span>
-                {copied ? (
-                  <span className="inline-flex items-center gap-1 text-emerald-400 font-sans">
-                    <Check className="h-3.5 w-3.5" />
-                    Copied
-                  </span>
-                ) : (
-                  <Copy className="h-3.5 w-3.5 text-amber-400/80" />
-                )}
-              </button>
+            <div className="relative z-10 flex flex-col justify-between h-full p-6 sm:p-8 sm:max-w-[58%] space-y-6">
+              <div className="space-y-2">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                  <Camera className="h-3.5 w-3.5 shrink-0" />
+                  <span>Creator Optics</span>
+                </span>
+                <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-tight">
+                  Mirrorless Gear, Pro Precision
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                  Full-frame bodies, fast prime lenses, and stabilizers backed by
+                  official Bangladesh service warranty.
+                </p>
+              </div>
 
-              <Link
-                href={ROUTES.PRODUCTS}
-                className="group inline-flex h-10 items-center gap-1.5 rounded-full bg-white hover:bg-zinc-200 text-zinc-950 px-5 text-xs font-bold transition-colors"
-              >
-                <span>Shop All Products</span>
-                <ArrowUpRight className="h-3.5 w-3.5 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
+              <div>
+                <Link
+                  href={ROUTES.CATEGORY_DETAIL("cameras-optics")}
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 text-xs font-bold transition-colors"
+                >
+                  <span>Explore Cameras</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+              </div>
             </div>
           </m.div>
         </div>

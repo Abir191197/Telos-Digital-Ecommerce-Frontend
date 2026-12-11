@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HeroBanner } from "@/components/home/HeroBanner";
+import { WelcomeVoucherRibbon } from "@/components/home/WelcomeVoucherRibbon";
 import { QuickCategoryBar } from "@/components/home/QuickCategoryBar";
 import { FlashDealsSection } from "@/components/home/FlashDealsSection";
 import { OfficialBrandsSection } from "@/components/home/OfficialBrandsSection";
@@ -31,7 +32,10 @@ export default async function HomePage() {
 
       {/* Center-Aligned Single-Vendor Storefront Flow (8pt Locked) */}
       <div className="container pb-16 space-y-10 sm:space-y-14">
-        {/* 2. Quick Department Navigation */}
+        {/* 2. First-Order Welcome Voucher Ticket */}
+        <WelcomeVoucherRibbon />
+
+        {/* 3. Quick Department Navigation */}
         <QuickCategoryBar />
 
         {/* 3. Time-Bound Urgency: Flash Deals */}
