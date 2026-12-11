@@ -50,7 +50,14 @@ export function AppImage({
         title={`Image unavailable for ${alt}`}
         aria-label={`Image unavailable for ${alt}`}
       >
-        <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-muted/60 text-muted-foreground/50 border border-border/40">
+        <div
+          className={cn(
+            "flex items-center justify-center bg-muted/60 text-muted-foreground/50",
+            fallbackIconSize <= 18
+              ? "h-full w-full rounded-lg"
+              : "h-10 w-10 sm:h-12 sm:w-12 rounded-2xl border border-border/40"
+          )}
+        >
           {fallbackIcon || <ImageIcon style={{ width: fallbackIconSize, height: fallbackIconSize }} />}
         </div>
       </div>

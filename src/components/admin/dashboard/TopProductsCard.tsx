@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { AppImage } from "@/components/shared";
 import { Flame, ArrowUpRight, Package } from "lucide-react";
 import { useGetTopProductsQuery } from "@/services/api/dashboard/dashboardApi";
 import {
@@ -65,10 +65,13 @@ export function TopProductsCard() {
                     #{idx + 1}
                   </span>
                   <div className="relative h-9 w-9 shrink-0 rounded-lg overflow-hidden bg-muted">
-                    <Image
+                    <AppImage
                       src={prod.thumbnail}
                       alt={prod.name}
                       fill
+                      sizes="36px"
+                      fallbackIconSize={16}
+                      containerClassName="p-0"
                       className="object-cover"
                     />
                   </div>

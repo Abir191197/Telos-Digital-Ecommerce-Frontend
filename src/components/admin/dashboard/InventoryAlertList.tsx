@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { AppImage } from "@/components/shared";
 import { AlertTriangle, ArrowRight, Package, ShieldCheck } from "lucide-react";
 import { useGetStockAlertsQuery } from "@/services/api/dashboard/dashboardApi";
 import { Product } from "@/types/ecommerce.types";
@@ -97,10 +97,13 @@ export function InventoryAlertList({ products }: InventoryAlertListProps) {
                   {/* Thumbnail & Name */}
                   <div className="flex items-center gap-2.5 min-w-0 flex-1">
                     <div className="relative h-10 w-10 shrink-0 rounded-lg overflow-hidden bg-muted border border-border/40">
-                      <Image
+                      <AppImage
                         src={prod.thumbnail}
                         alt={prod.name}
                         fill
+                        sizes="40px"
+                        fallbackIconSize={16}
+                        containerClassName="p-0"
                         className="object-cover"
                       />
                     </div>
