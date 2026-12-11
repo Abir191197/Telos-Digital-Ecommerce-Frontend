@@ -6,7 +6,7 @@ export function CategoriesPageSkeleton() {
   return (
     <div className="min-h-screen bg-background text-foreground pt-6 sm:pt-8 pb-20 animate-pulse">
       {/* ── Search & Filter Tabs Header Skeleton ── */}
-      <div className="container px-3 sm:px-6 mb-6">
+      <div className="container mb-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-border/40">
           {/* Filter Pills */}
           <div className="hidden md:flex items-center gap-2">
@@ -28,7 +28,7 @@ export function CategoriesPageSkeleton() {
       </div>
 
       {/* ── Category Cards Grid Skeleton (10 cards matching CategoryCardItem) ── */}
-      <div className="container px-3 sm:px-6">
+      <div className="container">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-5">
           {Array.from({ length: 10 }).map((_, i) => (
             <div

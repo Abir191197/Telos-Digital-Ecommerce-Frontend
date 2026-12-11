@@ -2,11 +2,11 @@
 
 export function BrandsPageSkeleton() {
   return (
-    <div className="min-h-screen bg-background text-foreground pt-6 sm:pt-8 pb-20 animate-pulse">
-      <div className="space-y-12 sm:space-y-16">
+    <div className="min-h-screen bg-background text-foreground pt-6 sm:pt-8 pb-16 animate-pulse">
+      <div className="space-y-10 sm:space-y-14">
         {/* ── Header + Brands Grid Grouped at 24px ── */}
         <div className="space-y-6">
-          <section className="container px-3 sm:px-6">
+          <section className="container">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-border/50">
               <div className="space-y-1.5">
                 <div className="h-3 w-36 rounded bg-amber-500/20" />
@@ -20,7 +20,7 @@ export function BrandsPageSkeleton() {
           </section>
 
           {/* ── Brands Grid Skeleton (12 cards matching BrandStoreCard nested logo stage) ── */}
-          <section className="container px-3 sm:px-6">
+          <section className="container">
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
               {Array.from({ length: 12 }).map((_, i) => (
                 <div
@@ -46,9 +46,9 @@ export function BrandsPageSkeleton() {
         </div>
 
         {/* ── Featured Brand Showcases Skeleton (3 Sections: Apple, Samsung, Xiaomi) ── */}
-        <div className="space-y-12 sm:space-y-16">
+        <div className="space-y-10 sm:space-y-14">
           {[0, 1, 2].map((sectionIdx) => (
-            <section key={sectionIdx} className="container px-3 sm:px-6 space-y-6 sm:space-y-7">
+            <section key={sectionIdx} className="container space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-border/50">
                 <div className="flex items-center gap-2">
                     <div className="h-8 w-8 rounded-xl bg-amber-500/15" />

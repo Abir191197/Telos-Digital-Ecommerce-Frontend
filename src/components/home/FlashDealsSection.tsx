@@ -79,7 +79,7 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
   if (isLoading) {
     return (
       <section aria-label="Flash Deals" className="w-full animate-pulse">
-        <div className="flex items-end justify-between gap-4 mb-5">
+        <div className="flex items-end justify-between gap-4 mb-6">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-2xl bg-muted/70 shrink-0" />
             <div className="space-y-2">
@@ -92,7 +92,7 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
           </div>
           <div className="h-9 w-24 bg-muted/60 rounded-full shrink-0" />
         </div>
-        <div className="flex gap-2.5 sm:gap-4 overflow-hidden py-2">
+        <div className="flex gap-4 overflow-hidden">
           {Array.from({ length: 5 }).map((_, i) => (
             <div
               key={`flash-skeleton-${i}`}
@@ -122,7 +122,7 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
           viewport={{ once: true, amount: 0.1 }}
         >
           {/* Header with Title, Live Countdown & Right-Aligned View All Link (Flush on Canvas) */}
-          <div className="flex items-end justify-between gap-3 sm:gap-4 mb-4 sm:mb-5">
+          <div className="flex items-end justify-between gap-4 mb-6">
             {/* Left Info: Flame Icon, Title, Live Countdown Ticker & Subtitle */}
             <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
               <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border-0 bg-zinc-950 text-amber-400 dark:bg-amber-500/15 shrink-0">
@@ -151,9 +151,9 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
           </div>
 
           {/* Smooth Slow Marquee Track with Hover-Pause */}
-          <div className="relative overflow-hidden py-2">
+          <div className="relative overflow-hidden py-2 -my-2">
             <div
-              className="flex gap-2.5 sm:gap-4 select-none animate-marquee pb-3 pt-1"
+              className="flex gap-4 select-none animate-marquee"
               style={{
                 animationDuration: `${Math.max(35, flashProducts.length * 8)}s`,
               }}>

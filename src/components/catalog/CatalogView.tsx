@@ -270,7 +270,7 @@ export function CatalogView({
 
   return (
     <LazyMotion features={domAnimation}>
-      <div className="container px-3 sm:px-6 py-6 sm:py-8 space-y-6">
+      <div className="container pt-6 sm:pt-8 space-y-6">
         {/* Page Header + Full-Width Toolbar & Active Chips */}
         <div className="space-y-4">
           <CatalogIntroHeader
@@ -315,7 +315,7 @@ export function CatalogView({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Faceted Filter Sidebar (Desktop) */}
           <aside className="hidden lg:flex lg:flex-col lg:col-span-3 sticky top-[148px] self-start rounded-3xl bg-card border-0 storefront-surface max-h-[calc(100vh-164px)] overflow-hidden">
-            <div className="p-5 flex flex-col min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-none">
+            <div className="p-4 flex flex-col min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-none">
               <FilterSidebar
                 availableBrands={availableBrands}
                 selectedBrands={selectedBrands}
@@ -374,7 +374,7 @@ export function CatalogView({
         )}
 
         {!isLoading && !hasMore && filteredProducts.length > INITIAL_BATCH_SIZE && (
-          <div className="pt-4 pb-1 flex items-center justify-end gap-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 border-t border-border/50">
+          <div className="pt-4 flex items-center justify-end gap-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 border-t border-border/50">
             <CheckCircle2 className="h-4 w-4 text-amber-500" />
             <span>All {filteredProducts.length} verified products loaded</span>
           </div>
@@ -413,7 +413,7 @@ export function CatalogView({
 
         {/* Support & Guarantee Strip at Bottom */}
         {showSupportStrip && (
-          <section className="pt-6">
+          <section className="pt-4 sm:pt-6">
             <SupportAndHelpstrip />
           </section>
         )}

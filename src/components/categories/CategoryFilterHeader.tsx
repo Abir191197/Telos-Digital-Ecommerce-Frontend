@@ -34,7 +34,7 @@ export function CategoryFilterHeader({
       whileInView="visible"
       viewport={{ once: true, margin: "-40px" }}
       aria-label="Category Filters"
-      className="container px-3 sm:px-6"
+      className="container"
     >
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-border/40">
         {/* Group Filter Pills */}

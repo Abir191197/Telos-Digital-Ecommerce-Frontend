@@ -13,7 +13,7 @@ export function AccountMobileStickyHeader({
   return (
     <>
       <div className="fixed top-9 left-0 right-0 z-40 bg-background/95 backdrop-blur-md border-b border-border/80 shadow-xs">
-        <div className="container flex h-11 items-center justify-between px-4">
+        <div className="container flex h-11 items-center justify-between">
           <button
             type="button"
             onClick={onBack}

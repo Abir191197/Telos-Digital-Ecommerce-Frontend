@@ -18,7 +18,7 @@ export function ContactHero() {
         className="pointer-events-none absolute top-10 right-[15%] w-60 h-60 bg-blue-500/10 blur-3xl -z-10"
       />
 
-      <div className="container px-4 sm:px-6">
+      <div className="container">
         <m.div
           variants={containerVariants}
           initial="hidden"

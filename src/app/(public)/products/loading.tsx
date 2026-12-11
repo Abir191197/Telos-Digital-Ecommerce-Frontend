@@ -2,7 +2,7 @@ import { CatalogGridSkeleton } from "@/components/catalog";
 
 export default function ProductsLoading() {
   return (
-    <div className="container px-3 sm:px-6 py-6 sm:py-8 space-y-6 animate-pulse">
+    <div className="container py-6 sm:py-8 space-y-6 animate-pulse">
       {/* Page Header + Full-Width Toolbar Skeleton */}
       <div className="space-y-4">
         <div className="space-y-2">

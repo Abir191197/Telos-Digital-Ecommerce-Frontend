@@ -22,7 +22,7 @@ const B2B_SOLUTIONS = [
 
 export function AboutCorporateGovernance() {
   return (
-    <section className="container px-4 sm:px-6 py-14 sm:py-20 border-b border-border/60">
+    <section className="container py-14 sm:py-20 border-b border-border/60">
       <m.div
         variants={containerVariants}
         initial="hidden"

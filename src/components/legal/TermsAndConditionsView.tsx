@@ -202,10 +202,10 @@ const TERMS_DATA: TermsClause[] = [
 export default function TermsAndConditionsView() {
   return (
     <LazyMotion features={domAnimation}>
-      <div className="min-h-screen bg-background text-foreground pb-24 selection:bg-amber-500 selection:text-zinc-950">
+      <div className="min-h-screen bg-background text-foreground pb-16 selection:bg-amber-500 selection:text-zinc-950">
         {/* Minimal Breadcrumb & Regulatory Compliance Bar */}
         <div className="border-b border-border/60 bg-muted/20 py-3">
-          <div className="container px-4 sm:px-6">
+          <div className="container">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <nav
                 aria-label="Breadcrumb"
@@ -236,7 +236,7 @@ export default function TermsAndConditionsView() {
         </div>
 
         {/* Document Body Flow */}
-        <div className="container px-4 sm:px-6 max-w-5xl mx-auto pt-10 sm:pt-14 space-y-12">
+        <div className="container max-w-5xl mx-auto pt-10 sm:pt-14 space-y-12">
           {TERMS_DATA.map((section) => {
               const IconComponent = section.icon;
               return (

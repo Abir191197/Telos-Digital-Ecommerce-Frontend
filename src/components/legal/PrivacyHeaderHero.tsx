@@ -32,7 +32,7 @@ const itemVariants: Variants = {
 export function PrivacyHeaderHero() {
   return (
     <header className="relative border-b border-border/60 bg-muted/25 dark:bg-zinc-950/40 backdrop-blur-xl pt-8 pb-10 sm:pt-16 sm:pb-18">
-      <div className="container px-3.5 sm:px-6 max-w-6xl mx-auto">
+      <div className="container max-w-6xl mx-auto">
         <m.div
           initial="hidden"
           animate="visible"

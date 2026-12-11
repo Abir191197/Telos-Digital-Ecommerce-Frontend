@@ -88,7 +88,7 @@ export function HeroBanner({ autoSwipeDurationMs = 3800 }: HeroBannerProps) {
 
   return (
     <div className="w-full pt-4">
-      <div className="container px-3 sm:px-6">
+      <div className="container">
         <div className="flex flex-col lg:flex-row gap-4 items-stretch justify-center">
           {/* Main Featured Hero Card */}
           <div

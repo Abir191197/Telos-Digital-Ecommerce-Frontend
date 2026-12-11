@@ -20,7 +20,7 @@ export function CategoriesPageView() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground pt-6 sm:pt-8 pb-20">
+    <div className="min-h-screen bg-background text-foreground pt-6 sm:pt-8 pb-16">
       {/* ── Client View with Filters, Subcategories & Popular Rail ── */}
       <CategoriesView
         categories={categories}

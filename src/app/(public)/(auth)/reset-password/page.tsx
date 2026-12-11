@@ -50,7 +50,7 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="container flex min-h-[calc(100vh-14rem)] items-center justify-center py-12 px-4">
+    <div className="container flex min-h-[calc(100vh-14rem)] items-center justify-center py-12">
       <div className="w-full max-w-md space-y-6">
         <div className="rounded-2xl border-none bg-card p-6 sm:p-8 text-card-foreground admin-card relative overflow-hidden">
           {isSuccess ? (

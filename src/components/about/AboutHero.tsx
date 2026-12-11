@@ -10,7 +10,7 @@ import { containerVariants, itemVariants } from "./aboutAnimations";
 export function AboutHero() {
   return (
     <section className="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-border/60 bg-gradient-to-b from-amber-500/[0.04] via-background to-background">
-      <div className="container px-4 sm:px-6">
+      <div className="container">
         <m.div
           variants={containerVariants}
           initial="hidden"

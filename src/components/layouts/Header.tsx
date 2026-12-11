@@ -68,7 +68,7 @@ export function Header() {
       {/* ── Row 2: Main Header Bar (Logo, Unified Center Search, Cart, Wishlist, User Menu) ── */}
       <div
         className={cn(
-          "container flex h-14 md:h-18 items-center justify-between gap-2.5 sm:gap-4 md:gap-8 px-3 sm:px-6",
+          "container flex h-14 md:h-18 items-center justify-between gap-2.5 sm:gap-4 md:gap-8",
           isAccountPage && "hidden md:flex",
         )}
       >

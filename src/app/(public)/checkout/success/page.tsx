@@ -65,7 +65,7 @@ export default function CheckoutSuccessPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground py-12 sm:py-16">
-      <div className="container max-w-3xl mx-auto px-4 space-y-8">
+      <div className="container max-w-3xl mx-auto space-y-8">
         {/* Celebration Stamp Card */}
         <div className="rounded-3xl border border-emerald-500/30 bg-emerald-500/5 p-6 sm:p-10 text-center space-y-4 shadow-sm relative overflow-hidden">
           <div className="inline-flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-3xl bg-emerald-500 text-white mx-auto">

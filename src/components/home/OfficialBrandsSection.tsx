@@ -13,7 +13,7 @@ export function OfficialBrandsSection() {
   if (isLoading) {
     return (
       <section aria-label="Official Brand Stores" className="w-full overflow-hidden animate-pulse">
-        <div className="flex items-end justify-between mb-5">
+        <div className="flex items-end justify-between mb-6">
           <div className="space-y-2">
             <div className="h-3 w-28 bg-muted/60 rounded" />
             <div className="h-6 w-48 bg-muted/70 rounded-lg" />
@@ -21,7 +21,7 @@ export function OfficialBrandsSection() {
           </div>
           <div className="h-8 w-24 bg-muted/60 rounded-full" />
         </div>
-        <div className="flex gap-3 sm:gap-4 overflow-hidden pb-8 pt-2">
+        <div className="flex gap-4 overflow-hidden">
           {Array.from({ length: 7 }).map((_, i) => (
             <div
               key={`brand-skeleton-${i}`}
@@ -57,16 +57,16 @@ export function OfficialBrandsSection() {
         }}
       />
 
-      {/* Infinite Marquee Track - unconstrained vertical padding for liquid shadow */}
-      <div className="relative w-full overflow-visible py-2 pb-8 pt-2">
+      {/* Infinite Marquee Track - zero net vertical padding bleed */}
+      <div className="relative w-full overflow-hidden py-2 -my-2">
         {/* Scrolling Strip */}
-        <div className="animate-marquee gap-3 sm:gap-4 select-none pb-2">
+        <div className="animate-marquee gap-4 select-none">
           {marqueeItems.map((brand, idx) => {
             return (
               <Link
                 key={`${brand.id}-${idx}`}
                 href={ROUTES.BRAND_DETAIL(brand.slug)}
-                className="group relative flex flex-col items-center justify-between w-[155px] sm:w-[180px] shrink-0 p-5 rounded-3xl bg-card text-card-foreground storefront-card hover:-translate-y-1 text-center select-none overflow-hidden"
+                className="group relative flex flex-col items-center justify-between w-[155px] sm:w-[180px] shrink-0 p-4 rounded-3xl bg-card text-card-foreground storefront-card hover:-translate-y-1 text-center select-none overflow-hidden"
               >
                 {/* Logo Capsule - Centered */}
                 <div className="relative z-10 flex-1 w-full flex items-center justify-center text-foreground/80 group-hover:text-foreground transition-colors duration-200 py-1">

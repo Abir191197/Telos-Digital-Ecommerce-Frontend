@@ -47,7 +47,7 @@ const ENTERPRISE_METRICS = [
 export function AboutOperationsMetrics() {
   return (
     <section className="border-b border-border/60 bg-muted/20 py-10 sm:py-14">
-      <div className="container px-4 sm:px-6">
+      <div className="container">
         <m.div
           variants={containerVariants}
           initial="hidden"

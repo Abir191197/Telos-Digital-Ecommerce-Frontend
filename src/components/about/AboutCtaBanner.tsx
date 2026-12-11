@@ -8,7 +8,7 @@ import { ROUTES } from "@/constants";
 
 export function AboutCtaBanner() {
   return (
-    <section className="container px-4 sm:px-6 pt-12 sm:pt-16">
+    <section className="container pt-12 sm:pt-16">
       <m.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}

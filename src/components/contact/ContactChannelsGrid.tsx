@@ -50,7 +50,7 @@ const CONTACT_CHANNELS = [
 
 export function ContactChannelsGrid() {
   return (
-    <section className="container px-4 sm:px-6 py-10 sm:py-14">
+    <section className="container py-10 sm:py-14">
       <m.div
         variants={containerVariants}
         initial="hidden"

@@ -25,7 +25,7 @@ export function CategoryPopularSection({
       whileInView="visible"
       viewport={{ once: true, margin: "-60px" }}
       aria-label="Most Popular in Categories"
-      className="container px-3 sm:px-6"
+      className="container"
     >
       <SectionHeader
         eyebrow="Top Rated Pick"

@@ -58,8 +58,8 @@ export function BrandDetailView({ params }: Props) {
   return (
     <div className="min-h-screen bg-background text-foreground pb-16">
       {/* ── Breadcrumb Navigation ── */}
-      <div className="border-b border-border/40 bg-muted/20 py-2.5 mb-4 sm:mb-6">
-        <div className="container px-3 sm:px-6">
+      <div className="border-b border-border/40 bg-muted/20 py-2.5 mb-6 sm:mb-8">
+        <div className="container">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400">
             <Link href={ROUTES.HOME} className="hover:text-foreground transition-colors">
               Home
@@ -75,9 +75,10 @@ export function BrandDetailView({ params }: Props) {
       </div>
 
       <LazyMotion features={domAnimation}>
-        <div className="space-y-6 sm:space-y-10">
+        <div className="space-y-10 sm:space-y-14">
+          <div className="space-y-6">
           {/* ── Unified Compact Brand Header Bar (logo height locked to text stack) ── */}
-          <section className="container px-3 sm:px-6">
+          <section className="container">
             <div className="flex items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-border/50">
               <div className="flex items-stretch gap-3 sm:gap-4 min-w-0 flex-1">
                 {/* Brand Logo Capsule — stretches to exact text-stack height */}
@@ -130,7 +131,7 @@ export function BrandDetailView({ params }: Props) {
           </section>
 
           {/* ── Brand Products Grid ── */}
-          <section className="container px-3 sm:px-6" aria-label={`${brand.name} Products`}>
+          <section className="container" aria-label={`${brand.name} Products`}>
             <h2 className="sr-only">{brand.name} Products</h2>
 
             {prodsLoading ? (
@@ -186,10 +187,11 @@ export function BrandDetailView({ params }: Props) {
               </m.div>
             )}
           </section>
+          </div>
 
           {/* ── Explore Other Brands (flat on canvas, unified cards) ── */}
           {otherBrands.length > 0 && (
-            <section className="container px-3 sm:px-6" aria-label="Explore Other Brands">
+            <section className="container" aria-label="Explore Other Brands">
               <SectionHeader
                 eyebrow="Official Partners"
                 eyebrowIcon={<BadgeCheck className="h-3.5 w-3.5 shrink-0" />}
@@ -211,12 +213,12 @@ export function BrandDetailView({ params }: Props) {
           )}
 
           {/* ── 4 Trust & Guarantee Strip Cards (directly above Support CTA) ── */}
-          <section className="container px-3 sm:px-6">
+          <section className="container">
             <TrustGuaranteeCards />
           </section>
 
           {/* ── Support CTA Strip ── */}
-          <section className="container px-3 sm:px-6">
+          <section className="container">
             <SupportAndHelpstrip />
           </section>
         </div>

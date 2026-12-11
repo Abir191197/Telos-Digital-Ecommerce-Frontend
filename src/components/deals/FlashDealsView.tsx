@@ -125,9 +125,9 @@ export function FlashDealsView() {
 
   return (
     <LazyMotion features={domAnimation}>
-      <div className="min-h-screen bg-background text-foreground pb-20 selection:bg-amber-500 selection:text-zinc-950">
+      <div className="min-h-screen bg-background text-foreground pb-16 selection:bg-amber-500 selection:text-zinc-950">
         {/* ── Compact Header Bar with Live Countdown ── */}
-        <section className="container px-3 sm:px-6 pt-4 sm:pt-8">
+        <section className="container pt-6 sm:pt-8">
           <div className="flex items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-border/50">
             <div className="flex items-stretch gap-3 sm:gap-4 min-w-0 flex-1">
               <div className="flex w-12 sm:w-14 self-stretch shrink-0 items-center justify-center rounded-2xl border-0 bg-zinc-950 text-amber-400 dark:bg-amber-500/15">
@@ -173,10 +173,10 @@ export function FlashDealsView() {
         </div>
 
         {/* ── Flash Deals Infinite Grid ── */}
-        <section className="container px-3 sm:px-6 py-4 sm:py-6" aria-label="Active Promotions">
+        <section className="container pt-6" aria-label="Active Promotions">
           <h2 className="sr-only">Active Promotions ({allFlashProducts.length})</h2>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4">
             {displayedProducts.map((product) => (
               <div key={product.id} className="animate-in fade-in-50 duration-300">
                 <FlashDealCard product={product} />
@@ -192,9 +192,12 @@ export function FlashDealsView() {
           </div>
 
           {/* Infinite Scroll Trigger Sentinel & Completion Indicator */}
-          <div ref={loadMoreTriggerRef} className="pt-6 pb-4 flex justify-center">
+          <div
+            ref={loadMoreTriggerRef}
+            className={!hasMore && displayedProducts.length > 0 ? "pt-6 flex justify-center" : "h-px"}
+          >
             {!hasMore && displayedProducts.length > 0 && (
-              <div className="inline-flex items-center gap-2 text-xs text-muted-foreground font-medium py-2">
+              <div className="inline-flex items-center gap-2 text-xs text-muted-foreground font-medium">
                 <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                 <span>You&apos;ve viewed all active flash deals</span>
               </div>
@@ -203,7 +206,7 @@ export function FlashDealsView() {
         </section>
 
         {/* ── High-Impact Bottom CTA ── */}
-        <section className="container px-4 sm:px-6 pt-4">
+        <section className="container mt-10 sm:mt-14">
           <div className="rounded-3xl border border-zinc-800 bg-zinc-950 p-8 sm:p-12 text-center text-white shadow-xs">
             <div className="max-w-2xl mx-auto space-y-4">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold text-amber-400 border border-white/10">

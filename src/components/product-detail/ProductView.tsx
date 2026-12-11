@@ -167,10 +167,10 @@ export function ProductView({ product, relatedProducts = [] }: ProductViewProps)
 
   return (
     <LazyMotion features={domAnimation}>
-      <div className="min-h-screen bg-background text-foreground pb-20">
+      <div className="min-h-screen bg-background text-foreground pb-16">
         {/* 🧭 Breadcrumb Navigation 🧭 */}
         <nav aria-label="Breadcrumb" className="border-b border-border/40 bg-muted/10 py-3">
-          <div className="container px-3 sm:px-6">
+          <div className="container">
             <ol className="flex items-center gap-1.5 text-xs text-muted-foreground overflow-x-auto no-scrollbar whitespace-nowrap">
               <li>
                 <Link href={ROUTES.HOME} className="hover:text-foreground transition-colors">
@@ -201,7 +201,7 @@ export function ProductView({ product, relatedProducts = [] }: ProductViewProps)
         </nav>
 
         {/* Main Product Stage */}
-        <div className="container px-3 sm:px-6 py-5 sm:py-8">
+        <div className="container pt-6 sm:pt-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-10 items-stretch">
             {/* Left Column: Media Gallery (6 cols on lg, height dynamically matches right column) */}
             <div className="lg:col-span-6">
@@ -277,7 +277,7 @@ export function ProductView({ product, relatedProducts = [] }: ProductViewProps)
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}
-            className="scroll-mt-28 mt-14"
+            className="scroll-mt-28 mt-10 sm:mt-14"
           >
             <TrustGuaranteeCards />
           </m.section>
@@ -288,7 +288,7 @@ export function ProductView({ product, relatedProducts = [] }: ProductViewProps)
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}
-            className="mt-10"
+            className="mt-10 sm:mt-14"
           >
             <SupportAndHelpstrip />
           </m.section>

@@ -33,7 +33,7 @@ export function CategoryDetailView({ params }: Props) {
     <div className="min-h-screen bg-background text-foreground pb-16">
       {/* ── Breadcrumb Navigation ── */}
       <div className="border-b border-border/60 bg-muted/20 py-3">
-        <div className="container px-3 sm:px-6">
+        <div className="container">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Link href={ROUTES.HOME} className="hover:text-foreground transition-colors">
               Home

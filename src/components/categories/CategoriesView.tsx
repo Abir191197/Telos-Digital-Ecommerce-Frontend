@@ -126,7 +126,7 @@ export function CategoriesView({
 
   return (
     <LazyMotion features={domAnimation}>
-      <div className="space-y-12 sm:space-y-14">
+      <div className="space-y-10 sm:space-y-14">
         {/* 1 & 2. Filter Toolbar + Category Grid (Grouped tightly at 24px / 3×8pt) */}
         <div className="space-y-6">
           <CategoryFilterHeader
@@ -163,7 +163,7 @@ export function CategoriesView({
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
-          className="container px-3 sm:px-6"
+          className="container"
         >
           <TrustGuaranteeCards />
         </m.div>
@@ -174,7 +174,7 @@ export function CategoriesView({
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
-          className="container px-3 sm:px-6"
+          className="container"
         >
           <SupportAndHelpstrip />
         </m.section>

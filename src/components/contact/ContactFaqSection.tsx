@@ -33,7 +33,7 @@ export function ContactFaqSection() {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
 
   return (
-    <section className="container px-4 sm:px-6 py-14 sm:py-20">
+    <section className="container pt-14 sm:pt-20">
       <m.div
         variants={containerVariants}
         initial="hidden"
@@ -80,7 +80,7 @@ export function ContactFaqSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-0 text-xs sm:text-sm text-muted-foreground leading-relaxed border-t border-border/40 mt-1 pt-3 animate-in fade-in duration-200">
+                  <div className="px-4 sm:px-5 py-4 text-xs sm:text-sm text-muted-foreground leading-relaxed border-t border-border/40 animate-in fade-in duration-200">
                     {faq.a}
                   </div>
                 )}

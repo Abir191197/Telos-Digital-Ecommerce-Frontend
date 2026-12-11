@@ -83,7 +83,7 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
 
   return (
     <div className="hidden md:block border-t border-border/60 bg-muted/20">
-      <div className="container flex h-12 items-center justify-between gap-4 px-3 sm:px-6">
+      <div className="container flex h-12 items-center justify-between gap-4">
         {/* Categories & Quick Highlights Container */}
         <div
           ref={categoriesRef}

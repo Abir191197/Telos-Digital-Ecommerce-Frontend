@@ -29,7 +29,7 @@ export function CategoryGridSection({
     <section
       ref={gridSectionRef}
       aria-label="All Categories Grid"
-      className="container px-3 sm:px-6 scroll-mt-20"
+      className="container scroll-mt-20"
     >
       {displayedCategories.length === 0 ? (
         <div className="rounded-3xl bg-card p-10 text-center storefront-surface max-w-md mx-auto space-y-3">
@@ -52,7 +52,7 @@ export function CategoryGridSection({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
           {displayedCategories.map((cat, idx) => (
             <CategoryCardItem key={cat.id} category={cat} index={idx} />
           ))}
@@ -61,7 +61,7 @@ export function CategoryGridSection({
 
       {/* Loading Skeleton Preview while fetching next batch */}
       {isLoadingMore && (
-        <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-5 animate-pulse">
+        <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 animate-pulse">
           {Array.from({ length: 5 }).map((_, i) => (
             <div
               key={`skeleton-${i}`}
@@ -81,7 +81,11 @@ export function CategoryGridSection({
       {/* Infinite Scroll Sentinel & Status */}
       <div
         ref={sentinelRef}
-        className="mt-8 flex flex-col items-center justify-center text-center"
+        className={
+          hasMore || totalFilteredCount > INITIAL_BATCH_SIZE
+            ? "mt-8 flex flex-col items-center justify-center text-center"
+            : ""
+        }
       >
         {hasMore ? (
           <div className="flex items-center gap-2 py-3 px-5 rounded-full bg-card border border-border/70 shadow-xs text-xs font-semibold text-foreground">

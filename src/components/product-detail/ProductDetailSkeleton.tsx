@@ -7,7 +7,7 @@ export function ProductDetailSkeleton() {
     <div className="min-h-screen bg-background text-foreground pb-20 animate-pulse">
       {/* 🧭 Breadcrumb Skeleton 🧭 */}
       <nav aria-label="Breadcrumb skeleton" className="border-b border-border/40 bg-muted/10 py-3">
-        <div className="container px-3 sm:px-6">
+        <div className="container">
           <div className="flex items-center gap-2">
             <div className="h-3 w-10 rounded bg-muted/60" />
             <div className="h-3 w-3 rounded bg-muted/40" />
@@ -21,7 +21,7 @@ export function ProductDetailSkeleton() {
       </nav>
 
       {/* 🌟 Main Product Stage Skeleton 🌟 */}
-      <div className="container px-3 sm:px-6 py-4 sm:py-6 lg:py-8">
+      <div className="container py-4 sm:py-6 lg:py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-10 items-stretch">
           {/* Left Column: Media Gallery Skeleton (height synced with right column) */}
           <div className="lg:col-span-6">

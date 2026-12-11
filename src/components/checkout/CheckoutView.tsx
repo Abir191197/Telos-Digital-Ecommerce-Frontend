@@ -65,7 +65,7 @@ export function CheckoutView() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-amber-500 selection:text-zinc-950 pb-20">
+    <div className="min-h-screen bg-background text-foreground selection:bg-amber-500 selection:text-zinc-950 pb-16">
       {/* Order submission full-screen overlay — shown while placing the order */}
       <CheckoutLoadingOverlay
         isSubmitting={isSubmitting}
@@ -74,7 +74,7 @@ export function CheckoutView() {
       />
 
       {/* Main Content */}
-      <main className="container py-6 sm:py-8 space-y-8">
+      <main className="container pt-6 sm:pt-8 space-y-8">
         <form id="checkout-form" onSubmit={handleSubmit(onSubmit)}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Column: Delivery Address & Payment Details */}

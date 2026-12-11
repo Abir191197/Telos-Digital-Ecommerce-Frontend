@@ -24,7 +24,7 @@ export function CategoryRecentlyViewedSection({
       whileInView="visible"
       viewport={{ once: true, margin: "-60px" }}
       aria-label="Recently Viewed Products"
-      className="container px-3 sm:px-6"
+      className="container"
     >
       <SectionHeader
         eyebrow="Browsing History"

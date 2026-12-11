@@ -6,7 +6,7 @@ import { ROUTES } from "@/constants";
 export function CheckoutEmptyState() {
   return (
     <div className="min-h-screen bg-background">
-      <div className="container max-w-lg mx-auto px-4 py-20 text-center space-y-6">
+      <div className="container max-w-lg mx-auto py-20 text-center space-y-6">
         <div className="h-20 w-20 rounded-3xl bg-amber-500/10 text-amber-500 flex items-center justify-center mx-auto">
           <ShoppingBag className="h-10 w-10" />
         </div>

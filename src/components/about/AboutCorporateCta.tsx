@@ -8,7 +8,7 @@ import { ROUTES } from "@/constants";
 
 export function AboutCorporateCta() {
   return (
-    <section className="container px-4 sm:px-6 pt-12 sm:pt-16 pb-6">
+    <section className="container pt-12 sm:pt-16">
       <m.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}

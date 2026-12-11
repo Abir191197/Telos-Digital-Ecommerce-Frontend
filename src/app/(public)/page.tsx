@@ -38,12 +38,12 @@ export default async function HomePage() {
   const initialProducts = await serverFetchProducts({ limit: 30 });
 
   return (
-    <div className="w-full space-y-8 sm:space-y-12">
+    <div className="w-full space-y-10 sm:space-y-14">
       {/* ── Full-Width Hero Slider ── */}
       <HeroBanner autoSwipeDurationMs={2800} />
 
       {/* ── Center-Aligned Page Body ── */}
-      <div className="container px-3 sm:px-6 pb-16 space-y-10 sm:space-y-14">
+      <div className="container pb-16 space-y-10 sm:space-y-14">
         {/* Quick Category Bar */}
         <QuickCategoryBar />
 

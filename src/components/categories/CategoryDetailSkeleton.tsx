@@ -8,7 +8,7 @@ export function CategoryDetailSkeleton() {
     <div className="min-h-screen bg-background text-foreground pb-16 animate-pulse">
       {/* ── Breadcrumb Navigation Skeleton ── */}
       <div className="border-b border-border/60 bg-muted/20 py-3">
-        <div className="container px-3 sm:px-6">
+        <div className="container">
           <div className="flex items-center gap-2">
             <div className="h-3 w-10 rounded bg-muted/60" />
             <div className="h-3 w-3 rounded bg-muted/40" />
@@ -19,7 +19,7 @@ export function CategoryDetailSkeleton() {
         </div>
       </div>
 
-      <div className="container px-3 sm:px-6 py-6 sm:py-8 space-y-6">
+      <div className="container py-6 sm:py-8 space-y-6">
         {/* ── Category Title + Full-Width Toolbar Skeleton ── */}
         <div className="space-y-4">
           <div className="space-y-2">

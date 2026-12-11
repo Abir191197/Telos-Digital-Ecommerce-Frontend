@@ -7,7 +7,7 @@ export function BrandDetailSkeleton() {
     <div className="min-h-screen bg-background text-foreground pb-16 animate-pulse">
       {/* ── Breadcrumb Skeleton ── */}
       <div className="border-b border-border/60 bg-muted/20 py-3 mb-6">
-        <div className="container px-3 sm:px-6 flex items-center gap-2">
+        <div className="container flex items-center gap-2">
           <div className="h-3 w-10 rounded bg-muted/60" />
           <span className="text-border text-xs">/</span>
           <div className="h-3 w-12 rounded bg-muted/60" />
@@ -18,7 +18,7 @@ export function BrandDetailSkeleton() {
 
       <div className="space-y-6 sm:space-y-10">
         {/* ── Unified Compact Brand Header Skeleton (Logo height locked to text stack) ── */}
-        <section className="container px-3 sm:px-6">
+        <section className="container">
           <div className="flex items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-border/50">
             <div className="flex items-stretch gap-3 sm:gap-4 min-w-0 flex-1">
               {/* Stretched Brand Logo Capsule */}
@@ -39,7 +39,7 @@ export function BrandDetailSkeleton() {
         </section>
 
         {/* ── Products Grid Skeleton ── */}
-        <section className="container px-3 sm:px-6">
+        <section className="container">
           <div className="flex items-center justify-between mb-4 sm:mb-6">
             <div className="h-6 w-40 rounded-lg bg-muted/80" />
             <div className="h-4 w-16 rounded bg-muted/50" />

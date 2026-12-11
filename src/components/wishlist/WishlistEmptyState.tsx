@@ -19,7 +19,7 @@ export function WishlistEmptyState({
   fadeUpAnim,
 }: WishlistEmptyStateProps) {
   return (
-    <div className="container py-12 sm:py-16 space-y-12">
+    <div className="container pt-8 sm:pt-12 space-y-10 sm:space-y-14">
       {/* Empty Hero Card */}
       <m.div
         variants={fadeUpAnim}
@@ -75,7 +75,7 @@ export function WishlistEmptyState({
       </m.div>
 
       {/* Trending Deals Rail */}
-      <section className="space-y-5">
+      <section className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-lg sm:text-xl font-bold text-foreground tracking-tight flex items-center gap-2">
@@ -95,7 +95,7 @@ export function WishlistEmptyState({
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {trendingRecommendations.map((prod) => (
             <ProductCard key={prod.id} product={prod} />
           ))}
@@ -103,10 +103,10 @@ export function WishlistEmptyState({
       </section>
 
       {/* BD Trust & Support Strips */}
-      <section className="pt-4">
+      <section>
         <TrustGuaranteeCards />
       </section>
-      <section className="pt-2">
+      <section>
         <SupportAndHelpstrip />
       </section>
     </div>

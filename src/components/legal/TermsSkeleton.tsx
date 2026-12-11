@@ -7,7 +7,7 @@ export function TermsSkeleton() {
     <div className="min-h-screen bg-background text-foreground pb-24 animate-pulse">
       {/* Top Breadcrumb Bar */}
       <div className="border-b border-border/60 bg-muted/20 py-3">
-        <div className="container px-4 sm:px-6 flex justify-between items-center">
+        <div className="container flex justify-between items-center">
           <div className="flex items-center gap-2">
             <div className="h-3 w-10 rounded bg-muted/60" />
             <span className="text-border text-xs">/</span>
@@ -20,7 +20,7 @@ export function TermsSkeleton() {
 
 
       {/* Document Stream */}
-      <div className="container px-4 sm:px-6 max-w-5xl mx-auto pt-10 sm:pt-14 space-y-8">
+      <div className="container max-w-5xl mx-auto pt-10 sm:pt-14 space-y-8">
         {Array.from({ length: 4 }).map((_, idx) => (
           <div
             key={idx}

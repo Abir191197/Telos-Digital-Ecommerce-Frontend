@@ -23,7 +23,7 @@ export function TopUtilityBar() {
 
   return (
     <div className="border-b border-zinc-800 bg-[#0c0d0e] text-xs text-zinc-300 dark:bg-[#08090a] dark:border-zinc-800/80 transition-colors">
-      <div className="container flex h-9 items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="container flex h-9 items-center justify-between gap-3">
         {/* Left: BD Support / Hotline */}
         <div className="flex items-center gap-2 shrink-0 text-xs sm:text-sm">
           <Phone className="h-3.5 w-3.5 text-zinc-400" />

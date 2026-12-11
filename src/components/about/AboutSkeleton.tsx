@@ -7,7 +7,7 @@ export function AboutSkeleton() {
     <div className="min-h-screen bg-background text-foreground pb-20 animate-pulse">
       {/* ── Operations Metrics Skeleton (4 cards) ── */}
       <section className="border-b border-border/60 bg-muted/20 py-10 sm:py-14">
-        <div className="container px-4 sm:px-6">
+        <div className="container">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {Array.from({ length: 4 }).map((_, idx) => (
               <div
@@ -26,7 +26,7 @@ export function AboutSkeleton() {
       </section>
 
       {/* ── Authorized Brands Grid Skeleton (6 cards) ── */}
-      <section className="container px-4 sm:px-6 py-14 sm:py-20 border-b border-border/60">
+      <section className="container py-14 sm:py-20 border-b border-border/60">
         <div className="space-y-10">
           <div className="space-y-3 max-w-xl">
             <div className="h-3 w-28 rounded bg-amber-500/20" />
@@ -59,7 +59,7 @@ export function AboutSkeleton() {
       </section>
 
       {/* ── 5-Stage Protocol Skeleton (5 columns) ── */}
-      <section className="container px-4 sm:px-6 py-14 sm:py-20 border-b border-border/60">
+      <section className="container py-14 sm:py-20 border-b border-border/60">
         <div className="space-y-10">
           <div className="text-center max-w-md mx-auto space-y-2">
             <div className="h-3 w-28 rounded bg-amber-500/20 mx-auto" />
@@ -87,7 +87,7 @@ export function AboutSkeleton() {
       </section>
 
       {/* ── Corporate Governance Skeleton (2 columns) ── */}
-      <section className="container px-4 sm:px-6 py-14 sm:py-20 border-b border-border/60">
+      <section className="container py-14 sm:py-20 border-b border-border/60">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {Array.from({ length: 2 }).map((_, idx) => (
             <div

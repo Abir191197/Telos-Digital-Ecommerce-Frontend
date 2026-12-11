@@ -38,7 +38,7 @@ const PILLARS = [
 
 export function AboutPillarsGrid() {
   return (
-    <section className="container px-4 sm:px-6 py-14 sm:py-20">
+    <section className="container py-14 sm:py-20">
       <m.div
         variants={containerVariants}
         initial="hidden"

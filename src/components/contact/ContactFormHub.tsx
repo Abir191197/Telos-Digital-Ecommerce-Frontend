@@ -40,7 +40,7 @@ export function ContactFormHub() {
 
   return (
     <section className="border-y border-border/60 bg-muted/20 py-14 sm:py-20">
-      <div className="container px-4 sm:px-6">
+      <div className="container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Form */}
           <m.div

@@ -12,7 +12,7 @@ export default function ProductsPage() {
   return (
     <div className="min-h-screen bg-background text-foreground pb-16">
       {/* ── Main Catalog View ── */}
-      <Suspense fallback={<div className="container px-3 sm:px-6 py-10 min-h-[400px]" />}>
+      <Suspense fallback={<div className="container py-10 min-h-[400px]" />}>
         <CatalogView
           title="Complete Product Catalog"
           subtitle="Explore over 250+ verified authentic tech devices, smartphones, computing workstations, audio gear, and lifestyle products with official Bangladesh warranty."

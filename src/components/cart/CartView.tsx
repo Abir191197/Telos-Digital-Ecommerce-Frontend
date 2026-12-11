@@ -209,7 +209,7 @@ export function CartView() {
   return (
     <div className="min-h-screen bg-background">
       {/* ── Main Stage ── */}
-      <main className="container py-6 sm:py-8 space-y-6">
+      <main className="container pt-6 sm:pt-8 pb-16 space-y-6">
         {/* Page Header with Cart Summary (right-aligned action on mobile & desktop) */}
         <div className="flex items-end justify-between gap-3 sm:gap-4 pb-4 border-b border-border/60">
           <div className="min-w-0 flex-1">

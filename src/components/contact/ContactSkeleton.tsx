@@ -6,7 +6,7 @@ export function ContactSkeleton() {
   return (
     <div className="min-h-screen bg-background text-foreground pb-20 animate-pulse">
       {/* 4 Contact Channels Cards */}
-      <section className="container px-4 sm:px-6 py-10 sm:py-14">
+      <section className="container py-10 sm:py-14">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {Array.from({ length: 4 }).map((_, idx) => (
             <div
@@ -32,7 +32,7 @@ export function ContactSkeleton() {
       </section>
 
       {/* Form Hub Skeleton (Grid 2 cols: Form & Map/Info) */}
-      <section className="container px-4 sm:px-6 py-10 sm:py-16">
+      <section className="container py-10 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Left: Form */}
           <div className="lg:col-span-7 rounded-3xl border border-border/70 bg-card p-6 sm:p-8 space-y-6">
@@ -65,7 +65,7 @@ export function ContactSkeleton() {
       </section>
 
       {/* FAQ Skeleton */}
-      <section className="container px-4 sm:px-6 py-10 sm:py-16">
+      <section className="container py-10 sm:py-16">
         <div className="max-w-3xl mx-auto space-y-4">
           <div className="text-center space-y-2 mb-8">
             <div className="h-3 w-28 rounded bg-amber-500/20 mx-auto" />

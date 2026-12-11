@@ -40,7 +40,7 @@ export function FlashDealsSkeleton() {
   return (
     <div className="min-h-screen bg-background text-foreground pb-20 animate-pulse">
       {/* ── Compact Header Bar Skeleton (Stretched Icon + Eyebrow + Countdown & Action Pill) ── */}
-      <section className="container px-3 sm:px-6 pt-4 sm:pt-8">
+      <section className="container pt-4 sm:pt-8">
         <div className="flex items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-border/50">
           <div className="flex items-stretch gap-3 sm:gap-4 min-w-0 flex-1">
             <div className="w-12 sm:w-14 self-stretch shrink-0 rounded-2xl bg-muted/80" />
@@ -60,7 +60,7 @@ export function FlashDealsSkeleton() {
       </section>
 
       {/* ── Flash Deals Grid Skeleton (10 cards matching FlashDealCard) ── */}
-      <section className="container px-3 sm:px-6 py-4 sm:py-6">
+      <section className="container py-4 sm:py-6">
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
           {Array.from({ length: 10 }).map((_, i) => (
             <FlashDealCardSkeleton key={i} />

@@ -268,7 +268,8 @@ export function WishlistView() {
   // ── POPULATED STATE ──
   return (
     <LazyMotion features={domAnimation}>
-      <div className="container py-8 sm:py-12 space-y-8">
+      <div className="container pt-6 sm:pt-8 space-y-10 sm:space-y-14">
+        <div className="space-y-6">
         {/* ── 1. Top Header Card ── */}
         <WishlistHeader
           itemCount={items.length}
@@ -317,12 +318,14 @@ export function WishlistView() {
         )}
 
         {/* ── BD Authenticity & Logistics Guarantees ── */}
-        <section className="pt-6">
+        </div>
+
+        <section>
           <TrustGuaranteeCards />
         </section>
 
         {/* ── Dhaka Support & Customer Hotline ── */}
-        <section className="pt-2">
+        <section>
           <SupportAndHelpstrip />
         </section>
       </div>

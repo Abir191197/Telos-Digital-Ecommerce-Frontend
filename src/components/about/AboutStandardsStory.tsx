@@ -37,7 +37,7 @@ const STANDARDS = [
 export function AboutStandardsStory() {
   return (
     <section className="border-y border-border/60 bg-muted/20 py-14 sm:py-20">
-      <div className="container px-4 sm:px-6">
+      <div className="container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Column: Narrative */}
           <m.div

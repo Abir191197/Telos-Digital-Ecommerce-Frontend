@@ -104,7 +104,7 @@ export function QuickCategoryBar() {
   if (isLoading) {
     return (
       <section aria-label="Quick Categories" className="w-full relative animate-pulse">
-        <div className="flex items-end justify-between mb-5 sm:mb-6">
+        <div className="flex items-end justify-between mb-6">
           <div className="space-y-2">
             <div className="h-3 w-20 bg-muted/60 rounded" />
             <div className="h-6 w-44 bg-muted/70 rounded-lg" />
@@ -112,7 +112,7 @@ export function QuickCategoryBar() {
           </div>
           <div className="h-8 w-28 bg-muted/60 rounded-full" />
         </div>
-        <div className="flex lg:grid lg:grid-cols-8 gap-3 sm:gap-4 overflow-hidden pb-8 pt-2">
+        <div className="flex lg:grid lg:grid-cols-8 gap-4 overflow-hidden">
           {Array.from({ length: 8 }).map((_, i) => (
             <div
               key={`cat-skeleton-${i}`}
@@ -174,7 +174,7 @@ export function QuickCategoryBar() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
-          className="flex lg:grid lg:grid-cols-8 gap-3 sm:gap-4 overflow-x-auto lg:overflow-visible pb-8 pt-2 px-1 scrollbar-none scroll-smooth snap-x snap-mandatory"
+          className="flex lg:grid lg:grid-cols-8 gap-4 overflow-x-auto lg:overflow-visible py-2 -my-2 scrollbar-none scroll-smooth snap-x snap-mandatory"
         >
           {topCategories.map((cat, idx) => {
             const Icon = getCategoryIcon(cat.icon);

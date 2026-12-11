@@ -150,12 +150,12 @@ export function BrandsPageView() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground pt-6 sm:pt-8 pb-20">
+    <div className="min-h-screen bg-background text-foreground pt-6 sm:pt-8 pb-16">
       <LazyMotion features={domAnimation}>
-        <div className="space-y-12 sm:space-y-16">
+        <div className="space-y-10 sm:space-y-14">
           {/* Page Header + Brands Grid (Grouped tightly at 24px / 3×8pt) */}
           <div className="space-y-6">
-            <section className="container px-3 sm:px-6">
+            <section className="container">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-border/50">
                 <div className="min-w-0 flex-1">
                   <span className="mb-1 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider leading-none text-amber-700 dark:text-amber-400 tabular-nums">
@@ -194,7 +194,7 @@ export function BrandsPageView() {
             </section>
 
             {/* ── Brands Grid (First) ── */}
-            <section className="container px-3 sm:px-6">
+            <section className="container">
             {filteredBrands.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16 text-center">
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-muted/40 mb-4">
@@ -263,12 +263,15 @@ export function BrandsPageView() {
           </div>
 
         {/* ── Featured Brand Showcases (Apple, Samsung, Xiaomi) ── */}
-        {!searchQuery.trim() && (
+        {!searchQuery.trim() &&
+          ((appleBrand && appleProducts.length > 0) ||
+            (samsungBrand && samsungProducts.length > 0) ||
+            (xiaomiBrand && xiaomiProducts.length > 0)) && (
           <m.div
             variants={fadeInUp}
             initial="hidden"
             animate="visible"
-            className="container px-3 sm:px-6 space-y-12 sm:space-y-16">
+            className="container space-y-10 sm:space-y-14">
             {appleBrand && appleProducts.length > 0 && (
               <BrandSpotlightSection brand={appleBrand} products={appleProducts} />
             )}
@@ -287,7 +290,7 @@ export function BrandsPageView() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}
-            className="container px-3 sm:px-6">
+            className="container">
             <TrustGuaranteeCards />
           </m.div>
 
@@ -297,7 +300,7 @@ export function BrandsPageView() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}
-            className="container px-3 sm:px-6">
+            className="container">
             <SupportAndHelpstrip />
           </m.section>
         </div>

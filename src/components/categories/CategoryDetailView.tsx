@@ -36,7 +36,7 @@ export function CategoryDetailView({
 
   return (
     <LazyMotion features={domAnimation}>
-      <div className="space-y-8 sm:space-y-12">
+      <div className="space-y-10 sm:space-y-14">
         {/* ── Embedded Catalog View (Filters + Sort + Products Grid with Title) ── */}
         <section aria-label={`${category.name} Products Feed`}>
           <CatalogView
@@ -56,7 +56,7 @@ export function CategoryDetailView({
 
         {/* ── 4. Sister Aisles / Related Categories Strip ── */}
         {sisterCategories.length > 0 && (
-          <section className="container px-3 sm:px-6">
+          <section className="container">
             <div className="rounded-3xl bg-card p-6 sm:p-8 storefront-surface space-y-6">
               <div className="flex items-end justify-between gap-3 pb-4 border-b border-border/50">
                 <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -128,12 +128,12 @@ export function CategoryDetailView({
         )}
 
         {/* ── 5. 4 Trust & Guarantee Strip Cards (directly above Support CTA) ── */}
-        <section className="container px-3 sm:px-6">
+        <section className="container">
           <TrustGuaranteeCards />
         </section>
 
         {/* ── 6. Bottom Support & Dhaka Hotline CTA ── */}
-        <section className="container px-3 sm:px-6">
+        <section className="container">
           <SupportAndHelpstrip />
         </section>
       </div>

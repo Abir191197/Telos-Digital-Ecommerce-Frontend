@@ -64,10 +64,10 @@ export function RealtimeTrackerView() {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-20">
+    <div className="min-h-screen bg-background pb-16">
       {/* ── Clean Spatial Hero ── */}
-      <section className="relative overflow-hidden border-b border-border/50 bg-gradient-to-b from-amber-500/[0.04] via-background to-background py-12 sm:py-20">
-        <div className="container max-w-3xl mx-auto px-4 text-center space-y-6 relative z-10">
+      <section className="relative overflow-hidden border-b border-border/50 bg-gradient-to-b from-amber-500/[0.04] via-background to-background py-12 sm:py-16">
+        <div className="container max-w-4xl mx-auto text-center space-y-6 relative z-10">
           {/* Status Badge */}
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3.5 py-1 text-xs font-semibold text-amber-700 dark:text-amber-400">
             <Truck className="h-3.5 w-3.5" />
@@ -111,7 +111,7 @@ export function RealtimeTrackerView() {
       </section>
 
       {/* ── Main Content Container ── */}
-      <main className="container max-w-4xl mx-auto px-4 pt-8 sm:pt-12 space-y-8">
+      <main className="container max-w-4xl mx-auto pt-8 sm:pt-12 space-y-8">
         {/* Results Section */}
         {hasSearched ? (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-3 duration-300">

@@ -51,7 +51,7 @@ const STATS = [
 export function AboutStatsGrid() {
   return (
     <section className="border-b border-border/60 bg-muted/20 py-8 sm:py-12">
-      <div className="container px-4 sm:px-6">
+      <div className="container">
         <m.div
           variants={containerVariants}
           initial="hidden"
