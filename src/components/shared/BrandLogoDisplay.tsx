@@ -184,6 +184,13 @@ export const BRAND_LOGO_MAP: Record<string, React.ComponentType<{ className?: st
   vivo: VivoLogo,
 };
 
+const LOCAL_BRAND_LOGOS: Record<string, string> = {
+  dell: "/logos/dell.svg",
+  huawei: "/logos/huawei.svg",
+  lenovo: "/logos/lenovo.svg",
+  oppo: "/logos/oppo.svg",
+};
+
 interface BrandLogoDisplayProps {
   name: string;
   slug?: string | null;
@@ -207,7 +214,10 @@ export function BrandLogoDisplay({
   }, [image, name, slug]);
 
   const normalizedKey = (slug?.trim().toLowerCase() || name?.trim().toLowerCase() || "");
-  const SvgLogo = BRAND_LOGO_MAP[normalizedKey] || BRAND_LOGO_MAP[name?.trim().toLowerCase() || ""];
+  const nameKey = name?.trim().toLowerCase() || "";
+  const localLogo = LOCAL_BRAND_LOGOS[normalizedKey] || LOCAL_BRAND_LOGOS[nameKey];
+  const resolvedImage = image || localLogo;
+  const SvgLogo = BRAND_LOGO_MAP[normalizedKey] || BRAND_LOGO_MAP[nameKey];
 
   // Dynamic optical scale factor based on natural aspect ratio:
   // - Wide logos (AR > 2.0 like SONY, SAMSUNG, ASUS) need slight boost or full width
@@ -220,19 +230,21 @@ export function BrandLogoDisplay({
     return "scale-100";
   }, [aspectRatio]);
 
-  // 1. Database image has top priority if provided and hasn't failed to load
-  if (image && !imgError) {
-    const isRemote = image.startsWith("http://") || image.startsWith("https://");
+  // 1. Database image or downloaded local official brand logo has top priority
+  if (resolvedImage && !imgError) {
+    const isRemote =
+      resolvedImage.startsWith("http://") || resolvedImage.startsWith("https://");
+    const isSvg = resolvedImage.toLowerCase().endsWith(".svg");
 
     return (
       <div
         className={`relative w-full flex items-center justify-center overflow-hidden transition-transform duration-300 ${dynamicScaleClass} ${className}`}>
         <Image
-          src={image}
+          src={resolvedImage}
           alt={name}
           fill
           sizes="(max-width: 768px) 120px, 160px"
-          unoptimized={isRemote}
+          unoptimized={isRemote || isSvg}
           className="object-contain object-center p-0.5"
           onLoad={(e) => {
             const target = e.currentTarget;
