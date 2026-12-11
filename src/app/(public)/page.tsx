@@ -5,15 +5,14 @@ import {
   FlashDealsSection,
   FeaturedProductsTabs,
   BentoShowcaseSection,
-  AuthenticityGuaranteeBanner,
   ShopByBudgetSection,
   CategorySpotlightBanner,
   CategoryAisleSection,
-  DeliveryAndReturnBanner,
   BestSellersLeaderboard,
   OfficialBrandsSection,
   SupportAndHelpstrip,
 } from "@/components/home";
+import { TrustGuaranteeCards } from "@/components/shared";
 import { serverFetchProducts } from "@/lib/api/server-fetch";
 
 // ── ISR: Rebuild cached HTML every 60 seconds in the background ───────────────
@@ -58,9 +57,6 @@ export default async function HomePage() {
         {/* Dynamic Multi-Height & Multi-Weight Bento Lifestyle Showcase */}
         <BentoShowcaseSection />
 
-        {/* ── Trust Advertising Banner 1: 100% Genuine & Official BD Warranty ── */}
-        <AuthenticityGuaranteeBanner />
-
         {/* Shop By Budget Section (Under ৳5k, Under ৳15k, Under ৳35k, ৳35k+) */}
         <ShopByBudgetSection initialProducts={initialProducts} />
 
@@ -77,9 +73,6 @@ export default async function HomePage() {
           limit={5}
         />
 
-        {/* ── Trust Advertising Banner 2: Express Delivery + 7-Day Easy Return Split Cards ── */}
-        <DeliveryAndReturnBanner />
-
         {/* Best Sellers Leaderboard (#1, #2, #3, #4) */}
         <BestSellersLeaderboard initialProducts={initialProducts} />
 
@@ -93,7 +86,10 @@ export default async function HomePage() {
           limit={5}
         />
 
-        {/* ── Trust Advertising Banner 3: Dedicated BD Hotline & Instant Help ── */}
+        {/* ── 4 Trust & Guarantee Strip Cards (directly above Support CTA) ── */}
+        <TrustGuaranteeCards />
+
+        {/* ── Support CTA Strip: Dedicated BD Hotline & Instant Help ── */}
         <SupportAndHelpstrip />
       </div>
     </div>
