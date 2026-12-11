@@ -126,29 +126,30 @@ export function CategoriesView({
 
   return (
     <LazyMotion features={domAnimation}>
-      <div className="space-y-10 sm:space-y-14">
-        {/* 1. Search Bar & Parent Group Filter Tabs */}
-        <CategoryFilterHeader
-          selectedGroup={selectedGroup}
-          searchQuery={searchQuery}
-          filteredCount={filteredCategories.length}
-          totalCount={categories.length}
-          onGroupChange={handleGroupChange}
-          onSearchChange={handleSearchChange}
-          onClearSearch={() => setSearchQuery("")}
-          onResetFilters={handleClearFilters}
-        />
+      <div className="space-y-12 sm:space-y-14">
+        {/* 1 & 2. Filter Toolbar + Category Grid (Grouped tightly at 24px / 3×8pt) */}
+        <div className="space-y-6">
+          <CategoryFilterHeader
+            selectedGroup={selectedGroup}
+            searchQuery={searchQuery}
+            filteredCount={filteredCategories.length}
+            totalCount={categories.length}
+            onGroupChange={handleGroupChange}
+            onSearchChange={handleSearchChange}
+            onClearSearch={() => setSearchQuery("")}
+            onResetFilters={handleClearFilters}
+          />
 
-        {/* 2. High-Conversion Category Grid */}
-        <CategoryGridSection
-          gridSectionRef={gridSectionRef}
-          displayedCategories={displayedCategories}
-          totalFilteredCount={filteredCategories.length}
-          isLoadingMore={isLoadingMore}
-          hasMore={hasMore}
-          sentinelRef={sentinelRef}
-          onClearFilters={handleClearFilters}
-        />
+          <CategoryGridSection
+            gridSectionRef={gridSectionRef}
+            displayedCategories={displayedCategories}
+            totalFilteredCount={filteredCategories.length}
+            isLoadingMore={isLoadingMore}
+            hasMore={hasMore}
+            sentinelRef={sentinelRef}
+            onClearFilters={handleClearFilters}
+          />
+        </div>
 
         {/* 3. Most Popular Across Categories Rail */}
         <CategoryPopularSection products={popularProducts} />

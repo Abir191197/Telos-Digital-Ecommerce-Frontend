@@ -152,47 +152,49 @@ export function BrandsPageView() {
   return (
     <div className="min-h-screen bg-background text-foreground pt-6 sm:pt-8 pb-20">
       <LazyMotion features={domAnimation}>
-        <div className="space-y-12 sm:space-y-16 lg:space-y-20">
-          {/* Page Header Bar (Title, Count Eyebrow & Search) */}
-          <section className="container px-3 sm:px-6">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-border/50">
-              <div className="min-w-0 flex-1">
-                <span className="mb-1 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider leading-none text-amber-700 dark:text-amber-400 tabular-nums">
-                  <BadgeCheck className="h-3.5 w-3.5 shrink-0" />
-                  <span>{brands.length} Authorized Partners</span>
-                </span>
-                <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight text-foreground leading-tight">
-                  Official Brands
-                </h1>
-                <p className="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-snug line-clamp-2">
-                  Authorized partners with genuine Bangladesh warranty &amp; certified dealer support.
-                </p>
-              </div>
+        <div className="space-y-12 sm:space-y-16">
+          {/* Page Header + Brands Grid (Grouped tightly at 24px / 3×8pt) */}
+          <div className="space-y-6">
+            <section className="container px-3 sm:px-6">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-border/50">
+                <div className="min-w-0 flex-1">
+                  <span className="mb-1 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider leading-none text-amber-700 dark:text-amber-400 tabular-nums">
+                    <BadgeCheck className="h-3.5 w-3.5 shrink-0" />
+                    <span>{brands.length} Authorized Partners</span>
+                  </span>
+                  <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight text-foreground leading-tight">
+                    Official Brands
+                  </h1>
+                  <p className="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-snug line-clamp-2">
+                    Authorized partners with genuine Bangladesh warranty &amp; certified dealer support.
+                  </p>
+                </div>
 
-              {/* Search Bar */}
-              <div className="relative w-full sm:w-72 shrink-0">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
-                <input
-                  type="text"
-                  placeholder="Search brands..."
-                  value={searchQuery}
-                  onChange={handleSearchChange}
-                  className="w-full pl-10 pr-10 py-2 rounded-full bg-card storefront-surface text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/40 transition-all"
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={handleClearSearch}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 flex items-center justify-center rounded-full bg-muted/60 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
-                    <X className="h-3 w-3" />
-                  </button>
-                )}
+                {/* Crisp Hairline Search Input */}
+                <div className="relative w-full sm:w-64 shrink-0">
+                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500 dark:text-zinc-400 pointer-events-none" />
+                  <input
+                    type="text"
+                    placeholder="Search brands..."
+                    value={searchQuery}
+                    onChange={handleSearchChange}
+                    className="h-9 w-full pl-9 pr-9 rounded-full border border-border/80 bg-card/90 hover:border-border text-xs sm:text-sm text-foreground placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={handleClearSearch}
+                      aria-label="Clear brand search"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 h-5 w-5 flex items-center justify-center rounded-full bg-muted/70 hover:bg-muted text-zinc-600 dark:text-zinc-400 hover:text-foreground transition-colors cursor-pointer">
+                      <X className="h-3 w-3" />
+                    </button>
+                  )}
+                </div>
               </div>
-            </div>
-          </section>
+            </section>
 
-          {/* ── Brands Grid (First) ── */}
-          <section className="container px-3 sm:px-6">
+            {/* ── Brands Grid (First) ── */}
+            <section className="container px-3 sm:px-6">
             {filteredBrands.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16 text-center">
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-muted/40 mb-4">
@@ -255,9 +257,10 @@ export function BrandsPageView() {
                   )}
                 </div>
               )}
-            </>
-          )}
-        </section>
+              </>
+            )}
+          </section>
+          </div>
 
         {/* ── Featured Brand Showcases (Apple, Samsung, Xiaomi) ── */}
         {!searchQuery.trim() && (

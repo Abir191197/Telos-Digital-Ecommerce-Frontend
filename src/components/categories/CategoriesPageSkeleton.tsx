@@ -6,7 +6,7 @@ export function CategoriesPageSkeleton() {
   return (
     <div className="min-h-screen bg-background text-foreground pt-6 sm:pt-8 pb-20 animate-pulse">
       {/* ── Search & Filter Tabs Header Skeleton ── */}
-      <div className="container px-3 sm:px-6 mb-8 sm:mb-10">
+      <div className="container px-3 sm:px-6 mb-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-border/40">
           {/* Filter Pills */}
           <div className="hidden md:flex items-center gap-2">
@@ -17,8 +17,8 @@ export function CategoriesPageSkeleton() {
             <div className="h-9 w-24 rounded-full bg-muted/50" />
           </div>
 
-          {/* Search Box (rounded-full storefront-surface) */}
-          <div className="h-10 w-full md:w-72 rounded-full bg-card storefront-surface shrink-0" />
+          {/* Search Box (h-9 crisp hairline input) */}
+          <div className="h-9 w-full md:w-64 rounded-full border border-border/80 bg-card/90 shrink-0" />
         </div>
 
         {/* Count Row Skeleton */}
