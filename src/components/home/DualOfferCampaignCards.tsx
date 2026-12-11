@@ -36,37 +36,37 @@ export function DualOfferCampaignCards() {
         className="w-full"
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
-          {/* Card 1: Warm Sand Editorial Category Campaign (Audio Week) */}
+          {/* Card 1: Anodized Graphite Editorial Category Campaign (Audio Upgrade Week) */}
           <m.div
             variants={cardVariants}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border-0 bg-[#f5efe6] dark:bg-zinc-900 min-h-[250px] sm:min-h-[270px] storefront-card"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border-0 bg-[#18181b] text-white min-h-[250px] sm:min-h-[270px] storefront-card"
           >
-            {/* Right Studio Visual */}
+            {/* Right Uncropped Studio Audio Visual (overflow-hidden + mix-blend-lighten + closest-side mask = zero seam/break on hover) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 w-full sm:w-[55%]"
+              className="pointer-events-none absolute inset-y-0 right-0 hidden sm:flex items-center justify-center w-[50%] pr-2 overflow-hidden mix-blend-lighten"
             >
-              <Image
-                src="/images/campaigns/audio-week.jpg"
-                alt=""
-                fill
-                sizes="(max-width: 1024px) 100vw, 400px"
-                className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-              />
-              {/* Soft Blend Scrim so Left Copy Keeps High Contrast */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#f5efe6] via-[#f5efe6]/90 sm:via-[#f5efe6]/55 to-transparent dark:from-zinc-900 dark:via-zinc-900/90 sm:dark:via-zinc-900/60 dark:to-transparent" />
+              <div className="relative w-full aspect-[4/3] [mask-image:radial-gradient(closest-side,black_62%,transparent_100%)] [-webkit-mask-image:radial-gradient(closest-side,black_62%,transparent_100%)]">
+                <Image
+                  src="/images/campaigns/audio-studio.jpg"
+                  alt=""
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 360px"
+                  className="object-contain object-center scale-[1.12] transition-transform duration-500 ease-out group-hover:scale-[1.16]"
+                />
+              </div>
             </div>
 
-            <div className="relative z-10 flex flex-col justify-between h-full p-6 sm:p-8 max-w-sm space-y-6">
+            <div className="relative z-10 flex flex-col justify-between h-full p-6 sm:p-8 sm:max-w-[58%] space-y-6">
               <div className="space-y-2">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-400">
                   <Headphones className="h-3.5 w-3.5 shrink-0" />
                   <span>Audio Upgrade Week</span>
                 </span>
-                <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-950 dark:text-white leading-tight">
+                <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-tight">
                   Studio Sound, Zero Distractions
                 </h3>
-                <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                   Up to 25% off flagship ANC headphones and wireless earbuds from
                   Sony, Apple, and Anker.
                 </p>
@@ -75,7 +75,7 @@ export function DualOfferCampaignCards() {
               <div>
                 <Link
                   href={ROUTES.CATEGORY_DETAIL("audio-headphones")}
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-zinc-950 hover:bg-zinc-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-zinc-950 px-5 text-xs font-bold transition-colors"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 text-xs font-bold transition-colors"
                 >
                   <span>Shop Audio</span>
                   <ArrowUpRight className="h-3.5 w-3.5 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -89,10 +89,10 @@ export function DualOfferCampaignCards() {
             variants={cardVariants}
             className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border-0 bg-[#18181b] text-white min-h-[250px] sm:min-h-[270px] storefront-card"
           >
-            {/* Right Uncropped Studio Camera Visual (mix-blend-lighten on #18181b + closest-side alpha mask) */}
+            {/* Right Uncropped Studio Camera Visual (overflow-hidden + mix-blend-lighten + closest-side mask) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 hidden sm:flex items-center justify-center w-[50%] pr-2 mix-blend-lighten"
+              className="pointer-events-none absolute inset-y-0 right-0 hidden sm:flex items-center justify-center w-[50%] pr-2 overflow-hidden mix-blend-lighten"
             >
               <div className="relative w-full aspect-[4/3] [mask-image:radial-gradient(closest-side,black_62%,transparent_100%)] [-webkit-mask-image:radial-gradient(closest-side,black_62%,transparent_100%)]">
                 <Image
@@ -122,7 +122,7 @@ export function DualOfferCampaignCards() {
 
               <div>
                 <Link
-                  href={ROUTES.CATEGORY_DETAIL("cameras-optics")}
+                  href={ROUTES.CATEGORY_DETAIL("cameras-photography")}
                   className="inline-flex h-10 items-center gap-2 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 text-xs font-bold transition-colors"
                 >
                   <span>Explore Cameras</span>

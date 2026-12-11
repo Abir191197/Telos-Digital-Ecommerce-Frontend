@@ -2,12 +2,12 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ProductImageDisplay, SectionHeader } from "@/components/shared";
-import { Trophy, Star, TrendingUp, ArrowRight, ShoppingCart } from "lucide-react";
+import { ArrowUpRight, Star, Trophy } from "lucide-react";
 import { ROUTES } from "@/constants";
 import { LazyMotion, domAnimation, m, type Variants } from "framer-motion";
 import { useGetProductsQuery } from "@/services/api/products/productApi";
+import { cn } from "@/lib/utils";
 import type { Product } from "@/types/ecommerce.types";
 
 const leaderboardContainerVariants: Variants = {
@@ -15,20 +15,19 @@ const leaderboardContainerVariants: Variants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.08,
+      staggerChildren: 0.06,
     },
   },
 };
 
 const leaderboardCardVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 16 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      type: "spring",
-      damping: 24,
-      stiffness: 280,
+      duration: 0.4,
+      ease: [0.21, 0.47, 0.32, 0.98],
     },
   },
 };
@@ -39,166 +38,176 @@ interface BestSellersLeaderboardProps {
   initialProducts?: Product[];
 }
 
-export function BestSellersLeaderboard({ initialProducts }: BestSellersLeaderboardProps) {
-  const { data: serverProducts, isLoading: rtkLoading } = useGetProductsQuery({ limit: 30 });
+export function BestSellersLeaderboard({
+  initialProducts,
+}: BestSellersLeaderboardProps) {
+  const { data: serverProducts, isLoading: rtkLoading } = useGetProductsQuery({
+    limit: 30,
+  });
 
   // SSR data renders immediately; RTK Query takes over after client hydration.
   const allProducts = serverProducts?.data ?? initialProducts ?? [];
   const isLoading = rtkLoading && !initialProducts;
 
-  // Top 4 best sellers ranked by reviews & rating
+  // Top 4 best sellers ranked by review count * rating
   const topRanked = React.useMemo(() => {
     return [...allProducts]
-      .sort((a, b) => (b.reviewCount || 0) * (b.rating || 0) - (a.reviewCount || 0) * (a.rating || 0))
+      .sort(
+        (a, b) =>
+          (b.reviewCount || 0) * (b.rating || 0) -
+          (a.reviewCount || 0) * (a.rating || 0)
+      )
       .slice(0, 4);
   }, [allProducts]);
 
   if (topRanked.length === 0 && !isLoading) return null;
 
-  const MEDAL_STYLES = [
-    { bg: "bg-amber-400 text-amber-950", label: "#1 Best Seller" },
-    { bg: "bg-slate-300 text-slate-900", label: "#2 Top Choice" },
-    { bg: "bg-amber-700/80 text-white", label: "#3 Rising Star" },
-    { bg: "bg-muted text-foreground", label: "#4 Popular Pick" },
-  ];
-
   return (
     <LazyMotion features={domAnimation}>
       <section aria-label="Best Sellers Leaderboard" className="w-full">
-        <m.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <SectionHeader
-            eyebrow="Customer Top Picks"
-            eyebrowIcon={<Trophy className="h-3.5 w-3.5 shrink-0" />}
-            title="Best Sellers Leaderboard"
-            subtitle="Most bought and highly-rated products across Bangladesh this week"
-            action={{
-              href: ROUTES.PRODUCTS,
-              label: "View All",
-            }}
-          />
-        </m.div>
+        <SectionHeader
+          eyebrow="Customer Top Picks"
+          eyebrowIcon={<Trophy className="h-3.5 w-3.5 shrink-0" />}
+          title="Best Sellers Leaderboard"
+          subtitle="Highest-rated verified hardware chosen by shoppers across Bangladesh"
+          action={{
+            href: ROUTES.PRODUCTS,
+            label: "View All",
+          }}
+        />
 
-        {/* Leaderboard: 2 cols on mobile, 4 cols on desktop */}
+        {/* 4-Column Vertically Compact Showcase (128px stage, uncropped studio framing) */}
         {isLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 animate-pulse">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 animate-pulse">
             {Array.from({ length: 4 }).map((_, i) => (
               <div
                 key={`bestseller-skeleton-${i}`}
-                className="rounded-3xl bg-card p-4 sm:p-5 border border-border/50 h-52 flex flex-col justify-between"
+                className="rounded-3xl bg-card p-4 storefront-surface flex flex-col gap-3"
               >
-                <div className="flex justify-between items-center">
-                  <div className="h-5 w-24 rounded-full bg-muted/60" />
-                  <div className="h-4 w-16 rounded bg-muted/40" />
-                </div>
-                <div className="flex gap-3 items-center">
-                  <div className="h-20 w-20 rounded-2xl bg-muted/60 shrink-0" />
-                  <div className="space-y-2 flex-1">
+                <div className="h-28 sm:h-32 w-full rounded-2xl bg-muted/60" />
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <div className="h-3 w-14 rounded bg-muted/50" />
                     <div className="h-3 w-12 rounded bg-muted/50" />
-                    <div className="h-4 w-full rounded bg-muted/70" />
-                    <div className="h-3 w-20 rounded bg-muted/50" />
                   </div>
+                  <div className="h-4 w-5/6 rounded bg-muted/70" />
                 </div>
-                <div className="flex justify-between items-center pt-2">
+                <div className="mt-auto pt-1 flex items-center justify-between">
                   <div className="h-5 w-20 rounded bg-muted/70" />
-                  <div className="h-7 w-16 rounded-full bg-muted/60" />
+                  <div className="h-8 w-16 rounded-full bg-muted/60" />
                 </div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <m.div
+            variants={leaderboardContainerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.12 }}
+            className="grid grid-cols-2 lg:grid-cols-4 gap-4"
+          >
             {topRanked.map((product, idx) => {
-              const medal = MEDAL_STYLES[idx] || MEDAL_STYLES[3];
+              const rankNumber = String(idx + 1).padStart(2, "0");
+              const isFirst = idx === 0;
               const productUrl = ROUTES.PRODUCT_DETAIL(product.slug);
+              const hasDiscount =
+                Boolean(product.originalPrice) &&
+                (product.originalPrice ?? 0) > product.price;
 
               return (
-                <div
+                <m.article
                   key={product.id}
-                  className="group relative flex flex-col rounded-3xl bg-card p-4 sm:p-5 storefront-card hover:-translate-y-1 select-none"
+                  variants={leaderboardCardVariants}
+                  className="group relative flex flex-col rounded-3xl border-0 bg-card p-4 storefront-card hover:-translate-y-1 select-none"
                 >
-                  {/* Rank Header Badge */}
-                  <div className="flex items-center justify-between pb-3 border-b border-border/40">
+                  {/* Vertically Compact Studio Product Stage */}
+                  <Link
+                    href={productUrl}
+                    className="relative h-28 sm:h-32 w-full overflow-hidden rounded-2xl bg-muted/40 dark:bg-zinc-900/60 block"
+                  >
+                    <ProductImageDisplay
+                      src={product.thumbnail}
+                      images={product.images}
+                      alt={product.name}
+                      fill
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
+                      className="object-contain p-2 mix-blend-multiply dark:mix-blend-normal transition-transform duration-500 ease-out group-hover:scale-105"
+                      fallbackIconSize={24}
+                    />
+
+                    {/* Corner Rank Pill: Obsidian + Amber for #01, Quiet Neutral for #02–#04 */}
                     <span
-                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider shadow-xs ${medal.bg}`}
+                      className={cn(
+                        "absolute top-2 left-2 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wider leading-none tabular-nums shadow-xs",
+                        isFirst
+                          ? "bg-zinc-950 text-amber-400 dark:bg-amber-500 dark:text-zinc-950"
+                          : "bg-white/95 dark:bg-zinc-900/90 backdrop-blur-sm text-zinc-900 dark:text-zinc-100"
+                      )}
                     >
-                      <Trophy className="h-3 w-3" />
-                      {medal.label}
+                      <span>#{rankNumber}</span>
+                      {isFirst && (
+                        <span className="hidden sm:inline font-semibold tracking-normal">
+                          Top Pick
+                        </span>
+                      )}
                     </span>
-                    <span className="flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
-                      <TrendingUp className="h-3 w-3" />
-                      {product.reviewCount * 7}+ sold
-                    </span>
-                  </div>
+                  </Link>
 
-                  {/* Product Visual & Details - flex-1 for consistent height */}
-                  <div className="flex items-center gap-3 pt-3.5 flex-1">
-                    <Link href={productUrl} className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-muted/40 block">
-                      <ProductImageDisplay
-                        src={product.thumbnail}
-                        images={product.images}
-                        alt={product.name}
-                        fill
-                        sizes="80px"
-                        className="object-cover transition-transform duration-300 group-hover:scale-105"
-                        fallbackIconSize={20}
-                      />
-                    </Link>
-
-                    <div className="flex-1 min-w-0">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                        {product.brand}
+                  {/* Tight Meta, Title & Action Stack */}
+                  <div className="pt-3 flex flex-col flex-1 gap-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 truncate">
+                        {product.brand || "Official"}
                       </span>
-                      <Link
-                        href={productUrl}
-                        className="block font-bold text-xs sm:text-sm text-foreground hover:text-amber-600 line-clamp-2 transition-colors mt-0.5"
-                      >
-                        {product.name}
-                      </Link>
-                      <div className="flex items-center gap-1 text-xs text-amber-500 mt-1">
-                        <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                        <span className="font-bold text-foreground">{product.rating}</span>
-                        <span className="text-muted-foreground text-[11px]">({product.reviewCount})</span>
-                      </div>
-                    </div>
-                  </div>
 
-                  {/* Price & Action - anchored cleanly to bottom with mt-auto */}
-                  <div className="mt-auto pt-3.5 border-t border-border/40 flex items-center justify-between">
-                    <div>
-                      <div className="text-base font-black text-foreground">
-                        ৳{product.price.toLocaleString()}
-                      </div>
-                      {product.originalPrice && product.originalPrice > product.price ? (
-                        <div className="text-[11px] text-muted-foreground line-through">
-                          ৳{product.originalPrice.toLocaleString()}
-                        </div>
-                      ) : (
-                        <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
-                          Best price
-                        </div>
+                      {product.rating > 0 && (
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-foreground tabular-nums shrink-0">
+                          <Star className="h-3 w-3 fill-amber-400 text-amber-400 shrink-0" />
+                          <span>{Number(product.rating).toFixed(1)}</span>
+                          <span className="text-zinc-500 dark:text-zinc-400 font-normal">
+                            ({product.reviewCount})
+                          </span>
+                        </span>
                       )}
                     </div>
 
                     <Link
                       href={productUrl}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 px-3.5 py-1.5 text-xs font-bold shadow-xs transition-colors shrink-0"
+                      className="text-sm font-bold text-foreground leading-snug line-clamp-1 hover:text-foreground/80 transition-colors"
                     >
-                      <ShoppingCart className="h-3.5 w-3.5" />
-                      <span>Buy</span>
+                      {product.name}
                     </Link>
+
+                    {/* Footer: Inline Price & Compact Obsidian Action */}
+                    <div className="mt-auto pt-1.5 flex items-center justify-between gap-2">
+                      <div className="flex items-baseline gap-2 min-w-0 flex-wrap">
+                        <span className="text-base font-extrabold tracking-tight text-foreground tabular-nums leading-none">
+                          ৳{product.price.toLocaleString()}
+                        </span>
+                        {hasDiscount && product.originalPrice && (
+                          <span className="text-xs text-zinc-500 dark:text-zinc-400 line-through tabular-nums leading-none">
+                            ৳{product.originalPrice.toLocaleString()}
+                          </span>
+                        )}
+                      </div>
+
+                      <Link
+                        href={productUrl}
+                        aria-label={`View ${product.name}`}
+                        className="inline-flex h-8 items-center gap-1 rounded-full bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 px-3 text-xs font-bold transition-colors shrink-0"
+                      >
+                        <span>View</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </Link>
+                    </div>
                   </div>
-                </div>
+                </m.article>
               );
             })}
-          </div>
+          </m.div>
         )}
       </section>
-  </LazyMotion>
-);
+    </LazyMotion>
+  );
 }
-
