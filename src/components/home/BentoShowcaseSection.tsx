@@ -52,8 +52,7 @@ const BENTO_ITEMS: BentoItem[] = [
     description:
       "Next-gen consoles, low-latency wireless mice, mechanical keyboards, and surround headsets with official warranty.",
     href: ROUTES.CATEGORY_DETAIL("gaming-gear-consoles"),
-    image:
-      "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/campaigns/bento-gaming.jpg",
     gridSpan:
       "col-span-1 sm:col-span-2 lg:col-span-2 lg:row-span-2 xl:col-span-3 xl:row-span-2 min-h-[320px] sm:min-h-[420px] lg:min-h-[440px]",
     featured: true,
@@ -65,8 +64,7 @@ const BENTO_ITEMS: BentoItem[] = [
     description:
       "Latest iPhone and Galaxy flagships with sealed box IMEI verification.",
     href: ROUTES.CATEGORY_DETAIL("smartphones-tablets"),
-    image:
-      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80",
+    image: "/images/campaigns/bento-smartphones.jpg",
     gridSpan: "col-span-1 lg:col-span-1 xl:col-span-2 min-h-[212px]",
   },
   {
@@ -76,8 +74,7 @@ const BENTO_ITEMS: BentoItem[] = [
     description:
       "Biometric tracking, GPS precision, and multi-day battery life.",
     href: ROUTES.CATEGORY_DETAIL("smartwatches-wearables"),
-    image:
-      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80",
+    image: "/images/campaigns/bento-wearables.jpg",
     gridSpan: "col-span-1 lg:col-span-1 xl:col-span-2 min-h-[212px]",
   },
 ];
@@ -129,7 +126,14 @@ export function BentoShowcaseSection() {
                     }
                     className="object-cover scale-[1.02] transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                   />
-                  <div className="absolute -inset-px bg-gradient-to-t from-zinc-950 via-zinc-950/80 via-55% to-zinc-950/20" />
+                  <div
+                    className={cn(
+                      "absolute -inset-px",
+                      item.featured
+                        ? "bg-gradient-to-t from-zinc-950/90 via-zinc-950/35 via-50% to-transparent"
+                        : "bg-gradient-to-r from-zinc-950/85 via-zinc-950/40 via-55% to-transparent"
+                    )}
+                  />
                 </div>
 
                 {/* Top Row: Borderless Obsidian Tag + Shadow-Only Hover Corner Arrow */}
@@ -146,8 +150,13 @@ export function BentoShowcaseSection() {
                   </span>
                 </div>
 
-                {/* Bottom Editorial Typography (Direct on Dark Scrim — Zero Frosted Box Clutter) */}
-                <div className="relative z-10 mt-auto max-w-md space-y-1.5 pt-8">
+                {/* Bottom Editorial Typography (Direct on Dark Negative Space — WCAG AAA) */}
+                <div
+                  className={cn(
+                    "relative z-10 mt-auto space-y-1.5 pt-8",
+                    item.featured ? "max-w-md" : "max-w-[60%]"
+                  )}
+                >
                   <span className="block text-[11px] font-bold uppercase tracking-wider leading-none text-amber-400">
                     {item.eyebrow}
                   </span>
