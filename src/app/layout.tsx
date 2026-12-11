@@ -1,4 +1,4 @@
-import { Config } from "@/constants";
+import { Config } from "@/constants/app";
 import { GoogleAuthProvider } from "@/providers/GoogleAuthProvider";
 import { QueryProvider } from "@/providers/QueryProvider";
 import { ThemeProvider } from "@/providers/ThemeProvider";

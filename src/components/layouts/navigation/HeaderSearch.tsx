@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search, X, Loader2, ArrowRight } from "lucide-react";
 import { ROUTES } from "@/constants";
-import { ProductImageDisplay } from "@/components/shared";
+import { ProductImageDisplay } from "@/components/shared/ProductImageDisplay";
 import { useGetProductsQuery } from "@/services/api/products/productApi";
 
 interface HeaderSearchProps {

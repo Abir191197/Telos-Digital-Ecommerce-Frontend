@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ProductImageDisplay } from "@/components/shared";
+import { ProductImageDisplay } from "@/components/shared/ProductImageDisplay";
 import { ArrowRight } from "lucide-react";
 import { ROUTES } from "@/constants";
 import type { Category, Product } from "@/types/ecommerce.types";

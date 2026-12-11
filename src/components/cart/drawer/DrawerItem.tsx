@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ProductImageDisplay } from "@/components/shared";
+import { ProductImageDisplay } from "@/components/shared/ProductImageDisplay";
 import { Trash2, Plus, Minus, Check } from "lucide-react";
 import type { CartItem } from "@/types/cart.types";
 import { ROUTES } from "@/constants";

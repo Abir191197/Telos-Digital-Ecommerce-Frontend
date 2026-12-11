@@ -2,8 +2,9 @@
 import { Header } from "@/components/layouts/Header";
 import { Footer } from "@/components/layouts/Footer";
 import { MobileBottomNav } from "@/components/layouts/MobileBottomNav";
-import { CartDrawer } from "@/components/cart";
-import { BackToTopButton, FloatingCartButton } from "@/components/shared";
+import { CartDrawer } from "@/components/cart/CartDrawer";
+import { BackToTopButton } from "@/components/shared/BackToTopButton";
+import { FloatingCartButton } from "@/components/shared/FloatingCartButton";
 
 export default function PublicLayout({
   children,

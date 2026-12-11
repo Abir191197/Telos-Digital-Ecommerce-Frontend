@@ -1,7 +1,25 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    optimizePackageImports: [
+      "lucide-react",
+      "framer-motion",
+      "@reduxjs/toolkit",
+      "zod",
+    ],
+  },
+
+  // Keep recently visited routes warm in dev memory to avoid cold recompiles on tab switches
+  onDemandEntries: {
+    maxInactiveAge: 5 * 60 * 1000,
+    pagesBufferLength: 10,
+  },
+
   images: {
+    // Skip CPU-heavy local AVIF/WebP transcoding in dev; full optimization stays on in production
+    unoptimized: process.env.NODE_ENV === "development",
+
     // ── CDN & Remote Image Sources ────────────────────────────────────────────
     // Covers: Cloudflare R2 private buckets, R2 public CDN URLs,
     // Unsplash stock images used in dev, and any arbitrary HTTPS URL

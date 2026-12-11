@@ -14,7 +14,8 @@ import {
   CreditCard,
 } from "lucide-react";
 import { ROUTES } from "@/constants";
-import { Logo, PaymentMethodsGrid } from "@/components/common";
+import { Logo } from "@/components/common/Logo";
+import { PaymentMethodsGrid } from "@/components/common/PaymentMethodsGrid";
 
 const TRUST_PILLARS = [
   {
