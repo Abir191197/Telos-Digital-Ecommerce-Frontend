@@ -44,6 +44,8 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
   }, [categories, activeCategorySlug]);
 
   useEffect(() => {
+    if (!categoriesOpen) return;
+
     function handleClickOutside(e: MouseEvent) {
       if (
         categoriesRef.current &&
@@ -52,9 +54,19 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
         setCategoriesOpen(false);
       }
     }
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setCategoriesOpen(false);
+      }
+    }
+
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [categoriesOpen]);
 
   const activeCategory = React.useMemo(() => {
     return (
@@ -72,11 +84,10 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
   return (
     <div className="hidden md:block border-t border-border/60 bg-muted/20">
       <div className="container flex h-12 items-center justify-between gap-4 px-3 sm:px-6">
-        {/* Categories & Quick Highlights Container with Seamless Hover Mega Menu */}
+        {/* Categories & Quick Highlights Container */}
         <div
           ref={categoriesRef}
           className="relative flex items-center gap-1 sm:gap-2"
-          onMouseLeave={() => setCategoriesOpen(false)}
         >
           {/* Home Navigation */}
           <Link
@@ -103,14 +114,6 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
           <button
             type="button"
             onClick={() => setCategoriesOpen((prev) => !prev)}
-            onMouseEnter={() => {
-              setCategoriesOpen(true);
-              if (categories.length > 0) {
-                const quickSlug = QUICK_CATEGORIES[0]?.slug;
-                const match = categories.find((c) => c.slug === quickSlug);
-                setActiveCategorySlug(match?.slug || categories[0].slug);
-              }
-            }}
             aria-expanded={categoriesOpen}
             className={cn(
               "flex items-center gap-2 rounded-xl bg-transparent hover:bg-muted/60 text-foreground px-3.5 py-2 text-sm font-semibold active:scale-98 focus-visible:outline-none cursor-pointer transition-colors",
@@ -177,17 +180,12 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
           {/* Quick Categories with Icons */}
           <div className="hidden lg:flex items-center gap-1.5">
             {QUICK_CATEGORIES.map((cat) => {
-              const isCatActive =
-                categoriesOpen && activeCategorySlug === cat.slug;
+              const isCatActive = pathname === cat.href;
               const CatIcon = cat.icon;
               return (
                 <Link
                   key={cat.label}
                   href={cat.href}
-                  onMouseEnter={() => {
-                    setActiveCategorySlug(cat.slug);
-                    setCategoriesOpen(true);
-                  }}
                   onClick={() => setCategoriesOpen(false)}
                   className={cn(
                     "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-all",
