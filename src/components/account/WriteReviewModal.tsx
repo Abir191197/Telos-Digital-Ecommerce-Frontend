@@ -92,7 +92,7 @@ export function WriteReviewModal({
         {/* Fixed Header */}
         <div className="p-4 sm:p-5 border-b border-border/60 flex items-center justify-between shrink-0 bg-background">
           <div className="min-w-0 pr-2">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-bold text-amber-600 dark:text-amber-400 mb-1">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-400 mb-1">
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>Verified Customer Review</span>
             </div>
@@ -135,7 +135,7 @@ export function WriteReviewModal({
                 {item.productName}
               </p>
               <p className="text-[10px] text-muted-foreground flex items-center gap-1">
-                <CheckCircle2 className="h-3 w-3 text-emerald-500" />
+                <CheckCircle2 className="h-3 w-3 text-emerald-700 dark:text-emerald-400" />
                 Delivered & Verified Purchase
               </p>
             </div>
@@ -165,7 +165,7 @@ export function WriteReviewModal({
                 </button>
               ))}
             </div>
-            <p className="text-xs font-semibold text-amber-600 dark:text-amber-400">
+            <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">
               {ratingDescriptions[(hoverRating || rating) - 1]}
             </p>
           </div>
@@ -213,7 +213,7 @@ export function WriteReviewModal({
             <button
               type="submit"
               disabled={isSubmitting || !comment.trim()}
-              className="flex-1 py-3 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 text-xs font-semibold transition-colors active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+              className="flex-1 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-semibold transition-colors active:scale-[0.98] disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? "Publishing..." : "Submit Review"}
             </button>

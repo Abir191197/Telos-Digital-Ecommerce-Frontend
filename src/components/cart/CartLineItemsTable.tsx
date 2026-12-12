@@ -62,7 +62,7 @@ export function CartLineItemsTable({
                 </Link>
 
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs">
-                  <span className="font-semibold text-emerald-600 dark:text-emerald-400 text-[11px]">
+                  <span className="font-semibold text-emerald-700 dark:text-emerald-400 text-[11px]">
                     {item.product.brand || "Official Store"}
                   </span>
                   {item.variant && (
@@ -71,7 +71,7 @@ export function CartLineItemsTable({
                     </span>
                   )}
                   {item.product.stock <= 3 && item.product.stock > 0 && (
-                    <span className="rounded-full bg-rose-500/10 border border-rose-500/20 px-1.5 py-0.2 text-[9px] font-bold text-rose-600">
+                    <span className="rounded-full bg-red-500/10 border border-red-500/20 px-1.5 py-0.2 text-[9px] font-bold text-red-700 dark:text-red-400 tabular-nums">
                       {item.product.stock} left
                     </span>
                   )}
@@ -81,11 +81,11 @@ export function CartLineItemsTable({
                 <div className="flex lg:hidden items-end justify-between pt-0.5">
                   <span className="text-[11px] font-semibold text-muted-foreground">Unit Price:</span>
                   <div className="flex flex-col items-end">
-                    <span className="text-xs font-bold text-foreground">
+                    <span className="text-xs font-bold text-foreground tabular-nums">
                       ৳{item.unitPrice.toLocaleString()}
                     </span>
                     {item.product.originalPrice && item.product.originalPrice > item.unitPrice && (
-                      <span className="text-[10px] text-muted-foreground line-through">
+                      <span className="text-[10px] text-muted-foreground line-through tabular-nums">
                         ৳{item.product.originalPrice.toLocaleString()}
                       </span>
                     )}
@@ -97,7 +97,7 @@ export function CartLineItemsTable({
                   <button
                     type="button"
                     onClick={() => onSaveForLater(item)}
-                    className="flex h-7.5 w-7.5 items-center justify-center rounded-lg border border-border/80 bg-background/90 hover:bg-amber-500/10 hover:border-amber-500/40 text-muted-foreground hover:text-amber-500 transition-all cursor-pointer shadow-2xs active:scale-90"
+                    className="flex h-7.5 w-7.5 items-center justify-center rounded-lg border border-border/80 bg-background/90 hover:bg-amber-500/10 hover:border-amber-500/40 text-muted-foreground hover:text-amber-700 dark:hover:text-amber-400 transition-all cursor-pointer shadow-2xs active:scale-90"
                     title="Save for Later"
                     aria-label="Save for Later"
                   >
@@ -119,7 +119,7 @@ export function CartLineItemsTable({
 
             {/* Unit Price (Col 2 - Desktop: Right align, strikethrough below) */}
             <div className="hidden lg:flex w-full lg:col-span-2 flex-col items-end justify-center pr-2">
-              <span className="text-base font-bold text-foreground tracking-tight">
+              <span className="text-base font-bold text-foreground tracking-tight tabular-nums">
                 ৳{item.unitPrice.toLocaleString()}
               </span>
               {item.product.originalPrice && item.product.originalPrice > item.unitPrice && (
@@ -145,7 +145,7 @@ export function CartLineItemsTable({
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
-                  <span className="w-7 sm:w-8 text-center text-xs font-bold text-foreground select-none">
+                  <span className="w-7 sm:w-8 text-center text-xs font-bold text-foreground select-none tabular-nums">
                     {item.quantity}
                   </span>
                   <button
@@ -170,7 +170,7 @@ export function CartLineItemsTable({
                 <span className="lg:hidden text-xs font-semibold text-muted-foreground">
                   Total:
                 </span>
-                <span className="text-base sm:text-lg font-black text-foreground">
+                <span className="text-base sm:text-lg font-black text-foreground tabular-nums">
                   ৳{item.subtotal.toLocaleString()}
                 </span>
               </div>

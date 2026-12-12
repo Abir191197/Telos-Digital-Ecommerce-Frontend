@@ -96,7 +96,7 @@ export function OverviewActiveOrderCard({
     <div className="order-2 lg:order-1 rounded-2xl border border-border/70 bg-card p-5 sm:p-6 space-y-5 shadow-xs">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/50 pb-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-950 text-amber-400 border border-zinc-800 dark:bg-amber-500/15 dark:border-amber-500/25">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#18181b] text-amber-400 border border-zinc-800 dark:bg-amber-500/15 dark:border-amber-500/25">
             <Package className="h-5 w-5 stroke-[2]" />
           </div>
           <div>
@@ -126,7 +126,7 @@ export function OverviewActiveOrderCard({
           <button
             type="button"
             onClick={() => onSelectTab("tracking", { orderId: order.orderNumber })}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 px-3.5 py-1.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-3.5 py-1.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
           >
             <Truck className="h-3.5 w-3.5" />
             <span>Track Live</span>
@@ -167,7 +167,7 @@ export function OverviewActiveOrderCard({
                     isCurrent
                       ? "bg-amber-500 text-zinc-950 ring-4 ring-amber-500/15"
                       : isComplete
-                      ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
                       : "bg-muted/60 dark:bg-zinc-800/60 text-muted-foreground/60"
                   )}
                 >
@@ -184,7 +184,7 @@ export function OverviewActiveOrderCard({
                     className={cn(
                       "text-xs font-semibold block",
                       isCurrent
-                        ? "text-amber-600 dark:text-amber-400"
+                        ? "text-amber-700 dark:text-amber-400"
                         : isComplete
                         ? "text-foreground"
                         : "text-muted-foreground"
@@ -199,7 +199,7 @@ export function OverviewActiveOrderCard({
                     className={cn(
                       "text-[9px] font-mono block",
                       isCurrent
-                        ? "text-amber-600 dark:text-amber-400 font-semibold"
+                        ? "text-amber-700 dark:text-amber-400 font-semibold"
                         : "text-muted-foreground/70"
                     )}
                   >
@@ -238,7 +238,7 @@ export function OverviewActiveOrderCard({
                     isCurrent
                       ? "bg-amber-500 text-zinc-950 ring-4 ring-amber-500/15"
                       : isComplete
-                      ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
                       : "bg-muted/60 dark:bg-zinc-800/60 text-muted-foreground/60"
                   )}
                 >
@@ -257,7 +257,7 @@ export function OverviewActiveOrderCard({
                         className={cn(
                           "text-xs font-semibold",
                           isCurrent
-                            ? "text-amber-600 dark:text-amber-400"
+                            ? "text-amber-700 dark:text-amber-400"
                             : isComplete
                             ? "text-foreground"
                             : "text-muted-foreground"
@@ -273,9 +273,9 @@ export function OverviewActiveOrderCard({
                       className={cn(
                         "text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.2 rounded-md shrink-0",
                         isCurrent
-                          ? "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                          ? "bg-amber-500/15 text-amber-700 dark:text-amber-400"
                           : isComplete
-                          ? "text-emerald-600 dark:text-emerald-400"
+                          ? "text-emerald-700 dark:text-emerald-400"
                           : "text-muted-foreground/60"
                       )}
                     >
@@ -334,7 +334,7 @@ export function OverviewActiveOrderCard({
         <button
           type="button"
           onClick={() => onSelectTab("orders")}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer self-start sm:self-auto shrink-0"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer self-start sm:self-auto shrink-0 tabular-nums"
         >
           <span>View All Orders ({totalOrdersCount})</span>
           <ChevronRight className="h-3.5 w-3.5" />

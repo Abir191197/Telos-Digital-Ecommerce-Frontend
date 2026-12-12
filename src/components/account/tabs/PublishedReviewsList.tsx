@@ -55,7 +55,7 @@ export function PublishedReviewsList({ reviews }: PublishedReviewsListProps) {
                 <h4>
                   <Link
                     href={ROUTES.PRODUCT_DETAIL(rev.productId)}
-                    className="text-xs sm:text-sm font-bold text-foreground hover:text-amber-600 dark:hover:text-amber-400 transition-colors truncate block"
+                    className="text-xs sm:text-sm font-bold text-foreground hover:text-amber-700 dark:hover:text-amber-400 transition-colors truncate block"
                   >
                     {rev.productName}
                   </Link>
@@ -66,7 +66,7 @@ export function PublishedReviewsList({ reviews }: PublishedReviewsListProps) {
               </div>
             </div>
 
-            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full shrink-0">
+            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full shrink-0">
               <CheckCircle2 className="h-3 w-3" />
               <span>Published</span>
             </span>
@@ -88,7 +88,7 @@ export function PublishedReviewsList({ reviews }: PublishedReviewsListProps) {
                   />
                 ))}
               </div>
-              <span className="text-xs font-bold text-foreground">
+              <span className="text-xs font-bold text-foreground tabular-nums">
                 {rev.rating}.0 / 5.0
               </span>
             </div>

@@ -48,11 +48,11 @@ export function AddressStep({
   const getLabelIcon = (label?: string) => {
     switch (label?.toLowerCase()) {
       case "home":
-        return <Home className="h-3.5 w-3.5 text-amber-500" />;
+        return <Home className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />;
       case "office":
-        return <Briefcase className="h-3.5 w-3.5 text-amber-500" />;
+        return <Briefcase className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />;
       default:
-        return <Building className="h-3.5 w-3.5 text-amber-500" />;
+        return <Building className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />;
     }
   };
 
@@ -64,7 +64,7 @@ export function AddressStep({
       {/* ── 1. Card Header: Title + Action Links ── */}
       <div className="flex items-center justify-between border-b border-border/60 pb-3.5">
         <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/10 text-amber-500">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-400">
             <MapPin className="h-4 w-4" />
           </span>
           <h2 className="text-base font-bold tracking-tight text-foreground">
@@ -77,7 +77,7 @@ export function AddressStep({
             <button
               type="button"
               onClick={onOpenChangeModal}
-              className="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer"
+              className="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer tabular-nums"
             >
               View all ({savedAddresses.length})
             </button>
@@ -87,7 +87,7 @@ export function AddressStep({
             <button
               type="button"
               onClick={onOpenAddModal}
-              className="inline-flex items-center gap-1 text-xs font-bold text-muted-foreground hover:text-amber-500 cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 text-xs font-bold text-muted-foreground hover:text-amber-700 dark:hover:text-amber-400 cursor-pointer transition-colors"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Add New</span>
@@ -145,7 +145,7 @@ export function AddressStep({
                         <span>{addr.label}</span>
                       </span>
                       {addr.isDefault && (
-                        <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                        <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
                           (Default)
                         </span>
                       )}
@@ -181,7 +181,7 @@ export function AddressStep({
                       <span>{addr.phone}</span>
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 px-1.5 py-0.5 rounded">
+                    <span className="inline-flex items-center gap-1 font-bold text-red-700 dark:text-red-400 bg-red-500/10 px-1.5 py-0.5 rounded">
                       <AlertTriangle className="h-3 w-3" />
                       <span>Phone required</span>
                     </span>
@@ -194,7 +194,7 @@ export function AddressStep({
                         e.stopPropagation();
                         onOpenEditModal(addr);
                       }}
-                      className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-600 dark:text-amber-400 hover:underline p-0.5 cursor-pointer ml-auto"
+                      className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-700 dark:text-amber-400 hover:underline p-0.5 cursor-pointer ml-auto"
                       title="Edit this address"
                     >
                       <Edit2 className="h-2.5 w-2.5" />
@@ -225,7 +225,7 @@ export function AddressStep({
       {/* ── 4. Empty State: No Address Saved Yet ── */}
       {!isLoadingAddresses && savedAddresses.length === 0 && (
         <div className="rounded-2xl border border-dashed border-amber-500/40 bg-muted/10 p-6 text-center space-y-3">
-          <div className="h-10 w-10 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center mx-auto">
+          <div className="h-10 w-10 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center mx-auto">
             <MapPin className="h-5 w-5" />
           </div>
           <div className="space-y-0.5">

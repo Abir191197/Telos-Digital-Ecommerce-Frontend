@@ -123,9 +123,9 @@ export function OtpVerificationModal({
           <X className="h-4 w-4" />
         </button>
 
-        <div className="h-14 w-14 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center mx-auto">
+        <div className="h-14 w-14 rounded-2xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center mx-auto">
           {isSuccess ? (
-            <CheckCircle2 className="h-8 w-8 text-emerald-600 animate-in zoom-in" />
+            <CheckCircle2 className="h-8 w-8 text-emerald-700 dark:text-emerald-400 animate-in zoom-in" />
           ) : (
             <Smartphone className="h-7 w-7" />
           )}
@@ -166,13 +166,13 @@ export function OtpVerificationModal({
         </div>
 
         {error && (
-          <p className="text-xs font-semibold text-rose-600 dark:text-rose-400">
+          <p className="text-xs font-semibold text-red-700 dark:text-red-400">
             {error}
           </p>
         )}
 
         {infoMsg && (
-          <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+          <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
             {infoMsg}
           </p>
         )}
@@ -182,19 +182,19 @@ export function OtpVerificationModal({
             type="button"
             disabled={digits.some((d) => !d) || isVerifying || isSuccess}
             onClick={() => triggerVerify(digits.join(""))}
-            className="w-full h-10 rounded-xl bg-foreground text-background hover:bg-amber-500 hover:text-zinc-950 text-xs sm:text-sm font-semibold active:scale-[0.98] disabled:opacity-40 transition-colors cursor-pointer"
+            className="w-full h-10 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs sm:text-sm font-semibold active:scale-[0.98] disabled:opacity-40 transition-colors cursor-pointer"
           >
             {isVerifying ? "Verifying..." : isSuccess ? "Verified ✓" : "Verify & Continue"}
           </button>
 
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
             {cooldown > 0 ? (
-              <span>Resend code in <strong className="text-foreground">{cooldown}s</strong></span>
+              <span className="tabular-nums">Resend code in <strong className="text-foreground">{cooldown}s</strong></span>
             ) : (
               <button
                 type="button"
                 onClick={handleResend}
-                className="font-bold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
+                className="font-bold text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <RefreshCw className="h-3 w-3" />
                 <span>Resend OTP Code</span>

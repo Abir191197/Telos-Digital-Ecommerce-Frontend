@@ -17,7 +17,7 @@ export function AccountMobileStickyHeader({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400 hover:text-amber-500 cursor-pointer active:scale-95 transition-transform"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer active:scale-95 transition-transform"
           >
             <ChevronRight className="h-4 w-4 rotate-180" />
             <span>Back to Account Menu</span>

@@ -58,7 +58,7 @@ export function CancelOrderModal({
         </button>
 
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-2xl bg-rose-500/10 text-rose-600 flex items-center justify-center shrink-0">
+          <div className="h-10 w-10 rounded-2xl bg-red-500/10 text-red-700 dark:text-red-400 flex items-center justify-center shrink-0">
             <AlertCircle className="h-5 w-5" />
           </div>
           <div>
@@ -94,12 +94,12 @@ export function CancelOrderModal({
                     className={cn(
                       "h-4 w-4 rounded-full border flex items-center justify-center shrink-0",
                       selectedReason === reason
-                        ? "border-amber-500 bg-amber-500 text-white"
+                        ? "border-amber-500 bg-amber-500 text-zinc-950"
                         : "border-muted-foreground/50"
                     )}
                   >
                     {selectedReason === reason && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-zinc-950" />
                     )}
                   </span>
                   <span>{reason}</span>
@@ -134,7 +134,7 @@ export function CancelOrderModal({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-md shadow-rose-600/20 transition-all active:scale-98 disabled:opacity-50 cursor-pointer"
+              className="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-md shadow-red-600/20 transition-all active:scale-98 disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? "Cancelling..." : "Confirm Cancellation"}
             </button>

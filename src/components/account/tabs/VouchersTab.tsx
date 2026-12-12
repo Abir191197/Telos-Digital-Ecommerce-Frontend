@@ -74,7 +74,7 @@ export function VouchersTab() {
       <div className="rounded-2xl border border-border/70 bg-gradient-to-r from-amber-500/[0.06] via-card to-card p-5 sm:p-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-zinc-950 text-amber-400 dark:bg-amber-500/15">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#18181b] text-amber-400 dark:bg-amber-500/15">
               <Ticket className="h-5 w-5 stroke-[2]" />
             </div>
             <div>
@@ -82,7 +82,7 @@ export function VouchersTab() {
                 <h3 className="text-base sm:text-lg font-bold text-foreground">
                   My Vouchers &amp; Promo Offers
                 </h3>
-                <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-400">
+                <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-400 tabular-nums">
                   {AVAILABLE_VOUCHERS.length} Active
                 </span>
               </div>
@@ -94,7 +94,7 @@ export function VouchersTab() {
 
           <Link
             href={ROUTES.PRODUCTS}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 px-4 py-2 text-xs font-semibold transition-colors active:scale-[0.98] self-start sm:self-auto"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-4 py-2 text-xs font-semibold transition-colors active:scale-[0.98] self-start sm:self-auto"
           >
             <span>Start Shopping</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -119,7 +119,7 @@ export function VouchersTab() {
               {/* Header */}
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/25 px-2.5 py-0.5 text-[10px] font-bold text-amber-600 dark:text-amber-400">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/25 px-2.5 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-400">
                     <Tag className="h-3 w-3" />
                     {voucher.tag}
                   </span>
@@ -131,9 +131,9 @@ export function VouchersTab() {
 
                 <h4 className="text-base sm:text-lg font-bold text-foreground tracking-tight flex items-center gap-1.5">
                   {voucher.type === "percent" ? (
-                    <Percent className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                    <Percent className="h-4 w-4 text-amber-700 dark:text-amber-400" />
                   ) : (
-                    <Truck className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                    <Truck className="h-4 w-4 text-amber-700 dark:text-amber-400" />
                   )}
                   <span>{voucher.discountTitle}</span>
                 </h4>
@@ -158,7 +158,7 @@ export function VouchersTab() {
                   onClick={() => handleCopy(voucher.code)}
                   className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer select-none active:scale-[0.98] ${
                     isCopied
-                      ? "bg-emerald-600 text-white"
+                      ? "bg-emerald-700 text-white"
                       : "bg-amber-500 hover:bg-amber-400 text-zinc-950"
                   }`}
                 >

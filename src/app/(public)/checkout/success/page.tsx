@@ -90,7 +90,7 @@ export default function CheckoutSuccessPage() {
               #{orderId}
             </span>
             {order?.trackingNumber && (
-              <span className="font-mono text-xs font-bold bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-xl text-amber-600">
+              <span className="font-mono text-xs font-bold bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-xl text-amber-700 dark:text-amber-400">
                 Tracking: {order.trackingNumber}
               </span>
             )}
@@ -100,7 +100,7 @@ export default function CheckoutSuccessPage() {
         {/* Timeline Stepper */}
         <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 shadow-sm space-y-5">
           <h2 className="text-sm sm:text-base font-bold text-foreground flex items-center gap-2">
-            <Truck className="h-4 w-4 text-amber-500" />
+            <Truck className="h-4 w-4 text-amber-700 dark:text-amber-400" />
             <span>Fulfillment & Delivery Stepper</span>
           </h2>
 
@@ -140,13 +140,13 @@ export default function CheckoutSuccessPage() {
 
           <div className="rounded-2xl bg-muted/40 p-3.5 flex items-center justify-between text-xs">
             <div className="flex items-center gap-2 text-muted-foreground">
-              <Calendar className="h-4 w-4 text-amber-500" />
+              <Calendar className="h-4 w-4 text-amber-700 dark:text-amber-400" />
               <span>Estimated Delivery:</span>
               <span className="font-bold text-foreground">
                 {order?.estimatedDelivery || "Tomorrow (within 24 hours)"}
               </span>
             </div>
-            <span className="font-semibold text-amber-600 dark:text-amber-400">
+            <span className="font-semibold text-amber-700 dark:text-amber-400">
               {order?.courierName || "Telos Express Delivery"}
             </span>
           </div>
@@ -180,7 +180,7 @@ export default function CheckoutSuccessPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div className="p-4 rounded-2xl bg-muted/20 border border-border/60 space-y-1.5">
                 <span className="font-bold text-foreground flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-amber-500" />
+                  <MapPin className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />
                   Delivery Address
                 </span>
                 <p className="font-semibold text-foreground">{order.shippingAddress.name}</p>
@@ -190,14 +190,14 @@ export default function CheckoutSuccessPage() {
 
               <div className="p-4 rounded-2xl bg-muted/20 border border-border/60 space-y-1.5">
                 <span className="font-bold text-foreground flex items-center gap-1.5">
-                  <CreditCard className="h-3.5 w-3.5 text-amber-500" />
+                  <CreditCard className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />
                   Payment Information
                 </span>
                 <p className="font-semibold text-foreground uppercase">
                   {order.paymentMethod === "cod" ? "Cash on Delivery" : `${order.paymentMethod} Payment`}
                 </p>
                 <p className="text-muted-foreground">
-                  Status: <span className={cn("font-bold", order.paymentStatus === "paid" ? "text-emerald-600" : "text-amber-600")}>{order.paymentStatus.toUpperCase()}</span>
+                  Status: <span className={cn("font-bold", order.paymentStatus === "paid" ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400")}>{order.paymentStatus.toUpperCase()}</span>
                 </p>
                 <p className="font-bold text-sm text-foreground pt-1 tabular-nums">
                   Amount: ৳{order.total.toLocaleString()}
@@ -220,11 +220,11 @@ export default function CheckoutSuccessPage() {
                           Variant: {item.variantName}
                         </span>
                       )}
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-[11px] text-muted-foreground tabular-nums">
                         Qty: {item.quantity} × ৳{item.unitPrice.toLocaleString()}
                       </p>
                     </div>
-                    <span className="font-bold text-foreground">
+                    <span className="font-bold text-foreground tabular-nums">
                       ৳{item.subtotal.toLocaleString()}
                     </span>
                   </div>
@@ -238,7 +238,7 @@ export default function CheckoutSuccessPage() {
         <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
           <Link
             href={ROUTES.PRODUCTS}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-zinc-950 text-xs sm:text-sm font-semibold active:scale-[0.98] transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs sm:text-sm font-semibold active:scale-[0.98] transition-colors"
           >
             <ShoppingBag className="h-4 w-4" />
             <span>Continue Shopping</span>

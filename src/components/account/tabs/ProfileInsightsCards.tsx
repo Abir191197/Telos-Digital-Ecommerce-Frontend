@@ -26,7 +26,7 @@ export function ProfileInsightsCards({ orders }: ProfileInsightsCardsProps) {
           Delivery Zone
         </span>
         <p className="text-lg sm:text-xl font-bold text-foreground">Inside Dhaka</p>
-        <p className="text-[11px] text-amber-600 dark:text-amber-400 font-semibold">
+        <p className="text-[11px] text-amber-700 dark:text-amber-400 font-semibold">
           Next-Day RedX
         </p>
       </div>
@@ -35,7 +35,7 @@ export function ProfileInsightsCards({ orders }: ProfileInsightsCardsProps) {
         <span className="text-[11px] font-semibold tracking-wide text-muted-foreground">
           Account Security
         </span>
-        <p className="text-lg sm:text-xl font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+        <p className="text-lg sm:text-xl font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
           <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" />
           <span>Protected</span>
         </p>

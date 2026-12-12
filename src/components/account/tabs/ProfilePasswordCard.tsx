@@ -66,7 +66,7 @@ export function ProfilePasswordCard({
       )}
 
       {passwordError && (
-        <div className="mb-4 flex items-center gap-2 rounded-xl bg-rose-500/15 border border-rose-500/40 p-3 text-xs font-bold text-rose-700 dark:text-rose-400 animate-in fade-in">
+        <div className="mb-4 flex items-center gap-2 rounded-xl bg-red-500/15 border border-red-500/40 p-3 text-xs font-bold text-red-700 dark:text-red-400 animate-in fade-in">
           <X className="h-4 w-4 shrink-0" />
           <span>{passwordError}</span>
         </div>
@@ -76,7 +76,7 @@ export function ProfilePasswordCard({
         <form onSubmit={onSubmit} className="space-y-4">
           <div className="space-y-2">
             <label className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-              <Lock className="h-3.5 w-3.5 text-amber-500" />
+              <Lock className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />
               <span>Current Password</span>
             </label>
             <input
@@ -91,7 +91,7 @@ export function ProfilePasswordCard({
 
           <div className="space-y-2">
             <label className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-              <Lock className="h-3.5 w-3.5 text-amber-500" />
+              <Lock className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />
               <span>New Password</span>
             </label>
             <input
@@ -106,7 +106,7 @@ export function ProfilePasswordCard({
 
           <div className="space-y-2">
             <label className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-              <Lock className="h-3.5 w-3.5 text-amber-500" />
+              <Lock className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />
               <span>Confirm New Password</span>
             </label>
             <input
@@ -130,7 +130,7 @@ export function ProfilePasswordCard({
             <button
               type="submit"
               disabled={isChangingPassword}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 px-5 py-2.5 text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] text-center disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 py-2.5 text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] text-center disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isChangingPassword ? (
                 <>

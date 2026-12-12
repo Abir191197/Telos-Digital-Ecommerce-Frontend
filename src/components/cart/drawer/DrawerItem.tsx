@@ -53,7 +53,7 @@ export function DrawerItem({
             onClick={() => onRemoveItem(item.id)}
             aria-label="Remove item"
             title="Remove item"
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-rose-500/10 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-600 hover:text-white dark:hover:bg-rose-600 dark:hover:text-white border border-rose-500/20 hover:border-rose-600 active:scale-90 transition-all shadow-2xs cursor-pointer"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-red-500/10 dark:bg-red-500/15 text-red-700 dark:text-red-400 hover:bg-red-600 hover:text-white border border-red-500/20 hover:border-red-600 active:scale-90 transition-all shadow-2xs cursor-pointer"
           >
             <Trash2 className="h-4 w-4" />
           </button>
@@ -65,7 +65,7 @@ export function DrawerItem({
               {item.variant.name}
             </span>
           ) : (
-            <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+            <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
               <Check className="h-2.5 w-2.5 stroke-[3]" /> In Stock
             </span>
           )}
@@ -82,7 +82,7 @@ export function DrawerItem({
             >
               <Minus className="h-3 w-3" />
             </button>
-            <span className="w-7 text-center text-xs font-bold text-foreground select-none">
+            <span className="w-7 text-center text-xs font-bold text-foreground select-none tabular-nums">
               {item.quantity}
             </span>
             <button
@@ -103,11 +103,11 @@ export function DrawerItem({
 
           {/* Price */}
           <div className="text-right">
-            <p className="text-xs font-black text-foreground">
+            <p className="text-xs font-black text-foreground tabular-nums">
               ৳{item.subtotal.toLocaleString()}
             </p>
             {item.quantity > 1 && (
-              <p className="text-[10px] text-muted-foreground">
+              <p className="text-[10px] text-muted-foreground tabular-nums">
                 ৳{item.unitPrice.toLocaleString()} each
               </p>
             )}

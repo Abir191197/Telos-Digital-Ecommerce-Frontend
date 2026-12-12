@@ -144,7 +144,7 @@ export function RealtimeTrackerView() {
                   {/* Payment & Security Card */}
                   <div className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6 space-y-3 shadow-xs">
                     <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground border-b border-border/50 pb-3">
-                      <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                      <ShieldCheck className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
                       <span>Payment & Warranty</span>
                     </div>
                     <div className="space-y-1.5 text-xs">
@@ -173,8 +173,8 @@ export function RealtimeTrackerView() {
                 {/* Ordered Items Preview Shelf */}
                 <div className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6 space-y-4 shadow-xs">
                   <h3 className="text-xs font-semibold uppercase text-muted-foreground tracking-wider border-b border-border/50 pb-3 flex items-center justify-between">
-                    <span>Package Items ({searchedOrder.items.length})</span>
-                    <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">
+                    <span className="tabular-nums">Package Items ({searchedOrder.items.length})</span>
+                    <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold">
                       ✓ Authentic Brand Seal Verified
                     </span>
                   </h3>
@@ -188,7 +188,7 @@ export function RealtimeTrackerView() {
                               Variant: {item.variantName}
                             </span>
                           )}
-                          <p className="text-[11px] text-muted-foreground mt-0.5">
+                          <p className="text-[11px] text-muted-foreground mt-0.5 tabular-nums">
                             Qty: {item.quantity} × ৳{item.unitPrice.toLocaleString()}
                           </p>
                         </div>
@@ -202,7 +202,7 @@ export function RealtimeTrackerView() {
               </>
             ) : (
               <div className="rounded-2xl border border-border/80 bg-card p-10 text-center space-y-4 max-w-lg mx-auto">
-                <div className="h-14 w-14 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center mx-auto">
+                <div className="h-14 w-14 rounded-2xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center mx-auto">
                   <Info className="h-7 w-7" />
                 </div>
                 <div className="space-y-1.5">
@@ -216,7 +216,7 @@ export function RealtimeTrackerView() {
                 <div className="pt-2">
                   <Link
                     href={ROUTES.CONTACT}
-                    className="inline-flex items-center gap-2 text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline"
+                    className="inline-flex items-center gap-2 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline"
                   >
                     <span>Contact Dhaka Support Hotline →</span>
                   </Link>
@@ -228,7 +228,7 @@ export function RealtimeTrackerView() {
           /* ── Pristine Empty Hero Teaser (When no search yet) ── */
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
             <div className="rounded-2xl border border-border/60 bg-card/60 p-6 space-y-3">
-              <div className="h-10 w-10 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center">
+              <div className="h-10 w-10 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center">
                 <Truck className="h-5 w-5" />
               </div>
               <h3 className="text-sm font-bold text-foreground">Live GPS & Courier Sync</h3>
@@ -238,7 +238,7 @@ export function RealtimeTrackerView() {
             </div>
 
             <div className="rounded-2xl border border-border/60 bg-card/60 p-6 space-y-3">
-              <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+              <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <h3 className="text-sm font-bold text-foreground">IMEI & Authenticity Scan</h3>
@@ -248,7 +248,7 @@ export function RealtimeTrackerView() {
             </div>
 
             <div className="rounded-2xl border border-border/60 bg-card/60 p-6 space-y-3">
-              <div className="h-10 w-10 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center">
+              <div className="h-10 w-10 rounded-xl bg-blue-500/10 text-blue-700 dark:text-blue-400 flex items-center justify-center">
                 <Package className="h-5 w-5" />
               </div>
               <h3 className="text-sm font-bold text-foreground">Tamper-Evident Packaging</h3>

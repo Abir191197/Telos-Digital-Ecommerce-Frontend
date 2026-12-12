@@ -67,7 +67,7 @@ function getStatusBadge(status: OrderStatus) {
       );
     case "cancelled":
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/10 border border-rose-500/25 px-2.5 py-0.5 text-[10px] font-semibold text-rose-700 dark:text-rose-400">
+        <span className="inline-flex items-center gap-1 rounded-full bg-red-500/10 border border-red-500/25 px-2.5 py-0.5 text-[10px] font-semibold text-red-700 dark:text-red-400">
           <AlertCircle className="h-3 w-3" />
           Cancelled
         </span>
@@ -113,12 +113,12 @@ export function OrderCardItem({
           <button
             type="button"
             onClick={() => onCopyTracking(order.orderNumber)}
-            className="inline-flex items-center gap-1 font-mono font-bold text-foreground text-xs sm:text-sm hover:text-amber-600 dark:hover:text-amber-400 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 font-mono font-bold text-foreground text-xs sm:text-sm hover:text-amber-700 dark:hover:text-amber-400 transition-colors cursor-pointer"
             title="Click to copy order number"
           >
             <span>#{order.orderNumber}</span>
             {copiedTrackingId === order.orderNumber ? (
-              <Check className="h-3 w-3 text-emerald-500 stroke-[3]" />
+              <Check className="h-3 w-3 text-emerald-700 dark:text-emerald-400 stroke-[3]" />
             ) : (
               <Copy className="h-2.5 w-2.5 text-muted-foreground" />
             )}
@@ -167,18 +167,18 @@ export function OrderCardItem({
                 <div className="min-w-0 flex-1">
                   <Link
                     href={productUrl}
-                    className="text-xs sm:text-sm font-bold text-foreground truncate block hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                    className="text-xs sm:text-sm font-bold text-foreground truncate block hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
                     title={`View ${item.productName}`}
                   >
                     {item.productName}
                   </Link>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-[11px] text-muted-foreground tabular-nums">
                     {item.variantName ? `${item.variantName} • ` : ""}Qty: {item.quantity}
                   </p>
                 </div>
               </div>
 
-              <div className="text-xs sm:text-sm font-bold text-foreground shrink-0 text-right">
+              <div className="text-xs sm:text-sm font-bold text-foreground shrink-0 text-right tabular-nums">
                 ৳{item.subtotal.toLocaleString()}
               </div>
             </div>
@@ -190,7 +190,7 @@ export function OrderCardItem({
           <button
             type="button"
             onClick={() => onToggleExpand(order.id)}
-            className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer pt-0.5"
+            className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer pt-0.5 tabular-nums"
           >
             {isExpanded ? (
               <>
@@ -211,7 +211,7 @@ export function OrderCardItem({
       <div className="pt-2.5 border-t border-border/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
         {/* Courier pill */}
         <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground truncate">
-          <Truck className="h-3.5 w-3.5 text-amber-500 shrink-0" />
+          <Truck className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
           <span className="truncate">
             <strong className="text-foreground font-semibold">{order.courierName}</strong>
             <span className="mx-1 text-border">•</span>
@@ -219,12 +219,12 @@ export function OrderCardItem({
               <button
                 type="button"
                 onClick={() => onCopyTracking(order.trackingNumber!)}
-                className="inline-flex items-center gap-1 font-mono px-1.5 py-0.5 rounded-md bg-muted/60 hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 text-foreground transition-all cursor-pointer font-bold"
+                className="inline-flex items-center gap-1 font-mono px-1.5 py-0.5 rounded-md bg-muted/60 hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-400 text-foreground transition-all cursor-pointer font-bold"
                 title="Click to copy tracking code"
               >
                 <span>{order.trackingNumber}</span>
                 {copiedTrackingId === order.trackingNumber ? (
-                  <Check className="h-3 w-3 text-emerald-500 stroke-[3]" />
+                  <Check className="h-3 w-3 text-emerald-700 dark:text-emerald-400 stroke-[3]" />
                 ) : (
                   <Copy className="h-2.5 w-2.5 text-muted-foreground" />
                 )}
@@ -235,7 +235,7 @@ export function OrderCardItem({
             {order.estimatedDelivery && (
               <>
                 <span className="mx-1 text-border">•</span>
-                <span className="text-amber-600 dark:text-amber-400 font-medium">
+                <span className="text-amber-700 dark:text-amber-400 font-medium">
                   Est. {order.estimatedDelivery}
                 </span>
               </>
@@ -268,7 +268,7 @@ export function OrderCardItem({
             <button
               type="button"
               onClick={() => onOpenCancel(order)}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-[11px] font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-700 dark:text-red-400 text-[11px] font-semibold transition-colors cursor-pointer"
             >
               <AlertCircle className="h-3 w-3" />
               <span>Cancel</span>
@@ -296,7 +296,7 @@ export function OrderCardItem({
                   productThumbnail: order.items[0].productThumbnail,
                 })
               }
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 text-[11px] font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 text-[11px] font-semibold transition-colors cursor-pointer"
             >
               <Star className="h-3 w-3 fill-current" />
               <span>Review</span>

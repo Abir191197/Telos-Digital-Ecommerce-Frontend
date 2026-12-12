@@ -122,7 +122,7 @@ export function PaymentsTab() {
         <button
           type="button"
           onClick={() => setShowAddModal(true)}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 px-4 py-2 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer shrink-0"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-4 py-2 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer shrink-0"
         >
           <Plus className="h-4 w-4 stroke-[2.5]" />
           <span>Add New Method</span>
@@ -167,7 +167,7 @@ export function PaymentsTab() {
                 <button
                   type="button"
                   onClick={() => handleSetDefault(method.id)}
-                  className="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer py-1 px-1.5 rounded-md hover:bg-amber-500/10 transition-colors"
+                  className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer py-1 px-1.5 rounded-md hover:bg-amber-500/10 transition-colors"
                 >
                   Set as Default
                 </button>
@@ -190,7 +190,7 @@ export function PaymentsTab() {
                 <button
                   type="button"
                   onClick={() => handleDelete(method.id)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-bold transition-all cursor-pointer active:scale-95"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-700 dark:text-red-400 text-xs font-bold transition-all cursor-pointer active:scale-95"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   <span>Remove</span>
@@ -326,7 +326,7 @@ export function PaymentsTab() {
                   type="checkbox"
                   checked={makeDefault}
                   onChange={(e) => setMakeDefault(e.target.checked)}
-                  className="rounded text-amber-500 focus:ring-amber-500 h-4 w-4"
+                  className="rounded accent-amber-500 focus:ring-amber-500 h-4 w-4"
                 />
                 <span className="text-xs font-semibold text-foreground">
                   Set as default payment method
@@ -335,7 +335,7 @@ export function PaymentsTab() {
 
               {/* Trust Badge */}
               <div className="flex items-center gap-2 p-3 rounded-xl bg-muted/30 text-muted-foreground text-[11px]">
-                <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+                <ShieldCheck className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                 <span>SSL encrypted & PCI-DSS compliant. Card details are never stored raw.</span>
               </div>
 
@@ -350,7 +350,7 @@ export function PaymentsTab() {
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 px-5 py-2.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 py-2.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
                 >
                   <Plus className="h-4 w-4 stroke-[2.5]" />
                   <span>Save Method</span>

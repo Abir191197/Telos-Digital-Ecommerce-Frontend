@@ -506,7 +506,7 @@ export function InvoiceModal({ order, isOpen, onClose }: InvoiceModalProps) {
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-zinc-200">
               <div className="space-y-1">
                 <div className="text-xl font-bold tracking-tight text-zinc-900">
-                  TELOS <span className="text-amber-600">CART</span>
+                  TELOS <span className="text-amber-700">CART</span>
                 </div>
                 <p className="text-[11px] text-zinc-600">
                   Telos Digital Commerce Ltd.

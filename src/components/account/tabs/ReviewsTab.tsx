@@ -96,7 +96,7 @@ export function ReviewsTab({ reviews, onReviewUpdate }: ReviewsTabProps) {
               className={cn(
                 "inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap touch-manipulation active:scale-[0.98]",
                 reviewTabState === "to_review"
-                  ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
+                  ? "bg-[#18181b] text-white dark:bg-zinc-100 dark:text-zinc-950"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
               )}
             >
@@ -122,7 +122,7 @@ export function ReviewsTab({ reviews, onReviewUpdate }: ReviewsTabProps) {
               className={cn(
                 "inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap touch-manipulation active:scale-[0.98]",
                 reviewTabState === "history"
-                  ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
+                  ? "bg-[#18181b] text-white dark:bg-zinc-100 dark:text-zinc-950"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
               )}
             >

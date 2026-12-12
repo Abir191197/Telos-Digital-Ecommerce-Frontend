@@ -21,7 +21,7 @@ export function CartCrossSellAccessories({
     <div className="rounded-3xl border border-border/70 bg-card p-5 sm:p-6 shadow-xs dark:shadow-none space-y-4">
       <div className="flex items-center justify-between border-b border-border/50 pb-3">
         <div className="flex items-center gap-2">
-          <PlusCircle className="h-4 w-4 text-amber-500" />
+          <PlusCircle className="h-4 w-4 text-amber-700 dark:text-amber-400" />
           <h2 className="text-sm sm:text-base font-black tracking-tight text-foreground">
             Frequently Paired Tech Accessories
           </h2>
@@ -50,16 +50,16 @@ export function CartCrossSellAccessories({
                 />
               </div>
               <div className="min-w-0 flex-1 space-y-1">
-                <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
+                <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider">
                   {rec.brand}
                 </span>
                 <Link
                   href={`/products/${rec.slug}`}
-                  className="block text-xs font-bold text-foreground line-clamp-1 hover:text-amber-500 transition-colors"
+                  className="block text-xs font-bold text-foreground line-clamp-1 hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
                 >
                   {rec.name}
                 </Link>
-                <p className="text-xs font-black text-foreground">
+                <p className="text-xs font-black text-foreground tabular-nums">
                   ৳{rec.price.toLocaleString()}
                 </p>
               </div>
@@ -67,7 +67,7 @@ export function CartCrossSellAccessories({
 
             <div className="mt-3 pt-2.5 border-t border-border/40 flex items-center justify-between">
               <span className="text-[10px] text-muted-foreground flex items-center gap-1">
-                <CheckCircle2 className="h-3 w-3 text-emerald-500" />
+                <CheckCircle2 className="h-3 w-3 text-emerald-700 dark:text-emerald-400" />
                 In Stock
               </span>
               <button

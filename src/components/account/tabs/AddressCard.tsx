@@ -43,7 +43,7 @@ export function AddressCard({
           <button
             type="button"
             onClick={() => onSetDefault(address.id)}
-            className="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer py-1 px-1.5 rounded-md hover:bg-amber-500/10 transition-colors"
+            className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer py-1 px-1.5 rounded-md hover:bg-amber-500/10 transition-colors"
           >
             Set as Default
           </button>
@@ -73,7 +73,7 @@ export function AddressCard({
         <button
           type="button"
           onClick={() => onEdit(address)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-muted/60 hover:bg-amber-500/15 text-foreground hover:text-amber-600 dark:hover:text-amber-400 text-xs font-bold transition-all cursor-pointer active:scale-95"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-muted/60 hover:bg-amber-500/15 text-foreground hover:text-amber-700 dark:hover:text-amber-400 text-xs font-bold transition-all cursor-pointer active:scale-95"
           aria-label={`Edit address for ${address.name}`}
         >
           <Edit3 className="h-3.5 w-3.5" />
@@ -83,7 +83,7 @@ export function AddressCard({
         <button
           type="button"
           onClick={() => onDelete(address)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-bold transition-all cursor-pointer active:scale-95"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-700 dark:text-red-400 text-xs font-bold transition-all cursor-pointer active:scale-95"
           aria-label={`Delete address for ${address.name}`}
         >
           <Trash2 className="h-3.5 w-3.5" />

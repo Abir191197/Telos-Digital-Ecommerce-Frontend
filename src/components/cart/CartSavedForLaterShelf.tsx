@@ -24,14 +24,14 @@ export function CartSavedForLaterShelf({
     <div className="rounded-3xl border border-border/70 bg-card p-5 sm:p-6 shadow-xs dark:shadow-none space-y-4">
       <div className="flex items-center justify-between border-b border-border/50 pb-3">
         <div className="flex items-center gap-2">
-          <Heart className="h-4 w-4 text-rose-500" />
-          <h2 className="text-sm font-bold text-foreground">
+          <Heart className="h-4 w-4 text-red-700 dark:text-red-400" />
+          <h2 className="text-sm font-bold text-foreground tabular-nums">
             Saved for Later ({wishlistItems.length})
           </h2>
         </div>
         <Link
           href={ROUTES.WISHLIST}
-          className="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline"
+          className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline"
         >
           Manage All Wishlist Items →
         </Link>
@@ -58,13 +58,13 @@ export function CartSavedForLaterShelf({
               <p className="text-xs font-bold text-foreground truncate">
                 {savedProduct.name}
               </p>
-              <p className="text-xs font-bold text-amber-600 dark:text-amber-400">
+              <p className="text-xs font-bold text-amber-700 dark:text-amber-400 tabular-nums">
                 ৳{savedProduct.price.toLocaleString()}
               </p>
               <button
                 type="button"
                 onClick={() => onMoveBackToCart(savedProduct)}
-                className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer pt-0.5"
+                className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer pt-0.5"
               >
                 <Plus className="h-3 w-3" />
                 <span>Move to Cart</span>

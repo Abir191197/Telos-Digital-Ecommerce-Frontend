@@ -267,7 +267,7 @@ export function LoginForm() {
 
             {/* Bottom Metatag */}
             <div className="flex items-center gap-3 text-xs font-mono text-muted-foreground">
-              <ShieldCheck className="w-4 h-4 text-amber-500" />
+              <ShieldCheck className="w-4 h-4 text-amber-700 dark:text-amber-400" />
               <span>Certified Storefront • BD / REG-2026</span>
             </div>
           </div>
@@ -277,7 +277,7 @@ export function LoginForm() {
             <div className="w-full max-w-md space-y-7">
               {/* Header */}
               <div className="space-y-1.5">
-                <span className="text-[10px] font-bold tracking-widest uppercase text-amber-600 dark:text-amber-400 font-mono">
+                <span className="text-[10px] font-bold tracking-widest uppercase text-amber-700 dark:text-amber-400 font-mono">
                   Authentication
                 </span>
                 <h2 className="text-2xl font-bold tracking-tight text-foreground">
@@ -330,7 +330,7 @@ export function LoginForm() {
                   className="group relative flex items-center justify-between px-3 py-2 rounded-lg border border-border/80 bg-background/80 hover:bg-background hover:border-amber-500/40 text-left transition-all shadow-2xs active:scale-[0.98] cursor-pointer disabled:opacity-50"
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <LayoutDashboard className="w-3.5 h-3.5 text-amber-600 dark:text-amber-500 shrink-0 transition-colors" />
+                    <LayoutDashboard className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0 transition-colors" />
                     <div className="truncate">
                       <p className="text-xs font-semibold text-foreground leading-none">
                         Admin Portal

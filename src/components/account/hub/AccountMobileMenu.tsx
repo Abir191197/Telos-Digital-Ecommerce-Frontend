@@ -62,7 +62,7 @@ export function AccountMobileMenu({
               <h2 className="text-base font-bold text-foreground truncate">
                 {user.name}
               </h2>
-              <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <ShieldCheck className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
             </div>
             <p className="text-xs text-muted-foreground truncate">
               {user.phone}
@@ -105,7 +105,7 @@ export function AccountMobileMenu({
                       className="w-full flex items-center justify-between px-4 py-3 hover:bg-muted/40 transition-colors group"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-950 text-amber-400 dark:bg-amber-500/15">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#18181b] text-amber-400 dark:bg-amber-500/15">
                           <Flame className="h-4 w-4 fill-amber-400" />
                         </div>
                         <div className="flex flex-col">
@@ -338,7 +338,7 @@ export function AccountMobileMenu({
           <button
             type="button"
             onClick={onLogout}
-            className="w-full flex items-center justify-between px-4 py-3 rounded-2xl border border-rose-500/30 bg-rose-500/5 hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 transition-colors cursor-pointer text-left group"
+            className="w-full flex items-center justify-between px-4 py-3 rounded-2xl border border-red-500/30 bg-red-500/5 hover:bg-red-500/10 text-red-700 dark:text-red-400 transition-colors cursor-pointer text-left group"
           >
             <div className="flex items-center gap-3">
               <LogOut className="h-4.5 w-4.5 stroke-[1.8]" />

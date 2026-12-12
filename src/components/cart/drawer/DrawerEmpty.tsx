@@ -10,7 +10,7 @@ interface DrawerEmptyProps {
 export function DrawerEmpty({ onCloseCart }: DrawerEmptyProps) {
   return (
     <div className="flex h-full flex-col items-center justify-center text-center py-12 space-y-4">
-      <div className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+      <div className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
         <ShoppingBag className="h-9 w-9" />
       </div>
       <div className="space-y-1.5 max-w-xs">
@@ -38,7 +38,7 @@ export function DrawerEmpty({ onCloseCart }: DrawerEmptyProps) {
         <Link
           href="/wishlist"
           onClick={onCloseCart}
-          className="text-xs font-semibold text-muted-foreground hover:text-amber-500 py-1 transition-colors"
+          className="text-xs font-semibold text-muted-foreground hover:text-amber-700 dark:hover:text-amber-400 py-1 transition-colors"
         >
           Check Saved Items in Wishlist →
         </Link>

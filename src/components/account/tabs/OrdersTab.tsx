@@ -104,7 +104,7 @@ export function OrdersTab({
                 className={cn(
                   "w-full py-2 px-1 sm:px-3 text-center rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap touch-manipulation active:scale-[0.98]",
                   orderFilter === tab.key
-                    ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
+                    ? "bg-[#18181b] text-white dark:bg-zinc-100 dark:text-zinc-950"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                 )}
               >
@@ -117,7 +117,7 @@ export function OrdersTab({
 
       {filteredOrders.length === 0 ? (
         <div className="py-16 px-6 text-center rounded-2xl bg-card/60 dark:bg-muted/20 space-y-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 mx-auto">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-700 dark:text-amber-400 mx-auto">
             <Package className="h-6 w-6 stroke-[1.8]" />
           </div>
           <h4 className="text-sm font-bold text-foreground">No orders found</h4>

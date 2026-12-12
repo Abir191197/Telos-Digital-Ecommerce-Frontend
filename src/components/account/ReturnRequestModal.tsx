@@ -89,7 +89,7 @@ export function ReturnRequestModal({
         </button>
 
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0">
+          <div className="h-10 w-10 rounded-2xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
             <RotateCcw className="h-5 w-5" />
           </div>
           <div>
@@ -138,7 +138,7 @@ export function ReturnRequestModal({
                         {item.variantName}
                       </p>
                     )}
-                    <p className="text-[11px] font-semibold text-amber-600 dark:text-amber-400">
+                    <p className="text-[11px] font-semibold text-amber-700 dark:text-amber-400 tabular-nums">
                       ৳{item.unitPrice.toLocaleString()} (Qty: {item.quantity})
                     </p>
                   </div>
@@ -146,12 +146,12 @@ export function ReturnRequestModal({
                     className={cn(
                       "h-4 w-4 rounded-full border flex items-center justify-center shrink-0",
                       selectedItemId === item.id
-                        ? "border-amber-500 bg-amber-500 text-white"
+                        ? "border-amber-500 bg-amber-500 text-zinc-950"
                         : "border-muted-foreground/40"
                     )}
                   >
                     {selectedItemId === item.id && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-zinc-950" />
                     )}
                   </div>
                 </div>
@@ -171,7 +171,7 @@ export function ReturnRequestModal({
                 className={cn(
                   "p-3 rounded-xl border text-xs font-bold transition-all text-center cursor-pointer",
                   resolutionType === "replacement"
-                    ? "border-amber-500 bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                    ? "border-amber-500 bg-amber-500/10 text-amber-700 dark:text-amber-400"
                     : "border-border/80 hover:bg-muted text-muted-foreground"
                 )}
               >
@@ -183,7 +183,7 @@ export function ReturnRequestModal({
                 className={cn(
                   "p-3 rounded-xl border text-xs font-bold transition-all text-center cursor-pointer",
                   resolutionType === "refund"
-                    ? "border-amber-500 bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                    ? "border-amber-500 bg-amber-500/10 text-amber-700 dark:text-amber-400"
                     : "border-border/80 hover:bg-muted text-muted-foreground"
                 )}
               >
@@ -230,7 +230,7 @@ export function ReturnRequestModal({
             <label className="text-xs font-bold text-foreground flex items-center justify-between">
               <span>Attach Photos / Evidence (Optional):</span>
               {photoAttached && (
-                <span className="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
+                <span className="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-1">
                   <CheckCircle2 className="h-3 w-3" /> Attached (1 file)
                 </span>
               )}
@@ -265,7 +265,7 @@ export function ReturnRequestModal({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 py-2.5 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 text-xs font-semibold transition-colors active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+              className="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-semibold transition-colors active:scale-[0.98] disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? "Submitting..." : "Submit Return Ticket"}
             </button>

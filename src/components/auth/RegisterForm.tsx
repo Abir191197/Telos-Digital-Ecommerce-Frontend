@@ -209,7 +209,7 @@ export function RegisterForm() {
 
             {/* Bottom Metatag */}
             <div className="flex items-center gap-3 text-xs font-mono text-muted-foreground">
-              <ShieldCheck className="w-4 h-4 text-amber-500" />
+              <ShieldCheck className="w-4 h-4 text-amber-700 dark:text-amber-400" />
               <span>Verified Storefront • BD / REG-2026</span>
             </div>
           </div>
@@ -219,7 +219,7 @@ export function RegisterForm() {
             <div className="w-full max-w-md space-y-6">
               {/* Header */}
               <div className="space-y-1.5">
-                <span className="text-[10px] font-bold tracking-widest uppercase text-amber-600 dark:text-amber-400 font-mono">
+                <span className="text-[10px] font-bold tracking-widest uppercase text-amber-700 dark:text-amber-400 font-mono">
                   New Membership
                 </span>
                 <h2 className="text-2xl font-bold tracking-tight text-foreground">

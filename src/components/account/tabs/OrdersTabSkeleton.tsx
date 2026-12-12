@@ -27,7 +27,7 @@ export function OrdersTabSkeleton() {
         {[1, 2, 3].map((cardIdx) => (
           <div
             key={cardIdx}
-            className="rounded-2xl border-none admin-card bg-card p-3.5 sm:p-5 space-y-3"
+            className="rounded-2xl border-none storefront-surface bg-card p-3.5 sm:p-5 space-y-3"
           >
             {/* Header: Order #, Date, Status left; Total right */}
             <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-border/40">

@@ -56,7 +56,7 @@ export function DrawerFooter({
             <button
               type="button"
               onClick={onRemoveCoupon}
-              className="text-xs font-bold text-rose-600 hover:underline cursor-pointer"
+              className="text-xs font-bold text-red-700 dark:text-red-400 hover:underline cursor-pointer"
             >
               Remove
             </button>
@@ -83,14 +83,14 @@ export function DrawerFooter({
         )}
 
         {couponError && (
-          <p className="mt-1.5 flex items-center gap-1 text-[11px] font-semibold text-rose-600">
+          <p className="mt-1.5 flex items-center gap-1 text-[11px] font-semibold text-red-700 dark:text-red-400">
             <AlertCircle className="h-3 w-3" />
             {couponError}
           </p>
         )}
 
         {promoSuccess && (
-          <p className="mt-1.5 flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+          <p className="mt-1.5 flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
             <Check className="h-3 w-3" />
             Coupon discount applied!
           </p>
@@ -101,23 +101,23 @@ export function DrawerFooter({
       <div className="space-y-1.5 text-xs text-muted-foreground">
         <div className="flex justify-between">
           <span>Subtotal</span>
-          <span className="font-semibold text-foreground">
+          <span className="font-semibold text-foreground tabular-nums">
             ৳{subtotal.toLocaleString()}
           </span>
         </div>
 
         {discount > 0 && (
-          <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
+          <div className="flex justify-between text-emerald-700 dark:text-emerald-400">
             <span>Discount</span>
-            <span className="font-semibold">-৳{discount.toLocaleString()}</span>
+            <span className="font-semibold tabular-nums">-৳{discount.toLocaleString()}</span>
           </div>
         )}
 
         <div className="flex justify-between">
           <span>Delivery Charge</span>
-          <span>
+          <span className="tabular-nums">
             {shipping === 0 ? (
-              <span className="text-emerald-600 dark:text-emerald-400 font-bold">
+              <span className="text-emerald-700 dark:text-emerald-400 font-bold">
                 FREE
               </span>
             ) : (
@@ -133,7 +133,7 @@ export function DrawerFooter({
               VAT included where applicable
             </p>
           </div>
-          <span className="text-xl font-bold text-foreground">
+          <span className="text-xl font-bold text-foreground tabular-nums">
             ৳{total.toLocaleString()}
           </span>
         </div>

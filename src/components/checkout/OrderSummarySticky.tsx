@@ -78,14 +78,14 @@ export function OrderSummarySticky({
       {/* ── Header ── */}
       <div className="flex items-center justify-between gap-3 px-5 pt-5 pb-4 border-b border-border/50">
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
             <ShoppingBag className="h-4 w-4" />
           </span>
           <div className="min-w-0">
             <h3 className="text-base font-bold text-foreground tracking-tight leading-tight">
               Order Summary
             </h3>
-            <p className="text-[11px] text-muted-foreground font-medium">
+            <p className="text-[11px] text-muted-foreground font-medium tabular-nums">
               {totalUnits} {totalUnits === 1 ? "item" : "items"} in your bag
             </p>
           </div>
@@ -141,7 +141,7 @@ export function OrderSummarySticky({
         {appliedCoupon ? (
           <div className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-emerald-500/12 text-xs">
             <div className="flex items-center gap-2 min-w-0">
-              <Percent className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <Percent className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
               <div className="min-w-0">
                 <span className="font-bold text-emerald-700 dark:text-emerald-400 block truncate">
                   {appliedCoupon.code}
@@ -154,7 +154,7 @@ export function OrderSummarySticky({
             <button
               type="button"
               onClick={onRemoveCoupon}
-              className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer shrink-0"
+              className="text-[11px] font-semibold text-red-700 dark:text-red-400 hover:underline cursor-pointer shrink-0"
             >
               Remove
             </button>
@@ -200,12 +200,12 @@ export function OrderSummarySticky({
         )}
 
         {couponSuccessMessage && (
-          <p className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1.5">
+          <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 mt-1.5">
             {couponSuccessMessage}
           </p>
         )}
         {couponError && (
-          <p className="text-[11px] font-medium text-rose-500 mt-1.5">
+          <p className="text-[11px] font-medium text-red-700 dark:text-red-400 mt-1.5">
             {couponError}
           </p>
         )}
@@ -215,14 +215,14 @@ export function OrderSummarySticky({
       <div className="px-5 pt-4 pb-5 border-t border-border/50 space-y-4">
         <div className="space-y-2 text-xs">
           <div className="flex items-center justify-between text-muted-foreground">
-            <span>Subtotal ({totalUnits} {totalUnits === 1 ? "item" : "items"})</span>
+            <span className="tabular-nums">Subtotal ({totalUnits} {totalUnits === 1 ? "item" : "items"})</span>
             <span className="font-semibold tabular-nums text-foreground">
               ৳{subtotal.toLocaleString()}
             </span>
           </div>
 
           {discountAmount > 0 && (
-            <div className="flex items-center justify-between text-emerald-600 dark:text-emerald-400 font-medium">
+            <div className="flex items-center justify-between text-emerald-700 dark:text-emerald-400 font-medium">
               <span>Discount{appliedCoupon ? ` (${appliedCoupon.code})` : ""}</span>
               <span className="font-semibold tabular-nums">
                 -৳{discountAmount.toLocaleString()}
@@ -238,7 +238,7 @@ export function OrderSummarySticky({
               </span>
             </span>
             {shippingFee === 0 ? (
-              <span className="rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+              <span className="rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
                 FREE
               </span>
             ) : (
@@ -287,7 +287,7 @@ export function OrderSummarySticky({
                 acceptedTerms
                   ? "bg-amber-500 border-amber-500 text-zinc-950"
                   : termsError
-                  ? "border-rose-500 bg-rose-500/10"
+                  ? "border-red-500 bg-red-500/10"
                   : "border-border bg-background hover:border-amber-500/60"
               )}
             >
@@ -299,7 +299,7 @@ export function OrderSummarySticky({
                 href={ROUTES.TERMS}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-amber-600 dark:text-amber-400 hover:underline"
+                className="font-semibold text-amber-700 dark:text-amber-400 hover:underline"
               >
                 Terms &amp; Conditions
               </Link>{" "}
@@ -308,7 +308,7 @@ export function OrderSummarySticky({
                 href={ROUTES.PRIVACY_POLICY}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-amber-600 dark:text-amber-400 hover:underline"
+                className="font-semibold text-amber-700 dark:text-amber-400 hover:underline"
               >
                 Privacy Policy
               </Link>
@@ -316,7 +316,7 @@ export function OrderSummarySticky({
             </span>
           </label>
           {termsError && (
-            <p className="text-[11px] font-medium text-rose-500 pl-6.5">
+            <p className="text-[11px] font-medium text-red-700 dark:text-red-400 pl-6.5">
               Please accept the Terms &amp; Conditions to place your order.
             </p>
           )}
@@ -329,7 +329,7 @@ export function OrderSummarySticky({
             onClick={onPromptFixAddress}
             className="w-full h-11 font-bold text-xs sm:text-sm rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-400 hover:bg-amber-500/25 transition-colors flex items-center justify-center gap-2 cursor-pointer"
           >
-            <AlertTriangle className="h-4 w-4 shrink-0 text-amber-500" />
+            <AlertTriangle className="h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400" />
             <span>Add Phone Number to Continue</span>
           </button>
         ) : (
@@ -361,7 +361,7 @@ export function OrderSummarySticky({
         )}
 
         <div className="flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
-          <ShieldCheck className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+          <ShieldCheck className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
           <span>256-bit SSL encrypted · Genuine BD warranty</span>
         </div>
       </div>

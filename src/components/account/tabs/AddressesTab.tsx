@@ -226,7 +226,7 @@ export function AddressesTab({
         <button
           type="button"
           onClick={handleOpenAddAddress}
-          className="hidden sm:inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 px-4 py-2 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer shrink-0"
+          className="hidden sm:inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-4 py-2 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer shrink-0"
         >
           <Plus className="h-4 w-4 stroke-[2.5]" />
           <span>Add New Address</span>
@@ -239,7 +239,7 @@ export function AddressesTab({
           {[1, 2].map((i) => (
             <div
               key={i}
-              className="rounded-2xl p-6 space-y-4 border-none admin-card bg-card animate-pulse"
+              className="rounded-2xl p-6 space-y-4 border-none storefront-surface bg-card animate-pulse"
             >
               <div className="flex justify-between items-center">
                 <div className="h-5 w-16 bg-muted rounded-md" />
@@ -270,7 +270,7 @@ export function AddressesTab({
           <button
             type="button"
             onClick={handleOpenAddAddress}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 px-5 py-2.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 py-2.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
           >
             <Plus className="h-4 w-4 stroke-[2.5]" />
             <span>Add Your First Address</span>
@@ -297,7 +297,7 @@ export function AddressesTab({
           <button
             type="button"
             onClick={handleOpenAddAddress}
-            className="w-full flex items-center justify-center gap-2 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 py-3.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer touch-manipulation"
+            className="w-full flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 py-3.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer touch-manipulation"
           >
             <Plus className="h-4 w-4 stroke-[2.5]" />
             <span>Add New Address</span>

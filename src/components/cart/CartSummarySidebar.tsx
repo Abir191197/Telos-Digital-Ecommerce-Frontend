@@ -57,18 +57,18 @@ export function CartSummarySidebar({
         {/* Calculation Breakdown */}
         <div className="space-y-2.5 text-sm text-muted-foreground">
           <div className="flex justify-between items-center">
-            <span>
+            <span className="tabular-nums">
               Subtotal ({itemCount} {itemCount === 1 ? "item" : "items"})
             </span>
-            <span className="font-semibold text-foreground">
+            <span className="font-semibold text-foreground tabular-nums">
               ৳{subtotal.toLocaleString()}
             </span>
           </div>
 
           {discount > 0 && (
-            <div className="flex justify-between items-center text-emerald-600 dark:text-emerald-400">
+            <div className="flex justify-between items-center text-emerald-700 dark:text-emerald-400">
               <span>Coupon Discount</span>
-              <span className="font-semibold">
+              <span className="font-semibold tabular-nums">
                 -৳{discount.toLocaleString()}
               </span>
             </div>
@@ -76,9 +76,9 @@ export function CartSummarySidebar({
 
           <div className="flex justify-between items-center">
             <span>Estimated Delivery</span>
-            <span>
+            <span className="tabular-nums">
               {estimatedShippingFee === 0 ? (
-                <span className="text-emerald-600 dark:text-emerald-400 font-bold">
+                <span className="text-emerald-700 dark:text-emerald-400 font-bold">
                   FREE
                 </span>
               ) : (
@@ -91,7 +91,7 @@ export function CartSummarySidebar({
             <span className="text-base font-bold text-foreground">
               Estimated Total
             </span>
-            <span className="text-2xl font-bold text-foreground tracking-tight">
+            <span className="text-2xl font-bold text-foreground tracking-tight tabular-nums">
               ৳{estimatedTotal.toLocaleString()}
             </span>
           </div>
@@ -113,7 +113,7 @@ export function CartSummarySidebar({
               <button
                 type="button"
                 onClick={onRemoveCoupon}
-                className="text-xs font-bold text-rose-600 hover:underline cursor-pointer ml-2"
+                className="text-xs font-bold text-red-700 dark:text-red-400 hover:underline cursor-pointer ml-2"
               >
                 Remove
               </button>
@@ -122,7 +122,7 @@ export function CartSummarySidebar({
             <button
               type="button"
               onClick={() => setIsPromoOpen(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-500 hover:text-amber-600 cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer transition-colors"
             >
               <Tag className="h-3.5 w-3.5" />
               <span>Have a promo code?</span>
@@ -164,14 +164,14 @@ export function CartSummarySidebar({
           )}
 
           {couponError && (
-            <p className="flex items-center gap-1 text-[11px] font-semibold text-rose-600 pt-1.5">
+            <p className="flex items-center gap-1 text-[11px] font-semibold text-red-700 dark:text-red-400 pt-1.5">
               <AlertCircle className="h-3 w-3" />
               {couponError}
             </p>
           )}
 
           {promoSuccess && (
-            <p className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 pt-1.5">
+            <p className="flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 pt-1.5">
               <Check className="h-3 w-3" />
               Coupon applied successfully!
             </p>
@@ -197,7 +197,7 @@ export function CartSummarySidebar({
           </Button>
 
           <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
-            <ShieldCheck className="h-4 w-4 text-emerald-500" />
+            <ShieldCheck className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
             <span className="font-semibold">100% Genuine BD Warranty</span>
           </div>
         </div>

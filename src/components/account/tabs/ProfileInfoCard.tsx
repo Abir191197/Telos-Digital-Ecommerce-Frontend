@@ -104,7 +104,7 @@ export function ProfileInfoCard({
               type="button"
               onClick={() => avatarFileInputRef.current?.click()}
               title="Upload new photo"
-              className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 ring-2 ring-background cursor-pointer transition-colors"
+              className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 ring-2 ring-background cursor-pointer transition-colors"
             >
               <Camera className="h-3.5 w-3.5 stroke-[2.2]" />
             </button>
@@ -126,7 +126,7 @@ export function ProfileInfoCard({
               <button
                 type="button"
                 onClick={() => avatarFileInputRef.current?.click()}
-                className="text-amber-600 dark:text-amber-400 font-semibold hover:underline cursor-pointer"
+                className="text-amber-700 dark:text-amber-400 font-semibold hover:underline cursor-pointer"
               >
                 Change photo
               </button>
@@ -156,7 +156,7 @@ export function ProfileInfoCard({
       )}
 
       {(avatarError || profileError) && (
-        <div className="mt-4 sm:mt-5 flex items-center gap-2 rounded-xl bg-rose-500/15 border border-rose-500/40 p-3 sm:p-3.5 text-xs font-semibold text-rose-700 dark:text-rose-400 animate-in fade-in">
+        <div className="mt-4 sm:mt-5 flex items-center gap-2 rounded-xl bg-red-500/15 border border-red-500/40 p-3 sm:p-3.5 text-xs font-semibold text-red-700 dark:text-red-400 animate-in fade-in">
           <X className="h-4 w-4 shrink-0" />
           <span>{avatarError || profileError}</span>
         </div>
@@ -168,14 +168,14 @@ export function ProfileInfoCard({
           <div className="rounded-xl sm:rounded-2xl border border-border/70 bg-background/60 p-3.5 sm:p-4 space-y-2 transition-all">
             <div className="flex items-center justify-between">
               <label className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                <User className="h-3.5 w-3.5 text-amber-500" />
+                <User className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />
                 <span>Full Name</span>
               </label>
               {!isEditingProfile && (
                 <button
                   type="button"
                   onClick={() => setIsEditingProfile(true)}
-                  className="text-muted-foreground hover:text-amber-600 dark:hover:text-amber-400 p-1 rounded-md transition-colors"
+                  className="text-muted-foreground hover:text-amber-700 dark:hover:text-amber-400 p-1 rounded-md transition-colors"
                   title="Edit full name"
                 >
                   <Edit3 className="h-3.5 w-3.5" />
@@ -251,7 +251,7 @@ export function ProfileInfoCard({
             </button>
             <button
               type="submit"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 px-5 py-2.5 text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] text-center"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 py-2.5 text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] text-center"
             >
               <Save className="h-4 w-4" />
               <span>Save Changes</span>

@@ -38,7 +38,7 @@ export function WishlistTab({
             <h3 className="text-base sm:text-lg font-bold text-foreground">
               Saved Wishlist
             </h3>
-            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400">
+            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 tabular-nums">
               {wishlistItems.length}
             </span>
           </div>
@@ -56,7 +56,7 @@ export function WishlistTab({
               className={cn(
                 "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer",
                 wishlistViewMode === "list"
-                  ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
+                  ? "bg-[#18181b] text-white dark:bg-zinc-100 dark:text-zinc-950"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
               )}
               aria-label="List view"
@@ -70,7 +70,7 @@ export function WishlistTab({
               className={cn(
                 "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer",
                 wishlistViewMode === "grid"
-                  ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
+                  ? "bg-[#18181b] text-white dark:bg-zinc-100 dark:text-zinc-950"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
               )}
               aria-label="Grid view"
@@ -82,7 +82,7 @@ export function WishlistTab({
 
           <Link
             href={ROUTES.WISHLIST}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline px-2.5 py-1.5 rounded-xl hover:bg-amber-500/10 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline px-2.5 py-1.5 rounded-xl hover:bg-amber-500/10 transition-colors"
           >
             <span>Full Page</span>
             <ExternalLink className="h-3 w-3" />
@@ -91,8 +91,8 @@ export function WishlistTab({
       </div>
 
       {wishlistItems.length === 0 ? (
-        <div className="py-16 px-6 text-center rounded-2xl border-none admin-card bg-card p-6 space-y-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 mx-auto">
+        <div className="py-16 px-6 text-center rounded-2xl border-none storefront-surface bg-card p-6 space-y-3">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-400 mx-auto">
             <Heart className="h-6 w-6 stroke-[1.8]" />
           </div>
           <h4 className="text-sm font-bold text-foreground">Your Wishlist is Empty</h4>
@@ -135,7 +135,7 @@ export function WishlistTab({
                 <div className="min-w-0 flex-1 space-y-1">
                   <Link
                     href={`/products/${item.slug || item.id}`}
-                    className="text-xs sm:text-sm font-bold text-foreground hover:text-amber-600 dark:hover:text-amber-400 line-clamp-1 sm:line-clamp-2 transition-colors"
+                    className="text-xs sm:text-sm font-bold text-foreground hover:text-amber-700 dark:hover:text-amber-400 line-clamp-1 sm:line-clamp-2 transition-colors"
                   >
                     {item.name}
                   </Link>
@@ -147,7 +147,7 @@ export function WishlistTab({
                       ৳{item.price.toLocaleString()}
                     </span>
                     {item.originalPrice && item.originalPrice > item.price && (
-                      <span className="text-xs text-muted-foreground line-through font-mono">
+                      <span className="text-xs text-muted-foreground line-through font-mono tabular-nums">
                         ৳{item.originalPrice.toLocaleString()}
                       </span>
                     )}
@@ -176,7 +176,7 @@ export function WishlistTab({
                   type="button"
                   onClick={() => onRemoveWishlistItem(item.id)}
                   aria-label="Remove item from wishlist"
-                  className="inline-flex items-center justify-center p-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 transition-all cursor-pointer active:scale-95"
+                  className="inline-flex items-center justify-center p-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-700 dark:text-red-400 transition-all cursor-pointer active:scale-95"
                   title="Remove from Wishlist"
                 >
                   <Trash2 className="h-4 w-4" />
@@ -213,7 +213,7 @@ export function WishlistTab({
                       e.preventDefault();
                       onRemoveWishlistItem(item.id);
                     }}
-                    className="absolute top-2.5 right-2.5 h-8 w-8 rounded-full bg-background/80 backdrop-blur-md flex items-center justify-center text-rose-600 hover:bg-rose-500 hover:text-white transition-all shadow-xs cursor-pointer"
+                    className="absolute top-2.5 right-2.5 h-8 w-8 rounded-full bg-background/80 backdrop-blur-md flex items-center justify-center text-red-700 dark:text-red-400 hover:bg-red-600 hover:text-white transition-all shadow-xs cursor-pointer"
                     aria-label="Remove item"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -226,7 +226,7 @@ export function WishlistTab({
                   </p>
                   <Link
                     href={`/products/${item.slug || item.id}`}
-                    className="text-xs sm:text-sm font-bold text-foreground line-clamp-1 hover:text-amber-600 dark:hover:text-amber-400 transition-colors block mt-0.5"
+                    className="text-xs sm:text-sm font-bold text-foreground line-clamp-1 hover:text-amber-700 dark:hover:text-amber-400 transition-colors block mt-0.5"
                   >
                     {item.name}
                   </Link>
@@ -235,7 +235,7 @@ export function WishlistTab({
                       ৳{item.price.toLocaleString()}
                     </span>
                     {item.originalPrice && item.originalPrice > item.price && (
-                      <span className="text-xs text-muted-foreground line-through font-mono">
+                      <span className="text-xs text-muted-foreground line-through font-mono tabular-nums">
                         ৳{item.originalPrice.toLocaleString()}
                       </span>
                     )}

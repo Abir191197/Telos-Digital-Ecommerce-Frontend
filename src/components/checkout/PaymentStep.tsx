@@ -89,7 +89,7 @@ export function PaymentStep({
         {/* Header */}
         <div className="border-b border-border/50 pb-3.5">
           <h2 className="text-base sm:text-lg font-bold text-foreground tracking-tight flex items-center gap-2">
-            <CreditCard className="h-5 w-5 text-amber-500" />
+            <CreditCard className="h-5 w-5 text-amber-700 dark:text-amber-400" />
             <span>Select Payment Method</span>
           </h2>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -197,11 +197,11 @@ export function PaymentStep({
         {/* Conditional Details based on selected payment */}
         {currentMethod === "cod" && (
           <div className="rounded-2xl border border-border/70 bg-muted/20 p-4 flex items-start gap-3 text-xs text-muted-foreground">
-            <Info className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
+            <Info className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
             <div className="space-y-1">
               <p className="font-bold text-foreground">Doorstep Inspection Policy:</p>
               <p className="leading-relaxed">
-                Please have exact amount ready (<strong>৳{totalAmount.toLocaleString()}</strong>). You can open the outer courier bag and inspect the product box seal with the delivery agent before completing cash handover.
+                Please have exact amount ready (<strong className="tabular-nums text-foreground">৳{totalAmount.toLocaleString()}</strong>). You can open the outer courier bag and inspect the product box seal with the delivery agent before completing cash handover.
               </p>
             </div>
           </div>
@@ -211,7 +211,7 @@ export function PaymentStep({
           <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 sm:p-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/60 pb-3">
               <div>
-                <span className="text-xs font-bold uppercase text-amber-600 dark:text-amber-400 tracking-wider">
+                <span className="text-xs font-bold uppercase text-amber-700 dark:text-amber-400 tracking-wider">
                   Direct MFS Payment ({currentMethod === "upay" ? "ROCKET" : currentMethod.toUpperCase()})
                 </span>
                 <p className="text-[11px] text-muted-foreground">
@@ -226,7 +226,7 @@ export function PaymentStep({
               >
                 <span>{merchantNumber} (Merchant)</span>
                 {copied ? (
-                  <Check className="h-3.5 w-3.5 text-emerald-500" />
+                  <Check className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
                 ) : (
                   <Copy className="h-3.5 w-3.5 text-muted-foreground" />
                 )}
@@ -244,11 +244,11 @@ export function PaymentStep({
                   {...register("mfsNumber")}
                   className={cn(
                     "w-full h-10 px-3 rounded-xl border bg-background text-sm font-mono transition-all focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500",
-                    errors.mfsNumber ? "border-rose-500" : "border-border/80"
+                    errors.mfsNumber ? "border-red-500" : "border-border/80"
                   )}
                 />
                 {errors.mfsNumber && (
-                  <p className="text-[11px] font-semibold text-rose-500">
+                  <p className="text-[11px] font-semibold text-red-700 dark:text-red-400">
                     {errors.mfsNumber.message}
                   </p>
                 )}
@@ -264,11 +264,11 @@ export function PaymentStep({
                   {...register("trxId")}
                   className={cn(
                     "w-full h-10 px-3 rounded-xl border bg-background text-sm font-mono uppercase transition-all focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500",
-                    errors.trxId ? "border-rose-500" : "border-border/80"
+                    errors.trxId ? "border-red-500" : "border-border/80"
                   )}
                 />
                 {errors.trxId && (
-                  <p className="text-[11px] font-semibold text-rose-500">
+                  <p className="text-[11px] font-semibold text-red-700 dark:text-red-400">
                     {errors.trxId.message}
                   </p>
                 )}
@@ -281,7 +281,7 @@ export function PaymentStep({
           <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-4 sm:p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-emerald-500" />
+                <ShieldCheck className="h-5 w-5 text-emerald-700 dark:text-emerald-400" />
                 <span className="text-xs font-bold text-foreground">
                   SSLCommerz Secured Payment Gateway
                 </span>

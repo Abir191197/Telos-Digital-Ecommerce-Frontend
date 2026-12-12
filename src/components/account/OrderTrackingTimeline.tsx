@@ -123,7 +123,7 @@ export function OrderTrackingTimeline({ order }: OrderTrackingTimelineProps) {
               className="p-2 rounded-xl hover:bg-background text-muted-foreground hover:text-foreground transition-all cursor-pointer"
               title="Copy tracking number"
             >
-              {copied ? <Check className="h-4 w-4 text-emerald-500 stroke-[3]" /> : <Copy className="h-4 w-4" />}
+              {copied ? <Check className="h-4 w-4 text-emerald-700 dark:text-emerald-400 stroke-[3]" /> : <Copy className="h-4 w-4" />}
             </button>
           </div>
         )}
@@ -152,7 +152,7 @@ export function OrderTrackingTimeline({ order }: OrderTrackingTimelineProps) {
                 <div
                   className={cn(
                     "relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-semibold text-xs transition-colors",
-                    isComplete && "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30",
+                    isComplete && "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30",
                     isCurrent && "bg-amber-500 text-zinc-950 ring-4 ring-amber-500/15",
                     !isComplete && !isCurrent && "bg-muted text-muted-foreground border border-border/80"
                   )}
@@ -166,7 +166,7 @@ export function OrderTrackingTimeline({ order }: OrderTrackingTimelineProps) {
                     <h4
                       className={cn(
                         "text-xs sm:text-sm font-semibold tracking-tight",
-                        isCurrent ? "text-amber-600 dark:text-amber-400" : isComplete ? "text-foreground" : "text-muted-foreground"
+                        isCurrent ? "text-amber-700 dark:text-amber-400" : isComplete ? "text-foreground" : "text-muted-foreground"
                       )}
                     >
                       {milestone.title}
@@ -188,7 +188,7 @@ export function OrderTrackingTimeline({ order }: OrderTrackingTimelineProps) {
       {/* Dispatch note banner */}
       <div className="rounded-2xl bg-amber-500/5 border border-amber-500/20 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 text-muted-foreground">
-          <Calendar className="h-4 w-4 text-amber-500 shrink-0" />
+          <Calendar className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0" />
           <span>Estimated Delivery Window:</span>
           <span className="font-bold text-foreground">
             {order.estimatedDelivery || "Within 24–48 Hours"}

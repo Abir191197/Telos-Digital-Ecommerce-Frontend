@@ -61,11 +61,11 @@ export function AddressSelectionModal({
   const getLabelIcon = (label: string) => {
     switch (label.toLowerCase()) {
       case "home":
-        return <Home className="h-3.5 w-3.5 text-amber-500" />;
+        return <Home className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />;
       case "office":
-        return <Briefcase className="h-3.5 w-3.5 text-amber-500" />;
+        return <Briefcase className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />;
       default:
-        return <Building className="h-3.5 w-3.5 text-amber-500" />;
+        return <Building className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />;
     }
   };
 
@@ -79,7 +79,7 @@ export function AddressSelectionModal({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border/60 p-4 sm:p-5 shrink-0 bg-card">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-400 shrink-0">
               <MapPin className="h-5 w-5" />
             </div>
             <div className="min-w-0">
@@ -186,7 +186,7 @@ export function AddressSelectionModal({
                         )}
                       >
                         <Truck className="h-3 w-3" />
-                        <span>
+                        <span className="tabular-nums">
                           {addr.zone === "inside-dhaka" ? "Dhaka (৳70)" : "Outside (৳130)"}
                         </span>
                       </span>
@@ -206,7 +206,7 @@ export function AddressSelectionModal({
                           <span>{addr.phone}</span>
                         </p>
                       ) : (
-                        <span className="inline-flex items-center gap-1 font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded text-[11px]">
+                        <span className="inline-flex items-center gap-1 font-bold text-red-700 dark:text-red-400 bg-red-500/10 px-2 py-0.5 rounded text-[11px]">
                           <AlertTriangle className="h-3 w-3" />
                           <span>Phone number missing (required)</span>
                         </span>
@@ -220,7 +220,7 @@ export function AddressSelectionModal({
                             onClose();
                             onEditAddress(addr);
                           }}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-600 dark:text-amber-400 hover:underline p-1 cursor-pointer"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 dark:text-amber-400 hover:underline p-1 cursor-pointer"
                         >
                           <Edit2 className="h-3 w-3" />
                           <span>{addr.phone && addr.phone.trim() ? "Edit" : "Add Phone"}</span>
@@ -242,7 +242,7 @@ export function AddressSelectionModal({
               onClose();
               onAddNewAddress();
             }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-amber-500/30 hover:border-amber-500/60 bg-amber-500/5 hover:bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold text-xs transition-all cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-amber-500/30 hover:border-amber-500/60 bg-amber-500/5 hover:bg-amber-500/10 text-amber-700 dark:text-amber-400 font-bold text-xs transition-all cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Add New Address</span>

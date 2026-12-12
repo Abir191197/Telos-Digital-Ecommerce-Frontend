@@ -40,7 +40,7 @@ export function ReviewInputModal({
         {/* Fixed Modal Header */}
         <div className="flex items-center justify-between border-b border-border/60 p-4 sm:p-5 shrink-0 bg-card">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-400 shrink-0">
               <Star className="h-4 w-4 fill-current" />
             </div>
             <div className="min-w-0">
@@ -92,7 +92,7 @@ export function ReviewInputModal({
                 </button>
               ))}
             </div>
-            <span className="text-xs font-bold text-amber-600 dark:text-amber-400 block">
+            <span className="text-xs font-bold text-amber-700 dark:text-amber-400 block">
               {ratingInput === 5
                 ? "Excellent (5 Stars)"
                 : ratingInput === 4
@@ -138,7 +138,7 @@ export function ReviewInputModal({
             <button
               type="submit"
               disabled={isSubmitting || !commentInput.trim()}
-              className="flex-1 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 py-3 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer disabled:opacity-50"
+              className="flex-1 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 py-3 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? "Publishing..." : "Publish Review"}
             </button>

@@ -85,7 +85,7 @@ export function CustomerSidebar({
                   className={cn(
                     "group flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition-colors duration-150 cursor-pointer",
                     isActive
-                      ? "bg-zinc-950 text-white dark:bg-zinc-800/90 dark:text-white border border-zinc-800/80 dark:border-amber-500/30 font-semibold"
+                      ? "bg-[#18181b] text-white dark:bg-zinc-800/90 dark:text-white border border-zinc-800/80 dark:border-amber-500/30 font-semibold"
                       : "text-muted-foreground hover:bg-muted/60 hover:text-foreground border border-transparent"
                   )}
                 >
@@ -134,7 +134,7 @@ export function CustomerSidebar({
           <button
             type="button"
             onClick={onLogout}
-            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-red-700 dark:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
           >
             <LogOut className="h-4 w-4 shrink-0" />
             <span>Sign Out</span>

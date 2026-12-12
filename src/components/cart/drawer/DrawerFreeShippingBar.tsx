@@ -18,20 +18,20 @@ export function DrawerFreeShippingBar({
     <div className="border-b border-border/60 bg-muted/20 px-5 py-3.5">
       <div className="flex items-center justify-between text-xs">
         <div className="flex items-center gap-2 font-semibold text-foreground">
-          <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-500/10 text-amber-500 border border-amber-500/20">
+          <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
             <Truck className="h-3.5 w-3.5" />
           </div>
           {freeShippingRemaining === 0 ? (
             <div className="flex items-center gap-1.5 font-bold text-foreground">
               <span className="text-xs">Free Delivery Qualified</span>
-              <span className="rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.2 text-[10px] text-amber-600 dark:text-amber-400">
+              <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.2 text-[10px] text-emerald-700 dark:text-emerald-400 tabular-nums">
                 ৳0 Delivery
               </span>
             </div>
           ) : (
             <span>
               Add{" "}
-              <strong className="text-amber-500 font-bold">
+              <strong className="text-amber-700 dark:text-amber-400 font-bold tabular-nums">
                 ৳{freeShippingRemaining.toLocaleString()}
               </strong>{" "}
               for Free Delivery

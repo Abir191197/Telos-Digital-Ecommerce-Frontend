@@ -191,14 +191,14 @@ export function TrackingTab({ orders }: TrackingTabProps) {
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <button
             type="submit"
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 px-4 py-1.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-4 py-1.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
           >
             Track
           </button>
         </form>
 
         {searchError && (
-          <p className="text-xs font-medium text-rose-600 dark:text-rose-400 px-1">
+          <p className="text-xs font-medium text-red-700 dark:text-red-400 px-1">
             {searchError}
           </p>
         )}
@@ -257,7 +257,7 @@ export function TrackingTab({ orders }: TrackingTabProps) {
                   title="Copy tracking code"
                 >
                   {copied ? (
-                    <Check className="h-4 w-4 text-emerald-500 stroke-[3]" />
+                    <Check className="h-4 w-4 text-emerald-700 dark:text-emerald-400 stroke-[3]" />
                   ) : (
                     <Copy className="h-4 w-4" />
                   )}
@@ -297,7 +297,7 @@ export function TrackingTab({ orders }: TrackingTabProps) {
                         isCurrent
                           ? "bg-amber-500 text-zinc-950 ring-4 ring-amber-500/15"
                           : isComplete
-                          ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                          ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
                           : "bg-muted/60 dark:bg-zinc-800/60 text-muted-foreground/60"
                       )}
                     >
@@ -314,7 +314,7 @@ export function TrackingTab({ orders }: TrackingTabProps) {
                         className={cn(
                           "text-xs font-semibold block transition-colors",
                           isCurrent
-                            ? "text-amber-600 dark:text-amber-400"
+                            ? "text-amber-700 dark:text-amber-400"
                             : isComplete
                             ? "text-foreground"
                             : "text-muted-foreground"
@@ -362,7 +362,7 @@ export function TrackingTab({ orders }: TrackingTabProps) {
                         isCurrent
                           ? "bg-amber-500 text-zinc-950 ring-4 ring-amber-500/15"
                           : isComplete
-                          ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                          ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
                           : "bg-muted/60 dark:bg-zinc-800/60 text-muted-foreground/60"
                       )}
                     >
@@ -378,7 +378,7 @@ export function TrackingTab({ orders }: TrackingTabProps) {
                         className={cn(
                           "text-xs font-semibold block transition-colors",
                           isCurrent
-                            ? "text-amber-600 dark:text-amber-400"
+                            ? "text-amber-700 dark:text-amber-400"
                             : isComplete
                             ? "text-foreground"
                             : "text-muted-foreground"
@@ -410,7 +410,7 @@ export function TrackingTab({ orders }: TrackingTabProps) {
               </span>
             </div>
 
-            <div className="text-right sm:text-left text-xs font-bold text-foreground">
+            <div className="text-right sm:text-left text-xs font-bold text-foreground tabular-nums">
               Total: ৳{selectedOrder.total.toLocaleString()}
             </div>
           </div>

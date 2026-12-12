@@ -35,7 +35,7 @@ export function ProfileConfirmModal({
       >
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
               <Save className="h-5 w-5" />
             </div>
             <div>
@@ -58,13 +58,13 @@ export function ProfileConfirmModal({
 
         <div className="rounded-2xl border border-border/70 bg-muted/20 p-4 space-y-2.5 text-xs">
           <div className="flex items-center gap-3 pb-2 border-b border-border/50">
-            <div className="relative h-12 w-12 shrink-0 rounded-xl border border-amber-500/60 overflow-hidden bg-muted/40 flex items-center justify-center font-bold text-amber-600">
+            <div className="relative h-12 w-12 shrink-0 rounded-xl border border-amber-500/60 overflow-hidden bg-muted/40 flex items-center justify-center font-bold text-amber-700 dark:text-amber-400">
               <AppImage
                 src={profileAvatar}
                 alt={profileName}
                 fill
                 className="object-cover"
-                fallbackIcon={<span className="font-bold text-amber-600 text-sm">{profileName.charAt(0)}</span>}
+                fallbackIcon={<span className="font-bold text-amber-700 dark:text-amber-400 text-sm">{profileName.charAt(0)}</span>}
                 containerClassName="p-0 bg-transparent"
               />
             </div>
@@ -105,7 +105,7 @@ export function ProfileConfirmModal({
             type="button"
             onClick={onConfirm}
             disabled={isSaving}
-            className="inline-flex items-center gap-2 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 px-5 py-2.5 text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 py-2.5 text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
           >
             <Check className="h-4 w-4 stroke-[2.5]" />
             <span>{isSaving ? "Saving..." : "Yes, Confirm & Save"}</span>

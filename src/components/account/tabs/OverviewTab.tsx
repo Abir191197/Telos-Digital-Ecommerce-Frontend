@@ -40,7 +40,7 @@ export function OverviewTab({
         );
       case "cancelled":
         return (
-          <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/10 border border-rose-500/25 px-2.5 py-0.5 text-[10px] font-semibold text-rose-700 dark:text-rose-400">
+          <span className="inline-flex items-center gap-1 rounded-full bg-red-500/10 border border-red-500/25 px-2.5 py-0.5 text-[10px] font-semibold text-red-700 dark:text-red-400">
             <AlertCircle className="h-3 w-3" />
             Cancelled
           </span>

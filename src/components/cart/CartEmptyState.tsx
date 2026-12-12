@@ -13,7 +13,7 @@ interface CartEmptyStateProps {
 export function CartEmptyState({ wishlistCount }: CartEmptyStateProps) {
   return (
     <div className="py-16 text-center space-y-6">
-      <div className="relative mx-auto flex h-24 w-24 items-center justify-center rounded-3xl bg-amber-500/10 text-amber-500 border border-amber-500/20 shadow-inner">
+      <div className="relative mx-auto flex h-24 w-24 items-center justify-center rounded-3xl bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 shadow-inner">
         <ShoppingBag className="h-12 w-12" />
       </div>
       <div className="space-y-2 max-w-md mx-auto">
@@ -33,8 +33,8 @@ export function CartEmptyState({ wishlistCount }: CartEmptyStateProps) {
         </Button>
         <Button asChild variant="outline" size="lg" className="rounded-2xl font-semibold">
           <Link href={ROUTES.WISHLIST}>
-            <Heart className="h-4 w-4 mr-1.5 text-rose-500" />
-            <span>View Saved Wishlist ({wishlistCount})</span>
+            <Heart className="h-4 w-4 mr-1.5 text-red-700 dark:text-red-400" />
+            <span className="tabular-nums">View Saved Wishlist ({wishlistCount})</span>
           </Link>
         </Button>
       </div>

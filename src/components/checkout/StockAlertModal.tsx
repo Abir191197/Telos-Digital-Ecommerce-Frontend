@@ -21,10 +21,10 @@ export function StockAlertModal({
 
   return (
     <div className="fixed inset-0 z-70 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md rounded-3xl bg-card border border-rose-500/30 p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-md rounded-3xl bg-card border border-red-500/30 p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200">
         {/* Glow Header */}
         <div className="flex items-start gap-3.5">
-          <div className="h-12 w-12 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0 border border-rose-500/20">
+          <div className="h-12 w-12 rounded-2xl bg-red-500/10 text-red-700 dark:text-red-400 flex items-center justify-center shrink-0 border border-red-500/20">
             <PackageX className="h-6 w-6" />
           </div>
           <div>
@@ -42,13 +42,13 @@ export function StockAlertModal({
           {issues.map((issue, idx) => (
             <div
               key={`${issue.productId}-${idx}`}
-              className="p-3 rounded-2xl bg-rose-500/5 border border-rose-500/20 space-y-1.5"
+              className="p-3 rounded-2xl bg-red-500/5 border border-red-500/20 space-y-1.5"
             >
               <div className="flex items-start justify-between gap-2">
                 <p className="text-xs font-bold text-foreground leading-snug">
                   {issue.productName}
                 </p>
-                <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-rose-500/15 text-rose-600 dark:text-rose-400 shrink-0">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-red-500/15 text-red-700 dark:text-red-400 shrink-0">
                   {issue.issueType === "OUT_OF_STOCK"
                     ? "Out of Stock"
                     : issue.issueType === "INACTIVE"
@@ -65,7 +65,7 @@ export function StockAlertModal({
 
         {/* Info Note */}
         <div className="p-3 rounded-xl bg-muted/40 border border-border/50 text-xs text-muted-foreground flex items-center gap-2">
-          <AlertTriangle className="h-4 w-4 text-amber-500 shrink-0" />
+          <AlertTriangle className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0" />
           <span>
             {remainingCount > 0
               ? `Unavailable items have been removed. You have ${remainingCount} item(s) ready to checkout.`

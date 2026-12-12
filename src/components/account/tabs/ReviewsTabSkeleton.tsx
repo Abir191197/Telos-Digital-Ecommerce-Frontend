@@ -24,7 +24,7 @@ export function ReviewsTabSkeleton() {
         {[1, 2, 3].map((i) => (
           <div
             key={i}
-            className="rounded-2xl border-none admin-card bg-card p-4.5 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            className="rounded-2xl border-none storefront-surface bg-card p-4.5 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
           >
             {/* Product Thumbnail & Core Info */}
             <div className="flex items-center gap-3.5 min-w-0 flex-1">

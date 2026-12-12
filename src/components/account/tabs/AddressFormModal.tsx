@@ -150,7 +150,7 @@ export function AddressFormModal({
         {/* Fixed Header */}
         <div className="flex items-center justify-between border-b border-border/60 p-4 sm:p-5 shrink-0 bg-card">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-400 shrink-0">
               <MapPin className="h-5 w-5" />
             </div>
             <div className="min-w-0">
@@ -190,7 +190,7 @@ export function AddressFormModal({
                   className={cn(
                     "py-2.5 rounded-xl font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5 touch-manipulation",
                     formData.label === labelType
-                      ? "bg-amber-500 text-white shadow-xs"
+                      ? "bg-amber-500 text-zinc-950 shadow-xs"
                       : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
                   )}
                 >
@@ -352,7 +352,7 @@ export function AddressFormModal({
             </button>
             <button
               type="submit"
-              className="flex-1 rounded-xl bg-zinc-950 text-white hover:bg-amber-500 hover:text-zinc-950 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400 py-3 font-semibold active:scale-[0.98] transition-colors cursor-pointer"
+              className="flex-1 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 py-3 font-semibold active:scale-[0.98] transition-colors cursor-pointer"
             >
               {isEditing ? "Save Changes" : "Add Address"}
             </button>
