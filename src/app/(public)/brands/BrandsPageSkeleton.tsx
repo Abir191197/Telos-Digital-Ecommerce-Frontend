@@ -16,16 +16,15 @@ export function BrandSpotlightSkeleton() {
 
       {/* Skeleton: 1 Brand Card (1 Col) + 3 Product Columns (3 stacked mini cards each) */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-3.5 sm:gap-5 items-stretch">
-        {/* Brand Showcase Card Skeleton */}
-        <div className="lg:col-span-1 flex flex-col justify-between p-6 rounded-2xl bg-muted/30 storefront-surface">
-          <div className="flex flex-col items-center">
-            <div className="h-4 w-24 rounded-full bg-amber-500/15 mb-4" />
-            <div className="h-14 w-32 rounded-xl bg-muted/60 my-3" />
-            <div className="h-5 w-24 rounded bg-muted/80 mt-2" />
-            <div className="h-3.5 w-36 rounded bg-muted/50 mt-1.5" />
-          </div>
-          <div className="mt-6 pt-4 border-t border-border/40">
-            <div className="h-9 w-full rounded-xl bg-muted/70" />
+        {/* Brand Showcase Card Skeleton (matches compact mobile / gallery desktop card) */}
+        <div className="lg:col-span-1 flex flex-row lg:flex-col items-center lg:items-stretch justify-between gap-3.5 lg:gap-4 p-3.5 lg:p-4 rounded-2xl lg:rounded-3xl bg-card border-0 storefront-surface">
+          <div className="h-14 w-16 sm:h-16 sm:w-20 lg:h-auto lg:w-full lg:flex-1 lg:min-h-[160px] shrink-0 rounded-xl lg:rounded-2xl bg-muted/45" />
+          <div className="flex flex-1 lg:flex-initial items-center lg:items-stretch justify-between lg:flex-col gap-3 lg:gap-3.5 min-w-0 lg:px-1">
+            <div className="space-y-1.5 flex-1">
+              <div className="h-4 w-24 rounded bg-muted/80" />
+              <div className="h-3 w-36 rounded bg-muted/50" />
+            </div>
+            <div className="h-8 sm:h-9 lg:h-10 w-20 lg:w-full rounded-full bg-amber-500/25 shrink-0" />
           </div>
         </div>
 

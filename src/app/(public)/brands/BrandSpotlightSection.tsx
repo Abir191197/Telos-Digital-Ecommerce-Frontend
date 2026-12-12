@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { BrandLogoDisplay, SectionHeader } from "@/components/shared";
 import { ROUTES } from "@/constants";
-import { Award, ShieldCheck, ArrowRight, Store } from "lucide-react";
+import { Award, BadgeCheck, ArrowUpRight, ArrowRight, Store } from "lucide-react";
 import { BrandCompactProductCard } from "./BrandCompactProductCard";
 import type { Brand, Product } from "@/types/ecommerce.types";
 
@@ -18,6 +18,11 @@ export function BrandSpotlightSection({
   products,
 }: BrandSpotlightSectionProps) {
   if (!products.length) return null;
+
+  const productCount =
+    brand.itemCount ?? brand._count?.products ?? products.length;
+  const visibleProducts = products.slice(0, 9);
+  const showExploreCard = visibleProducts.length < 9;
 
   return (
     <section aria-label={`Featured brand: ${brand.name}`}>
@@ -35,108 +40,79 @@ export function BrandSpotlightSection({
         className="pb-4 border-b border-border/40"
       />
 
-      {/* Brand Showcase Card (1 Col) + 3 Product Columns (3 stacked compact cards each = 9 slots) */}
+      {/* Minimal Borderless Brand Anchor (1 Col) + 3 Product Columns (9 compact cards) */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-3.5 sm:gap-5 items-stretch">
-        {/* Brand Showcase Card (1 Col) */}
-        <div className="lg:col-span-1 flex flex-col justify-between p-6 rounded-2xl bg-gradient-to-b from-muted/60 via-card to-card text-center relative overflow-hidden group storefront-card hover:-translate-y-1">
-          <div
-            aria-hidden="true"
-            className="absolute -top-12 -left-12 w-36 h-36 rounded-full bg-amber-500/10 blur-2xl pointer-events-none"
-          />
-
-          <div className="relative z-10 flex flex-col items-center">
-            <div className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-400 mb-4">
-              <ShieldCheck className="h-3 w-3" />
-              <span>Authorized Flagship</span>
-            </div>
-
-            <div className="h-24 w-full flex items-center justify-center my-3">
-              <BrandLogoDisplay
-                name={brand.name}
-                slug={brand.slug}
-                image={brand.image}
-                className="h-14 sm:h-16 max-w-[155px] object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
-
-            <h3 className="text-lg font-extrabold text-foreground mt-2">
-              {brand.name}
-            </h3>
-            <p className="text-xs text-muted-foreground mt-1.5 line-clamp-3 leading-relaxed">
-              {brand.tagline || "Innovating technology designed for performance and precision."}
-            </p>
-          </div>
-
-          <div className="relative z-10 mt-6 pt-4 border-t border-border/40">
-            <Link
-              href={ROUTES.BRAND_DETAIL(brand.slug)}
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-foreground text-background hover:bg-foreground/90 py-2.5 px-4 text-xs font-bold transition-all shadow-xs">
-              <span>Visit Store</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-        </div>
-
-        {/* 3 Product Columns (Exactly 3 cards per column, total 9 slots) */}
-        <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4">
-          {[0, 1, 2].map((colIndex) => {
-            const slotIndices = [colIndex * 3, colIndex * 3 + 1, colIndex * 3 + 2];
-
-            return (
-              <div
-                key={colIndex}
-                className="flex flex-col gap-3.5 justify-between">
-                {slotIndices.map((slotIdx) => {
-                  const product = products[slotIdx];
-
-                  if (product) {
-                    return (
-                      <BrandCompactProductCard
-                        key={product.id}
-                        product={product}
-                        className="flex-1"
-                      />
-                    );
-                  }
-
-                  // If less than 9 products exist, render an elegant "Explore More" card
-                  return (
-                    <Link
-                      key={`empty-slot-${slotIdx}`}
-                      href={ROUTES.BRAND_DETAIL(brand.slug)}
-                      className="group flex-1 flex items-center justify-between p-4 rounded-2xl bg-card storefront-card hover:-translate-y-1">
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500 group-hover:bg-amber-500 group-hover:text-zinc-950 transition-colors">
-                          <Store className="h-5 w-5" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-bold text-foreground group-hover:text-amber-500 transition-colors">
-                            More {brand.name}
-                          </div>
-                          <div className="text-[11px] text-muted-foreground">
-                            Browse catalog & deals
-                          </div>
-                        </div>
-                      </div>
-                      <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-muted/60 group-hover:bg-amber-500 group-hover:text-zinc-950 text-muted-foreground transition-colors">
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="mt-4 sm:hidden text-center">
+        {/* Borderless Minimal Brand Card: ultra-compact single row on mobile (< lg), clean gallery anchor on desktop (lg+) */}
         <Link
           href={ROUTES.BRAND_DETAIL(brand.slug)}
-          className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold text-xs shadow-xs transition-colors">
-          <span>View All {brand.name} Products</span>
-          <ArrowRight className="h-3.5 w-3.5" />
+          className="lg:col-span-1 group flex flex-row lg:flex-col items-center lg:items-stretch justify-between gap-3.5 lg:gap-4 p-3.5 lg:p-4 rounded-2xl lg:rounded-3xl bg-card text-card-foreground border-0 storefront-card hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+        >
+          {/* Recessed Borderless Logo Stage (concentric corners) */}
+          <div className="h-14 w-16 sm:h-16 sm:w-20 lg:h-auto lg:w-full lg:flex-1 lg:min-h-[160px] shrink-0 rounded-xl lg:rounded-2xl bg-muted/45 dark:bg-zinc-800/50 flex items-center justify-center p-3 lg:p-6 overflow-hidden">
+            <BrandLogoDisplay
+              name={brand.name}
+              slug={brand.slug}
+              image={brand.image}
+              className="h-8 sm:h-9 lg:h-14 max-w-[48px] sm:max-w-[60px] lg:max-w-[144px] object-contain transition-transform duration-300 group-hover:scale-105"
+            />
+          </div>
+
+          {/* Identity + Action */}
+          <div className="flex flex-1 lg:flex-initial items-center lg:items-stretch justify-between lg:flex-col gap-3 lg:gap-3.5 min-w-0 lg:px-1 lg:pb-0.5">
+            <div className="min-w-0 space-y-0.5">
+              <div className="flex items-center gap-1.5">
+                <h3 className="text-base lg:text-lg font-extrabold tracking-tight text-foreground leading-tight truncate">
+                  {brand.name}
+                </h3>
+                <BadgeCheck
+                  aria-label="Official partner"
+                  className="h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400"
+                />
+              </div>
+
+              <p className="text-[11px] sm:text-xs font-medium text-zinc-600 dark:text-zinc-400 leading-snug truncate tabular-nums">
+                {productCount}+ products · BD warranty
+              </p>
+            </div>
+
+            <span className="shrink-0 inline-flex h-8 sm:h-9 lg:h-10 lg:w-full items-center justify-center gap-1.5 rounded-full bg-amber-500 group-hover:bg-amber-400 text-zinc-950 px-3.5 lg:px-4 text-xs font-bold whitespace-nowrap transition-colors">
+              <span className="lg:hidden">Store</span>
+              <span className="hidden lg:inline">Visit Store</span>
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          </div>
         </Link>
+
+        {/* Responsive Product Grid: renders real products + at most ONE "More <Brand>" card (never repeated) */}
+        <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4 content-start">
+          {visibleProducts.map((product) => (
+            <BrandCompactProductCard key={product.id} product={product} />
+          ))}
+
+          {showExploreCard && (
+            <Link
+              href={ROUTES.BRAND_DETAIL(brand.slug)}
+              className="group flex items-center justify-between p-4 rounded-2xl bg-card border-0 storefront-card hover:-translate-y-1 min-h-[104px]"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 group-hover:bg-amber-500 group-hover:text-zinc-950 transition-colors">
+                  <Store className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-foreground group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors truncate">
+                    More {brand.name}
+                  </div>
+                  <div className="text-[11px] text-muted-foreground truncate">
+                    Browse catalog &amp; deals
+                  </div>
+                </div>
+              </div>
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted/60 group-hover:bg-amber-500 group-hover:text-zinc-950 text-muted-foreground transition-colors">
+                <ArrowRight className="h-3.5 w-3.5" />
+              </div>
+            </Link>
+          )}
+        </div>
       </div>
     </section>
   );

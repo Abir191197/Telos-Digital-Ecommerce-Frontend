@@ -4,61 +4,75 @@ import React from "react";
 import Link from "next/link";
 import { Headphones, PhoneCall, MessageCircle, Clock } from "lucide-react";
 import { ROUTES } from "@/constants";
+import { LazyMotion, domAnimation, m } from "framer-motion";
 
 export function SupportAndHelpstrip() {
   return (
-    <section aria-label="Customer Support Hub" className="w-full">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 p-6 sm:p-8 text-white storefront-surface">
-        {/* Subtle decorative glow */}
-        <div
-          aria-hidden="true"
-          className="absolute -left-10 -bottom-10 h-40 w-40 rounded-full bg-amber-500/20 blur-3xl pointer-events-none"
-        />
-
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="flex items-start sm:items-center gap-4">
-            <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-500 text-zinc-950 shadow-md">
-              <Headphones className="h-6 w-6 sm:h-7 sm:w-7" />
-            </div>
-
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="rounded-full bg-amber-500/20 text-amber-400 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
-                  Always Here For You
-                </span>
-                <span className="flex items-center gap-1 text-xs text-zinc-400 font-medium">
-                  <Clock className="h-3 w-3 text-amber-400" />
-                  9 AM – 10 PM Everyday
-                </span>
+    <LazyMotion features={domAnimation}>
+      <section aria-label="Customer Support Hub" className="w-full">
+        <m.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="relative overflow-hidden rounded-3xl bg-[#18181b] border-0 storefront-surface p-6 sm:p-8 text-white"
+        >
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            {/* Info Block */}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 min-w-0">
+              {/* Desktop Icon Column */}
+              <div className="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-400">
+                <Headphones className="h-6 w-6" />
               </div>
-              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-                Need Help Choosing The Right Product?
-              </h3>
-              <p className="text-xs sm:text-sm text-zinc-400 max-w-xl">
-                Connect directly with our Dhaka-based technical support team via hotline or instant chat for product verification, warranty check, and order updates.
-              </p>
+
+              <div className="space-y-2 min-w-0">
+                {/* Clean Borderless Eyebrow + Hours Row */}
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+                  <span className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-amber-400">
+                    <Headphones className="h-3.5 w-3.5 sm:hidden shrink-0" />
+                    <span>Always Here For You</span>
+                  </span>
+                  <span aria-hidden="true" className="text-zinc-600">
+                    ·
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-zinc-400 font-medium">
+                    <Clock className="h-3 w-3 text-amber-400/80 shrink-0" />
+                    <span>9 AM – 10 PM</span>
+                  </span>
+                </div>
+
+                <h3 className="text-base sm:text-xl font-extrabold tracking-tight text-white leading-snug">
+                  Need Help Choosing The Right Product?
+                </h3>
+
+                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-xl">
+                  Connect directly with our Dhaka-based technical support team
+                  for product verification, warranty check, and order updates.
+                </p>
+              </div>
+            </div>
+
+            {/* Sleek Single-Row Pill Actions */}
+            <div className="flex flex-nowrap items-center gap-2.5 shrink-0 w-full md:w-auto md:self-center">
+              <a
+                href="tel:+8801700000000"
+                className="flex-1 md:flex-initial inline-flex h-9 sm:h-10 items-center justify-center gap-1.5 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 px-3.5 sm:px-5 text-xs font-bold whitespace-nowrap tabular-nums transition-colors"
+              >
+                <PhoneCall className="h-3.5 w-3.5 shrink-0" />
+                <span>+880 1700-000000</span>
+              </a>
+
+              <Link
+                href={ROUTES.CONTACT}
+                className="shrink-0 inline-flex h-9 sm:h-10 items-center justify-center gap-1.5 rounded-full border border-white/12 bg-white/[0.06] hover:bg-white/[0.12] px-3.5 sm:px-4 text-xs font-semibold text-white whitespace-nowrap transition-colors"
+              >
+                <MessageCircle className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+                <span>Chat / FAQ</span>
+              </Link>
             </div>
           </div>
-
-          <div className="flex flex-wrap items-center gap-3 shrink-0 self-start md:self-center">
-            <a
-              href="tel:+8801700000000"
-              className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 py-3 text-xs sm:text-sm font-bold shadow-xs transition-all active:scale-95"
-            >
-              <PhoneCall className="h-4 w-4" />
-              <span>+880 1700-000000</span>
-            </a>
-
-            <Link
-              href={ROUTES.CONTACT}
-              className="inline-flex items-center gap-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 px-4 py-3 text-xs sm:text-sm font-semibold text-white transition-colors"
-            >
-              <MessageCircle className="h-4 w-4 text-amber-400" />
-              <span>Chat / FAQ</span>
-            </Link>
-          </div>
-        </div>
-      </div>
-    </section>
+        </m.div>
+      </section>
+    </LazyMotion>
   );
 }
