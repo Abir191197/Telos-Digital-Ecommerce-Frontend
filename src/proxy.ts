@@ -1,6 +1,6 @@
-// ── Next.js Edge Middleware ─────────────────────────────
-// Handles authentication redirects at the edge.
-// Runs before every route — checks for auth token in cookies/headers.
+// ── Next.js Request Proxy ───────────────────────────────
+// Handles authentication redirects before route resolution.
+// Runs on matched routes — checks for auth token in cookies.
 
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
@@ -27,7 +27,7 @@ const authPaths = [
   "/reset-password",
 ];
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Redirect legacy /profile to /account
@@ -63,11 +63,15 @@ export function middleware(request: NextRequest) {
   if (isAuthRoute && token) {
     const callbackUrl = request.nextUrl.searchParams.get("callbackUrl");
     const safeCallback =
-      callbackUrl && callbackUrl.startsWith("/") && !authPaths.some((p) => callbackUrl.startsWith(p))
+      callbackUrl &&
+      callbackUrl.startsWith("/") &&
+      !authPaths.some((p) => callbackUrl.startsWith(p))
         ? callbackUrl
         : null;
     const defaultPath = authRole === "SUPER_ADMIN" ? "/dashboard" : "/";
-    return NextResponse.redirect(new URL(safeCallback || defaultPath, request.url));
+    return NextResponse.redirect(
+      new URL(safeCallback || defaultPath, request.url),
+    );
   }
 
   return NextResponse.next();

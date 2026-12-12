@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { ProductDetailView } from "./ProductDetailView";
-import { serverFetchProductBySlug } from "@/lib/api/server-fetch";
+import {
+  serverFetchProductBySlug,
+  serverFetchProducts,
+} from "@/lib/api/server-fetch";
 
 // ── ISR: Rebuild product pages every 120 seconds ──────────────────────────────
 // Price and stock changes propagate within 2 minutes without a full rebuild.
@@ -56,9 +59,23 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 export default async function ProductDetailPage({ params }: ProductPageProps) {
   const { slug } = await params;
 
-  // Fetch product server-side so the page renders with data immediately —
-  // no skeleton flash, Googlebot sees real content, not a loading placeholder.
+  // Fetch product & related products server-side so the page renders with full
+  // data immediately — no skeleton flash, no layout shift on scroll, and full SEO.
   const initialProduct = await serverFetchProductBySlug(slug);
+  const initialRelatedProducts = initialProduct?.categoryId
+    ? (
+        await serverFetchProducts(
+          { categoryId: initialProduct.categoryId, limit: 8 },
+          revalidate,
+        )
+      ).filter((p) => p.id !== initialProduct.id)
+    : [];
 
-  return <ProductDetailView params={params} initialProduct={initialProduct} />;
+  return (
+    <ProductDetailView
+      params={params}
+      initialProduct={initialProduct}
+      initialRelatedProducts={initialRelatedProducts}
+    />
+  );
 }

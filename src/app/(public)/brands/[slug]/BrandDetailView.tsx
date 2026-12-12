@@ -16,9 +16,13 @@ import {
 } from "@/components/shared";
 import { LazyMotion, domAnimation, m, type Variants } from "framer-motion";
 import { BrandDetailSkeleton } from "./BrandDetailSkeleton";
+import type { Brand, Product } from "@/types/ecommerce.types";
 
 interface Props {
   params: Promise<{ slug: string }>;
+  initialBrand?: Brand | null;
+  initialProducts?: Product[];
+  initialOtherBrands?: Brand[];
 }
 
 const cardVariants: Variants = {
@@ -34,24 +38,47 @@ const cardVariants: Variants = {
   },
 };
 
-export function BrandDetailView({ params }: Props) {
+export function BrandDetailView({
+  params,
+  initialBrand,
+  initialProducts,
+  initialOtherBrands,
+}: Props) {
   const { slug } = use(params);
-  const { data: brand, isLoading: brandLoading } = useGetBrandBySlugQuery(slug);
-  const { data: productsResponse, isLoading: prodsLoading } = useGetProductsQuery(
-    { brandId: brand?.id },
-    { skip: !brand?.id }
+
+  const hasInitialBrand = Boolean(initialBrand);
+  const hasInitialProducts = hasInitialBrand && initialProducts !== undefined;
+  const hasInitialOtherBrands =
+    hasInitialBrand && initialOtherBrands !== undefined;
+
+  const { data: fetchedBrand, isLoading: brandLoading } =
+    useGetBrandBySlugQuery(slug, { skip: hasInitialBrand });
+
+  const brand = hasInitialBrand ? initialBrand! : fetchedBrand;
+
+  const { data: productsResponse, isLoading: prodsQueryLoading } =
+    useGetProductsQuery(
+      { brandId: brand?.id },
+      { skip: hasInitialProducts || !brand?.id },
+    );
+
+  const { data: otherBrandsResponse } = useGetBrandsQuery(
+    { isActive: true, limit: 12 },
+    { skip: hasInitialOtherBrands },
   );
-  const { data: otherBrandsResponse } = useGetBrandsQuery({
-    isActive: true,
-    limit: 12,
-  });
 
-  const brandProducts = productsResponse?.data || [];
-  const otherBrands = (otherBrandsResponse?.data || []).filter(
-    (b) => b.slug !== slug
-  ).slice(0, 6);
+  const brandProducts = hasInitialProducts
+    ? initialProducts!
+    : productsResponse?.data || [];
+  const prodsLoading = !hasInitialProducts && prodsQueryLoading;
 
-  if (brandLoading || !brand) {
+  const otherBrands = hasInitialOtherBrands
+    ? initialOtherBrands!
+    : (otherBrandsResponse?.data || [])
+        .filter((b) => b.slug !== slug)
+        .slice(0, 6);
+
+  if ((!hasInitialBrand && brandLoading) || !brand) {
     return <BrandDetailSkeleton />;
   }
 
@@ -175,7 +202,7 @@ export function BrandDetailView({ params }: Props) {
                     transition: { staggerChildren: 0.05 },
                   },
                 }}
-                initial="hidden"
+                initial={hasInitialProducts ? false : "hidden"}
                 animate="visible"
                 className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4"
               >

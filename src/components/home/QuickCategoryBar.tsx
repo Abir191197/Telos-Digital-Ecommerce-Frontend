@@ -6,6 +6,7 @@ import { AppImage, SectionHeader } from "@/components/shared";
 import { m, LazyMotion, domAnimation, type Variants } from "framer-motion";
 import { ROUTES } from "@/constants";
 import { useGetCategoryTreeQuery } from "@/services/api/categories/categoryApi";
+import type { Category } from "@/types/ecommerce.types";
 import {
   LayoutGrid,
   ChevronLeft,
@@ -90,9 +91,21 @@ const cardVariants: Variants = {
   },
 };
 
-export function QuickCategoryBar() {
+interface QuickCategoryBarProps {
+  initialCategories?: Category[];
+}
+
+export function QuickCategoryBar({ initialCategories }: QuickCategoryBarProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const { data: allCategories = [], isLoading } = useGetCategoryTreeQuery();
+  const hasInitialCategories = Boolean(
+    initialCategories && initialCategories.length > 0,
+  );
+  const { data: fetchedCategories = [], isLoading: queryLoading } =
+    useGetCategoryTreeQuery(undefined, { skip: hasInitialCategories });
+  const allCategories = hasInitialCategories
+    ? initialCategories!
+    : fetchedCategories;
+  const isLoading = !hasInitialCategories && queryLoading;
   const topCategories = allCategories.slice(0, 8);
 
   const handleScroll = (direction: "left" | "right") => {

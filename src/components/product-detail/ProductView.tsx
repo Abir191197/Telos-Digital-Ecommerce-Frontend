@@ -24,6 +24,7 @@ import {
   ProductSpecifications,
   ProductReviewsSection,
   RelatedProducts,
+  RelatedProductsSkeleton,
   RecentlyViewedProducts,
   NotifyStockModal,
 } from "./";
@@ -31,6 +32,7 @@ import {
 interface ProductViewProps {
   product: Product;
   relatedProducts?: Product[];
+  isRelatedLoading?: boolean;
 }
 
 const sectionFadeUp: Variants = {
@@ -42,7 +44,11 @@ const sectionFadeUp: Variants = {
   },
 };
 
-export function ProductView({ product, relatedProducts = [] }: ProductViewProps) {
+export function ProductView({
+  product,
+  relatedProducts = [],
+  isRelatedLoading = false,
+}: ProductViewProps) {
   const mounted = useMounted();
   const router = useRouter();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -254,12 +260,16 @@ export function ProductView({ product, relatedProducts = [] }: ProductViewProps)
           />
 
           {/* 📦 Related Products from Same Category 📦 */}
-          {relatedProducts.length > 0 && (
-            <RelatedProducts
-              categorySlug={product.categorySlug}
-              relatedProducts={relatedProducts}
-              sectionFadeUp={sectionFadeUp}
-            />
+          {isRelatedLoading ? (
+            <RelatedProductsSkeleton />
+          ) : (
+            relatedProducts.length > 0 && (
+              <RelatedProducts
+                categorySlug={product.categorySlug}
+                relatedProducts={relatedProducts}
+                sectionFadeUp={sectionFadeUp}
+              />
+            )
           )}
 
           {/* 🕒 Recently Viewed Products Shelf 🕒 */}

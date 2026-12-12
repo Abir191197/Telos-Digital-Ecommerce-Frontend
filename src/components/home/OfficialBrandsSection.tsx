@@ -6,9 +6,21 @@ import { BadgeCheck } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 import { BrandLogoDisplay, SectionHeader } from "@/components/shared";
+import type { Brand } from "@/types/ecommerce.types";
 
-export function OfficialBrandsSection() {
-  const { data: brands = [], isLoading } = useGetMarqueeBrandsQuery();
+interface OfficialBrandsSectionProps {
+  initialBrands?: Brand[];
+}
+
+export function OfficialBrandsSection({
+  initialBrands,
+}: OfficialBrandsSectionProps) {
+  const hasInitialBrands = Boolean(initialBrands && initialBrands.length > 0);
+  const { data: fetchedBrands = [], isLoading: queryLoading } =
+    useGetMarqueeBrandsQuery(undefined, { skip: hasInitialBrands });
+
+  const brands = hasInitialBrands ? initialBrands! : fetchedBrands;
+  const isLoading = !hasInitialBrands && queryLoading;
 
   if (isLoading) {
     return (

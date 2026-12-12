@@ -16,7 +16,14 @@
  *  - Both use `stale-while-revalidate` semantics built into Next.js fetch cache.
  */
 
-import type { Product, ProductVariant, ProductReview } from "@/types/ecommerce.types";
+import type {
+  Brand,
+  Category,
+  Product,
+  ProductVariant,
+  ProductReview,
+} from "@/types/ecommerce.types";
+import { normalizeCategoryIconName } from "@/components/categories/categoryConfig";
 import { Config } from "@/constants/app";
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -25,8 +32,18 @@ export interface ServerProductQueryParams {
   limit?: number;
   page?: number;
   categoryId?: string;
+  brandId?: string;
   isFeatured?: boolean;
   isFlashDeal?: boolean;
+  sortBy?: string;
+  sortOrder?: "asc" | "desc";
+}
+
+export interface ServerBrandQueryParams {
+  limit?: number;
+  page?: number;
+  isActive?: boolean;
+  isFeaturedMarquee?: boolean;
   sortBy?: string;
   sortOrder?: "asc" | "desc";
 }
@@ -191,7 +208,9 @@ function normalizeProduct(item: Record<string, unknown>): Product {
 
 // ── Query String Builder ─────────────────────────────────────────────────────
 
-function buildQueryString(params: ServerProductQueryParams): string {
+function buildQueryString(
+  params: ServerProductQueryParams | ServerBrandQueryParams,
+): string {
   const query = new URLSearchParams();
   Object.entries(params).forEach(([key, value]) => {
     if (value !== undefined && value !== null) {
@@ -273,6 +292,189 @@ export async function serverFetchProductBySlug(
   } catch (error) {
     console.error(
       `[serverFetchProductBySlug] Fetch failed for slug "${slug}":`,
+      error,
+    );
+    return null;
+  }
+}
+
+function normalizeBrand(brand: Brand): Brand {
+  return {
+    ...brand,
+    tagline: brand.tagline || null,
+    description: brand.description || null,
+    isActive: brand.isActive ?? true,
+    isFeaturedMarquee: brand.isFeaturedMarquee ?? false,
+  };
+}
+
+function normalizeCategory(category: Category): Category {
+  return {
+    ...category,
+    description: category.description || "",
+    icon: normalizeCategoryIconName(category.icon),
+    itemCount: category.itemCount ?? 0,
+    featured: category.featured ?? Boolean(category.isFeaturedHomepage),
+    isFeaturedHomepage:
+      category.isFeaturedHomepage ?? Boolean(category.featured),
+  };
+}
+
+/**
+ * Fetch a list of brands for use in Server Components.
+ *
+ * @param params     Query parameters (isActive, limit, etc.)
+ * @param revalidate ISR revalidation interval in seconds. Default: 60s.
+ * @returns          Normalized Brand[] — empty array on any error.
+ */
+export async function serverFetchBrands(
+  params: ServerBrandQueryParams = { isActive: true, limit: 100 },
+  revalidate = 60,
+): Promise<Brand[]> {
+  try {
+    const url = `${Config.apiUrl}/brands${buildQueryString(params)}`;
+    const response = await fetch(url, {
+      next: { revalidate },
+      headers: { Accept: "application/json" },
+    });
+
+    if (!response.ok) {
+      console.warn(
+        `[serverFetchBrands] Non-OK response: ${response.status} for ${url}`,
+      );
+      return [];
+    }
+
+    const json = await response.json();
+    const rawList: Brand[] = Array.isArray(json?.data) ? json.data : [];
+
+    return rawList.map(normalizeBrand);
+  } catch (error) {
+    console.error("[serverFetchBrands] Fetch failed:", error);
+    return [];
+  }
+}
+
+/**
+ * Fetch a single brand by slug for SSR/ISR brand detail pages.
+ */
+export async function serverFetchBrandBySlug(
+  slug: string,
+  revalidate = 60,
+): Promise<Brand | null> {
+  try {
+    const url = `${Config.apiUrl}/brands/slug/${encodeURIComponent(slug)}`;
+    const response = await fetch(url, {
+      next: { revalidate },
+      headers: { Accept: "application/json" },
+    });
+
+    if (!response.ok) {
+      if (response.status === 404) return null;
+      console.warn(
+        `[serverFetchBrandBySlug] Non-OK response: ${response.status} for slug "${slug}"`,
+      );
+      return null;
+    }
+
+    const json = await response.json();
+    if (!json?.data) return null;
+    return normalizeBrand(json.data as Brand);
+  } catch (error) {
+    console.error(
+      `[serverFetchBrandBySlug] Fetch failed for slug "${slug}":`,
+      error,
+    );
+    return null;
+  }
+}
+
+/**
+ * Fetch featured marquee brands for the homepage brand strip.
+ */
+export async function serverFetchMarqueeBrands(
+  revalidate = 60,
+): Promise<Brand[]> {
+  try {
+    const url = `${Config.apiUrl}/brands/marquee`;
+    const response = await fetch(url, {
+      next: { revalidate },
+      headers: { Accept: "application/json" },
+    });
+
+    if (!response.ok) {
+      console.warn(
+        `[serverFetchMarqueeBrands] Non-OK response: ${response.status} for ${url}`,
+      );
+      return [];
+    }
+
+    const json = await response.json();
+    const rawList: Brand[] = Array.isArray(json?.data) ? json.data : [];
+    return rawList.map(normalizeBrand);
+  } catch (error) {
+    console.error("[serverFetchMarqueeBrands] Fetch failed:", error);
+    return [];
+  }
+}
+
+/**
+ * Fetch the full category tree for SSR/ISR category pages and homepage bar.
+ */
+export async function serverFetchCategoryTree(
+  revalidate = 60,
+): Promise<Category[]> {
+  try {
+    const url = `${Config.apiUrl}/categories/tree`;
+    const response = await fetch(url, {
+      next: { revalidate },
+      headers: { Accept: "application/json" },
+    });
+
+    if (!response.ok) {
+      console.warn(
+        `[serverFetchCategoryTree] Non-OK response: ${response.status} for ${url}`,
+      );
+      return [];
+    }
+
+    const json = await response.json();
+    const rawList: Category[] = Array.isArray(json?.data) ? json.data : [];
+    return rawList.map(normalizeCategory);
+  } catch (error) {
+    console.error("[serverFetchCategoryTree] Fetch failed:", error);
+    return [];
+  }
+}
+
+/**
+ * Fetch a single category by slug for SSR/ISR category detail pages.
+ */
+export async function serverFetchCategoryBySlug(
+  slug: string,
+  revalidate = 60,
+): Promise<Category | null> {
+  try {
+    const url = `${Config.apiUrl}/categories/slug/${encodeURIComponent(slug)}`;
+    const response = await fetch(url, {
+      next: { revalidate },
+      headers: { Accept: "application/json" },
+    });
+
+    if (!response.ok) {
+      if (response.status === 404) return null;
+      console.warn(
+        `[serverFetchCategoryBySlug] Non-OK response: ${response.status} for slug "${slug}"`,
+      );
+      return null;
+    }
+
+    const json = await response.json();
+    if (!json?.data) return null;
+    return normalizeCategory(json.data as Category);
+  } catch (error) {
+    console.error(
+      `[serverFetchCategoryBySlug] Fetch failed for slug "${slug}":`,
       error,
     );
     return null;

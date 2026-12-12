@@ -7,11 +7,24 @@ import {
 } from "@/components/shared";
 import { useGetBrandsQuery } from "@/services/api/brands/brandApi";
 import { useGetProductsQuery } from "@/services/api/products/productApi";
+import type { Brand, Product } from "@/types/ecommerce.types";
 import { LazyMotion, domAnimation, m, type Variants } from "framer-motion";
-import { Loader2, Search, BadgeCheck, Check, X } from "lucide-react";
+import { Search, BadgeCheck, ChevronDown, X } from "lucide-react";
 import React, { useMemo, useState } from "react";
-import { BrandsPageSkeleton } from "./BrandsPageSkeleton";
+import {
+  BrandsPageSkeleton,
+  BrandSpotlightSkeleton,
+} from "./BrandsPageSkeleton";
 import { BrandSpotlightSection } from "./BrandSpotlightSection";
+
+export interface BrandsPageViewProps {
+  initialBrands?: Brand[];
+  initialFeaturedProducts?: {
+    apple: Product[];
+    samsung: Product[];
+    xiaomi: Product[];
+  };
+}
 
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -35,19 +48,27 @@ const cardVariants: Variants = {
   },
 };
 
-export function BrandsPageView() {
-  const { data: brandsResponse, isLoading } = useGetBrandsQuery({
-    isActive: true,
-    limit: 100,
-  });
-  const brands = brandsResponse?.data || [];
+const INITIAL_BATCH = 18;
+
+export function BrandsPageView({
+  initialBrands,
+  initialFeaturedProducts,
+}: BrandsPageViewProps) {
+  const hasInitialBrands = Boolean(initialBrands && initialBrands.length > 0);
+
+  const { data: brandsResponse, isLoading: isBrandsQueryLoading } =
+    useGetBrandsQuery(
+      { isActive: true, limit: 100 },
+      { skip: hasInitialBrands },
+    );
+
+  const brands = useMemo(
+    () => (hasInitialBrands ? initialBrands! : brandsResponse?.data || []),
+    [hasInitialBrands, initialBrands, brandsResponse],
+  );
 
   const [searchQuery, setSearchQuery] = useState("");
-  const INITIAL_BATCH = 18;
-  const BATCH_INCREMENT = 12;
-  const [visibleCount, setVisibleCount] = useState(INITIAL_BATCH);
-  const [isLoadingMore, setIsLoadingMore] = useState(false);
-  const sentinelRef = React.useRef<HTMLDivElement>(null);
+  const [showAllBrands, setShowAllBrands] = useState(false);
 
   const filteredBrands = useMemo(() => {
     // Sort featured marquee brands first, then alphabetically
@@ -67,25 +88,22 @@ export function BrandsPageView() {
     );
   }, [brands, searchQuery]);
 
-  // Reset pagination when searching
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(e.target.value);
-    setVisibleCount(INITIAL_BATCH);
+    setShowAllBrands(false);
   };
 
   const handleClearSearch = () => {
     setSearchQuery("");
-    setVisibleCount(INITIAL_BATCH);
+    setShowAllBrands(false);
   };
 
-  const isInfiniteScrollEnabled = filteredBrands.length > INITIAL_BATCH;
+  const hasOverflowBrands =
+    !searchQuery.trim() && filteredBrands.length > INITIAL_BATCH;
   const displayedBrands = useMemo(() => {
-    if (!isInfiniteScrollEnabled) return filteredBrands;
-    return filteredBrands.slice(0, visibleCount);
-  }, [filteredBrands, visibleCount, isInfiniteScrollEnabled]);
-
-  const hasMore =
-    isInfiniteScrollEnabled && visibleCount < filteredBrands.length;
+    if (!hasOverflowBrands || showAllBrands) return filteredBrands;
+    return filteredBrands.slice(0, INITIAL_BATCH);
+  }, [filteredBrands, hasOverflowBrands, showAllBrands]);
 
   // Featured 3 Popular Brands (Apple, Samsung, Xiaomi)
   const appleBrand = useMemo(() => {
@@ -100,54 +118,62 @@ export function BrandsPageView() {
     return brands.find((b) => b.slug === "xiaomi") || brands[2];
   }, [brands]);
 
-  const { data: appleProductsRes } = useGetProductsQuery(
-    appleBrand?.id ? { brandId: appleBrand.id, limit: 12 } : { limit: 12 },
-    { skip: !appleBrand?.id }
-  );
+  const hasInitialFeatured = hasInitialBrands && Boolean(initialFeaturedProducts);
 
-  const { data: samsungProductsRes } = useGetProductsQuery(
-    samsungBrand?.id ? { brandId: samsungBrand.id, limit: 12 } : { limit: 12 },
-    { skip: !samsungBrand?.id }
-  );
-
-  const { data: xiaomiProductsRes } = useGetProductsQuery(
-    xiaomiBrand?.id ? { brandId: xiaomiBrand.id, limit: 12 } : { limit: 12 },
-    { skip: !xiaomiBrand?.id }
-  );
-
-  const appleProducts = useMemo(() => appleProductsRes?.data || [], [appleProductsRes]);
-  const samsungProducts = useMemo(() => samsungProductsRes?.data || [], [samsungProductsRes]);
-  const xiaomiProducts = useMemo(() => xiaomiProductsRes?.data || [], [xiaomiProductsRes]);
-
-  // IntersectionObserver for infinite scroll sentinel
-  React.useEffect(() => {
-    if (!hasMore) return;
-
-    const sentinel = sentinelRef.current;
-    if (!sentinel) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && !isLoadingMore) {
-          setIsLoadingMore(true);
-          setTimeout(() => {
-            setVisibleCount((prev) =>
-              Math.min(prev + BATCH_INCREMENT, filteredBrands.length),
-            );
-            setIsLoadingMore(false);
-          }, 350);
-        }
-      },
-      { rootMargin: "250px" },
+  const { data: appleProductsRes, isLoading: isAppleLoading } =
+    useGetProductsQuery(
+      appleBrand?.id ? { brandId: appleBrand.id, limit: 12 } : { limit: 12 },
+      { skip: hasInitialFeatured || !appleBrand?.id },
     );
 
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [hasMore, isLoadingMore, filteredBrands.length]);
+  const { data: samsungProductsRes, isLoading: isSamsungLoading } =
+    useGetProductsQuery(
+      samsungBrand?.id ? { brandId: samsungBrand.id, limit: 12 } : { limit: 12 },
+      { skip: hasInitialFeatured || !samsungBrand?.id },
+    );
+
+  const { data: xiaomiProductsRes, isLoading: isXiaomiLoading } =
+    useGetProductsQuery(
+      xiaomiBrand?.id ? { brandId: xiaomiBrand.id, limit: 12 } : { limit: 12 },
+      { skip: hasInitialFeatured || !xiaomiBrand?.id },
+    );
+
+  const appleProducts = useMemo(
+    () =>
+      hasInitialFeatured
+        ? initialFeaturedProducts!.apple
+        : appleProductsRes?.data || [],
+    [hasInitialFeatured, initialFeaturedProducts, appleProductsRes],
+  );
+  const samsungProducts = useMemo(
+    () =>
+      hasInitialFeatured
+        ? initialFeaturedProducts!.samsung
+        : samsungProductsRes?.data || [],
+    [hasInitialFeatured, initialFeaturedProducts, samsungProductsRes],
+  );
+  const xiaomiProducts = useMemo(
+    () =>
+      hasInitialFeatured
+        ? initialFeaturedProducts!.xiaomi
+        : xiaomiProductsRes?.data || [],
+    [hasInitialFeatured, initialFeaturedProducts, xiaomiProductsRes],
+  );
+
+  const isLoading = !hasInitialBrands && isBrandsQueryLoading;
 
   if (isLoading) {
     return <BrandsPageSkeleton />;
   }
+
+  const showAppleSlot =
+    Boolean(appleBrand) && (isAppleLoading || appleProducts.length > 0);
+  const showSamsungSlot =
+    Boolean(samsungBrand) && (isSamsungLoading || samsungProducts.length > 0);
+  const showXiaomiSlot =
+    Boolean(xiaomiBrand) && (isXiaomiLoading || xiaomiProducts.length > 0);
+  const hasAnyFeaturedSection =
+    !searchQuery.trim() && (showAppleSlot || showSamsungSlot || showXiaomiSlot);
 
   return (
     <div className="min-h-screen bg-background text-foreground pt-6 sm:pt-8 pb-16">
@@ -195,94 +221,115 @@ export function BrandsPageView() {
 
             {/* ── Brands Grid (First) ── */}
             <section className="container">
-            {filteredBrands.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-16 text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-muted/40 mb-4">
-                  <Search className="h-7 w-7 text-muted-foreground/60" />
-                </div>
-                <h3 className="text-base font-bold text-foreground mb-1">
-                  No brands found
-                </h3>
-                <p className="text-sm text-muted-foreground mb-4">
-                  {searchQuery
-                    ? `No brands match "${searchQuery}"`
-                    : "No brands available"}
-                </p>
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={handleClearSearch}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 px-4 py-1.5 text-sm font-medium transition-colors cursor-pointer">
-                    Clear search
-                  </button>
-                )}
-              </div>
-            ) : (
-              <>
-                <m.div
-                  variants={{
-                    hidden: { opacity: 0 },
-                    visible: {
-                    opacity: 1,
-                    transition: { staggerChildren: 0.03 },
-                  },
-                }}
-                initial="hidden"
-                animate="visible"
-                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-                {displayedBrands.map((brand) => (
-                  <m.div key={brand.id} variants={cardVariants}>
-                    <BrandStoreCard brand={brand} />
-                  </m.div>
-                ))}
-              </m.div>
-
-              {/* Infinite Scroll Sentinel & Loader */}
-              {isInfiniteScrollEnabled && (
-                <div
-                  ref={sentinelRef}
-                  className="mt-8 flex flex-col items-center justify-center text-center">
-                  {hasMore ? (
-                    <div className="flex items-center gap-2 py-2.5 px-5 rounded-full bg-card storefront-surface text-xs font-medium text-muted-foreground">
-                      <Loader2 className="h-3.5 w-3.5 animate-spin text-amber-500" />
-                      <span>Loading more brands...</span>
-                    </div>
-                  ) : (
-                    <div className="flex items-center gap-1.5 py-4 text-xs font-medium text-muted-foreground/70">
-                      <Check className="h-3.5 w-3.5 text-emerald-500" />
-                      <span>
-                        All {filteredBrands.length} brands displayed
-                      </span>
-                    </div>
+              {filteredBrands.length === 0 ? (
+                <div className="flex flex-col items-center justify-center py-16 text-center">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-muted/40 mb-4">
+                    <Search className="h-7 w-7 text-muted-foreground/60" />
+                  </div>
+                  <h3 className="text-base font-bold text-foreground mb-1">
+                    No brands found
+                  </h3>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    {searchQuery
+                      ? `No brands match "${searchQuery}"`
+                      : "No brands available"}
+                  </p>
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={handleClearSearch}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 px-4 py-1.5 text-sm font-medium transition-colors cursor-pointer">
+                      Clear search
+                    </button>
                   )}
                 </div>
+              ) : (
+                <>
+                  <m.div
+                    variants={{
+                      hidden: { opacity: 0 },
+                      visible: {
+                        opacity: 1,
+                        transition: { staggerChildren: 0.03 },
+                      },
+                    }}
+                    initial={hasInitialBrands ? false : "hidden"}
+                    animate="visible"
+                    className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+                    {displayedBrands.map((brand) => (
+                      <m.div key={brand.id} variants={cardVariants}>
+                        <BrandStoreCard brand={brand} />
+                      </m.div>
+                    ))}
+                  </m.div>
+
+                  {/* Explicit Expand Control — avoids auto-expanding layout shifts above Featured Brands */}
+                  {hasOverflowBrands && (
+                    <div className="mt-6 flex justify-center">
+                      <button
+                        type="button"
+                        onClick={() => setShowAllBrands((prev) => !prev)}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card hover:bg-muted/60 px-5 py-2 text-xs font-semibold text-foreground transition-colors cursor-pointer">
+                        <span>
+                          {showAllBrands
+                            ? "Show fewer brands"
+                            : `Show all ${filteredBrands.length} brands`}
+                        </span>
+                        <ChevronDown
+                          className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                            showAllBrands ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                    </div>
+                  )}
+                </>
               )}
-              </>
-            )}
-          </section>
+            </section>
           </div>
 
-        {/* ── Featured Brand Showcases (Apple, Samsung, Xiaomi) ── */}
-        {!searchQuery.trim() &&
-          ((appleBrand && appleProducts.length > 0) ||
-            (samsungBrand && samsungProducts.length > 0) ||
-            (xiaomiBrand && xiaomiProducts.length > 0)) && (
-          <m.div
-            variants={fadeInUp}
-            initial="hidden"
-            animate="visible"
-            className="container space-y-10 sm:space-y-14">
-            {appleBrand && appleProducts.length > 0 && (
-              <BrandSpotlightSection brand={appleBrand} products={appleProducts} />
-            )}
-            {samsungBrand && samsungProducts.length > 0 && (
-              <BrandSpotlightSection brand={samsungBrand} products={samsungProducts} />
-            )}
-            {xiaomiBrand && xiaomiProducts.length > 0 && (
-              <BrandSpotlightSection brand={xiaomiBrand} products={xiaomiProducts} />
-            )}
-          </m.div>
-        )}
+          {/* ── Featured Brand Showcases (Apple, Samsung, Xiaomi) ── */}
+          {hasAnyFeaturedSection && (
+            <m.div
+              variants={fadeInUp}
+              initial={hasInitialFeatured ? false : "hidden"}
+              animate="visible"
+              className="container space-y-10 sm:space-y-14">
+              {showAppleSlot &&
+                (isAppleLoading ? (
+                  <BrandSpotlightSkeleton />
+                ) : (
+                  appleBrand && (
+                    <BrandSpotlightSection
+                      brand={appleBrand}
+                      products={appleProducts}
+                    />
+                  )
+                ))}
+              {showSamsungSlot &&
+                (isSamsungLoading ? (
+                  <BrandSpotlightSkeleton />
+                ) : (
+                  samsungBrand && (
+                    <BrandSpotlightSection
+                      brand={samsungBrand}
+                      products={samsungProducts}
+                    />
+                  )
+                ))}
+              {showXiaomiSlot &&
+                (isXiaomiLoading ? (
+                  <BrandSpotlightSkeleton />
+                ) : (
+                  xiaomiBrand && (
+                    <BrandSpotlightSection
+                      brand={xiaomiBrand}
+                      products={xiaomiProducts}
+                    />
+                  )
+                ))}
+            </m.div>
+          )}
 
           {/* ── Trust & Guarantee Cards ── */}
           <m.div

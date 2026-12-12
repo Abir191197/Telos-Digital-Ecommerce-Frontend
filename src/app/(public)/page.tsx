@@ -11,7 +11,11 @@ import { BestSellersLeaderboard } from "@/components/home/BestSellersLeaderboard
 import { DualOfferCampaignCards } from "@/components/home/DualOfferCampaignCards";
 import { TrustGuaranteeCards } from "@/components/shared/TrustGuaranteeCards";
 import { SupportAndHelpstrip } from "@/components/home/SupportAndHelpstrip";
-import { serverFetchProducts } from "@/lib/api/server-fetch";
+import {
+  serverFetchCategoryTree,
+  serverFetchMarqueeBrands,
+  serverFetchProducts,
+} from "@/lib/api/server-fetch";
 
 // ── ISR: Rebuild cached HTML every 60 seconds in the background ───────────────
 export const revalidate = 60;
@@ -23,7 +27,12 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const initialProducts = await serverFetchProducts({ limit: 30 });
+  const [initialProducts, initialCategories, initialMarqueeBrands] =
+    await Promise.all([
+      serverFetchProducts({ limit: 30 }, revalidate),
+      serverFetchCategoryTree(revalidate),
+      serverFetchMarqueeBrands(revalidate),
+    ]);
 
   return (
     <div className="w-full space-y-10 sm:space-y-14">
@@ -36,13 +45,13 @@ export default async function HomePage() {
         <WelcomeVoucherRibbon />
 
         {/* 3. Quick Department Navigation */}
-        <QuickCategoryBar />
+        <QuickCategoryBar initialCategories={initialCategories} />
 
         {/* 3. Time-Bound Urgency: Flash Deals */}
         <FlashDealsSection initialProducts={initialProducts} />
 
         {/* 4. Dealer Authority: Official Brand Stores */}
-        <OfficialBrandsSection />
+        <OfficialBrandsSection initialBrands={initialMarqueeBrands} />
 
         {/* 5. Editorial Collections Bento (Gaming, Smartphones, Wearables) */}
         <BentoShowcaseSection />

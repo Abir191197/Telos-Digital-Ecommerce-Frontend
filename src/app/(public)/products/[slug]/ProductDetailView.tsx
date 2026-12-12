@@ -15,9 +15,16 @@ interface Props {
    *  renders immediately with data — no skeleton flash on first visit.
    *  RTK Query runs in background for stale-while-revalidate. */
   initialProduct?: Product | null;
+  /** Pre-fetched related products from the same category (ISR) so
+   *  "Customers Also Viewed" renders immediately with zero layout shift. */
+  initialRelatedProducts?: Product[];
 }
 
-export function ProductDetailView({ params, initialProduct }: Props) {
+export function ProductDetailView({
+  params,
+  initialProduct,
+  initialRelatedProducts,
+}: Props) {
   const { slug } = use(params);
 
   // RTK Query — runs client-side for SWR background refresh.
@@ -28,15 +35,22 @@ export function ProductDetailView({ params, initialProduct }: Props) {
   const resolvedProduct = product ?? initialProduct ?? undefined;
   const isLoading = rtkLoading && !initialProduct;
 
-  // Dynamically load related products from the same category excluding the current one
-  const { data: relatedResponse } = useGetProductsQuery(
-    { categoryId: resolvedProduct?.categoryId, limit: 8 },
-    { skip: !resolvedProduct?.categoryId },
-  );
+  const hasInitialRelated =
+    Boolean(initialProduct) && initialRelatedProducts !== undefined;
 
-  const relatedProducts = (relatedResponse?.data || []).filter(
-    (p) => p.id !== resolvedProduct?.id,
-  );
+  // Only fetch related products client-side as a fallback when SSR didn't provide them
+  const { data: relatedResponse, isLoading: isRelatedQueryLoading } =
+    useGetProductsQuery(
+      { categoryId: resolvedProduct?.categoryId, limit: 8 },
+      { skip: hasInitialRelated || !resolvedProduct?.categoryId },
+    );
+
+  const relatedProducts = hasInitialRelated
+    ? initialRelatedProducts!
+    : (relatedResponse?.data || []).filter(
+        (p) => p.id !== resolvedProduct?.id,
+      );
+  const isRelatedLoading = !hasInitialRelated && isRelatedQueryLoading;
 
   if (isLoading) {
     return <ProductDetailSkeleton />;
@@ -66,5 +80,11 @@ export function ProductDetailView({ params, initialProduct }: Props) {
     );
   }
 
-  return <ProductView product={resolvedProduct} relatedProducts={relatedProducts} />;
+  return (
+    <ProductView
+      product={resolvedProduct}
+      relatedProducts={relatedProducts}
+      isRelatedLoading={isRelatedLoading}
+    />
+  );
 }

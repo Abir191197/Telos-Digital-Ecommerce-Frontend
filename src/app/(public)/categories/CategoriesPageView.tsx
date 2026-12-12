@@ -4,18 +4,40 @@ import React from "react";
 import { useGetCategoryTreeQuery } from "@/services/api/categories/categoryApi";
 import { useGetProductsQuery } from "@/services/api/products/productApi";
 import { CategoriesView, CategoriesPageSkeleton } from "@/components/categories";
+import type { Category, Product } from "@/types/ecommerce.types";
 
-export function CategoriesPageView() {
-  const { data: categories = [], isLoading: catsLoading } = useGetCategoryTreeQuery();
-  const { data: productsResponse } = useGetProductsQuery({
-    sortBy: "createdAt",
-    sortOrder: "desc",
-    limit: 5,
-  });
+interface CategoriesPageViewProps {
+  initialCategories?: Category[];
+  initialPopularProducts?: Product[];
+}
 
-  const popularProducts = productsResponse?.data || [];
+export function CategoriesPageView({
+  initialCategories,
+  initialPopularProducts,
+}: CategoriesPageViewProps) {
+  const hasInitialCategories = Boolean(
+    initialCategories && initialCategories.length > 0,
+  );
+  const hasInitialPopular =
+    hasInitialCategories && initialPopularProducts !== undefined;
 
-  if (catsLoading) {
+  const { data: fetchedCategories = [], isLoading: catsLoading } =
+    useGetCategoryTreeQuery(undefined, { skip: hasInitialCategories });
+
+  const { data: productsResponse, isLoading: prodsLoading } =
+    useGetProductsQuery(
+      { sortBy: "createdAt", sortOrder: "desc", limit: 5 },
+      { skip: hasInitialPopular },
+    );
+
+  const categories = hasInitialCategories
+    ? initialCategories!
+    : fetchedCategories;
+  const popularProducts = hasInitialPopular
+    ? initialPopularProducts!
+    : productsResponse?.data || [];
+
+  if (!hasInitialCategories && (catsLoading || prodsLoading)) {
     return <CategoriesPageSkeleton />;
   }
 
