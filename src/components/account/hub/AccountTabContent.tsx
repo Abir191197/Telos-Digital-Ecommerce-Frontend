@@ -86,6 +86,7 @@ export function AccountTabContent({
         <OverviewTab
           user={user}
           orders={orders}
+          wishlistCount={wishlistItems.length}
           isLoadingOrders={isLoadingOrders}
           onSelectTab={onSelectTab}
         />

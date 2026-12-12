@@ -2,54 +2,55 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Ticket, Copy, Check, Clock, ArrowRight, Tag, Percent, Truck } from "lucide-react";
+import { Copy, Check, Clock, ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { ROUTES } from "@/constants";
 
 interface Voucher {
   id: string;
   code: string;
-  discountTitle: string;
+  valueMain: string;
+  valueSub: string;
+  title: string;
   description: string;
   minOrder: string;
   expiry: string;
-  tag: string;
-  type: "percent" | "shipping";
-  highlight?: boolean;
+  featured?: boolean;
 }
 
 const AVAILABLE_VOUCHERS: Voucher[] = [
   {
     id: "v-1",
     code: "TELOS20",
-    discountTitle: "20% OFF Entire Order",
-    description: "Welcome discount for all verified accounts across electronics and gear.",
+    valueMain: "20%",
+    valueSub: "OFF",
+    title: "Sitewide Welcome Discount",
+    description: "Valid on verified electronics, audio, and accessories across the catalog.",
     minOrder: "No minimum spend",
-    expiry: "Valid until Dec 31, 2026",
-    tag: "Sitewide Deal",
-    type: "percent",
-    highlight: true,
+    expiry: "Until Dec 31, 2026",
+    featured: true,
   },
   {
     id: "v-2",
     code: "FREESHIP",
-    discountTitle: "Free Delivery Nationwide",
-    description: "Free fast parcel delivery via Steadfast / Pathao across all 64 districts.",
+    valueMain: "FREE",
+    valueSub: "SHIPPING",
+    title: "Nationwide Express Delivery",
+    description: "Zero courier charge via Steadfast or Pathao across all 64 districts.",
     minOrder: "Orders over ৳2,000",
-    expiry: "Valid indefinitely",
-    tag: "Delivery Promo",
-    type: "shipping",
-    highlight: false,
+    expiry: "No expiry",
+    featured: false,
   },
   {
     id: "v-3",
     code: "TELOS1000",
-    discountTitle: "৳1,000 Flat Cashback",
-    description: "Instant savings voucher for high-end laptops, MacBooks and flagship phones.",
+    valueMain: "৳1,000",
+    valueSub: "CASHBACK",
+    title: "Flagship Hardware Saver",
+    description: "Flat instant deduction on laptops, MacBooks, and flagship smartphones.",
     minOrder: "Orders over ৳50,000",
-    expiry: "Valid until Nov 30, 2026",
-    tag: "Big Ticket Saver",
-    type: "percent",
-    highlight: false,
+    expiry: "Until Nov 30, 2026",
+    featured: false,
   },
 ];
 
@@ -82,93 +83,92 @@ export function VouchersTab() {
             </span>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Copy your codes and apply at checkout for instant order deductions.
+            Click any promo code to copy and apply it at checkout.
           </p>
         </div>
 
         <Link
           href={ROUTES.PRODUCTS}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-3 sm:px-4 py-2 text-xs font-semibold transition-colors active:scale-[0.98] shrink-0 whitespace-nowrap"
+          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-3 sm:px-4 text-xs font-semibold transition-colors active:scale-[0.98] shrink-0 whitespace-nowrap"
         >
-          <span>Shop<span className="hidden sm:inline"> Now</span></span>
+          <span>
+            Shop<span className="hidden sm:inline"> Now</span>
+          </span>
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
 
-      {/* Vouchers Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {/* Horizontal Ticket Rows */}
+      <div className="space-y-3">
         {AVAILABLE_VOUCHERS.map((voucher) => {
           const isCopied = copiedCode === voucher.code;
 
           return (
-            <div
+            <article
               key={voucher.id}
-              className={`relative flex flex-col justify-between rounded-2xl p-4 sm:p-6 storefront-surface transition-colors ${
-                voucher.highlight
-                  ? "bg-card ring-1 ring-amber-500/40"
-                  : "bg-card"
-              }`}
+              className="flex flex-col sm:flex-row sm:items-stretch rounded-2xl bg-card storefront-surface overflow-hidden"
             >
-              {/* Header */}
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/25 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-400">
-                    <Tag className="h-3 w-3" />
-                    {voucher.tag}
+              {/* Left Compact Value Stub */}
+              <div className="px-4 py-3 sm:p-4 sm:w-36 shrink-0 flex sm:flex-col items-center justify-between sm:justify-center gap-2 sm:gap-1 sm:text-center bg-[#18181b] dark:bg-[#1c1c20] text-white sm:border-r sm:border-white/10">
+                <div className="flex sm:flex-col items-baseline sm:items-center gap-1.5 sm:gap-0.5">
+                  <span className="text-xl sm:text-2xl font-extrabold tracking-tight leading-none tabular-nums">
+                    {voucher.valueMain}
                   </span>
-                  <div className="flex items-center gap-1 text-[11px] text-muted-foreground tabular-nums">
-                    <Clock className="h-3 w-3" />
-                    <span>{voucher.expiry}</span>
-                  </div>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-amber-400">
+                    {voucher.valueSub}
+                  </span>
                 </div>
 
-                <h4 className="text-base sm:text-lg font-bold text-foreground tracking-tight flex items-center gap-1.5 tabular-nums">
-                  {voucher.type === "percent" ? (
-                    <Percent className="h-4 w-4 text-amber-700 dark:text-amber-400" />
-                  ) : (
-                    <Truck className="h-4 w-4 text-amber-700 dark:text-amber-400" />
-                  )}
-                  <span>{voucher.discountTitle}</span>
-                </h4>
-                <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-                  {voucher.description}
-                </p>
+                {/* Expiry shown on mobile strip */}
+                <span className="sm:hidden inline-flex items-center gap-1 text-[11px] text-zinc-400 tabular-nums">
+                  <Clock className="h-3 w-3 shrink-0" />
+                  <span>{voucher.expiry}</span>
+                </span>
               </div>
 
-              {/* Bottom Voucher Code Pill & Copy Button */}
-              <div className="mt-4 pt-4 border-t border-dashed border-border/60 flex items-center justify-between gap-2">
-                <div>
-                  <span className="text-[10px] uppercase font-semibold text-muted-foreground block tabular-nums">
+              {/* Center Offer Details */}
+              <div className="flex-1 min-w-0 p-4 sm:px-6 sm:py-4 flex flex-col justify-center gap-1">
+                <h4 className="text-sm sm:text-base font-bold text-foreground tracking-tight leading-snug">
+                  {voucher.title}
+                </h4>
+                <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
+                  {voucher.description}
+                </p>
+                <div className="mt-1 flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground tabular-nums">
+                  <span className="font-semibold text-foreground/80">
                     {voucher.minOrder}
                   </span>
-                  <span className="font-mono text-sm sm:text-base font-bold tracking-wider text-foreground">
-                    {voucher.code}
+                  <span className="hidden sm:inline-flex items-center gap-1">
+                    <Clock className="h-3 w-3 shrink-0" />
+                    <span>{voucher.expiry}</span>
                   </span>
                 </div>
+              </div>
 
+              {/* Right Clickable Code Plate */}
+              <div className="px-4 pb-4 sm:p-4 sm:pr-6 flex items-center sm:justify-end shrink-0">
                 <button
                   type="button"
                   onClick={() => handleCopy(voucher.code)}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition-colors cursor-pointer select-none active:scale-[0.98] ${
+                  aria-label={`Copy voucher code ${voucher.code}`}
+                  className={cn(
+                    "group w-full sm:w-auto sm:min-w-[148px] h-10 rounded-xl border border-dashed px-3 flex items-center justify-between gap-3 transition-colors cursor-pointer select-none active:scale-[0.98]",
                     isCopied
-                      ? "bg-emerald-700 text-white"
-                      : "bg-amber-500 hover:bg-amber-400 text-zinc-950"
-                  }`}
+                      ? "border-emerald-600/50 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                      : "border-border bg-secondary/50 hover:border-amber-500/60 hover:bg-amber-500/10 text-foreground"
+                  )}
                 >
+                  <span className="font-mono text-xs sm:text-sm font-bold tracking-[0.14em]">
+                    {isCopied ? "COPIED" : voucher.code}
+                  </span>
                   {isCopied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                      <span>Copied!</span>
-                    </>
+                    <Check className="h-4 w-4 shrink-0 stroke-[2.5]" />
                   ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5 stroke-[2.2]" />
-                      <span>Copy Code</span>
-                    </>
+                    <Copy className="h-3.5 w-3.5 shrink-0 text-muted-foreground group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors" />
                   )}
                 </button>
               </div>
-            </div>
+            </article>
           );
         })}
       </div>

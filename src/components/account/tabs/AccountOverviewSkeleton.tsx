@@ -5,19 +5,30 @@ import React from "react";
 export function AccountOverviewSkeleton() {
   return (
     <div className="flex flex-col space-y-6 animate-pulse">
-      {/* ── 1. Profile Hero Card Skeleton ── */}
-      <div className="order-1 rounded-2xl border-none storefront-surface bg-card p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <div className="h-16 w-16 shrink-0 rounded-2xl bg-muted/60" />
+      {/* ── 1. Borderless Header + 3 Slim Stat Cards Skeleton ── */}
+      <div className="order-1 space-y-4">
+        <div className="flex items-start sm:items-center justify-between gap-3 border-b border-border/50 pb-4">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <div className="h-5 w-36 rounded-md bg-muted/70" />
-              <div className="h-4 w-24 rounded-full bg-amber-500/20" />
+              <div className="h-5 w-44 rounded-md bg-muted/70" />
+              <div className="h-4 w-16 rounded-full bg-emerald-500/15" />
             </div>
-            <div className="h-3.5 w-48 rounded bg-muted/40" />
+            <div className="h-3.5 w-52 rounded bg-muted/40" />
           </div>
+          <div className="h-9 w-24 rounded-xl bg-muted/50 shrink-0" />
         </div>
-        <div className="h-9 w-28 rounded-xl bg-muted/50 self-start sm:self-auto shrink-0" />
+
+        <div className="grid grid-cols-3 gap-3 sm:gap-4">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="rounded-2xl bg-card p-3 sm:p-4 storefront-surface flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+              <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-muted/60 shrink-0" />
+              <div className="space-y-1.5 flex-1">
+                <div className="h-5 w-10 rounded bg-muted/70" />
+                <div className="h-3 w-16 rounded bg-muted/40" />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* ── 2. Order Progress Card Skeleton ── */}
