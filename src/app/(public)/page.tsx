@@ -41,13 +41,13 @@ export default async function HomePage() {
 
       {/* Center-Aligned Single-Vendor Storefront Flow (8pt Locked) */}
       <div className="container pb-16 space-y-10 sm:space-y-14">
-        {/* 2. First-Order Welcome Voucher Ticket */}
-        <WelcomeVoucherRibbon />
-
-        {/* 3. Quick Department Navigation */}
+        {/* 2. Quick Department Navigation */}
         <QuickCategoryBar initialCategories={initialCategories} />
 
-        {/* 3. Time-Bound Urgency: Flash Deals */}
+        {/* 3. First-Order Welcome Voucher Ticket */}
+        <WelcomeVoucherRibbon />
+
+        {/* 4. Time-Bound Urgency: Flash Deals */}
         <FlashDealsSection initialProducts={initialProducts} />
 
         {/* 4. Dealer Authority: Official Brand Stores */}
