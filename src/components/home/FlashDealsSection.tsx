@@ -79,18 +79,19 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
   if (isLoading) {
     return (
       <section aria-label="Flash Deals" className="w-full animate-pulse">
-        <div className="flex items-end justify-between gap-4 mb-6">
-          <div className="flex items-center gap-3">
-            <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-2xl bg-muted/70 shrink-0" />
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <div className="h-6 w-32 bg-muted/70 rounded-lg" />
-                <div className="h-5 w-24 bg-muted/50 rounded-full" />
+        <div className="mb-5 sm:mb-6 space-y-2.5 sm:space-y-0">
+          <div className="flex items-end justify-between gap-3 sm:gap-4">
+            <div className="space-y-1.5 min-w-0 flex-1">
+              <div className="h-3 w-32 bg-amber-500/20 rounded" />
+              <div className="flex items-center gap-3">
+                <div className="h-6 sm:h-7 w-28 sm:w-36 bg-muted/70 rounded-lg" />
+                <div className="hidden sm:block h-7 w-36 bg-muted/50 rounded-full" />
               </div>
-              <div className="h-3.5 w-48 bg-muted/40 rounded" />
+              <div className="hidden sm:block h-3.5 w-64 bg-muted/40 rounded" />
             </div>
+            <div className="h-8 sm:h-9 w-24 bg-muted/60 rounded-full shrink-0" />
           </div>
-          <div className="h-9 w-24 bg-muted/60 rounded-full shrink-0" />
+          <div className="sm:hidden h-7 w-40 bg-muted/50 rounded-full" />
         </div>
         <div className="flex gap-4 overflow-hidden">
           {Array.from({ length: 5 }).map((_, i) => (
@@ -121,33 +122,46 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
         >
-          {/* Header with Title, Live Countdown & Right-Aligned View All Link (Flush on Canvas) */}
-          <div className="flex items-end justify-between gap-4 mb-6">
-            {/* Left Info: Flame Icon, Title, Live Countdown Ticker & Subtitle */}
-            <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
-              <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border-0 bg-zinc-950 text-amber-400 dark:bg-amber-500/15 shrink-0">
-                <Flame className="h-5 w-5 sm:h-6 sm:w-6 fill-amber-400 text-amber-400" />
-              </div>
+          {/* Header aligned to unified SectionHeader pattern (clean 2-row stack on mobile, inline timer on sm+) */}
+          <div className="mb-5 sm:mb-6 space-y-2.5 sm:space-y-0">
+            <div className="flex items-end justify-between gap-3 sm:gap-4">
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2 flex-wrap">
+                <div className="mb-1 flex items-center">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider leading-none text-amber-700 dark:text-amber-400">
+                    <Flame className="h-3.5 w-3.5 shrink-0 fill-amber-500 text-amber-500" />
+                    <span>Limited-Time Offers</span>
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-3">
                   <h2 className="text-lg sm:text-2xl font-extrabold tracking-tight text-foreground leading-tight">
                     Flash Deals
                   </h2>
-                  {/* Crisp Segmented Countdown Timer */}
-                  <FlashCountdownTimer
-                    hours={timeLeft.hours}
-                    minutes={timeLeft.minutes}
-                    seconds={timeLeft.seconds}
-                  />
+                  <div className="hidden sm:block">
+                    <FlashCountdownTimer
+                      hours={timeLeft.hours}
+                      minutes={timeLeft.minutes}
+                      seconds={timeLeft.seconds}
+                    />
+                  </div>
                 </div>
-                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1 leading-snug line-clamp-2">
+
+                <p className="hidden sm:block mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-snug line-clamp-2 max-w-2xl">
                   Up to 35% discount with direct BD express courier
                 </p>
               </div>
+
+              <SectionActionLink href={ROUTES.FLASH_DEALS} label="View All" />
             </div>
 
-            {/* Right Controls: Unified Borderless Diagonal Arrow Link */}
-            <SectionActionLink href={ROUTES.FLASH_DEALS} label="View All" />
+            {/* Flush-left Countdown Ticker on Mobile (< sm) */}
+            <div className="sm:hidden">
+              <FlashCountdownTimer
+                hours={timeLeft.hours}
+                minutes={timeLeft.minutes}
+                seconds={timeLeft.seconds}
+              />
+            </div>
           </div>
 
           {/* Smooth Slow Marquee Track with Hover-Pause */}

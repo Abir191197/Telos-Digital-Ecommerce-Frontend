@@ -39,25 +39,25 @@ export function DualOfferCampaignCards() {
           {/* Card 1: Anodized Graphite Editorial Category Campaign (Audio Upgrade Week) */}
           <m.div
             variants={cardVariants}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border-0 bg-[#18181b] text-white min-h-[250px] sm:min-h-[270px] storefront-card"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border-0 bg-[#18181b] text-white sm:min-h-[270px] storefront-card"
           >
-            {/* Right Uncropped Studio Audio Visual (overflow-hidden + mix-blend-lighten + closest-side mask = zero seam/break on hover) */}
+            {/* Studio Audio Visual — Top showcase on mobile (< sm), Right stage on sm+ */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 hidden sm:flex items-center justify-center w-[50%] pr-2 overflow-hidden mix-blend-lighten"
+              className="pointer-events-none relative flex items-center justify-center w-full h-[180px] pt-3 px-4 sm:absolute sm:inset-y-0 sm:right-0 sm:h-auto sm:w-[50%] sm:p-0 sm:pr-2 overflow-hidden mix-blend-lighten"
             >
-              <div className="relative w-full aspect-[4/3] [mask-image:radial-gradient(closest-side,black_62%,transparent_100%)] [-webkit-mask-image:radial-gradient(closest-side,black_62%,transparent_100%)]">
+              <div className="relative h-full w-full max-w-[260px] sm:max-w-none sm:h-auto sm:aspect-[4/3] [mask-image:radial-gradient(closest-side,black_66%,transparent_100%)] [-webkit-mask-image:radial-gradient(closest-side,black_66%,transparent_100%)]">
                 <Image
                   src="/images/campaigns/audio-studio.jpg"
                   alt=""
                   fill
-                  sizes="(max-width: 1024px) 50vw, 360px"
-                  className="object-contain object-center scale-[1.12] transition-transform duration-500 ease-out group-hover:scale-[1.16]"
+                  sizes="(max-width: 640px) 75vw, (max-width: 1024px) 50vw, 360px"
+                  className="object-contain object-center scale-[1.16] sm:scale-[1.12] transition-transform duration-500 ease-out group-hover:scale-[1.2] sm:group-hover:scale-[1.16]"
                 />
               </div>
             </div>
 
-            <div className="relative z-10 flex flex-col justify-between h-full p-6 sm:p-8 sm:max-w-[58%] space-y-6">
+            <div className="relative z-10 flex flex-col justify-between flex-1 px-5 pb-6 pt-2 sm:p-8 sm:max-w-[58%] space-y-5 sm:space-y-6">
               <div className="space-y-2">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-400">
                   <Headphones className="h-3.5 w-3.5 shrink-0" />
@@ -87,25 +87,25 @@ export function DualOfferCampaignCards() {
           {/* Card 2: Anodized Graphite Editorial Category Campaign (Creator Cameras & Optics) */}
           <m.div
             variants={cardVariants}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border-0 bg-[#18181b] text-white min-h-[250px] sm:min-h-[270px] storefront-card"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border-0 bg-[#18181b] text-white sm:min-h-[270px] storefront-card"
           >
-            {/* Right Uncropped Studio Camera Visual (overflow-hidden + mix-blend-lighten + closest-side mask) */}
+            {/* Studio Camera Visual — Top showcase on mobile (< sm), Right stage on sm+ */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 hidden sm:flex items-center justify-center w-[50%] pr-2 overflow-hidden mix-blend-lighten"
+              className="pointer-events-none relative flex items-center justify-center w-full h-[180px] pt-3 px-4 sm:absolute sm:inset-y-0 sm:right-0 sm:h-auto sm:w-[50%] sm:p-0 sm:pr-2 overflow-hidden mix-blend-lighten"
             >
-              <div className="relative w-full aspect-[4/3] [mask-image:radial-gradient(closest-side,black_62%,transparent_100%)] [-webkit-mask-image:radial-gradient(closest-side,black_62%,transparent_100%)]">
+              <div className="relative h-full w-full max-w-[260px] sm:max-w-none sm:h-auto sm:aspect-[4/3] [mask-image:radial-gradient(closest-side,black_66%,transparent_100%)] [-webkit-mask-image:radial-gradient(closest-side,black_66%,transparent_100%)]">
                 <Image
                   src="/images/campaigns/cameras-optics.jpg"
                   alt=""
                   fill
-                  sizes="(max-width: 1024px) 50vw, 360px"
-                  className="object-contain object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  sizes="(max-width: 640px) 75vw, (max-width: 1024px) 50vw, 360px"
+                  className="object-contain object-center scale-[1.06] sm:scale-100 transition-transform duration-500 ease-out group-hover:scale-[1.1] sm:group-hover:scale-[1.04]"
                 />
               </div>
             </div>
 
-            <div className="relative z-10 flex flex-col justify-between h-full p-6 sm:p-8 sm:max-w-[58%] space-y-6">
+            <div className="relative z-10 flex flex-col justify-between flex-1 px-5 pb-6 pt-2 sm:p-8 sm:max-w-[58%] space-y-5 sm:space-y-6">
               <div className="space-y-2">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-400">
                   <Camera className="h-3.5 w-3.5 shrink-0" />
