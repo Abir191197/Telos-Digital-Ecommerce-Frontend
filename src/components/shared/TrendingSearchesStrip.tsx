@@ -45,7 +45,7 @@ export function TrendingSearchesStrip({ className }: TrendingSearchesStripProps)
           >
             <Tag className="h-3 w-3 text-muted-foreground group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors" />
             <span>{item.name}</span>
-            <span className="rounded-full bg-muted/80 px-2 py-0.5 text-[9px] font-bold text-muted-foreground group-hover:bg-amber-500/20 group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
+            <span className="rounded-full bg-muted/80 px-2 py-0.5 text-[10px] font-bold text-muted-foreground group-hover:bg-amber-500/20 group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
               {item.tag}
             </span>
           </Link>

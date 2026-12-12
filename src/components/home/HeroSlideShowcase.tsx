@@ -40,13 +40,7 @@ export function HeroSlideShowcase({
 }: HeroSlideShowcaseProps) {
   return (
     <div className="md:col-span-5 flex justify-center md:justify-end md:self-stretch">
-      <div className="relative w-full md:max-w-[304px] md:h-full flex flex-col justify-between rounded-2xl sm:rounded-3xl bg-white/45 dark:bg-zinc-900/50 backdrop-blur-2xl p-4 sm:p-6 storefront-card border-0 hover:bg-white/55 dark:hover:bg-zinc-900/60 group">
-        {/* Ambient Glow Pedestal behind product */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-12 left-1/2 -translate-x-1/2 h-44 w-44 rounded-full bg-gradient-to-tr from-amber-400/30 to-rose-400/20 blur-2xl group-hover:scale-110 transition-transform duration-700"
-        />
-
+      <div className="relative w-full md:max-w-[304px] md:h-full flex flex-col justify-between rounded-2xl sm:rounded-3xl bg-secondary/75 dark:bg-zinc-900/75 p-4 sm:p-6 border border-border/60 transition-colors group">
         {/* Top Bar: Store Badge & Tag Pill */}
         <div className="relative z-10 pointer-events-none flex items-center justify-between gap-2 pb-3">
           <div className="inline-flex min-w-0 items-center gap-1.5 rounded-full bg-white/90 dark:bg-zinc-800/90 px-2.5 py-1 text-[10px] font-semibold leading-none text-zinc-800 dark:text-zinc-200 shadow-xs">

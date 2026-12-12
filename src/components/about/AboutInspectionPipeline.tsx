@@ -54,7 +54,7 @@ export function AboutInspectionPipeline() {
         className="space-y-12"
       >
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-amber-500">
+          <span className="text-xs font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400">
             Standard Operating Procedure
           </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground">
@@ -77,7 +77,7 @@ export function AboutInspectionPipeline() {
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-extrabold font-mono text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded">
+                    <span className="text-xs font-extrabold font-mono text-amber-700 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded tabular-nums">
                       {step.step}
                     </span>
                     <Icon className="h-4 w-4 text-muted-foreground" />
@@ -87,7 +87,7 @@ export function AboutInspectionPipeline() {
                     <h3 className="text-sm font-bold text-foreground">
                       {step.title}
                     </h3>
-                    <p className="text-[11px] font-semibold text-amber-600 dark:text-amber-400">
+                    <p className="text-[11px] font-semibold text-amber-700 dark:text-amber-400">
                       {step.subtitle}
                     </p>
                   </div>
@@ -97,9 +97,9 @@ export function AboutInspectionPipeline() {
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-border/50 text-[10px] text-muted-foreground font-mono flex items-center justify-between">
+                <div className="mt-4 pt-3 border-t border-border/50 text-[10px] text-muted-foreground font-mono flex items-center justify-between tabular-nums">
                   <span>QA Stage {idx + 1}/5</span>
-                  <span className="text-emerald-500 font-semibold">Passed</span>
+                  <span className="text-emerald-700 dark:text-emerald-400 font-semibold">Passed</span>
                 </div>
               </m.div>
             );

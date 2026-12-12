@@ -14,7 +14,7 @@ export function AboutCtaBanner() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.5 }}
-        className="group relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950 p-8 sm:p-12 text-center text-white shadow-sm"
+        className="group relative overflow-hidden rounded-3xl bg-[#18181b] p-6 sm:p-10 lg:p-12 text-center text-white storefront-surface"
       >
         <div className="relative z-10 max-w-2xl mx-auto space-y-5">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold text-amber-400 border border-white/10">

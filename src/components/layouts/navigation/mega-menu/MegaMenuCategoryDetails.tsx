@@ -26,7 +26,7 @@ export function MegaMenuCategoryDetails({
               <h3 className="text-base sm:text-lg font-bold text-foreground">
                 {activeCategory?.name}
               </h3>
-              <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-xs font-semibold text-amber-600 dark:text-amber-400">
+              <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-400 tabular-nums">
                 {activeCategory?.itemCount}
               </span>
             </div>
@@ -69,15 +69,15 @@ export function MegaMenuCategoryDetails({
                     fallbackIconSize={20}
                   />
                   {prod.discountPercentage && prod.discountPercentage > 0 ? (
-                    <span className="absolute top-1 left-1 rounded-full bg-rose-600 px-1.5 py-0.2 text-[9px] font-bold text-white shadow-xs">
+                    <span className="absolute top-1 left-1 rounded-full bg-amber-500 px-1.5 py-0.5 text-[10px] font-bold text-zinc-950 shadow-xs tabular-nums">
                       -{prod.discountPercentage}%
                     </span>
                   ) : null}
                 </div>
-                <h4 className="mt-1.5 text-xs font-semibold text-foreground line-clamp-1 group-hover:text-amber-500 transition-colors">
+                <h4 className="mt-1.5 text-xs font-semibold text-foreground line-clamp-1 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors">
                   {prod.name}
                 </h4>
-                <div className="mt-0.5 text-xs font-extrabold text-foreground">
+                <div className="mt-0.5 text-xs font-extrabold text-foreground tabular-nums">
                   ৳{prod.price.toLocaleString()}
                 </div>
               </Link>
@@ -91,7 +91,7 @@ export function MegaMenuCategoryDetails({
         <span className="text-[11px]">
           Click any product to view specs & discounts
         </span>
-        <span className="text-[11px] font-medium text-amber-600 dark:text-amber-400">
+        <span className="text-[11px] font-medium text-amber-700 dark:text-amber-400">
           Direct BD Stock
         </span>
       </div>

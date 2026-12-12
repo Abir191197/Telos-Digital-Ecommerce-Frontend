@@ -51,7 +51,7 @@ export default function NotFound() {
           Need quick assistance?{" "}
           <Link
             href={ROUTES.CONTACT}
-            className="font-bold text-foreground hover:text-amber-500 underline underline-offset-4 transition-colors"
+            className="font-bold text-foreground hover:text-amber-700 dark:hover:text-amber-400 underline underline-offset-4 transition-colors"
           >
             Contact Support Desk
           </Link>

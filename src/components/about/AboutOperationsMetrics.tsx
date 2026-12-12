@@ -13,7 +13,7 @@ const ENTERPRISE_METRICS = [
     formatComma: false,
     label: "Authorized Channel Sourcing",
     detail: "Official distributor contracts, no unofficial parallel imports",
-    accent: "text-amber-500",
+    accent: "text-amber-700 dark:text-amber-400",
   },
   {
     target: 64,
@@ -22,7 +22,7 @@ const ENTERPRISE_METRICS = [
     formatComma: false,
     label: "Nationwide Hub Reach",
     detail: "Dedicated express secure logistics across all divisions",
-    accent: "text-blue-500",
+    accent: "text-blue-700 dark:text-blue-400",
   },
   {
     target: 24,
@@ -31,7 +31,7 @@ const ENTERPRISE_METRICS = [
     formatComma: false,
     label: "Dhaka Central Metro Dispatch",
     detail: "Average processing to door transit in capital territory",
-    accent: "text-emerald-500",
+    accent: "text-emerald-700 dark:text-emerald-400",
   },
   {
     target: 99.8,
@@ -40,7 +40,7 @@ const ENTERPRISE_METRICS = [
     formatComma: false,
     label: "Fulfillment Accuracy",
     detail: "Double barcode inspection against brand database",
-    accent: "text-purple-500",
+    accent: "text-foreground",
   },
 ];
 
@@ -53,16 +53,16 @@ export function AboutOperationsMetrics() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"
         >
           {ENTERPRISE_METRICS.map((metric) => (
             <m.div
               key={metric.label}
               variants={itemVariants}
-              className="rounded-2xl bg-card border border-border/70 p-5 sm:p-6 shadow-xs flex flex-col justify-between"
+              className="rounded-2xl bg-card p-5 sm:p-6 storefront-surface flex flex-col justify-between"
             >
               <div>
-                <span className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${metric.accent}`}>
+                <span className={`text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums ${metric.accent}`}>
                   <AnimatedStatNumber
                     target={metric.target}
                     prefix={metric.prefix}

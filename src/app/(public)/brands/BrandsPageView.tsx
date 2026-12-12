@@ -238,7 +238,7 @@ export function BrandsPageView({
                     <button
                       type="button"
                       onClick={handleClearSearch}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 px-4 py-1.5 text-sm font-medium transition-colors cursor-pointer">
+                      className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-400 px-4 py-1.5 text-sm font-medium transition-colors cursor-pointer">
                       Clear search
                     </button>
                   )}

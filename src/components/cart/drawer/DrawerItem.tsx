@@ -42,7 +42,7 @@ export function DrawerItem({
           <Link
             href={ROUTES.PRODUCT_DETAIL(item.product.slug)}
             onClick={onCloseCart}
-            className="text-xs font-bold text-foreground line-clamp-1 hover:text-amber-500 transition-colors"
+            className="text-xs font-bold text-foreground line-clamp-1 hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
           >
             {item.product.name}
           </Link>

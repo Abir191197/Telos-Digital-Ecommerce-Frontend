@@ -44,7 +44,7 @@ interface CategoryAisleSectionProps {
 export function CategoryAisleSection({
   categorySlug,
   badge = "Featured Aisle",
-  badgeColor = "bg-amber-500/10 text-amber-600 border-amber-500/20",
+  badgeColor = "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20",
   title,
   subtitle,
   limit = 5,

@@ -99,7 +99,7 @@ export function AboutExecutiveHero() {
                   key={cred.title}
                   className="rounded-2xl border border-border/70 bg-card/60 p-4 transition-colors hover:border-amber-500/30"
                 >
-                  <Icon className="h-5 w-5 text-amber-500 mb-2.5" />
+                  <Icon className="h-5 w-5 text-amber-700 dark:text-amber-400 mb-2.5" />
                   <p className="text-xs font-bold text-foreground leading-snug">
                     {cred.title}
                   </p>

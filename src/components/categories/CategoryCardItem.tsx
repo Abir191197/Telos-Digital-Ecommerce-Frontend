@@ -44,22 +44,22 @@ export function CategoryCardItem({ category, index }: CategoryCardItemProps) {
 
         {/* Minimal Floating Category Icon */}
         <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-xl bg-background/85 backdrop-blur-md text-foreground shadow-xs">
-          <IconComponent className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-amber-500" />
+          <IconComponent className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-amber-700 dark:text-amber-400" />
         </div>
       </Link>
 
       {/* Card Body: Title + Stock Count + Action Button */}
-      <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-4">
+      <div className="flex flex-1 flex-col justify-between p-3 sm:p-4">
         <div className="mb-3">
           <Link
             href={ROUTES.CATEGORY_DETAIL(category.slug)}
             className="block group/title"
           >
-            <h3 className="text-sm sm:text-base font-bold text-foreground tracking-tight transition-colors group-hover/title:text-amber-600 dark:group-hover/title:text-amber-400 line-clamp-1">
+            <h3 className="text-sm sm:text-base font-bold text-foreground tracking-tight transition-colors group-hover/title:text-amber-700 dark:group-hover/title:text-amber-400 line-clamp-1">
               {category.name}
             </h3>
           </Link>
-          <p className="mt-0.5 text-xs text-muted-foreground font-medium">
+          <p className="mt-0.5 text-xs text-muted-foreground font-medium tabular-nums">
             {category.itemCount} products
           </p>
         </div>
@@ -69,7 +69,7 @@ export function CategoryCardItem({ category, index }: CategoryCardItemProps) {
           className="group/btn flex w-full items-center justify-center gap-2 rounded-xl bg-foreground text-background hover:bg-amber-500 hover:text-zinc-950 py-2 sm:py-2.5 px-3 text-xs sm:text-sm font-semibold tracking-wide transition-colors duration-200"
         >
           <span>Explore</span>
-          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1 group-hover/btn:translate-x-1 text-amber-400 group-hover:text-zinc-950 group-hover/btn:text-zinc-950" />
+          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1 group-hover/btn:translate-x-1 text-amber-400 dark:text-amber-700 group-hover:text-zinc-950 group-hover/btn:text-zinc-950" />
         </Link>
       </div>
     </m.div>

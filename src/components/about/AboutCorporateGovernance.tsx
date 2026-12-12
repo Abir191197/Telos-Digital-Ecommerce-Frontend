@@ -33,10 +33,10 @@ export function AboutCorporateGovernance() {
         {/* Left: Consumer Protection Charter */}
         <m.div
           variants={itemVariants}
-          className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 space-y-6 shadow-xs"
+          className="rounded-3xl bg-card p-6 sm:p-8 space-y-6 storefront-surface"
         >
           <div className="flex items-center gap-3 border-b border-border/60 pb-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400">
               <Scale className="h-5 w-5" />
             </div>
             <div>
@@ -56,7 +56,7 @@ export function AboutCorporateGovernance() {
           <div className="space-y-3">
             {RIGHTS.map((right) => (
               <div key={right} className="flex items-start gap-2.5 text-xs text-foreground">
-                <Check className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+                <Check className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                 <span className="leading-snug">{right}</span>
               </div>
             ))}
@@ -66,10 +66,10 @@ export function AboutCorporateGovernance() {
         {/* Right: Institutional & Enterprise Fleet Services */}
         <m.div
           variants={itemVariants}
-          className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 space-y-6 shadow-xs"
+          className="rounded-3xl bg-card p-6 sm:p-8 space-y-6 storefront-surface"
         >
           <div className="flex items-center gap-3 border-b border-border/60 pb-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-500">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-700 dark:text-blue-400">
               <Landmark className="h-5 w-5" />
             </div>
             <div>

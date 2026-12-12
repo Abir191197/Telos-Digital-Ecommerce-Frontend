@@ -23,7 +23,7 @@ export function WishlistCardGrid({
   onMoveToCart,
 }: WishlistCardGridProps) {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-5">
+    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
       {items.map((product) => {
         const isAdded = addedIds[product.id];
         const isInStock = product.inStock && product.stock > 0;
@@ -55,7 +55,7 @@ export function WishlistCardGrid({
                 type="button"
                 onClick={() => onRemoveItem(product.id)}
                 aria-label={`Remove ${product.name} from wishlist`}
-                className="absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-background/90 backdrop-blur-md text-muted-foreground hover:bg-rose-500 hover:text-white transition-all shadow-xs cursor-pointer z-10"
+                className="absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-background/90 backdrop-blur-md text-muted-foreground hover:bg-red-600 hover:text-white transition-all shadow-xs cursor-pointer z-10"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
@@ -63,7 +63,7 @@ export function WishlistCardGrid({
               {/* Stock Status Pill */}
               <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 z-10 pointer-events-none">
                 {isInStock ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/90 backdrop-blur-md px-2 py-0.5 text-[10px] font-semibold text-white">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-700/95 backdrop-blur-md px-2 py-0.5 text-[10px] font-semibold text-white">
                     <span className="h-1.5 w-1.5 rounded-full bg-white" />
                     <span>In Stock</span>
                   </span>
@@ -74,7 +74,7 @@ export function WishlistCardGrid({
                 )}
 
                 {product.discountPercentage && product.discountPercentage > 0 && (
-                  <span className="inline-flex items-center rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-zinc-950">
+                  <span className="inline-flex items-center rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-zinc-950 tabular-nums">
                     -{product.discountPercentage}%
                   </span>
                 )}
@@ -82,20 +82,20 @@ export function WishlistCardGrid({
             </div>
 
             {/* Card Content & Action */}
-            <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-4 space-y-3">
+            <div className="flex flex-1 flex-col justify-between p-3 sm:p-4 space-y-3">
               <div className="space-y-1">
                 <div className="flex items-center justify-between text-[11px] text-muted-foreground font-semibold">
                   <span className="uppercase tracking-wider truncate">
                     {product.brand}
                   </span>
-                  <span className="text-amber-500 shrink-0">
+                  <span className="text-amber-700 dark:text-amber-400 shrink-0 tabular-nums">
                     ★ {product.rating}
                   </span>
                 </div>
 
                 <Link
                   href={ROUTES.PRODUCT_DETAIL(product.slug)}
-                  className="line-clamp-2 text-xs sm:text-sm font-bold text-foreground hover:text-amber-500 transition-colors leading-snug"
+                  className="line-clamp-2 text-xs sm:text-sm font-bold text-foreground hover:text-amber-700 dark:hover:text-amber-400 transition-colors leading-snug"
                 >
                   {product.name}
                 </Link>
@@ -105,7 +105,7 @@ export function WishlistCardGrid({
                     ৳{product.price.toLocaleString()}
                   </span>
                   {product.originalPrice && product.originalPrice > product.price && (
-                    <span className="text-xs text-muted-foreground line-through">
+                    <span className="text-xs text-muted-foreground line-through tabular-nums">
                       ৳{product.originalPrice.toLocaleString()}
                     </span>
                   )}
@@ -121,7 +121,7 @@ export function WishlistCardGrid({
                     className={cn(
                       "flex w-full items-center justify-center gap-2 rounded-2xl py-2.5 px-3 text-xs font-semibold transition-colors active:scale-[0.98] cursor-pointer",
                       isAdded
-                        ? "bg-emerald-600 text-white"
+                        ? "bg-emerald-700 text-white"
                         : "bg-amber-500 hover:bg-amber-400 text-zinc-950"
                     )}
                   >

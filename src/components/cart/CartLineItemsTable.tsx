@@ -56,7 +56,7 @@ export function CartLineItemsTable({
               <div className="min-w-0 flex-1 space-y-1">
                 <Link
                   href={ROUTES.PRODUCT_DETAIL(item.product.slug)}
-                  className="font-bold text-xs sm:text-sm text-foreground hover:text-amber-500 transition-colors line-clamp-1 leading-snug"
+                  className="font-bold text-xs sm:text-sm text-foreground hover:text-amber-700 dark:hover:text-amber-400 transition-colors line-clamp-1 leading-snug"
                 >
                   {item.product.name}
                 </Link>
@@ -71,7 +71,7 @@ export function CartLineItemsTable({
                     </span>
                   )}
                   {item.product.stock <= 3 && item.product.stock > 0 && (
-                    <span className="rounded-full bg-red-500/10 border border-red-500/20 px-1.5 py-0.2 text-[9px] font-bold text-red-700 dark:text-red-400 tabular-nums">
+                    <span className="rounded-full bg-red-500/10 border border-red-500/20 px-1.5 py-0.5 text-[10px] font-bold text-red-700 dark:text-red-400 tabular-nums">
                       {item.product.stock} left
                     </span>
                   )}

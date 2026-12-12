@@ -168,7 +168,7 @@ export function ThematicSelect({
                         {opt.icon && <span className="shrink-0">{opt.icon}</span>}
                         <span className="truncate">{opt.label}</span>
                         {opt.badge && (
-                          <span className="shrink-0 text-[9px] font-bold text-amber-700 dark:text-amber-400 bg-amber-500/10 px-1 py-0.5 rounded">
+                          <span className="shrink-0 text-[10px] font-bold text-amber-700 dark:text-amber-400 bg-amber-500/10 px-1 py-0.5 rounded">
                             {opt.badge}
                           </span>
                         )}

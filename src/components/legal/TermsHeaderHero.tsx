@@ -44,7 +44,7 @@ export function TermsHeaderHero() {
             variants={itemVariants}
             className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 dark:bg-amber-500/15 px-3 py-1 text-[11px] sm:text-xs font-bold text-amber-700 dark:text-amber-300 shadow-2xs backdrop-blur-md"
           >
-            <FileText className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+            <FileText className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />
             <span>Storefront Governance</span>
             <span className="h-1 w-1 rounded-full bg-amber-500" />
             <span className="font-semibold text-amber-800/80 dark:text-amber-200/80">
@@ -58,7 +58,7 @@ export function TermsHeaderHero() {
             className="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 dark:text-white leading-[1.18]"
           >
             Terms & Conditions of{" "}
-            <span className="text-amber-600 dark:text-amber-400">
+            <span className="text-amber-700 dark:text-amber-400">
               Telos Cart
             </span>
           </m.h1>
@@ -77,19 +77,19 @@ export function TermsHeaderHero() {
             className="flex flex-wrap items-center gap-2 sm:gap-3 pt-1 text-[11px] sm:text-xs text-muted-foreground"
           >
             <div className="inline-flex items-center gap-1.5 rounded-lg bg-card/80 dark:bg-zinc-900/80 px-2.5 py-1 sm:px-3 sm:py-1.5 border border-border/70 shadow-2xs">
-              <Clock className="h-3.5 w-3.5 text-amber-500" />
+              <Clock className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />
               <span>
                 Effective: <strong className="text-foreground font-semibold">Sept 2026</strong>
               </span>
             </div>
             <div className="inline-flex items-center gap-1.5 rounded-lg bg-card/80 dark:bg-zinc-900/80 px-2.5 py-1 sm:px-3 sm:py-1.5 border border-border/70 shadow-2xs">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>
                 Complies with <strong className="text-foreground font-semibold">Commerce BD</strong>
               </span>
             </div>
             <div className="inline-flex items-center gap-1.5 rounded-lg bg-card/80 dark:bg-zinc-900/80 px-2.5 py-1 sm:px-3 sm:py-1.5 border border-border/70 shadow-2xs">
-              <CheckCircle2 className="h-3.5 w-3.5 text-blue-500" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400" />
               <span>
                 Binding for <strong className="text-foreground font-semibold">All Buyers</strong>
               </span>

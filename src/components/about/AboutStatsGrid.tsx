@@ -13,8 +13,7 @@ const STATS = [
     formatComma: false,
     label: "Genuine Authenticity",
     detail: "Official brand seals & serial verification",
-    gradient: "from-amber-500/20 to-amber-500/5",
-    accent: "text-amber-500",
+    accent: "text-amber-700 dark:text-amber-400",
   },
   {
     target: 50000,
@@ -23,8 +22,7 @@ const STATS = [
     formatComma: true,
     label: "Satisfied Customers",
     detail: "Tech creators, pros & enthusiasts",
-    gradient: "from-blue-500/20 to-blue-500/5",
-    accent: "text-blue-500",
+    accent: "text-foreground",
   },
   {
     target: 24,
@@ -33,8 +31,7 @@ const STATS = [
     formatComma: false,
     label: "Express Courier",
     detail: "Swift Dhaka metro & 64 districts hub",
-    gradient: "from-emerald-500/20 to-emerald-500/5",
-    accent: "text-emerald-500",
+    accent: "text-emerald-700 dark:text-emerald-400",
   },
   {
     target: 7,
@@ -43,8 +40,7 @@ const STATS = [
     formatComma: false,
     label: "Hassle-Free Return",
     detail: "Doorstep pickup & direct refund",
-    gradient: "from-purple-500/20 to-purple-500/5",
-    accent: "text-purple-500",
+    accent: "text-blue-700 dark:text-blue-400",
   },
 ];
 
@@ -57,20 +53,16 @@ export function AboutStatsGrid() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"
         >
           {STATS.map((stat) => (
             <m.div
               key={stat.label}
               variants={itemVariants}
-              className="group relative flex flex-col justify-between p-5 sm:p-6 rounded-3xl bg-card border border-border/60 shadow-[0_6px_25px_-4px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.5)] hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+              className="group relative flex flex-col justify-between p-5 sm:p-6 rounded-3xl bg-card storefront-card hover:-translate-y-1 transition-all duration-300 overflow-hidden"
             >
-              <div
-                aria-hidden="true"
-                className={`absolute inset-0 bg-gradient-to-br ${stat.gradient} opacity-50 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`}
-              />
               <div className="relative z-10">
-                <span className={`text-3xl sm:text-4xl font-black tracking-tight ${stat.accent}`}>
+                <span className={`text-3xl sm:text-4xl font-black tracking-tight tabular-nums ${stat.accent}`}>
                   <AnimatedStatNumber
                     target={stat.target}
                     prefix={stat.prefix}

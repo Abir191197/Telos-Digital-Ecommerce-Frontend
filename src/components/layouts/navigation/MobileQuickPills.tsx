@@ -69,9 +69,9 @@ export function MobileQuickPills() {
                   item.highlight
                     ? isActive
                       ? "text-zinc-950 fill-zinc-950"
-                      : "text-amber-500 fill-amber-500 animate-flame"
+                      : "text-amber-700 fill-amber-700 dark:text-amber-400 dark:fill-amber-400 animate-flame"
                     : isActive
-                    ? "text-amber-500"
+                    ? "text-amber-700 dark:text-amber-400"
                     : "text-muted-foreground"
                 )}
               />
@@ -79,9 +79,9 @@ export function MobileQuickPills() {
               {item.badge && (
                 <span
                   className={cn(
-                    "rounded-full px-1.5 py-0.2 text-[9px] font-bold uppercase tracking-wider",
+                    "rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider",
                     isActive
-                      ? "bg-zinc-950 text-amber-400"
+                      ? "bg-[#18181b] text-amber-400"
                       : "bg-amber-500 text-zinc-950"
                   )}
                 >

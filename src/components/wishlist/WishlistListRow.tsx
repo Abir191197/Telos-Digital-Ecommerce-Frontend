@@ -68,7 +68,7 @@ export function WishlistListRow({
                   <div className="flex items-start justify-between gap-2">
                     <Link
                       href={ROUTES.PRODUCT_DETAIL(product.slug)}
-                      className="font-bold text-sm sm:text-base text-foreground hover:text-amber-500 transition-colors line-clamp-2 lg:line-clamp-1 leading-snug"
+                      className="font-bold text-sm sm:text-base text-foreground hover:text-amber-700 dark:hover:text-amber-400 transition-colors line-clamp-2 lg:line-clamp-1 leading-snug"
                     >
                       {product.name}
                     </Link>
@@ -77,26 +77,25 @@ export function WishlistListRow({
                       type="button"
                       onClick={() => onRemoveItem(product.id)}
                       aria-label={`Remove ${product.name} from wishlist`}
-                      className="lg:hidden flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:text-rose-600 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                      className="lg:hidden flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:text-red-700 dark:hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                    <span className="text-emerald-600 dark:text-emerald-400">
+                    <span className="text-emerald-700 dark:text-emerald-400">
                       {product.brand || "Official Store"}
                     </span>
-                    <span className="text-muted-foreground/50">•</span>
                     {/* Mobile inline stock badge */}
                     {isInStock ? (
-                      <span className="inline-flex lg:hidden items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                      <span className="inline-flex lg:hidden items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                         <span>In Stock</span>
                       </span>
                     ) : (
-                      <span className="inline-flex lg:hidden items-center gap-1 text-[11px] font-bold text-rose-500">
-                        <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
+                      <span className="inline-flex lg:hidden items-center gap-1 text-[11px] font-bold text-red-700 dark:text-red-400">
+                        <span className="h-1.5 w-1.5 rounded-full bg-red-600 dark:bg-red-400" />
                         <span>Out of Stock</span>
                       </span>
                     )}
@@ -108,7 +107,7 @@ export function WishlistListRow({
                       ৳{product.price.toLocaleString()}
                     </span>
                     {product.originalPrice && product.originalPrice > product.price && (
-                      <span className="text-[11px] text-muted-foreground line-through decoration-muted-foreground/60">
+                      <span className="text-[11px] text-muted-foreground line-through decoration-muted-foreground/60 tabular-nums">
                         ৳{product.originalPrice.toLocaleString()}
                       </span>
                     )}
@@ -119,13 +118,13 @@ export function WishlistListRow({
               {/* 2. Stock Status (Col 2 - Desktop) */}
               <div className="hidden lg:flex w-full lg:col-span-2 lg:justify-center items-center gap-2">
                 {isInStock ? (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                     <span>{product.stock} In Stock</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-500">
-                    <span className="h-2 w-2 rounded-full bg-rose-500" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-red-700 dark:text-red-400">
+                    <span className="h-2 w-2 rounded-full bg-red-600 dark:bg-red-400" />
                     <span>Out of Stock</span>
                   </span>
                 )}
@@ -150,11 +149,11 @@ export function WishlistListRow({
                       onUpdateQuantity(product.id, -1, product.stock || 10)
                     }
                     disabled={qty <= 1}
-                    className="flex h-6 w-6 items-center justify-center rounded-full text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 disabled:opacity-30 transition-all cursor-pointer active:scale-90"
+                    className="flex h-6 w-6 items-center justify-center rounded-full text-amber-700 dark:text-amber-400 hover:bg-amber-500/20 disabled:opacity-30 transition-all cursor-pointer active:scale-90"
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
-                  <span className="w-5 text-center text-xs font-bold text-foreground">
+                  <span className="w-5 text-center text-xs font-bold text-foreground tabular-nums">
                     {qty}
                   </span>
                   <button
@@ -163,7 +162,7 @@ export function WishlistListRow({
                       onUpdateQuantity(product.id, 1, product.stock || 10)
                     }
                     disabled={qty >= (product.stock || 10)}
-                    className="flex h-6 w-6 items-center justify-center rounded-full text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 disabled:opacity-30 transition-all cursor-pointer active:scale-90"
+                    className="flex h-6 w-6 items-center justify-center rounded-full text-amber-700 dark:text-amber-400 hover:bg-amber-500/20 disabled:opacity-30 transition-all cursor-pointer active:scale-90"
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>
@@ -179,7 +178,7 @@ export function WishlistListRow({
                     className={cn(
                       "w-full lg:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 lg:py-2 text-xs font-semibold transition-colors active:scale-[0.98] cursor-pointer whitespace-nowrap",
                       isAdded
-                        ? "bg-emerald-600 text-white"
+                        ? "bg-emerald-700 text-white"
                         : "bg-amber-500 hover:bg-amber-400 text-zinc-950"
                     )}
                   >
@@ -202,7 +201,7 @@ export function WishlistListRow({
                   type="button"
                   onClick={() => onRemoveItem(product.id)}
                   aria-label={`Remove ${product.name} from wishlist`}
-                  className="flex h-9 w-9 items-center justify-center rounded-xl text-muted-foreground hover:bg-rose-500/10 hover:text-rose-600 transition-colors cursor-pointer border border-transparent hover:border-rose-500/20"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl text-muted-foreground hover:bg-red-500/10 hover:text-red-700 dark:hover:text-red-400 transition-colors cursor-pointer border border-transparent hover:border-red-500/20"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

@@ -141,7 +141,7 @@ export function BestSellersLeaderboard({
                       className={cn(
                         "absolute top-2 left-2 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wider leading-none tabular-nums shadow-xs",
                         isFirst
-                          ? "bg-zinc-950 text-amber-400 dark:bg-amber-500 dark:text-zinc-950"
+                          ? "bg-[#18181b] text-amber-400 dark:bg-amber-500 dark:text-zinc-950"
                           : "bg-white/95 dark:bg-zinc-900/90 backdrop-blur-sm text-zinc-900 dark:text-zinc-100"
                       )}
                     >
@@ -195,7 +195,7 @@ export function BestSellersLeaderboard({
                       <Link
                         href={productUrl}
                         aria-label={`View ${product.name}`}
-                        className="inline-flex h-8 items-center gap-1 rounded-full bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 px-3 text-xs font-bold transition-colors shrink-0"
+                        className="inline-flex h-8 items-center gap-1 rounded-full bg-[#18181b] hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 px-3 text-xs font-bold transition-colors shrink-0"
                       >
                         <span>View</span>
                         <ArrowUpRight className="h-3.5 w-3.5 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

@@ -14,11 +14,11 @@ export function AboutCorporateCta() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.4 }}
-        className="rounded-3xl border border-border/80 bg-card p-8 sm:p-12 shadow-sm"
+        className="rounded-3xl bg-card p-6 sm:p-10 lg:p-12 storefront-surface"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-500">
+            <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
               Corporate Headquarters & Inquiries
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
@@ -48,7 +48,7 @@ export function AboutCorporateCta() {
           {/* Physical Address / Legal info card */}
           <div className="lg:col-span-5 rounded-2xl border border-border/70 bg-muted/30 p-5 sm:p-6 space-y-3.5 text-xs text-muted-foreground">
             <div className="flex items-start gap-2.5">
-              <MapPin className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
+              <MapPin className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
               <div>
                 <span className="font-semibold text-foreground block">Executive Office & Central Hub</span>
                 <span>Level 7, Concord Tower, Gulshan-2, Dhaka-1212, Bangladesh</span>
@@ -56,7 +56,7 @@ export function AboutCorporateCta() {
             </div>
 
             <div className="flex items-start gap-2.5">
-              <Mail className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
+              <Mail className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
               <div>
                 <span className="font-semibold text-foreground block">Corporate Inquiries</span>
                 <span>enterprise@teloscart.com · support@teloscart.com</span>
@@ -64,7 +64,7 @@ export function AboutCorporateCta() {
             </div>
 
             <div className="flex items-start gap-2.5">
-              <PhoneCall className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
+              <PhoneCall className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
               <div>
                 <span className="font-semibold text-foreground block">Official Hotline & Desk</span>
                 <span>+880 9610-000000 (Sat - Thu, 9:00 AM - 8:00 PM)</span>
@@ -77,7 +77,7 @@ export function AboutCorporateCta() {
                 href="https://www.telosdigital.agency/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-amber-500 hover:text-amber-400 underline underline-offset-2 transition-colors"
+                className="font-semibold text-amber-700 dark:text-amber-400 underline underline-offset-2 transition-colors"
               >
                 Telos Digital
               </a>

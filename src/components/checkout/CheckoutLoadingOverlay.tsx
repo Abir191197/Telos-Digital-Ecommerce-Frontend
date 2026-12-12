@@ -30,7 +30,7 @@ export function CheckoutLoadingOverlay({
         {/* Animated Icon Ring */}
         <div className="relative flex items-center justify-center">
           <div className="w-20 h-20 rounded-full border-4 border-amber-500/20 dark:border-amber-400/20 flex items-center justify-center" />
-          <Loader2 className="w-20 h-20 absolute text-amber-500 animate-spin stroke-[2.5]" />
+          <Loader2 className="w-20 h-20 absolute text-amber-700 dark:text-amber-400 animate-spin stroke-[2.5]" />
           <div className="absolute w-10 h-10 rounded-full bg-amber-500/10 dark:bg-amber-400/15 flex items-center justify-center">
             <Lock className="w-5 h-5 text-amber-700 dark:text-amber-400" />
           </div>

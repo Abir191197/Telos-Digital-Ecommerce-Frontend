@@ -48,10 +48,10 @@ export function ContactFormHub() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 rounded-3xl bg-card border border-border/80 p-6 sm:p-10 shadow-[0_8px_30px_-4px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_40px_-6px_rgba(0,0,0,0.6)] space-y-6"
+            className="lg:col-span-7 rounded-3xl bg-card p-6 sm:p-10 storefront-surface space-y-6"
           >
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-amber-500">
+              <span className="text-xs font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400">
                 Direct Inquiry Desk
               </span>
               <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-foreground mt-1">
@@ -169,9 +169,9 @@ export function ContactFormHub() {
             className="lg:col-span-5 space-y-6"
           >
             {/* Gulshan Flagship Card */}
-            <div className="p-6 rounded-3xl bg-card border border-border/80 shadow-[0_6px_25px_-4px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.5)] space-y-4">
+            <div className="p-6 rounded-3xl bg-card storefront-surface space-y-4">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400">
                   <Building2 className="h-5 w-5" />
                 </div>
                 <div>
@@ -186,11 +186,11 @@ export function ContactFormHub() {
 
               <div className="space-y-2 pt-1 border-t border-border/50 text-xs">
                 <div className="flex items-start gap-2 text-muted-foreground">
-                  <MapPin className="h-3.5 w-3.5 text-amber-500 shrink-0 mt-0.5" />
+                  <MapPin className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
                   <span>Level 6, Navana Tower, Gulshan Circle 2, Dhaka 1212</span>
                 </div>
                 <div className="flex items-center gap-2 text-muted-foreground">
-                  <Clock className="h-3.5 w-3.5 text-amber-500 shrink-0" />
+                  <Clock className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
                   <span>Saturday – Thursday: 10:00 AM – 8:00 PM</span>
                 </div>
               </div>
@@ -199,7 +199,7 @@ export function ContactFormHub() {
                 href="https://maps.google.com/?q=Gulshan-2+Dhaka"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-500 hover:text-amber-600 transition-colors pt-2"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline transition-colors pt-2"
               >
                 <span>View on Google Maps</span>
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -207,17 +207,17 @@ export function ContactFormHub() {
             </div>
 
             {/* Instant Order Tracking Direct Box */}
-            <div className="p-6 rounded-3xl bg-gradient-to-br from-amber-500/15 via-card to-card border border-amber-500/30 shadow-md space-y-3">
+            <div className="p-6 rounded-3xl bg-[#18181b] text-white storefront-surface space-y-3">
               <div className="inline-flex items-center gap-1 rounded-full bg-amber-500 text-zinc-950 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider">
                 Quick Service
               </div>
-              <h3 className="text-base font-bold text-foreground">Looking for a Courier Update?</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <h3 className="text-base font-bold text-white">Looking for a Courier Update?</h3>
+              <p className="text-xs text-zinc-400 leading-relaxed">
                 Track the exact GPS milestone of your parcel across Dhaka and all 64 districts in real-time.
               </p>
               <Link
                 href={ROUTES.TRACK_ORDER}
-                className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-2.5 text-xs font-bold hover:scale-105 active:scale-95 transition-all shadow-sm"
+                className="inline-flex items-center gap-2 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 py-2.5 text-xs font-bold transition-colors"
               >
                 <span>Open Live Order Tracker</span>
                 <ArrowRight className="h-3.5 w-3.5" />

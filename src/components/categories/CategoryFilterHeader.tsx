@@ -90,7 +90,7 @@ export function CategoryFilterHeader({
           <button
             type="button"
             onClick={onResetFilters}
-            className="text-amber-600 dark:text-amber-400 font-bold hover:underline cursor-pointer"
+            className="text-amber-700 dark:text-amber-400 font-bold hover:underline cursor-pointer"
           >
             Reset Filters
           </button>

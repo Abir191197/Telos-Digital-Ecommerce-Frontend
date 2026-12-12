@@ -71,7 +71,7 @@ export function HeaderUserMenu({
         href={loginHref}
         className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-muted/25 hover:bg-muted/60 px-3 py-1.5 text-xs font-semibold text-foreground hover:border-amber-500/50 transition-all active:scale-95 shadow-2xs"
       >
-        <UserIcon className="h-3.5 w-3.5 text-amber-500" />
+        <UserIcon className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />
         <span>Sign In</span>
       </Link>
     );
@@ -119,7 +119,7 @@ export function HeaderUserMenu({
         <ChevronDown
           className={cn(
             "hidden sm:block h-3 w-3 text-muted-foreground transition-transform duration-200 group-hover:text-foreground",
-            isOpen && "rotate-180 text-amber-500",
+            isOpen && "rotate-180 text-amber-700 dark:text-amber-400",
           )}
         />
       </button>
@@ -134,7 +134,7 @@ export function HeaderUserMenu({
                 {user.name}
               </p>
               {user.role === "admin" && (
-                <span className="shrink-0 rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[9px] font-semibold uppercase text-amber-600 dark:text-amber-400">
+                <span className="shrink-0 rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[10px] font-semibold uppercase text-amber-700 dark:text-amber-400">
                   Admin
                 </span>
               )}
@@ -143,7 +143,7 @@ export function HeaderUserMenu({
               {user.email}
             </p>
             {user.role !== "admin" && user.phone && (
-              <p className="text-[11px] font-medium text-amber-600 dark:text-amber-400 mt-0.5">
+              <p className="text-[11px] font-medium text-amber-700 dark:text-amber-400 mt-0.5">
                 {user.phone}
               </p>
             )}
@@ -152,43 +152,43 @@ export function HeaderUserMenu({
           {/* Menu Links */}
           {user.role === "admin" ? (
             <div className="space-y-1 text-xs font-medium">
-              <div className="px-2 pt-1 pb-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <div className="px-2 pt-1 pb-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 Administrator Portal
               </div>
 
               <Link
                 href={ROUTES.DASHBOARD}
                 onClick={() => onToggle(false)}
-                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-foreground hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-foreground hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
               >
-                <LayoutGrid className="h-4 w-4 text-amber-500 shrink-0" />
+                <LayoutGrid className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0" />
                 <span className="font-semibold">Admin Dashboard</span>
               </Link>
 
               <Link
                 href={`${ROUTES.DASHBOARD}/products`}
                 onClick={() => onToggle(false)}
-                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-foreground hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-foreground hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
               >
-                <Package className="h-4 w-4 text-amber-500 shrink-0" />
+                <Package className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0" />
                 <span>Products & Inventory</span>
               </Link>
 
               <Link
                 href={`${ROUTES.DASHBOARD}/orders`}
                 onClick={() => onToggle(false)}
-                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-foreground hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-foreground hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
               >
-                <Package className="h-4 w-4 text-amber-500 shrink-0" />
+                <Package className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0" />
                 <span>Customer Orders</span>
               </Link>
 
               <Link
                 href={`${ROUTES.DASHBOARD}/customers`}
                 onClick={() => onToggle(false)}
-                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-foreground hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-foreground hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
               >
-                <UserIcon className="h-4 w-4 text-amber-500 shrink-0" />
+                <UserIcon className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0" />
                 <span>Customer Accounts</span>
               </Link>
             </div>
@@ -201,10 +201,10 @@ export function HeaderUserMenu({
               <Link
                 href={`${ROUTES.ACCOUNT}?tab=orders`}
                 onClick={() => onToggle(false)}
-                className="flex items-center justify-between rounded-lg px-3 py-2 text-foreground hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                className="flex items-center justify-between rounded-lg px-3 py-2 text-foreground hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
               >
                 <span className="flex items-center gap-2.5">
-                  <LayoutGrid className="h-4 w-4 text-amber-500 shrink-0" />
+                  <LayoutGrid className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0" />
                   <span className="font-semibold">My Account</span>
                 </span>
               </Link>
@@ -212,22 +212,22 @@ export function HeaderUserMenu({
               <Link
                 href={`${ROUTES.ACCOUNT}?tab=profile`}
                 onClick={() => onToggle(false)}
-                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-foreground hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-foreground hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
               >
-                <UserIcon className="h-4 w-4 text-amber-500 shrink-0" />
+                <UserIcon className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0" />
                 <span>My Profile</span>
               </Link>
 
               <Link
                 href={`${ROUTES.ACCOUNT}?tab=orders`}
                 onClick={() => onToggle(false)}
-                className="flex items-center justify-between rounded-lg px-3 py-2 text-foreground hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                className="flex items-center justify-between rounded-lg px-3 py-2 text-foreground hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
               >
                 <span className="flex items-center gap-2.5">
-                  <Package className="h-4 w-4 text-amber-500 shrink-0" />
+                  <Package className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0" />
                   <span>Orders & Tracking</span>
                 </span>
-                <span className="text-[10px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 px-1.5 py-0.5 rounded-full">
+                <span className="text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 px-1.5 py-0.5 rounded-full">
                   Live
                 </span>
               </Link>
@@ -235,23 +235,23 @@ export function HeaderUserMenu({
               <Link
                 href={`${ROUTES.ACCOUNT}?tab=addresses`}
                 onClick={() => onToggle(false)}
-                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-foreground hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-foreground hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
               >
-                <MapPin className="h-4 w-4 text-amber-500 shrink-0" />
+                <MapPin className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0" />
                 <span>Saved Addresses</span>
               </Link>
 
               <Link
                 href={ROUTES.WISHLIST}
                 onClick={() => onToggle(false)}
-                className="flex items-center justify-between rounded-lg px-3 py-2 text-foreground hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                className="flex items-center justify-between rounded-lg px-3 py-2 text-foreground hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
               >
                 <span className="flex items-center gap-2.5">
-                  <Heart className="h-4 w-4 text-rose-500 shrink-0" />
+                  <Heart className="h-4 w-4 text-red-700 dark:text-red-400 shrink-0" />
                   <span>Wishlist</span>
                 </span>
                 {wishlistCount > 0 && (
-                  <span className="text-[10px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 px-1.5 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold bg-red-500/15 text-red-700 dark:text-red-400 px-1.5 py-0.5 rounded-full tabular-nums">
                     {wishlistCount}
                   </span>
                 )}
@@ -264,7 +264,7 @@ export function HeaderUserMenu({
             <button
               type="button"
               onClick={onLogout}
-              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold text-red-700 dark:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
             >
               <LogOut className="h-4 w-4 shrink-0" />
               <span>Log Out</span>

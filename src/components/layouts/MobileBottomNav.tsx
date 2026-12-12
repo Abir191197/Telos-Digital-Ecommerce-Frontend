@@ -61,7 +61,7 @@ export function MobileBottomNav() {
           className={cn(
             "relative flex flex-col items-center justify-center gap-1 transition-all duration-200 select-none",
             pathname === ROUTES.HOME && !isCartOpen
-              ? "text-amber-600 font-semibold"
+              ? "text-amber-700 dark:text-amber-400 font-semibold"
               : "text-muted-foreground hover:text-foreground font-medium"
           )}
         >
@@ -79,7 +79,7 @@ export function MobileBottomNav() {
           className={cn(
             "relative flex flex-col items-center justify-center gap-1 transition-all duration-200 select-none",
             pathname.startsWith(ROUTES.CATEGORIES) && !isCartOpen
-              ? "text-amber-600 font-semibold"
+              ? "text-amber-700 dark:text-amber-400 font-semibold"
               : "text-muted-foreground hover:text-foreground font-medium"
           )}
         >
@@ -97,7 +97,7 @@ export function MobileBottomNav() {
           className={cn(
             "relative flex flex-col items-center justify-center gap-1 transition-all duration-200 select-none",
             pathname === ROUTES.WISHLIST && !isCartOpen
-              ? "text-amber-600 font-semibold"
+              ? "text-amber-700 dark:text-amber-400 font-semibold"
               : "text-muted-foreground hover:text-foreground font-medium"
           )}
         >
@@ -112,7 +112,7 @@ export function MobileBottomNav() {
               )}
             />
             {wishlistCount > 0 && (
-              <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white shadow-xs animate-in zoom-in">
+              <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white shadow-xs tabular-nums animate-in zoom-in">
                 {wishlistCount}
               </span>
             )}
@@ -128,7 +128,7 @@ export function MobileBottomNav() {
             className={cn(
               "relative flex flex-col items-center justify-center gap-1 transition-all duration-200 select-none",
               pathname.startsWith(ROUTES.DASHBOARD)
-                ? "text-amber-600 font-semibold"
+                ? "text-amber-700 dark:text-amber-400 font-semibold"
                 : "text-muted-foreground hover:text-foreground font-medium"
             )}
           >
@@ -147,7 +147,7 @@ export function MobileBottomNav() {
             className={cn(
               "relative flex flex-col items-center justify-center gap-1 transition-all duration-200 select-none cursor-pointer",
               isCartOpen
-                ? "text-amber-600 font-semibold"
+                ? "text-amber-700 dark:text-amber-400 font-semibold"
                 : "text-muted-foreground hover:text-foreground font-medium"
             )}
           >
@@ -157,7 +157,7 @@ export function MobileBottomNav() {
             <div className="relative flex items-center justify-center">
               <ShoppingCart className={cn("h-5 w-5 transition-transform duration-200", isCartOpen && "scale-110 stroke-[2.4]")} />
               {cartCount > 0 && (
-                <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-white shadow-xs animate-in zoom-in">
+                <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-zinc-950 shadow-xs tabular-nums animate-in zoom-in">
                   {cartCount}
                 </span>
               )}
@@ -173,7 +173,7 @@ export function MobileBottomNav() {
           className={cn(
             "relative flex flex-col items-center justify-center gap-1 transition-all duration-200 select-none",
             (pathname.startsWith(ROUTES.ACCOUNT) || pathname.startsWith(ROUTES.PROFILE) || pathname === ROUTES.LOGIN) && !isCartOpen
-              ? "text-amber-600 font-semibold"
+              ? "text-amber-700 dark:text-amber-400 font-semibold"
               : "text-muted-foreground hover:text-foreground font-medium"
           )}
         >
@@ -182,7 +182,7 @@ export function MobileBottomNav() {
           )}
           {user ? (
             <div className="relative h-5 w-5 overflow-hidden rounded-full border border-amber-500/70">
-              <User className="h-full w-full p-0.5 text-amber-600" />
+              <User className="h-full w-full p-0.5 text-amber-700 dark:text-amber-400" />
             </div>
           ) : (
             <User className="h-5 w-5" />

@@ -27,8 +27,8 @@ export function WishlistEmptyState({
         animate="visible"
         className="rounded-3xl sm:rounded-[2.5rem] bg-card p-8 sm:p-14 text-center storefront-surface max-w-2xl mx-auto space-y-6"
       >
-        <div className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-3xl bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto">
-          <Heart className="h-10 w-10 sm:h-12 sm:w-12 fill-rose-500/20 text-rose-500" />
+        <div className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-3xl bg-red-500/10 text-red-700 dark:text-red-400 flex items-center justify-center mx-auto">
+          <Heart className="h-10 w-10 sm:h-12 sm:w-12 fill-red-500/20 text-red-700 dark:text-red-400" />
         </div>
 
         <div className="space-y-2">
@@ -55,7 +55,7 @@ export function WishlistEmptyState({
               <Link
                 key={aisle.slug}
                 href={ROUTES.CATEGORY_DETAIL(aisle.slug)}
-                className="rounded-full bg-muted/60 hover:bg-amber-500/15 hover:text-amber-600 dark:hover:text-amber-400 px-3.5 py-1.5 text-xs font-semibold text-foreground transition-all shadow-2xs cursor-pointer"
+                className="rounded-full bg-muted/60 hover:bg-amber-500/15 hover:text-amber-700 dark:hover:text-amber-400 px-3.5 py-1.5 text-xs font-semibold text-foreground transition-all shadow-2xs cursor-pointer"
               >
                 {aisle.label}
               </Link>
@@ -79,7 +79,7 @@ export function WishlistEmptyState({
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-lg sm:text-xl font-bold text-foreground tracking-tight flex items-center gap-2">
-              <Flame className="h-5 w-5 text-amber-500" />
+              <Flame className="h-5 w-5 text-amber-700 dark:text-amber-400" />
               <span>Trending BD Official Deals</span>
             </h2>
             <p className="text-xs text-muted-foreground">
@@ -88,14 +88,14 @@ export function WishlistEmptyState({
           </div>
           <Link
             href={ROUTES.PRODUCTS}
-            className="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1"
+            className="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1"
           >
             <span>View All</span>
             <ChevronRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
           {trendingRecommendations.map((prod) => (
             <ProductCard key={prod.id} product={prod} />
           ))}

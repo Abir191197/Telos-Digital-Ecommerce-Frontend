@@ -52,10 +52,10 @@ export default function ResetPasswordPage() {
   return (
     <div className="container flex min-h-[calc(100vh-14rem)] items-center justify-center py-12">
       <div className="w-full max-w-md space-y-6">
-        <div className="rounded-2xl border-none bg-card p-6 sm:p-8 text-card-foreground admin-card relative overflow-hidden">
+        <div className="rounded-3xl border-none bg-card p-6 sm:p-8 text-card-foreground storefront-surface relative overflow-hidden">
           {isSuccess ? (
             <div className="text-center py-6 space-y-4">
-              <div className="h-14 w-14 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+              <div className="h-14 w-14 rounded-2xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="h-8 w-8 stroke-[2.2]" />
               </div>
               <div className="space-y-1">
@@ -70,7 +70,7 @@ export default function ResetPasswordPage() {
               <div className="pt-3">
                 <Link
                   href={ROUTES.LOGIN}
-                  className="w-full h-10 inline-flex items-center justify-center gap-2 rounded-lg bg-foreground text-background hover:bg-amber-500 hover:text-zinc-950 text-xs sm:text-sm font-semibold transition-colors"
+                  className="w-full h-10 inline-flex items-center justify-center gap-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <span>Go to Login</span>
                   <ArrowRight className="h-4 w-4" />
@@ -80,7 +80,7 @@ export default function ResetPasswordPage() {
           ) : (
             <>
               <div className="space-y-2 text-center mb-6">
-                <div className="h-12 w-12 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center mx-auto mb-2">
+                <div className="h-12 w-12 rounded-2xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center mx-auto mb-2">
                   <Lock className="h-6 w-6" />
                 </div>
                 <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
@@ -137,10 +137,10 @@ export default function ResetPasswordPage() {
                         <span
                           className={cn(
                             strength <= 1
-                              ? "text-rose-500"
+                              ? "text-red-700 dark:text-red-400"
                               : strength === 2
-                              ? "text-amber-500"
-                              : "text-emerald-600"
+                              ? "text-amber-700 dark:text-amber-400"
+                              : "text-emerald-700 dark:text-emerald-400"
                           )}
                         >
                           {getStrengthLabel()}
@@ -154,10 +154,10 @@ export default function ResetPasswordPage() {
                               "rounded-full transition-colors",
                               step <= strength
                                 ? strength <= 1
-                                  ? "bg-rose-500"
+                                  ? "bg-red-600"
                                   : strength === 2
                                   ? "bg-amber-500"
-                                  : "bg-emerald-500"
+                                  : "bg-emerald-600"
                                 : "bg-muted"
                             )}
                           />
@@ -186,12 +186,12 @@ export default function ResetPasswordPage() {
                     className={cn(
                       "mt-1.5 h-10 w-full rounded-lg border bg-background px-3.5 text-xs sm:text-sm font-normal text-foreground focus:outline-none focus:ring-1",
                       confirmPassword && confirmPassword !== password
-                        ? "border-rose-500 focus:ring-rose-500"
+                        ? "border-red-500 focus:ring-red-500"
                         : "border-border focus:border-amber-500 focus:ring-amber-500"
                     )}
                   />
                   {confirmPassword && confirmPassword !== password && (
-                    <p className="mt-1 text-[11px] font-semibold text-rose-500">
+                    <p className="mt-1 text-[11px] font-semibold text-red-700 dark:text-red-400">
                       Passwords do not match.
                     </p>
                   )}
@@ -205,7 +205,7 @@ export default function ResetPasswordPage() {
                     password !== confirmPassword ||
                     strength < 2
                   }
-                  className="w-full mt-2 h-10 rounded-lg bg-foreground text-background hover:bg-amber-500 hover:text-zinc-950 text-xs sm:text-sm font-semibold disabled:opacity-40 transition-colors cursor-pointer"
+                  className="w-full mt-2 h-10 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs sm:text-sm font-semibold disabled:opacity-40 transition-colors cursor-pointer"
                 >
                   {isSubmitting ? "Resetting Password..." : "Update Password"}
                 </button>
@@ -215,7 +215,7 @@ export default function ResetPasswordPage() {
                 Remember your password?{" "}
                 <Link
                   href={ROUTES.LOGIN}
-                  className="font-bold text-amber-600 dark:text-amber-400 hover:underline"
+                  className="font-bold text-amber-700 dark:text-amber-400 hover:underline"
                 >
                   Sign In
                 </Link>

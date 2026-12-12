@@ -42,7 +42,7 @@ export function ContactFaqSection() {
         className="max-w-3xl mx-auto space-y-8"
       >
         <m.div variants={itemVariants} className="text-center space-y-2">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-amber-500">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-amber-700 dark:text-amber-400">
             Help & Clarifications
           </span>
           <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-foreground">
@@ -65,16 +65,16 @@ export function ContactFaqSection() {
                 <button
                   type="button"
                   onClick={() => setActiveFaq(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between p-4 sm:p-5 text-left text-xs sm:text-sm font-bold text-foreground hover:text-amber-500 transition-colors cursor-pointer"
+                  className="flex w-full items-center justify-between p-4 sm:p-5 text-left text-xs sm:text-sm font-bold text-foreground hover:text-amber-700 dark:hover:text-amber-400 transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-2.5 pr-2">
-                    <HelpCircle className="h-4 w-4 text-amber-500 shrink-0" />
+                    <HelpCircle className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0" />
                     {faq.q}
                   </span>
                   <ChevronDown
                     className={cn(
                       "h-4 w-4 text-muted-foreground shrink-0 transition-transform duration-200",
-                      isOpen && "rotate-180 text-amber-500"
+                      isOpen && "rotate-180 text-amber-700 dark:text-amber-400"
                     )}
                   />
                 </button>

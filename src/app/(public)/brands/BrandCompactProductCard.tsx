@@ -89,7 +89,7 @@ export function BrandCompactProductCard({
           {/* Title - Clean font, line-clamp-1 */}
           <Link
             href={productUrl}
-            className="block text-[13px] font-bold text-foreground truncate hover:text-amber-500 transition-colors leading-snug tracking-tight"
+            className="block text-[13px] font-bold text-foreground truncate hover:text-amber-700 dark:hover:text-amber-400 transition-colors leading-snug tracking-tight"
             title={product.name}
           >
             {product.name}
@@ -97,17 +97,16 @@ export function BrandCompactProductCard({
 
           {/* Meta specs / rating info row */}
           <div className="mt-1 flex items-center gap-2 text-[11px] text-muted-foreground">
-            <div className="flex items-center gap-1">
-              <Star className="h-3 w-3 fill-amber-400 text-amber-400 shrink-0" />
+            <div className="flex items-center gap-1 tabular-nums">
+              <Star className="h-3 w-3 fill-amber-500 text-amber-500 dark:fill-amber-400 dark:text-amber-400 shrink-0" />
               <span className="font-bold text-foreground">
                 {product.rating ? product.rating.toFixed(1) : "5.0"}
               </span>
-              <span className="text-[10px] text-muted-foreground/70">
+              <span className="text-[10px] text-muted-foreground">
                 ({product.reviewCount || 0})
               </span>
             </div>
-            <span className="text-border/70">·</span>
-            <span className="text-[10px] font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5">
+            <span className="text-[10px] font-medium text-emerald-700 dark:text-emerald-400 flex items-center gap-0.5">
               <ShieldCheck className="h-3 w-3 shrink-0" />
               Official
             </span>
@@ -117,7 +116,7 @@ export function BrandCompactProductCard({
         {/* Price & Action Button Row */}
         <div className="mt-1.5 flex items-center justify-between gap-2 pt-1 border-t border-border/40">
           <div className="min-w-0">
-            <span className="text-sm font-bold text-foreground tracking-tight block truncate">
+            <span className="text-sm font-bold text-foreground tracking-tight block truncate tabular-nums">
               ৳{product.price.toLocaleString()}
             </span>
           </div>
@@ -131,7 +130,7 @@ export function BrandCompactProductCard({
               user?.role === "admin"
                 ? "bg-muted text-foreground border border-border/60"
                 : isAdding
-                ? "bg-emerald-600 text-white"
+                ? "bg-emerald-700 text-white"
                 : "bg-amber-500 hover:bg-amber-400 text-zinc-950"
             )}
           >

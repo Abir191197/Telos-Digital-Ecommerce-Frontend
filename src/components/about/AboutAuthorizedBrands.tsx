@@ -65,7 +65,7 @@ export function AboutAuthorizedBrands() {
       >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2 max-w-xl">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-500">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
               <BadgeCheck className="h-4 w-4" />
               <span>Direct Sourcing Registry</span>
             </div>
@@ -79,7 +79,7 @@ export function AboutAuthorizedBrands() {
 
           <Link
             href={ROUTES.BRANDS}
-            className="inline-flex items-center gap-1 text-xs font-bold text-amber-500 hover:text-amber-400 hover:underline transition-colors shrink-0"
+            className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline transition-colors shrink-0"
           >
             <span>View All Partner Portfolios</span>
             <ArrowUpRight className="h-4 w-4" />
@@ -111,7 +111,7 @@ export function AboutAuthorizedBrands() {
                   </div>
                   <div className="flex items-start gap-1.5 text-muted-foreground">
                     <span className="font-semibold text-foreground shrink-0">Warranty:</span>
-                    <span className="text-emerald-600 dark:text-emerald-400 font-medium">
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">
                       {partner.warrantyType}
                     </span>
                   </div>
@@ -119,7 +119,7 @@ export function AboutAuthorizedBrands() {
               </div>
 
               <div className="pt-4 mt-3 border-t border-border/40 flex items-center justify-between text-[11px] text-muted-foreground">
-                <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold">
+                <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold">
                   <BadgeCheck className="h-3.5 w-3.5" />
                   Verified Serial Validated
                 </span>
@@ -131,7 +131,7 @@ export function AboutAuthorizedBrands() {
 
         {/* Notice of Anti-Counterfeit Policy */}
         <div className="rounded-2xl border border-amber-500/25 bg-amber-500/5 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-3">
-          <ShieldAlert className="h-5 w-5 text-amber-500 shrink-0 mt-0.5 sm:mt-0" />
+          <ShieldAlert className="h-5 w-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5 sm:mt-0" />
           <div className="text-xs text-muted-foreground leading-relaxed">
             <span className="font-bold text-foreground">Anti-Grey-Market Guarantee: </span>
             Telos Cart maintains zero tolerance for refurbished units sold as new, unauthorized open-box products, or parallel imports without manufacturer warranty validation.

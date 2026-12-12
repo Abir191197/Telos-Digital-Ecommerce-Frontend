@@ -108,7 +108,7 @@ export function HeaderSearch({
               setIsOpen(false);
             }}
             aria-label="Clear search query"
-            className="absolute right-2 md:right-3 flex h-4.5 w-4.5 md:h-6 md:w-6 items-center justify-center rounded-full bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400 hover:bg-amber-500/20 hover:text-amber-500 transition-all duration-150 active:scale-90 cursor-pointer"
+            className="absolute right-2 md:right-3 flex h-4.5 w-4.5 md:h-6 md:w-6 items-center justify-center rounded-full bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400 hover:bg-amber-500/20 hover:text-amber-700 dark:hover:text-amber-400 transition-all duration-150 active:scale-90 cursor-pointer"
           >
             <X className="h-3 w-3 md:h-3.5 md:w-3.5 stroke-[2.5]" />
           </button>
@@ -121,7 +121,7 @@ export function HeaderSearch({
           <div className="max-h-[380px] overflow-y-auto divide-y divide-border/30">
             {isFetching ? (
               <div className="flex items-center justify-center gap-2 py-8 text-xs text-muted-foreground">
-                <Loader2 className="h-4 w-4 animate-spin text-amber-500" />
+                <Loader2 className="h-4 w-4 animate-spin text-amber-700 dark:text-amber-400" />
                 <span>Searching catalog...</span>
               </div>
             ) : matchedProducts.length > 0 ? (
@@ -146,11 +146,11 @@ export function HeaderSearch({
                         />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs sm:text-sm font-bold text-foreground truncate group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                        <p className="text-xs sm:text-sm font-bold text-foreground truncate group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors">
                           {product.name}
                         </p>
                         <p className="text-[11px] text-muted-foreground">
-                          {product.brand} • <span className="font-semibold text-foreground">৳{product.price.toLocaleString()}</span>
+                          {product.brand} • <span className="font-semibold text-foreground tabular-nums">৳{product.price.toLocaleString()}</span>
                         </p>
                       </div>
                     </button>
@@ -161,7 +161,7 @@ export function HeaderSearch({
                   <Link
                     href={`/products?q=${encodeURIComponent(searchQuery.trim())}`}
                     onClick={() => setIsOpen(false)}
-                    className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-amber-600 hover:text-amber-700 dark:text-amber-400 py-1"
+                    className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-amber-700 hover:underline dark:text-amber-400 py-1"
                   >
                     <span>View all matching results</span>
                     <ArrowRight className="h-3 w-3" />

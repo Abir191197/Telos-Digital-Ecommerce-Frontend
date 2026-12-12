@@ -26,11 +26,11 @@ export function WishlistHeader({
   return (
     <div className="flex items-end justify-between gap-3 sm:gap-4 pb-4 md:pb-6 border-b border-border/60">
       <div className="min-w-0 flex-1">
-        <div className="mb-1 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider leading-none text-rose-700 dark:text-rose-400">
+        <div className="mb-1 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider leading-none text-amber-700 dark:text-amber-400">
           <Heart className="h-3.5 w-3.5 shrink-0 fill-current" />
           <span>Saved Favorites</span>
         </div>
-        <h1 className="text-xl sm:text-3xl font-extrabold text-foreground tracking-tight leading-tight">
+        <h1 className="text-xl sm:text-3xl font-extrabold text-foreground tracking-tight leading-tight tabular-nums">
           My Wishlist ({itemCount})
         </h1>
         <p className="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-snug line-clamp-1 sm:line-clamp-2">
@@ -75,7 +75,7 @@ export function WishlistHeader({
             type="button"
             onClick={onClearWishlist}
             aria-label="Clear wishlist"
-            className="inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-full border-0 bg-secondary/80 dark:bg-zinc-800/80 hover:bg-rose-500/15 hover:text-rose-700 dark:hover:text-rose-400 px-2.5 sm:px-3.5 text-xs font-bold text-foreground transition-colors cursor-pointer"
+            className="inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-full border-0 bg-secondary/80 dark:bg-zinc-800/80 hover:bg-red-500/15 hover:text-red-700 dark:hover:text-red-400 px-2.5 sm:px-3.5 text-xs font-bold text-foreground transition-colors cursor-pointer"
           >
             <Trash2 className="h-3.5 w-3.5 shrink-0" />
             <span className="hidden sm:inline">Clear All</span>

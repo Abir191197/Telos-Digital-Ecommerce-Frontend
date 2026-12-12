@@ -70,11 +70,11 @@ export function TrustBadgesSection() {
                   variants={trustItemVariants}
                   className={`group flex items-start gap-3 transition-transform duration-200 hover:-translate-y-0.5 ${idx > 0 ? "pt-3 sm:pt-0 sm:pl-4" : ""}`}
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-amber-500 group-hover:text-zinc-950 shadow-xs">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 transition-all duration-300 group-hover:scale-110 group-hover:bg-amber-500 group-hover:text-zinc-950 shadow-xs">
                     <Icon className="h-5 w-5" />
                   </div>
                   <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-foreground group-hover:text-amber-600 transition-colors">
+                    <h4 className="text-xs sm:text-sm font-bold text-foreground group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors">
                       {item.title}
                     </h4>
                     <p className="mt-0.5 text-[11px] sm:text-xs text-muted-foreground leading-snug">

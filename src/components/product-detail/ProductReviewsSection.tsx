@@ -430,7 +430,7 @@ export function ProductReviewsSection({
               ref={loadMoreRef}
               className="py-5 flex flex-col items-center justify-center gap-2 text-zinc-600 dark:text-zinc-400"
             >
-              <Loader2 className="h-5 w-5 animate-spin text-amber-500" />
+              <Loader2 className="h-5 w-5 animate-spin text-amber-700 dark:text-amber-400" />
               <span className="text-xs font-medium">
                 Loading more reviews ({visibleReviews.length} of{" "}
                 {filteredAndSortedReviews.length})...

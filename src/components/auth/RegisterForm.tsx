@@ -147,7 +147,7 @@ export function RegisterForm() {
   };
 
   return (
-    <div className="relative w-full overflow-hidden bg-background lg:bg-gradient-to-r lg:from-amber-500/[0.04] lg:via-amber-500/[0.01] lg:to-background dark:lg:from-amber-950/15 dark:lg:via-zinc-950 dark:lg:to-background">
+    <div className="relative w-full overflow-hidden bg-background">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-16 min-h-[calc(100vh-8rem)] flex items-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
           
@@ -172,7 +172,7 @@ export function RegisterForm() {
                 </span>
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.12]">
-                Unlock Bangladesh&apos;s <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-600 dark:from-amber-400 dark:to-orange-400">Smartest Tech Store.</span>
+                Unlock Bangladesh&apos;s <span className="text-amber-700 dark:text-amber-400">Smartest Tech Store.</span>
               </h1>
               <p className="text-sm sm:text-base text-muted-foreground font-normal leading-relaxed">
                 Create your Telos ID to save multiple delivery addresses, track live courier dispatches, and get VIP pre-order access.
@@ -217,6 +217,16 @@ export function RegisterForm() {
           {/* Right Hero Form: Pure Seamless Layout (No container card) */}
           <div className="lg:col-span-6 xl:col-span-6 flex justify-center lg:justify-end">
             <div className="w-full max-w-md space-y-6">
+              {/* Mobile Brand Identity */}
+              <div className="lg:hidden">
+                <Link
+                  href={ROUTES.HOME}
+                  className="inline-flex items-center transition-opacity hover:opacity-85"
+                >
+                  <Logo size={34} />
+                </Link>
+              </div>
+
               {/* Header */}
               <div className="space-y-1.5">
                 <span className="text-[10px] font-bold tracking-widest uppercase text-amber-700 dark:text-amber-400 font-mono">
@@ -256,7 +266,7 @@ export function RegisterForm() {
                 />
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-3.5">
+              <div className="grid sm:grid-cols-2 gap-3 sm:gap-4">
                 <div className="space-y-1.5">
                   <label
                     htmlFor="register-email"
@@ -361,7 +371,7 @@ export function RegisterForm() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full h-10 flex items-center justify-center gap-2 rounded-lg bg-foreground text-background hover:bg-amber-500 hover:text-zinc-950 text-xs sm:text-sm font-semibold transition-colors duration-200 active:scale-[0.99] cursor-pointer disabled:opacity-50"
+                  className="w-full h-10 flex items-center justify-center gap-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs sm:text-sm font-semibold transition-colors duration-200 active:scale-[0.99] cursor-pointer disabled:opacity-50"
                 >
                   <span>{isLoading ? "Creating Account..." : "Create Account"}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -385,7 +395,7 @@ export function RegisterForm() {
                 Already have an account?{" "}
                 <Link
                   href={loginHref}
-                  className="font-semibold text-foreground hover:underline"
+                  className="font-semibold text-amber-700 dark:text-amber-400 hover:underline"
                 >
                   Sign in
                 </Link>

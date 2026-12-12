@@ -25,7 +25,7 @@ export function HeroContentBlock() {
           <h1 className="text-2xl xs:text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12] text-zinc-950 dark:text-white">
             Next-Gen Shopping <br className="hidden sm:inline" />
             with{" "}
-            <span className="bg-gradient-to-r from-amber-700 via-amber-600 to-orange-700 dark:from-amber-400 dark:via-amber-300 dark:to-amber-500 bg-clip-text text-transparent inline-block font-extrabold">
+            <span className="text-amber-700 dark:text-amber-400 inline-block font-extrabold">
               Telos Cart
             </span>
           </h1>
@@ -51,7 +51,7 @@ export function HeroContentBlock() {
               <div className="text-sm sm:text-lg font-extrabold text-amber-700 dark:text-amber-400 tracking-tight leading-none">
                 {metric.value}
               </div>
-              <div className="text-[9.5px] sm:text-[11px] font-semibold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider leading-tight truncate sm:whitespace-nowrap">
+              <div className="text-[10px] sm:text-[11px] font-semibold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider leading-tight truncate sm:whitespace-nowrap">
                 {metric.label}
               </div>
             </div>
@@ -66,7 +66,7 @@ export function HeroContentBlock() {
           className="inline-flex h-11 items-center justify-between sm:justify-start gap-2 sm:gap-3 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold pl-4 sm:pl-5 pr-1.5 text-xs sm:text-sm shadow-sm active:scale-95 transition-all whitespace-nowrap group"
         >
           <span>Shop Now</span>
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-950 text-amber-400 transition-transform duration-200 group-hover:translate-x-0.5 shadow-sm">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#18181b] text-amber-400 transition-transform duration-200 group-hover:translate-x-0.5 shadow-sm">
             <ArrowRight className="h-4 w-4 stroke-[2.5]" />
           </span>
         </Link>

@@ -197,7 +197,7 @@ export function OverviewActiveOrderCard({
                   </span>
                   <span
                     className={cn(
-                      "text-[9px] font-mono block",
+                      "text-[10px] font-mono block",
                       isCurrent
                         ? "text-amber-700 dark:text-amber-400 font-semibold"
                         : "text-muted-foreground/70"
@@ -271,7 +271,7 @@ export function OverviewActiveOrderCard({
                     </div>
                     <span
                       className={cn(
-                        "text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.2 rounded-md shrink-0",
+                        "text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md shrink-0",
                         isCurrent
                           ? "bg-amber-500/15 text-amber-700 dark:text-amber-400"
                           : isComplete

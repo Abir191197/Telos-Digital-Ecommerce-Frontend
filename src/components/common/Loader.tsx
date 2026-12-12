@@ -50,7 +50,7 @@ export function Loader({
   if (variant === "inline") {
     return (
       <div className={cn("inline-flex items-center justify-center gap-2", className)}>
-        <Loader2 className={cn("animate-spin text-amber-500", sizeMap[size])} />
+        <Loader2 className={cn("animate-spin text-amber-700 dark:text-amber-400", sizeMap[size])} />
         {(text || title) && (
           <span className="text-xs font-semibold text-muted-foreground">
             {text || title}
@@ -92,7 +92,7 @@ export function Loader({
         {/* Inner spinning brand icon */}
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="h-7 w-7 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center">
-            <Loader2 className="h-4 w-4 animate-spin text-amber-500" />
+            <Loader2 className="h-4 w-4 animate-spin text-amber-700 dark:text-amber-400" />
           </div>
         </div>
       </div>

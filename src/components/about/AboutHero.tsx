@@ -28,7 +28,7 @@ export function AboutHero() {
             className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground leading-[1.1]"
           >
             Zero Grey-Market Uncertainty.{" "}
-            <span className="text-amber-600 dark:text-amber-400">
+            <span className="text-amber-700 dark:text-amber-400">
               100% Genuine Tech.
             </span>
           </m.h1>

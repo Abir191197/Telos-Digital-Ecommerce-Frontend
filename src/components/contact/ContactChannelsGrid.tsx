@@ -56,7 +56,7 @@ export function ContactChannelsGrid() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.15 }}
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
       >
         {CONTACT_CHANNELS.map((channel) => {
           const Icon = channel.icon;
@@ -64,11 +64,11 @@ export function ContactChannelsGrid() {
             <m.div
               key={channel.title}
               variants={itemVariants}
-              className="group relative flex flex-col justify-between p-6 rounded-3xl bg-card border border-border/70 hover:border-amber-500/40 shadow-xs transition-colors duration-200"
+              className="group relative flex flex-col justify-between p-6 rounded-3xl bg-card storefront-card transition-colors duration-200"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 group-hover:bg-amber-500 group-hover:text-zinc-950 transition-colors duration-200">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 group-hover:bg-amber-500 group-hover:text-zinc-950 transition-colors duration-200">
                     <Icon className="h-6 w-6" />
                   </div>
                   <span className="rounded-full bg-muted px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
@@ -86,7 +86,7 @@ export function ContactChannelsGrid() {
                   <p className="text-xs text-muted-foreground leading-relaxed">
                     {channel.desc}
                   </p>
-                  <div className="text-[11px] font-medium text-amber-500 pt-1">
+                  <div className="text-[11px] font-semibold text-amber-700 dark:text-amber-400 pt-1">
                     {channel.timing}
                   </div>
                 </div>

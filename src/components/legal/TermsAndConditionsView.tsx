@@ -224,7 +224,7 @@ export default function TermsAndConditionsView() {
               </nav>
 
               <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
-                <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold">
+                <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   Digital Commerce Guidelines 2021
                 </span>
@@ -248,11 +248,11 @@ export default function TermsAndConditionsView() {
                   {/* Article Heading */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border/60">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500 shrink-0">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 shrink-0">
                         <IconComponent className="h-4.5 w-4.5" />
                       </div>
                       <div>
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 block">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 block">
                           {section.category}
                         </span>
                         <h2 className="text-lg sm:text-xl font-bold tracking-tight text-foreground">
@@ -292,7 +292,7 @@ export default function TermsAndConditionsView() {
                                 key={point}
                                 className="flex items-start gap-2 text-xs text-foreground"
                               >
-                                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0 mt-0.5" />
+                                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                                 <span>{point}</span>
                               </li>
                             ))}
@@ -308,7 +308,7 @@ export default function TermsAndConditionsView() {
           {/* Legal Compliance & Support Desk Card */}
           <div className="rounded-2xl border border-border/80 bg-card p-6 sm:p-8 space-y-6">
             <div className="space-y-1">
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-500">
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 Customer Support & Legal Concierge
               </span>
               <h3 className="text-base sm:text-lg font-bold text-foreground">
@@ -324,7 +324,7 @@ export default function TermsAndConditionsView() {
                 href="mailto:support@teloscart.com"
                 className="flex items-center gap-2.5 rounded-xl border border-border/70 bg-muted/20 hover:bg-muted/40 p-3.5 text-foreground transition-colors"
               >
-                <Mail className="h-4 w-4 text-amber-500 shrink-0" />
+                <Mail className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0" />
                 <div className="min-w-0">
                   <span className="font-semibold block">Support Desk</span>
                   <span className="text-muted-foreground text-[11px] truncate block">
@@ -337,7 +337,7 @@ export default function TermsAndConditionsView() {
                 href="tel:+880961000000"
                 className="flex items-center gap-2.5 rounded-xl border border-border/70 bg-muted/20 hover:bg-muted/40 p-3.5 text-foreground transition-colors"
               >
-                <PhoneCall className="h-4 w-4 text-emerald-500 shrink-0" />
+                <PhoneCall className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                 <div className="min-w-0">
                   <span className="font-semibold block">Customer Care</span>
                   <span className="text-muted-foreground text-[11px] block">
@@ -350,7 +350,7 @@ export default function TermsAndConditionsView() {
                 href={ROUTES.PRIVACY_POLICY}
                 className="flex items-center gap-2.5 rounded-xl border border-border/70 bg-muted/20 hover:bg-muted/40 p-3.5 text-foreground transition-colors"
               >
-                <FileText className="h-4 w-4 text-blue-500 shrink-0" />
+                <FileText className="h-4 w-4 text-blue-700 dark:text-blue-400 shrink-0" />
                 <div className="min-w-0">
                   <span className="font-semibold block">Privacy Policy</span>
                   <span className="text-muted-foreground text-[11px] block">

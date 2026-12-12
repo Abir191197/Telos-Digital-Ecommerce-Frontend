@@ -40,7 +40,7 @@ export function CartFreeShippingBar({
                   <span className="text-xs sm:text-sm font-bold tracking-tight text-foreground">
                     Free Delivery Qualified
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
                     <Check className="h-2.5 w-2.5" /> ৳0 Shipping
                   </span>
                 </div>
@@ -63,7 +63,7 @@ export function CartFreeShippingBar({
             <span className="text-xs sm:text-sm font-bold tabular-nums text-foreground">
               {freeShippingProgress}%
             </span>
-            <p className="text-[9px] sm:text-[10px] text-muted-foreground font-medium tabular-nums">
+            <p className="text-[10px] text-muted-foreground font-medium tabular-nums">
               Goal ৳5,000
             </p>
           </div>

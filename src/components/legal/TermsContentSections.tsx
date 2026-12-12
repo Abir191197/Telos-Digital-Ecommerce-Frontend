@@ -60,11 +60,11 @@ export function TermsContentSections() {
       >
         <div className="flex items-start justify-between gap-3 pb-3.5 sm:pb-4 border-b border-border/60">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
               <Scale className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 Section 01
               </span>
               <h2 className="text-lg sm:text-2xl font-black tracking-tight text-foreground leading-snug">
@@ -86,7 +86,7 @@ export function TermsContentSections() {
           </p>
           <div className="rounded-xl sm:rounded-2xl bg-muted/40 dark:bg-zinc-800/40 border border-border/60 p-3.5 sm:p-4 space-y-1.5">
             <h4 className="text-xs font-bold text-foreground flex items-center gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
               <span>Eligibility & Legal Capacity</span>
             </h4>
             <p className="text-[11px] sm:text-xs text-muted-foreground">
@@ -107,11 +107,11 @@ export function TermsContentSections() {
       >
         <div className="flex items-start justify-between gap-3 pb-3.5 sm:pb-4 border-b border-border/60">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
               <CreditCard className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 Section 02
               </span>
               <h2 className="text-lg sm:text-2xl font-black tracking-tight text-foreground leading-snug">
@@ -162,11 +162,11 @@ export function TermsContentSections() {
       >
         <div className="flex items-start justify-between gap-3 pb-3.5 sm:pb-4 border-b border-border/60">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
               <Truck className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 Section 03
               </span>
               <h2 className="text-lg sm:text-2xl font-black tracking-tight text-foreground leading-snug">
@@ -188,7 +188,7 @@ export function TermsContentSections() {
             <div className="rounded-xl sm:rounded-2xl border border-border/60 bg-muted/30 dark:bg-zinc-800/30 p-3.5 sm:p-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-foreground">Dhaka Metropolitan</span>
-                <span className="text-[11px] font-black text-amber-600 dark:text-amber-400">24 – 48 Hours</span>
+                <span className="text-[11px] font-black text-amber-700 dark:text-amber-400">24 – 48 Hours</span>
               </div>
               <p className="mt-1.5 text-[11px] sm:text-xs text-muted-foreground leading-relaxed">
                 Same-day dispatch available for orders confirmed before 2:00 PM. Express doorstep courier delivery.
@@ -197,7 +197,7 @@ export function TermsContentSections() {
             <div className="rounded-xl sm:rounded-2xl border border-border/60 bg-muted/30 dark:bg-zinc-800/30 p-3.5 sm:p-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-foreground">Outside Dhaka (Nationwide)</span>
-                <span className="text-[11px] font-black text-blue-600 dark:text-blue-400">48 – 72 Hours</span>
+                <span className="text-[11px] font-black text-blue-700 dark:text-blue-400">48 – 72 Hours</span>
               </div>
               <p className="mt-1.5 text-[11px] sm:text-xs text-muted-foreground leading-relaxed">
                 Full district hub coverage with live SMS status alerts and door parcel verification.
@@ -207,7 +207,7 @@ export function TermsContentSections() {
 
           <div className="rounded-xl sm:rounded-2xl bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 p-3.5 sm:p-4">
             <h4 className="text-xs font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1.5">
-              <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0" />
+              <AlertTriangle className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0" />
               <span>Critical Package Inspection Guideline</span>
             </h4>
             <p className="text-[11px] sm:text-xs text-amber-800/90 dark:text-amber-200/90 mt-1 leading-relaxed">
@@ -228,11 +228,11 @@ export function TermsContentSections() {
       >
         <div className="flex items-start justify-between gap-3 pb-3.5 sm:pb-4 border-b border-border/60">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
               <RotateCcw className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 Section 04
               </span>
               <h2 className="text-lg sm:text-2xl font-black tracking-tight text-foreground leading-snug">
@@ -240,7 +240,7 @@ export function TermsContentSections() {
               </h2>
             </div>
           </div>
-          <span className="hidden sm:inline-flex rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider shrink-0">
+          <span className="hidden sm:inline-flex rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider shrink-0">
             Buyer Protection
           </span>
         </div>
@@ -288,11 +288,11 @@ export function TermsContentSections() {
       >
         <div className="flex items-start justify-between gap-3 pb-3.5 sm:pb-4 border-b border-border/60">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
               <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 Section 05
               </span>
               <h2 className="text-lg sm:text-2xl font-black tracking-tight text-foreground leading-snug">
@@ -337,11 +337,11 @@ export function TermsContentSections() {
       >
         <div className="flex items-start justify-between gap-3 pb-3.5 sm:pb-4 border-b border-border/60">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
               <AlertTriangle className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 Section 06
               </span>
               <h2 className="text-lg sm:text-2xl font-black tracking-tight text-foreground leading-snug">
@@ -349,7 +349,7 @@ export function TermsContentSections() {
               </h2>
             </div>
           </div>
-          <span className="hidden sm:inline-flex rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider shrink-0">
+          <span className="hidden sm:inline-flex rounded-full bg-red-500/15 text-red-700 dark:text-red-400 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider shrink-0">
             Conduct
           </span>
         </div>
@@ -396,7 +396,7 @@ export function TermsContentSections() {
               <HelpCircle className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 Section 07
               </span>
               <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-foreground leading-snug">
@@ -420,7 +420,7 @@ export function TermsContentSections() {
               className="group flex flex-col justify-between rounded-xl sm:rounded-2xl border border-border/60 bg-background/80 dark:bg-zinc-800/60 p-3.5 sm:p-4 transition-colors hover:border-amber-500/50 hover:bg-muted/40"
             >
               <div className="flex items-center justify-between">
-                <Mail className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                <Mail className="h-4 w-4 text-amber-700 dark:text-amber-400" />
                 <ExternalLink className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
               <div className="mt-2.5 sm:mt-3">
@@ -434,7 +434,7 @@ export function TermsContentSections() {
               className="group flex flex-col justify-between rounded-xl sm:rounded-2xl border border-border/60 bg-background/80 dark:bg-zinc-800/60 p-3.5 sm:p-4 transition-colors hover:border-amber-500/50 hover:bg-muted/40"
             >
               <div className="flex items-center justify-between">
-                <PhoneCall className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <PhoneCall className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
                 <ExternalLink className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
               <div className="mt-2.5 sm:mt-3">
@@ -448,7 +448,7 @@ export function TermsContentSections() {
               className="group flex flex-col justify-between rounded-xl sm:rounded-2xl border border-border/60 bg-background/80 dark:bg-zinc-800/60 p-3.5 sm:p-4 transition-colors hover:border-amber-500/50 hover:bg-muted/40"
             >
               <div className="flex items-center justify-between">
-                <Truck className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                <Truck className="h-4 w-4 text-blue-700 dark:text-blue-400" />
                 <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
               </div>
               <div className="mt-2.5 sm:mt-3">
@@ -470,7 +470,7 @@ export function TermsContentSections() {
       >
         <Link
           href={ROUTES.PRIVACY_POLICY}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-xs font-bold text-muted-foreground hover:text-amber-600 dark:hover:text-amber-400 py-2 transition-colors"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-xs font-bold text-muted-foreground hover:text-amber-700 dark:hover:text-amber-400 py-2 transition-colors"
         >
           <ShieldCheck className="h-4 w-4" />
           <span>Review Privacy Policy</span>

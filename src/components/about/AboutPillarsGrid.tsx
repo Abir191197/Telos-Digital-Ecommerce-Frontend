@@ -47,7 +47,7 @@ export function AboutPillarsGrid() {
         className="space-y-10"
       >
         <m.div variants={itemVariants} className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-widest text-amber-500">
+          <span className="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400">
             Core Foundations
           </span>
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-foreground">
@@ -58,18 +58,18 @@ export function AboutPillarsGrid() {
           </p>
         </m.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {PILLARS.map((pillar) => {
             const IconComponent = pillar.icon;
             return (
               <m.div
                 key={pillar.title}
                 variants={itemVariants}
-                className="group relative flex flex-col justify-between rounded-3xl bg-card border border-border/70 hover:border-amber-500/40 p-6 sm:p-7 shadow-xs transition-colors duration-200"
+                className="group relative flex flex-col justify-between rounded-3xl bg-card p-6 sm:p-7 storefront-surface transition-colors duration-200"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
                       <IconComponent className="h-6 w-6" />
                     </div>
                     <span className="rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">

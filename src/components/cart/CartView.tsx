@@ -284,7 +284,7 @@ export function CartView() {
               <div className="pt-1">
                 <Link
                   href={ROUTES.PRODUCTS}
-                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-muted-foreground hover:text-amber-500 transition-colors"
+                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-muted-foreground hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   <span>Continue Shopping</span>

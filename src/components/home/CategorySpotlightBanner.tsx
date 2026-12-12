@@ -64,24 +64,24 @@ export function CategorySpotlightBanner({ initialProducts }: CategorySpotlightBa
   return (
     <LazyMotion features={domAnimation}>
       <section aria-label="Category Spotlight" className="w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
           {/* Left Promo Card */}
           <m.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="group lg:col-span-4 relative flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500/20 via-orange-500/10 to-transparent p-6 sm:p-8 storefront-card hover:-translate-y-1"
+            className="group lg:col-span-4 relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#18181b] text-white border border-white/10 p-6 sm:p-8 transition-transform hover:-translate-y-1"
           >
             <div className="relative z-10 space-y-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 text-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider shadow-xs">
-                <Flame className="h-3 w-3 fill-white" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 text-zinc-950 px-3 py-1 text-[11px] font-bold uppercase tracking-wider shadow-xs">
+                <Flame className="h-3 w-3 fill-zinc-950" />
                 Flagship Zone
               </span>
-              <h3 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight leading-tight">
+              <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight">
                 Smartphones & Laptops
               </h3>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                 Official warranty from Apple, Samsung, Asus and Lenovo. Fast same-day dispatch in Dhaka city.
               </p>
             </div>
@@ -89,7 +89,7 @@ export function CategorySpotlightBanner({ initialProducts }: CategorySpotlightBa
             <div className="relative z-10 pt-6">
               <Link
                 href={ROUTES.CATEGORY_DETAIL("smartphones-tablets")}
-                className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-xs sm:text-sm font-bold text-zinc-950 shadow-sm transition-all hover:bg-amber-400 active:scale-95"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-amber-500 px-5 text-xs sm:text-sm font-bold text-zinc-950 shadow-sm transition-colors hover:bg-amber-400 active:scale-95"
               >
                 <span>Explore Collection</span>
                 <ArrowRight className="h-4 w-4" />
@@ -117,7 +117,7 @@ export function CategorySpotlightBanner({ initialProducts }: CategorySpotlightBa
               {Array.from({ length: 4 }).map((_, i) => (
                 <div
                   key={`spotlight-skeleton-${i}`}
-                  className="rounded-3xl border border-border/50 bg-card p-2.5 flex flex-col h-[340px] justify-between"
+                  className="rounded-3xl border border-border/50 bg-card p-3 sm:p-4 flex flex-col h-[340px] justify-between"
                 >
                   <div className="aspect-square w-full rounded-2xl bg-muted/60" />
                   <div className="p-2 space-y-2">

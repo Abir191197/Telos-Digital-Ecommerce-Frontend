@@ -95,7 +95,7 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
             className={cn(
               "flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-all hover:bg-muted/60",
               pathname === ROUTES.HOME
-                ? "font-bold text-amber-600 dark:text-amber-400 bg-muted/40"
+                ? "font-bold text-amber-700 dark:text-amber-400 bg-muted/40"
                 : "text-muted-foreground hover:text-foreground"
             )}
           >
@@ -103,7 +103,7 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
               className={cn(
                 "h-4 w-4 shrink-0 stroke-[2.2]",
                 pathname === ROUTES.HOME
-                  ? "text-amber-500"
+                  ? "text-amber-700 dark:text-amber-400"
                   : "text-muted-foreground"
               )}
             />
@@ -117,14 +117,14 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
             aria-expanded={categoriesOpen}
             className={cn(
               "flex items-center gap-2 rounded-xl bg-transparent hover:bg-muted/60 text-foreground px-3.5 py-2 text-sm font-semibold active:scale-98 focus-visible:outline-none cursor-pointer transition-colors",
-              categoriesOpen && "bg-muted/80 text-amber-600 dark:text-amber-400"
+              categoriesOpen && "bg-muted/80 text-amber-700 dark:text-amber-400"
             )}
           >
             <LayoutGrid
               className={cn(
                 "h-4 w-4 shrink-0 stroke-[2.2] transition-colors",
                 categoriesOpen
-                  ? "text-amber-600 dark:text-amber-400"
+                  ? "text-amber-700 dark:text-amber-400"
                   : "text-muted-foreground"
               )}
             />
@@ -132,7 +132,7 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
             <ChevronDown
               className={cn(
                 "h-4 w-4 shrink-0 transition-transform duration-200 stroke-[2.2] text-muted-foreground",
-                categoriesOpen && "rotate-180 text-amber-600 dark:text-amber-400"
+                categoriesOpen && "rotate-180 text-amber-700 dark:text-amber-400"
               )}
             />
           </button>
@@ -148,9 +148,9 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
                 : "text-amber-700 dark:text-amber-400 hover:bg-amber-500/10"
             )}
           >
-            <Flame className="h-4 w-4 shrink-0 fill-amber-500 text-amber-500 animate-flame" />
+            <Flame className="h-4 w-4 shrink-0 fill-amber-700 text-amber-700 dark:fill-amber-400 dark:text-amber-400 animate-flame" />
             <span>Flash Deals</span>
-            <span className="rounded-full bg-amber-500 text-zinc-950 font-bold px-2 py-0.5 text-[9px] uppercase tracking-wider">
+            <span className="rounded-full bg-amber-500 text-zinc-950 font-bold px-2 py-0.5 text-[10px] uppercase tracking-wider">
               Live
             </span>
           </Link>
@@ -162,7 +162,7 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
             className={cn(
               "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all hover:bg-muted/60",
               pathname.startsWith(ROUTES.BRANDS)
-                ? "font-bold text-amber-600 dark:text-amber-400 bg-muted/40"
+                ? "font-bold text-amber-700 dark:text-amber-400 bg-muted/40"
                 : "text-muted-foreground hover:text-foreground"
             )}
           >
@@ -170,7 +170,7 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
               className={cn(
                 "h-4 w-4 shrink-0 stroke-[2.2]",
                 pathname.startsWith(ROUTES.BRANDS)
-                  ? "text-amber-500"
+                  ? "text-amber-700 dark:text-amber-400"
                   : "text-muted-foreground"
               )}
             />
@@ -190,7 +190,7 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
                   className={cn(
                     "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-all",
                     isCatActive
-                      ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 font-semibold"
+                      ? "bg-amber-500/15 text-amber-700 dark:text-amber-400 font-semibold"
                       : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
                   )}
                 >
@@ -198,7 +198,7 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
                     className={cn(
                       "h-4 w-4 shrink-0 stroke-[2.2]",
                       isCatActive
-                        ? "text-amber-500"
+                        ? "text-amber-700 dark:text-amber-400"
                         : "text-muted-foreground/80"
                     )}
                   />
@@ -208,8 +208,8 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
                       className={cn(
                         "rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-tight",
                         cat.badge === "Hot"
-                          ? "bg-rose-500/10 text-rose-600 dark:text-rose-400"
-                          : "bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                          ? "bg-red-500/10 text-red-700 dark:text-red-400"
+                          : "bg-amber-500/10 text-amber-700 dark:text-amber-400"
                       )}
                     >
                       {cat.badge}
@@ -257,15 +257,12 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
             href={ROUTES.CONTACT}
             className="group flex items-center gap-2 py-1 text-xs font-semibold text-foreground transition-all"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
+            <span className="inline-flex h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400 shrink-0" />
             <Headphones className="h-3.5 w-3.5 text-muted-foreground group-hover:text-foreground transition-colors" />
             <span className="text-muted-foreground group-hover:text-foreground transition-colors">
               Need Help?
             </span>
-            <span className="font-semibold text-amber-600 dark:text-amber-400 group-hover:underline">
+            <span className="font-semibold text-amber-700 dark:text-amber-400 group-hover:underline">
               24/7 Support
             </span>
           </Link>

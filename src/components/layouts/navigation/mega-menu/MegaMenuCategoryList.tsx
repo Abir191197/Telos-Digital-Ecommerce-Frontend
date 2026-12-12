@@ -49,7 +49,7 @@ export function MegaMenuCategoryList({
               className={cn(
                 "group flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-all",
                 isActive
-                  ? "bg-amber-500 text-white font-semibold shadow-xs"
+                  ? "bg-amber-500 text-zinc-950 font-semibold shadow-xs"
                   : "text-foreground hover:bg-muted/70"
               )}
             >
@@ -58,17 +58,17 @@ export function MegaMenuCategoryList({
                   className={cn(
                     "h-4 w-4 shrink-0 transition-colors",
                     isActive
-                      ? "text-white"
-                      : "text-amber-500 group-hover:scale-110"
+                      ? "text-zinc-950"
+                      : "text-amber-700 dark:text-amber-400 group-hover:scale-110"
                   )}
                 />
                 <span className="truncate">{cat.name}</span>
               </span>
               <span
                 className={cn(
-                  "ml-2 text-xs font-medium rounded-full px-1.5 py-0.5 shrink-0",
+                  "ml-2 text-xs font-medium rounded-full px-1.5 py-0.5 shrink-0 tabular-nums",
                   isActive
-                    ? "bg-white/20 text-white"
+                    ? "bg-zinc-950/15 text-zinc-950"
                     : "bg-muted text-muted-foreground group-hover:text-foreground"
                 )}
               >

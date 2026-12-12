@@ -61,11 +61,11 @@ export function PrivacyContentSections() {
       >
         <div className="flex items-start justify-between gap-3 pb-3.5 sm:pb-4 border-b border-border/60">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
               <Lock className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 Section 01
               </span>
               <h2 className="text-lg sm:text-2xl font-black tracking-tight text-foreground leading-snug">
@@ -87,7 +87,7 @@ export function PrivacyContentSections() {
           </p>
           <div className="rounded-xl sm:rounded-2xl bg-muted/40 dark:bg-zinc-800/40 border border-border/60 p-3.5 sm:p-4 space-y-1.5">
             <h4 className="text-xs font-bold text-foreground flex items-center gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
               <span>Entity Commitment</span>
             </h4>
             <p className="text-[11px] sm:text-xs text-muted-foreground">
@@ -108,11 +108,11 @@ export function PrivacyContentSections() {
       >
         <div className="flex items-start justify-between gap-3 pb-3.5 sm:pb-4 border-b border-border/60">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
               <Database className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 Section 02
               </span>
               <h2 className="text-lg sm:text-2xl font-black tracking-tight text-foreground leading-snug">
@@ -168,11 +168,11 @@ export function PrivacyContentSections() {
       >
         <div className="flex items-start justify-between gap-3 pb-3.5 sm:pb-4 border-b border-border/60">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
               <Eye className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 Section 03
               </span>
               <h2 className="text-lg sm:text-2xl font-black tracking-tight text-foreground leading-snug">
@@ -193,7 +193,7 @@ export function PrivacyContentSections() {
             <li className="flex items-start gap-2 sm:gap-2.5">
               <span className="h-1.5 w-1.5 rounded-full bg-amber-500 mt-1.5 sm:mt-2 shrink-0" />
               <span>
-                <strong className="text-foreground font-semibold">Logistics Execution:</strong> Disagreeing parcels to courier dispatch hubs and coordinating doorstep arrival across 64 districts.
+                <strong className="text-foreground font-semibold">Logistics Execution:</strong> Dispatching parcels to courier dispatch hubs and coordinating doorstep arrival across 64 districts.
               </span>
             </li>
             <li className="flex items-start gap-2 sm:gap-2.5">
@@ -223,11 +223,11 @@ export function PrivacyContentSections() {
       >
         <div className="flex items-start justify-between gap-3 pb-3.5 sm:pb-4 border-b border-border/60">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
               <Share2 className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 Section 04
               </span>
               <h2 className="text-lg sm:text-2xl font-black tracking-tight text-foreground leading-snug">
@@ -235,7 +235,7 @@ export function PrivacyContentSections() {
               </h2>
             </div>
           </div>
-          <span className="hidden sm:inline-flex rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider shrink-0">
+          <span className="hidden sm:inline-flex rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider shrink-0">
             Partners
           </span>
         </div>
@@ -249,7 +249,7 @@ export function PrivacyContentSections() {
             <div className="rounded-xl sm:rounded-2xl border border-border/60 bg-muted/30 dark:bg-zinc-800/30 p-3.5 sm:p-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-foreground">Logistics Carriers</span>
-                <span className="text-[11px] font-black text-amber-600 dark:text-amber-400">Delivery Only</span>
+                <span className="text-[11px] font-black text-amber-700 dark:text-amber-400">Delivery Only</span>
               </div>
               <p className="mt-1.5 text-[11px] sm:text-xs text-muted-foreground leading-relaxed">
                 Steadfast, Pathao, RedX, and eCourier receive only recipient names, phone numbers, and destination addresses for delivery completion.
@@ -258,7 +258,7 @@ export function PrivacyContentSections() {
             <div className="rounded-xl sm:rounded-2xl border border-border/60 bg-muted/30 dark:bg-zinc-800/30 p-3.5 sm:p-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-foreground">Payment Gateways</span>
-                <span className="text-[11px] font-black text-blue-600 dark:text-blue-400">PCI-DSS Certified</span>
+                <span className="text-[11px] font-black text-blue-700 dark:text-blue-400">PCI-DSS Certified</span>
               </div>
               <p className="mt-1.5 text-[11px] sm:text-xs text-muted-foreground leading-relaxed">
                 SSLCOMMERZ facilitates card & MFS transactions through encrypted channels authorized by Bangladesh Bank.
@@ -279,11 +279,11 @@ export function PrivacyContentSections() {
       >
         <div className="flex items-start justify-between gap-3 pb-3.5 sm:pb-4 border-b border-border/60">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
               <Server className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 Section 05
               </span>
               <h2 className="text-lg sm:text-2xl font-black tracking-tight text-foreground leading-snug">
@@ -328,11 +328,11 @@ export function PrivacyContentSections() {
       >
         <div className="flex items-start justify-between gap-3 pb-3.5 sm:pb-4 border-b border-border/60">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
               <UserCheck className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 Section 06
               </span>
               <h2 className="text-lg sm:text-2xl font-black tracking-tight text-foreground leading-snug">
@@ -353,7 +353,7 @@ export function PrivacyContentSections() {
             <li className="flex items-start gap-2 sm:gap-2.5">
               <span className="h-1.5 w-1.5 rounded-full bg-amber-500 mt-1.5 sm:mt-2 shrink-0" />
               <span>
-                <strong className="text-foreground font-semibold">Profile Review & Updates:</strong> You can edit phone numbers, secondary shipping addresses, and full names via your <Link href={ROUTES.ACCOUNT} className="text-amber-600 dark:text-amber-400 underline font-semibold">Account Dashboard</Link>.
+                <strong className="text-foreground font-semibold">Profile Review & Updates:</strong> You can edit phone numbers, secondary shipping addresses, and full names via your <Link href={ROUTES.ACCOUNT} className="text-amber-700 dark:text-amber-400 underline font-semibold">Account Dashboard</Link>.
               </span>
             </li>
             <li className="flex items-start gap-2 sm:gap-2.5">
@@ -381,7 +381,7 @@ export function PrivacyContentSections() {
               <HelpCircle className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 Section 07
               </span>
               <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-foreground leading-snug">
@@ -405,7 +405,7 @@ export function PrivacyContentSections() {
               className="group flex flex-col justify-between rounded-xl sm:rounded-2xl border border-border/60 bg-background/80 dark:bg-zinc-800/60 p-3.5 sm:p-4 transition-colors hover:border-amber-500/50 hover:bg-muted/40"
             >
               <div className="flex items-center justify-between">
-                <Mail className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                <Mail className="h-4 w-4 text-amber-700 dark:text-amber-400" />
                 <ExternalLink className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
               <div className="mt-2.5 sm:mt-3">
@@ -419,7 +419,7 @@ export function PrivacyContentSections() {
               className="group flex flex-col justify-between rounded-xl sm:rounded-2xl border border-border/60 bg-background/80 dark:bg-zinc-800/60 p-3.5 sm:p-4 transition-colors hover:border-amber-500/50 hover:bg-muted/40"
             >
               <div className="flex items-center justify-between">
-                <PhoneCall className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <PhoneCall className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
                 <ExternalLink className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
               <div className="mt-2.5 sm:mt-3">
@@ -433,7 +433,7 @@ export function PrivacyContentSections() {
               className="group flex flex-col justify-between rounded-xl sm:rounded-2xl border border-border/60 bg-background/80 dark:bg-zinc-800/60 p-3.5 sm:p-4 transition-colors hover:border-amber-500/50 hover:bg-muted/40"
             >
               <div className="flex items-center justify-between">
-                <FileText className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                <FileText className="h-4 w-4 text-blue-700 dark:text-blue-400" />
                 <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
               </div>
               <div className="mt-2.5 sm:mt-3">
@@ -455,7 +455,7 @@ export function PrivacyContentSections() {
       >
         <Link
           href={ROUTES.TERMS}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-xs font-bold text-muted-foreground hover:text-amber-600 dark:hover:text-amber-400 py-2 transition-colors"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-xs font-bold text-muted-foreground hover:text-amber-700 dark:hover:text-amber-400 py-2 transition-colors"
         >
           <FileText className="h-4 w-4" />
           <span>Review Terms & Conditions</span>

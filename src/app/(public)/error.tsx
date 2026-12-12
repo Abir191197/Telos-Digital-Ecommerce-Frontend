@@ -29,14 +29,14 @@ export default function PublicError({
       <div className="w-full max-w-xl text-center space-y-8">
         {/* Error Icon Badge */}
         <div className="relative inline-flex items-center justify-center">
-          <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/25">
+          <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-red-500/10 text-red-700 dark:text-red-400 border border-red-500/25">
             <AlertTriangle className="h-10 w-10" />
           </div>
         </div>
 
         {/* Heading & Information */}
         <div className="space-y-3 max-w-md mx-auto">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-rose-700 dark:text-rose-400">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-red-500/10 border border-red-500/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-red-700 dark:text-red-400">
             <span>Temporary Technical Glitch</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
@@ -78,7 +78,7 @@ export default function PublicError({
             href={ROUTES.PRODUCTS}
             className="inline-flex items-center justify-center gap-2 rounded-2xl border border-border/80 bg-card hover:bg-muted/60 text-foreground px-5 py-3.5 text-xs sm:text-sm font-bold shadow-xs active:scale-98 transition-all cursor-pointer"
           >
-            <ShoppingBag className="h-4 w-4 text-amber-500" />
+            <ShoppingBag className="h-4 w-4 text-amber-700 dark:text-amber-400" />
             <span>Go to Catalog</span>
           </Link>
         </div>
@@ -86,20 +86,20 @@ export default function PublicError({
         {/* Support Hotline Strip */}
         <div className="pt-6 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
           <div className="flex items-center gap-2">
-            <Headphones className="h-4 w-4 text-amber-500 shrink-0" />
+            <Headphones className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0" />
             <span>Still experiencing trouble? Our support team is ready.</span>
           </div>
           <div className="flex items-center gap-3">
             <a
               href="tel:+8801700000000"
-              className="font-bold text-foreground hover:text-amber-600 transition-colors"
+              className="font-bold text-foreground hover:text-amber-700 dark:hover:text-amber-400 transition-colors tabular-nums"
             >
               +880 1700-000000
             </a>
-            <span className="text-border">•</span>
+            <span className="text-border">|</span>
             <Link
               href={ROUTES.CONTACT}
-              className="font-bold text-amber-600 hover:underline inline-flex items-center gap-1"
+              className="font-bold text-amber-700 dark:text-amber-400 hover:underline inline-flex items-center gap-1"
             >
               <LifeBuoy className="h-3.5 w-3.5" />
               <span>Help Center</span>

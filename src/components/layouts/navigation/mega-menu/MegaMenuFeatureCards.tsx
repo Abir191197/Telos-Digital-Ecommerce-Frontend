@@ -13,15 +13,15 @@ export function MegaMenuFeatureCards({
   onClose,
 }: MegaMenuFeatureCardsProps) {
   return (
-    <div className="md:col-span-3 lg:col-span-3 p-3.5 flex flex-col justify-between gap-3 bg-card">
+    <div className="md:col-span-3 lg:col-span-3 p-4 flex flex-col justify-between gap-3 bg-card">
       {/* Card 1: Explore All Products */}
-      <div className="flex-1 flex flex-col justify-between rounded-2xl bg-gradient-to-br from-amber-500/16 via-orange-500/10 to-amber-500/5 p-4 shadow-[0_4px_16px_-4px_rgba(0,0,0,0.06),0_2px_6px_-2px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.45),0_2px_8px_-2px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_14px_30px_-6px_rgba(0,0,0,0.65)] hover:-translate-y-1 transition-all duration-300 hover:from-amber-500/20 hover:via-orange-500/12">
+      <div className="flex-1 flex flex-col justify-between rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] dark:bg-amber-500/[0.08] p-4 transition-colors">
         <div>
-          <div className="flex items-center justify-between mb-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-card/90 backdrop-blur-xs shadow-xs text-amber-500">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-card border border-border/60 shadow-2xs text-amber-700 dark:text-amber-400">
               <Package className="h-5 w-5 stroke-[2.2]" />
             </div>
-            <span className="rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 px-2 py-0.5 text-[10px] font-bold">
+            <span className="rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 px-2 py-0.5 text-[10px] font-bold tabular-nums">
               250+ Items
             </span>
           </div>
@@ -36,7 +36,7 @@ export function MegaMenuFeatureCards({
           <Link
             href={ROUTES.PRODUCTS}
             onClick={onClose}
-            className="group flex w-full items-center justify-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-3 py-2 text-xs font-bold shadow-xs transition-all hover:shadow-md hover:shadow-amber-500/20 active:scale-95"
+            className="group flex w-full items-center justify-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-3 py-2 text-xs font-bold shadow-xs transition-colors active:scale-95"
           >
             <span>Browse Catalog</span>
             <ArrowRight className="h-3.5 w-3.5 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-1" />
@@ -45,13 +45,13 @@ export function MegaMenuFeatureCards({
       </div>
 
       {/* Card 2: Full Category Directory */}
-      <div className="flex-1 flex flex-col justify-between rounded-2xl bg-gradient-to-br from-indigo-500/12 via-slate-500/8 to-muted/50 dark:from-indigo-500/15 dark:via-zinc-800/60 dark:to-muted/30 p-4 shadow-[0_4px_16px_-4px_rgba(0,0,0,0.06),0_2px_6px_-2px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.45),0_2px_8px_-2px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_14px_30px_-6px_rgba(0,0,0,0.65)] hover:-translate-y-1 transition-all duration-300 hover:from-indigo-500/16 hover:via-slate-500/12">
+      <div className="flex-1 flex flex-col justify-between rounded-2xl border border-border/70 bg-muted/40 dark:bg-zinc-900/70 p-4 transition-colors">
         <div>
-          <div className="flex items-center justify-between mb-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-card/90 backdrop-blur-xs shadow-xs text-indigo-500 dark:text-indigo-400">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#18181b] text-amber-400 dark:bg-zinc-800 shadow-2xs">
               <LayoutGrid className="h-5 w-5 stroke-[2.2]" />
             </div>
-            <span className="rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 text-[10px] font-bold">
+            <span className="rounded-full bg-muted text-foreground border border-border/60 px-2 py-0.5 text-[10px] font-bold tabular-nums">
               {categoryCount} Aisles
             </span>
           </div>
@@ -66,7 +66,7 @@ export function MegaMenuFeatureCards({
           <Link
             href={ROUTES.CATEGORIES}
             onClick={onClose}
-            className="group flex w-full items-center justify-center gap-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-950 px-3 py-2 text-xs font-bold shadow-xs transition-all active:scale-95"
+            className="group flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#18181b] hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-950 px-3 py-2 text-xs font-bold shadow-xs transition-colors active:scale-95"
           >
             <span>All Categories</span>
             <ArrowRight className="h-3.5 w-3.5 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-1" />

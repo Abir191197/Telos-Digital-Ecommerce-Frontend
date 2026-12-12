@@ -146,7 +146,7 @@ export function BrandDetailView({
 
               {/* Single Clean Count Pill (right-aligned on both mobile & desktop) */}
               <div className="inline-flex items-center gap-1.5 shrink-0 rounded-full bg-secondary/80 dark:bg-zinc-800/80 px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-foreground tabular-nums">
-                <Package className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+                <Package className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
                 <span>
                   {brandProducts.length}{" "}
                   <span className="hidden sm:inline">

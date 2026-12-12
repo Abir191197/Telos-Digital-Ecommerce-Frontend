@@ -11,61 +11,8 @@ import {
   LayoutGrid,
   ChevronLeft,
   ChevronRight,
-  Sparkles,
 } from "lucide-react";
 import { getCategoryIcon } from "@/components/categories/categoryConfig";
-
-// Subtle ambient accent themes per category slot
-const THEME_ACCENTS = [
-  {
-    gradient: "from-amber-500/20 via-orange-500/10 to-transparent",
-    glow: "group-hover:bg-amber-500/20",
-    pill: "bg-amber-500/15 text-amber-600 dark:text-amber-400",
-    iconColor: "text-amber-500 group-hover:text-amber-400",
-  },
-  {
-    gradient: "from-sky-500/20 via-blue-500/10 to-transparent",
-    glow: "group-hover:bg-sky-500/20",
-    pill: "bg-sky-500/15 text-sky-600 dark:text-sky-400",
-    iconColor: "text-sky-500 group-hover:text-sky-400",
-  },
-  {
-    gradient: "from-rose-500/20 via-pink-500/10 to-transparent",
-    glow: "group-hover:bg-rose-500/20",
-    pill: "bg-rose-500/15 text-rose-600 dark:text-rose-400",
-    iconColor: "text-rose-500 group-hover:text-rose-400",
-  },
-  {
-    gradient: "from-purple-500/20 via-indigo-500/10 to-transparent",
-    glow: "group-hover:bg-purple-500/20",
-    pill: "bg-purple-500/15 text-purple-600 dark:text-purple-400",
-    iconColor: "text-purple-500 group-hover:text-purple-400",
-  },
-  {
-    gradient: "from-emerald-500/20 via-teal-500/10 to-transparent",
-    glow: "group-hover:bg-emerald-500/20",
-    pill: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
-    iconColor: "text-emerald-500 group-hover:text-emerald-400",
-  },
-  {
-    gradient: "from-cyan-500/20 via-blue-500/10 to-transparent",
-    glow: "group-hover:bg-cyan-500/20",
-    pill: "bg-cyan-500/15 text-cyan-600 dark:text-cyan-400",
-    iconColor: "text-cyan-500 group-hover:text-cyan-400",
-  },
-  {
-    gradient: "from-violet-500/20 via-fuchsia-500/10 to-transparent",
-    glow: "group-hover:bg-violet-500/20",
-    pill: "bg-violet-500/15 text-violet-600 dark:text-violet-400",
-    iconColor: "text-violet-500 group-hover:text-violet-400",
-  },
-  {
-    gradient: "from-orange-500/20 via-amber-500/10 to-transparent",
-    glow: "group-hover:bg-orange-500/20",
-    pill: "bg-orange-500/15 text-orange-600 dark:text-orange-400",
-    iconColor: "text-orange-500 group-hover:text-orange-400",
-  },
-];
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -189,9 +136,8 @@ export function QuickCategoryBar({ initialCategories }: QuickCategoryBarProps) {
           viewport={{ once: true, amount: 0.15 }}
           className="flex lg:grid lg:grid-cols-8 gap-4 overflow-x-auto lg:overflow-visible py-2 -my-2 scrollbar-none scroll-smooth snap-x snap-mandatory"
         >
-          {topCategories.map((cat, idx) => {
+          {topCategories.map((cat) => {
             const Icon = getCategoryIcon(cat.icon);
-            const theme = THEME_ACCENTS[idx % THEME_ACCENTS.length];
 
             return (
               <m.div
@@ -215,21 +161,21 @@ export function QuickCategoryBar({ initialCategories }: QuickCategoryBarProps) {
                           fill
                           sizes="44px"
                           className="object-cover"
-                          fallbackIcon={<Icon className={`h-6 w-6 ${theme.iconColor}`} />}
+                          fallbackIcon={<Icon className="h-6 w-6 text-amber-700 dark:text-amber-400" />}
                           containerClassName="p-0 bg-transparent"
                         />
                       </div>
                     ) : (
-                      <Icon className={`h-7 w-7 ${theme.iconColor}`} />
+                      <Icon className="h-7 w-7 text-amber-700 dark:text-amber-400" />
                     )}
                   </div>
 
                   {/* Details */}
                   <div className="relative z-10 w-full flex flex-col items-center gap-1 mt-auto">
-                    <span className="text-xs sm:text-[13px] font-bold text-foreground group-hover:text-foreground line-clamp-1 w-full tracking-tight">
+                    <span className="text-xs sm:text-[13px] font-bold text-foreground group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors line-clamp-1 w-full tracking-tight">
                       {cat.name}
                     </span>
-                    <span className="text-[10px] sm:text-[11px] font-medium text-muted-foreground/80">
+                    <span className="text-[10px] sm:text-[11px] font-medium text-muted-foreground tabular-nums">
                       {cat.itemCount || 0} items
                     </span>
                   </div>

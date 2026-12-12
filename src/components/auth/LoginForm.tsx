@@ -205,7 +205,7 @@ export function LoginForm() {
   };
 
   return (
-    <div className="relative w-full overflow-hidden bg-background lg:bg-gradient-to-r lg:from-amber-500/[0.04] lg:via-amber-500/[0.01] lg:to-background dark:lg:from-amber-950/15 dark:lg:via-zinc-950 dark:lg:to-background">
+    <div className="relative w-full overflow-hidden bg-background">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-16 min-h-[calc(100vh-8rem)] flex items-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
           
@@ -230,7 +230,7 @@ export function LoginForm() {
                 </span>
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.12]">
-                Curated electronics, <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-600 dark:from-amber-400 dark:to-orange-400">guaranteed origin.</span>
+                Curated electronics, <span className="text-amber-700 dark:text-amber-400">guaranteed origin.</span>
               </h1>
               <p className="text-sm sm:text-base text-muted-foreground font-normal leading-relaxed">
                 Connect your account to inspect warranty certificates, live parcel dispatches, and priority fulfillment across Bangladesh.
@@ -274,7 +274,17 @@ export function LoginForm() {
 
           {/* Right Hero Form: Pure Seamless Layout (No container card) */}
           <div className="lg:col-span-6 xl:col-span-6 flex justify-center lg:justify-end">
-            <div className="w-full max-w-md space-y-7">
+            <div className="w-full max-w-md space-y-6">
+              {/* Mobile Brand Identity */}
+              <div className="lg:hidden">
+                <Link
+                  href={ROUTES.HOME}
+                  className="inline-flex items-center transition-opacity hover:opacity-85"
+                >
+                  <Logo size={34} />
+                </Link>
+              </div>
+
               {/* Header */}
               <div className="space-y-1.5">
                 <span className="text-[10px] font-bold tracking-widest uppercase text-amber-700 dark:text-amber-400 font-mono">
@@ -289,15 +299,15 @@ export function LoginForm() {
               </div>
 
             {/* Minimal Demo Access Bar */}
-            <div className="relative overflow-hidden rounded-xl border border-amber-500/25 bg-gradient-to-br from-amber-500/10 via-amber-400/[0.04] to-orange-500/[0.08] dark:from-amber-500/15 dark:via-zinc-900/60 dark:to-orange-500/10 p-3.5 transition-colors">
-              <div className="flex items-center justify-between gap-2 mb-2.5">
+            <div className="relative overflow-hidden rounded-2xl border border-amber-500/25 bg-card storefront-surface p-4 transition-colors">
+              <div className="flex items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                   <span className="text-xs font-semibold text-foreground tracking-tight">
                     Instant Demo Login
                   </span>
                 </div>
-                <span className="text-[10px] font-mono text-amber-800/80 dark:text-amber-400/80 uppercase tracking-wider font-medium">
+                <span className="text-[10px] font-mono text-amber-700 dark:text-amber-400 uppercase tracking-wider font-semibold">
                   1-Click Sign In
                 </span>
               </div>
@@ -418,7 +428,7 @@ export function LoginForm() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full h-10 flex items-center justify-center gap-2 rounded-lg bg-foreground text-background hover:bg-amber-500 hover:text-zinc-950 text-xs sm:text-sm font-semibold transition-colors duration-200 active:scale-[0.99] cursor-pointer disabled:opacity-50"
+                  className="w-full h-10 flex items-center justify-center gap-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs sm:text-sm font-semibold transition-colors duration-200 active:scale-[0.99] cursor-pointer disabled:opacity-50"
                 >
                   <span>{isLoading ? "Signing in..." : "Continue"}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -443,7 +453,7 @@ export function LoginForm() {
                 Don&apos;t have an account?{" "}
                 <Link
                   href={registerHref}
-                  className="font-semibold text-foreground hover:underline"
+                  className="font-semibold text-amber-700 dark:text-amber-400 hover:underline"
                 >
                   Create account
                 </Link>

@@ -103,7 +103,7 @@ export function PrivacySidebar({
                   className={cn(
                     "h-3 w-3 shrink-0 transition-transform duration-200",
                     isSelected
-                      ? "text-amber-600 dark:text-amber-400 translate-x-0.5"
+                      ? "text-amber-700 dark:text-amber-400 translate-x-0.5"
                       : "opacity-0 group-hover:opacity-100"
                   )}
                 />
@@ -123,7 +123,7 @@ export function PrivacySidebar({
             </p>
             <Link
               href={ROUTES.CONTACT}
-              className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-black text-amber-600 dark:text-amber-400 hover:underline"
+              className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-black text-amber-700 dark:text-amber-400 hover:underline"
             >
               <span>Contact Security Team</span>
               <ArrowRight className="h-3 w-3" />

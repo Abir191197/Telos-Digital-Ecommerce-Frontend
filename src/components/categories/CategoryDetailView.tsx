@@ -104,19 +104,19 @@ export function CategoryDetailView({
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
                         {/* Category Icon Badge */}
-                        <div className="absolute bottom-2 left-2 flex h-7 w-7 items-center justify-center rounded-xl bg-background/90 text-amber-500 border border-border/50">
+                        <div className="absolute bottom-2 left-2 flex h-7 w-7 items-center justify-center rounded-xl bg-background/90 text-amber-700 dark:text-amber-400 border border-border/50">
                           <SisterIcon className="h-3.5 w-3.5" />
                         </div>
                       </div>
 
                       {/* Card Bottom Meta */}
                       <div className="p-3">
-                        <span className="block text-xs font-bold text-foreground line-clamp-1 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                        <span className="block text-xs font-bold text-foreground line-clamp-1 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors">
                           {sister.name}
                         </span>
-                        <div className="mt-1.5 flex items-center justify-between gap-1 text-[11px] text-muted-foreground font-medium">
+                        <div className="mt-1.5 flex items-center justify-between gap-1 text-[11px] text-muted-foreground font-medium tabular-nums">
                           <span>{sister.itemCount} items</span>
-                          <ArrowUpRight className="h-3.5 w-3.5 text-amber-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          <ArrowUpRight className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </div>
                       </div>
                     </Link>

@@ -128,7 +128,7 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
               <div className="min-w-0 flex-1">
                 <div className="mb-1 flex items-center">
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider leading-none text-amber-700 dark:text-amber-400">
-                    <Flame className="h-3.5 w-3.5 shrink-0 fill-amber-500 text-amber-500" />
+                    <Flame className="h-3.5 w-3.5 shrink-0 fill-amber-700 text-amber-700 dark:fill-amber-400 dark:text-amber-400" />
                     <span>Limited-Time Offers</span>
                   </span>
                 </div>

@@ -31,12 +31,12 @@ export function AuthenticityGuaranteeBanner() {
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-start sm:items-center gap-4">
-            <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
+            <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
               <ShieldCheck className="h-6 w-6 sm:h-7 sm:w-7" />
             </div>
 
             <div className="space-y-1">
-              <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 100% Genuine Devices · Official Guarantee
               </span>
               <h3 className="text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-foreground">

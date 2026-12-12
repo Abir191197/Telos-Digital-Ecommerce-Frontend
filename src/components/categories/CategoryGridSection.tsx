@@ -33,7 +33,7 @@ export function CategoryGridSection({
     >
       {displayedCategories.length === 0 ? (
         <div className="rounded-3xl bg-card p-10 text-center storefront-surface max-w-md mx-auto space-y-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-500 mx-auto">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-700 dark:text-amber-400 mx-auto">
             <Tag className="h-6 w-6" />
           </div>
           <h3 className="text-lg font-bold text-foreground">
@@ -52,7 +52,7 @@ export function CategoryGridSection({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
           {displayedCategories.map((cat, idx) => (
             <CategoryCardItem key={cat.id} category={cat} index={idx} />
           ))}
@@ -89,12 +89,12 @@ export function CategoryGridSection({
       >
         {hasMore ? (
           <div className="flex items-center gap-2 py-3 px-5 rounded-full bg-card border border-border/70 shadow-xs text-xs font-semibold text-foreground">
-            <Loader2 className="h-4 w-4 animate-spin text-amber-500" />
+            <Loader2 className="h-4 w-4 animate-spin text-amber-700 dark:text-amber-400" />
             <span>Loading next categories...</span>
           </div>
         ) : totalFilteredCount > INITIAL_BATCH_SIZE ? (
-          <div className="flex items-center gap-1.5 py-4 text-xs font-medium text-muted-foreground/80">
-            <CheckCircle2 className="h-4 w-4 text-amber-500" />
+          <div className="flex items-center gap-1.5 py-4 text-xs font-medium text-muted-foreground tabular-nums">
+            <CheckCircle2 className="h-4 w-4 text-amber-700 dark:text-amber-400" />
             <span>All {totalFilteredCount} categories loaded</span>
           </div>
         ) : null}

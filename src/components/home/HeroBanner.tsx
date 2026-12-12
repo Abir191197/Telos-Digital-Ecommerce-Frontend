@@ -21,7 +21,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     ctaLink: ROUTES.PRODUCTS,
     secondaryCtaText: "Browse categories",
     secondaryCtaLink: ROUTES.CATEGORIES,
-    accentColor: "from-rose-500 via-amber-400 to-rose-400",
+    accentColor: "from-amber-500 to-amber-400",
     tag: "Verified Sellers",
     imageSrc: "/images/hero/headset-mouse.png",
     imageAlt: "Pro Esports Gaming Headset & Audio Gear",
@@ -39,7 +39,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     ctaLink: ROUTES.CATEGORY_DETAIL("smartphones-tablets"),
     secondaryCtaText: "Browse categories",
     secondaryCtaLink: ROUTES.CATEGORIES,
-    accentColor: "from-amber-400 via-orange-400 to-yellow-300",
+    accentColor: "from-amber-500 to-amber-400",
     tag: "Up to 35% OFF",
     imageSrc: "/images/hero/electronics.png",
     imageAlt: "Premium Laptop, Smartphone and Wireless Headphones",
@@ -57,7 +57,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     ctaLink: ROUTES.CATEGORY_DETAIL("smartwatches-wearables"),
     secondaryCtaText: "Browse categories",
     secondaryCtaLink: ROUTES.CATEGORIES,
-    accentColor: "from-sky-400 via-blue-400 to-indigo-300",
+    accentColor: "from-amber-500 to-amber-400",
     tag: "Free Shipping",
     imageSrc: "/images/hero/smartwatch.png",
     imageAlt: "Smartwatch with AMOLED display and wireless earbuds",
@@ -92,22 +92,10 @@ export function HeroBanner({ autoSwipeDurationMs = 3800 }: HeroBannerProps) {
         <div className="flex flex-col lg:flex-row gap-4 items-stretch justify-center">
           {/* Main Featured Hero Card */}
           <div
-            className="flex-1 min-w-0 relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#fcfaf6] via-[#fbf8f3] to-[#f6efe5] dark:from-zinc-900/85 dark:via-zinc-900/80 dark:to-zinc-950/90 backdrop-blur-xl text-zinc-900 dark:text-white p-4 sm:p-8 lg:p-12 storefront-surface border-0 transition-all"
+            className="flex-1 min-w-0 relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl bg-card dark:bg-[#141417] text-zinc-900 dark:text-white p-5 sm:p-8 lg:p-10 storefront-surface border-0 transition-all"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
-              {/* Static Ambient Glow 1 */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-24 -left-20 h-80 w-80 rounded-full bg-amber-400/25 dark:bg-amber-500/15 opacity-25 blur-[90px]"
-              />
-
-              {/* Static Ambient Glow 2 */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-24 right-1/4 h-80 w-80 rounded-full bg-rose-400/20 dark:bg-rose-500/15 opacity-20 blur-[90px]"
-              />
-
               <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-8 items-center flex-1">
                 {/* Left Content Column */}
                 <HeroContentBlock />
