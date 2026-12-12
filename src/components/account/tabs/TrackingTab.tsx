@@ -207,7 +207,7 @@ export function TrackingTab({ orders }: TrackingTabProps) {
 
       {/* ── 3. Active Order Milestones Radar Card ── */}
       {!selectedOrder ? (
-        <div className="py-16 px-6 text-center rounded-2xl border border-dashed border-border/80 bg-card/40 p-8 space-y-3">
+        <div className="py-16 px-6 text-center rounded-2xl bg-card storefront-surface space-y-3">
           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-muted text-muted-foreground mx-auto">
             <Truck className="h-5 w-5 stroke-[1.8]" />
           </div>
@@ -217,16 +217,15 @@ export function TrackingTab({ orders }: TrackingTabProps) {
           </p>
         </div>
       ) : (
-        <div className="rounded-2xl border border-border/70 bg-card p-5 sm:p-7 space-y-6 shadow-xs">
+        <div className="rounded-2xl bg-card p-4 sm:p-6 space-y-6 storefront-surface">
           {/* Header Row: Order ID, Date, Total & Courier Code */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border/50">
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="font-mono font-bold text-sm sm:text-base text-foreground tabular-nums">
                   Order #{selectedOrder.orderNumber}
                 </span>
-                <span className="text-xs text-muted-foreground">•</span>
-                <span className="text-xs text-muted-foreground">
+                <span className="text-xs text-muted-foreground tabular-nums">
                   {new Date(selectedOrder.createdAt).toLocaleDateString("en-US", {
                     month: "short",
                     day: "numeric",
@@ -241,7 +240,7 @@ export function TrackingTab({ orders }: TrackingTabProps) {
 
             {/* Courier Tracking Pill */}
             {selectedOrder.trackingNumber && (
-              <div className="flex items-center gap-2.5 bg-muted/30 dark:bg-muted/40 px-3 py-2 rounded-2xl border border-border/60 self-start sm:self-auto">
+              <div className="flex items-center gap-3 bg-muted/30 dark:bg-muted/40 px-3 py-2 rounded-2xl border border-border/60 self-start sm:self-auto">
                 <div className="flex flex-col text-left">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                     {selectedOrder.courierName || "Courier"} Tracking
@@ -298,18 +297,18 @@ export function TrackingTab({ orders }: TrackingTabProps) {
                           ? "bg-amber-500 text-zinc-950 ring-4 ring-amber-500/15"
                           : isComplete
                           ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
-                          : "bg-muted/60 dark:bg-zinc-800/60 text-muted-foreground/60"
+                          : "bg-muted/60 dark:bg-zinc-800/60 text-muted-foreground"
                       )}
                     >
                       <Icon className="h-4.5 w-4.5 stroke-[2]" />
                       {isComplete && (
-                        <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-white ring-2 ring-card">
+                        <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-700 text-white ring-2 ring-card">
                           <Check className="h-2.5 w-2.5 stroke-[3.5]" />
                         </span>
                       )}
                     </div>
 
-                    <div className="mt-2.5 space-y-0.5 relative z-10 px-1">
+                    <div className="mt-3 space-y-0.5 relative z-10 px-1">
                       <span
                         className={cn(
                           "text-xs font-semibold block transition-colors",
@@ -325,7 +324,7 @@ export function TrackingTab({ orders }: TrackingTabProps) {
                       <span className="text-[10px] text-muted-foreground block max-w-[120px] mx-auto">
                         {step.desc}
                       </span>
-                      <span className="text-[10px] font-mono text-muted-foreground/80 block">
+                      <span className="text-[10px] font-mono text-muted-foreground block tabular-nums">
                         {step.time}
                       </span>
                     </div>
@@ -343,7 +342,7 @@ export function TrackingTab({ orders }: TrackingTabProps) {
                 const nextStepComplete = idx + 1 <= (selectedOrder.status === "delivered" ? 3 : selectedOrder.status === "shipped" ? 2 : selectedOrder.status === "processing" ? 1 : 0);
 
                 return (
-                  <div key={step.title} className="relative flex items-start gap-3.5">
+                  <div key={step.title} className="relative flex items-start gap-4">
                     {/* Vertical connector line segment */}
                     {!isLast && (
                       <div
@@ -363,12 +362,12 @@ export function TrackingTab({ orders }: TrackingTabProps) {
                           ? "bg-amber-500 text-zinc-950 ring-4 ring-amber-500/15"
                           : isComplete
                           ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
-                          : "bg-muted/60 dark:bg-zinc-800/60 text-muted-foreground/60"
+                          : "bg-muted/60 dark:bg-zinc-800/60 text-muted-foreground"
                       )}
                     >
                       <Icon className="h-4 w-4 stroke-[2]" />
                       {isComplete && (
-                        <span className="absolute -bottom-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-500 text-white ring-2 ring-card">
+                        <span className="absolute -bottom-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-700 text-white ring-2 ring-card">
                           <Check className="h-2 w-2 stroke-[3.5]" />
                         </span>
                       )}

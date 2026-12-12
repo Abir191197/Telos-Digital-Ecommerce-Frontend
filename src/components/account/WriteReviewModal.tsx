@@ -88,11 +88,11 @@ export function WriteReviewModal({
 
   return (
     <div className="fixed inset-0 z-70 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border-t sm:border-none border-border/60 bg-card shadow-2xl flex flex-col max-h-[85dvh] sm:max-h-[90vh] overflow-hidden relative animate-in slide-in-from-bottom sm:slide-in-from-bottom-0 sm:zoom-in-95">
+      <div className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-card storefront-surface flex flex-col max-h-[85dvh] sm:max-h-[90vh] overflow-hidden relative animate-in slide-in-from-bottom sm:slide-in-from-bottom-0 sm:zoom-in-95">
         {/* Fixed Header */}
-        <div className="p-4 sm:p-5 border-b border-border/60 flex items-center justify-between shrink-0 bg-background">
+        <div className="p-4 sm:p-6 border-b border-border/60 flex items-center justify-between shrink-0 bg-card">
           <div className="min-w-0 pr-2">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-400 mb-1">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-400 mb-1">
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>Verified Customer Review</span>
             </div>
@@ -111,7 +111,7 @@ export function WriteReviewModal({
         </div>
 
         {/* Scrollable Form Body */}
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 overscroll-contain">
+        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 overscroll-contain">
           {errorMsg && (
             <div className="p-3 rounded-2xl bg-destructive/10 border border-destructive/20 text-destructive text-xs flex items-center gap-2">
               <AlertCircle className="h-4 w-4 shrink-0" />

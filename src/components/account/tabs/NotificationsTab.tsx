@@ -13,7 +13,7 @@ export function NotificationsTab({ user }: NotificationsTabProps) {
   const [notifPromos, setNotifPromos] = useState(false);
 
   return (
-    <div className="rounded-2xl border border-border/70 bg-card p-6 sm:p-7 space-y-6 shadow-xs">
+    <div className="space-y-4 sm:space-y-6">
       <div className="border-b border-border/50 pb-4">
         <h3 className="text-base sm:text-lg font-bold text-foreground">
           Notification Alerts
@@ -23,8 +23,8 @@ export function NotificationsTab({ user }: NotificationsTabProps) {
         </p>
       </div>
 
-      <div className="space-y-3">
-        <label className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-border/60 hover:bg-muted/40 transition-colors cursor-pointer">
+      <div className="rounded-2xl bg-card p-4 sm:p-6 space-y-3 storefront-surface">
+        <label className="flex items-center justify-between gap-3 p-4 rounded-xl border border-border/60 hover:bg-muted/40 transition-colors cursor-pointer">
           <div>
             <p className="text-xs font-bold text-foreground">
               SMS Order Tracking Alerts
@@ -41,7 +41,7 @@ export function NotificationsTab({ user }: NotificationsTabProps) {
           />
         </label>
 
-        <label className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-border/60 hover:bg-muted/40 transition-colors cursor-pointer">
+        <label className="flex items-center justify-between gap-3 p-4 rounded-xl border border-border/60 hover:bg-muted/40 transition-colors cursor-pointer">
           <div>
             <p className="text-xs font-bold text-foreground">
               Email Invoices & Receipts
@@ -58,7 +58,7 @@ export function NotificationsTab({ user }: NotificationsTabProps) {
           />
         </label>
 
-        <label className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-border/60 hover:bg-muted/40 transition-colors cursor-pointer">
+        <label className="flex items-center justify-between gap-3 p-4 rounded-xl border border-border/60 hover:bg-muted/40 transition-colors cursor-pointer">
           <div>
             <p className="text-xs font-bold text-foreground">
               Promotions & Flash Sale Alerts

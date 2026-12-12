@@ -79,7 +79,7 @@ export function ReturnRequestModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="w-full max-w-lg rounded-2xl border-none bg-card p-6 sm:p-7 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto relative">
+      <div className="w-full max-w-lg rounded-3xl bg-card p-6 storefront-surface space-y-4 max-h-[90vh] overflow-y-auto relative">
         <button
           type="button"
           onClick={onClose}
@@ -258,14 +258,14 @@ export function ReturnRequestModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-2.5 rounded-xl border border-border/80 text-xs font-bold text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+              className="flex-1 py-2 rounded-xl border border-border/80 text-xs font-bold text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-semibold transition-colors active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+              className="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-semibold transition-colors active:scale-[0.98] disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? "Submitting..." : "Submit Return Ticket"}
             </button>

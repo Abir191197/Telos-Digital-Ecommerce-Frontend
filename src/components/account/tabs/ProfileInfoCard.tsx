@@ -66,9 +66,9 @@ export function ProfileInfoCard({
   };
 
   return (
-    <div className="rounded-2xl border border-border/70 bg-card p-5 sm:p-7 shadow-xs relative overflow-hidden">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5 border-b border-border/50 pb-5 sm:pb-6">
-        <div className="flex items-center gap-3.5 sm:gap-4">
+    <div className="rounded-2xl bg-card p-4 sm:p-6 storefront-surface relative overflow-hidden">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/50 pb-4 sm:pb-6">
+        <div className="flex items-center gap-3 sm:gap-4">
           <div className="relative group shrink-0">
             <input
               type="file"
@@ -115,7 +115,7 @@ export function ProfileInfoCard({
               <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-foreground truncate max-w-[200px] sm:max-w-none">
                 {isEditingProfile ? (profileName || "Your Name") : user.name}
               </h2>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 px-2 sm:px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold shrink-0">
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold shrink-0">
                 <ShieldCheck className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 Verified
               </span>
@@ -149,23 +149,23 @@ export function ProfileInfoCard({
       </div>
 
       {profileSaved && (
-        <div className="mt-4 sm:mt-5 flex items-center gap-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 p-3 sm:p-3.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 animate-in fade-in">
+        <div className="mt-4 flex items-center gap-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 p-3 sm:p-4 text-xs font-semibold text-emerald-700 dark:text-emerald-400 animate-in fade-in">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>Profile information saved successfully!</span>
         </div>
       )}
 
       {(avatarError || profileError) && (
-        <div className="mt-4 sm:mt-5 flex items-center gap-2 rounded-xl bg-red-500/15 border border-red-500/40 p-3 sm:p-3.5 text-xs font-semibold text-red-700 dark:text-red-400 animate-in fade-in">
+        <div className="mt-4 flex items-center gap-2 rounded-xl bg-red-500/15 border border-red-500/40 p-3 sm:p-4 text-xs font-semibold text-red-700 dark:text-red-400 animate-in fade-in">
           <X className="h-4 w-4 shrink-0" />
           <span>{avatarError || profileError}</span>
         </div>
       )}
 
-      <form onSubmit={onSubmit} className="mt-5 sm:mt-6 space-y-4 sm:space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5">
+      <form onSubmit={onSubmit} className="mt-4 sm:mt-6 space-y-4 sm:space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
           {/* Full Name */}
-          <div className="rounded-xl sm:rounded-2xl border border-border/70 bg-background/60 p-3.5 sm:p-4 space-y-2 transition-all">
+          <div className="rounded-xl sm:rounded-2xl border border-border/70 bg-background/60 p-4 space-y-2 transition-all">
             <div className="flex items-center justify-between">
               <label className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                 <User className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />
@@ -190,7 +190,7 @@ export function ProfileInfoCard({
                 value={profileName}
                 onChange={(e) => setProfileName(e.target.value)}
                 placeholder="Enter your full name"
-                className="h-10 sm:h-11 w-full rounded-xl border border-amber-500/80 bg-background px-3 sm:px-3.5 text-sm font-semibold text-foreground focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none"
+                className="h-10 sm:h-11 w-full rounded-xl border border-amber-500/80 bg-background px-3 sm:px-4 text-sm font-semibold text-foreground focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none"
               />
             ) : (
               <p className="text-sm font-bold text-foreground py-0.5 sm:py-1 truncate">
@@ -200,7 +200,7 @@ export function ProfileInfoCard({
           </div>
 
           {/* Phone Number */}
-          <div className="rounded-xl sm:rounded-2xl border border-border/70 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 sm:space-y-2 transition-all">
+          <div className="rounded-xl sm:rounded-2xl border border-border/70 bg-muted/20 p-4 space-y-1.5 sm:space-y-2 transition-all">
             <div className="flex items-center justify-between">
               <label className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                 <Phone className="h-3.5 w-3.5 text-muted-foreground" />
@@ -211,7 +211,7 @@ export function ProfileInfoCard({
                 <span>Locked</span>
               </span>
             </div>
-            <p className="text-sm font-bold font-mono text-foreground py-0.5 sm:py-1 truncate">
+            <p className="text-sm font-bold font-mono text-foreground py-0.5 sm:py-1 truncate tabular-nums">
               {user.phone || "Not provided"}
             </p>
             <p className="text-[10px] sm:text-[11px] text-muted-foreground">
@@ -220,7 +220,7 @@ export function ProfileInfoCard({
           </div>
 
           {/* Email Address */}
-          <div className="rounded-xl sm:rounded-2xl border border-border/70 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 sm:space-y-2 md:col-span-2">
+          <div className="rounded-xl sm:rounded-2xl border border-border/70 bg-muted/20 p-4 space-y-1.5 sm:space-y-2 md:col-span-2">
             <div className="flex items-center justify-between">
               <label className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                 <Mail className="h-3.5 w-3.5 text-muted-foreground" />
@@ -241,17 +241,17 @@ export function ProfileInfoCard({
         </div>
 
         {isEditingProfile && (
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5 sm:gap-3 pt-3 sm:pt-4 border-t border-border/60">
+          <div className="flex flex-nowrap items-center sm:justify-end gap-3 pt-4 border-t border-border/60">
             <button
               type="button"
               onClick={onCancel}
-              className="w-full sm:w-auto rounded-xl border border-border/80 px-4 py-2.5 text-xs font-bold text-muted-foreground hover:bg-muted hover:text-foreground transition-all cursor-pointer text-center"
+              className="flex-1 sm:flex-initial rounded-xl border border-border/80 px-4 py-2 text-xs font-bold text-muted-foreground hover:bg-muted hover:text-foreground transition-all cursor-pointer text-center whitespace-nowrap"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 py-2.5 text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] text-center"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-4 py-2 text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] text-center whitespace-nowrap"
             >
               <Save className="h-4 w-4" />
               <span>Save Changes</span>

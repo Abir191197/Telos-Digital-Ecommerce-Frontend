@@ -45,8 +45,8 @@ export function AccountMobileMenu({
   return (
     <div className="space-y-4 pb-8">
       {/* Top User Profile Card */}
-      <div className="rounded-2xl border border-border/70 bg-card p-4 shadow-xs">
-        <div className="flex items-center gap-3.5">
+      <div className="rounded-2xl bg-card p-4 storefront-surface">
+        <div className="flex items-center gap-4">
           <div className="relative h-14 w-14 shrink-0 rounded-xl border border-border bg-muted/40 flex items-center justify-center overflow-hidden text-foreground">
             <AppImage
               src={user.avatar}
@@ -99,7 +99,7 @@ export function AccountMobileMenu({
                   <p className="px-1 text-[11px] font-semibold tracking-wide text-muted-foreground">
                     Shop &amp; Discovery
                   </p>
-                  <div className="rounded-2xl border border-border/70 bg-card divide-y divide-border/50 overflow-hidden shadow-xs">
+                  <div className="rounded-2xl bg-card divide-y divide-border/50 overflow-hidden storefront-surface">
                     <Link
                       href={ROUTES.FLASH_DEALS}
                       className="w-full flex items-center justify-between px-4 py-3 hover:bg-muted/40 transition-colors group"
@@ -113,7 +113,7 @@ export function AccountMobileMenu({
                             <span className="text-sm font-semibold text-foreground">
                               Flash Deals
                             </span>
-                            <span className="rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/25 font-semibold px-1.5 py-0.2 text-[10px]">
+                            <span className="rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/25 font-semibold px-2 py-0.5 text-[10px]">
                               Live
                             </span>
                           </div>
@@ -171,7 +171,7 @@ export function AccountMobileMenu({
                 <p className="px-1 text-[11px] font-semibold tracking-wide text-muted-foreground">
                   {group.group}
                 </p>
-                <div className="rounded-2xl border border-border/70 bg-card divide-y divide-border/50 overflow-hidden shadow-xs">
+                <div className="rounded-2xl bg-card divide-y divide-border/50 overflow-hidden storefront-surface">
                   {group.items.map((item) => {
                     const Icon = item.icon;
 
@@ -209,13 +209,13 @@ export function AccountMobileMenu({
                     } else if (item.id === "vouchers") {
                       badgeContent = (
                         <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-md">
-                          3 Active
+                          Offers
                         </span>
                       );
                     } else if (item.id === "payments") {
                       badgeContent = (
-                        <span className="text-xs font-semibold text-muted-foreground tabular-nums">
-                          ৳ 70
+                        <span className="text-[11px] font-medium text-muted-foreground">
+                          Saved
                         </span>
                       );
                     }
@@ -251,7 +251,7 @@ export function AccountMobileMenu({
           <p className="px-1 text-[11px] font-semibold tracking-wide text-muted-foreground">
             Customer Care &amp; Help
           </p>
-          <div className="rounded-2xl border border-border/70 bg-card divide-y divide-border/50 overflow-hidden shadow-xs">
+          <div className="rounded-2xl bg-card divide-y divide-border/50 overflow-hidden storefront-surface">
             <Link
               href={ROUTES.CONTACT}
               className="w-full flex items-center justify-between px-4 py-3 hover:bg-muted/40 transition-colors group"
@@ -262,7 +262,7 @@ export function AccountMobileMenu({
                   <span className="text-sm font-medium text-foreground">
                     24/7 Support Hotline &amp; Contact
                   </span>
-                  <span className="text-[11px] text-muted-foreground">
+                  <span className="text-[11px] text-muted-foreground tabular-nums">
                     +880 1700-000000 · Live assistance
                   </span>
                 </div>
@@ -291,7 +291,7 @@ export function AccountMobileMenu({
           <p className="px-1 text-[11px] font-semibold tracking-wide text-muted-foreground">
             Legal &amp; Information
           </p>
-          <div className="rounded-2xl border border-border/70 bg-card divide-y divide-border/50 overflow-hidden shadow-xs">
+          <div className="rounded-2xl bg-card divide-y divide-border/50 overflow-hidden storefront-surface">
             <Link
               href={ROUTES.TERMS}
               className="w-full flex items-center justify-between px-4 py-3 hover:bg-muted/40 transition-colors group"

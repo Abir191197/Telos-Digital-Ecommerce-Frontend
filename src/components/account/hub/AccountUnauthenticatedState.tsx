@@ -27,10 +27,10 @@ export function AccountUnauthenticatedState() {
       </div>
 
       {/* Guest Quick Exploration Links */}
-      <div className="pt-6 grid grid-cols-2 gap-2.5 text-left">
+      <div className="pt-6 grid grid-cols-2 gap-3 text-left">
         <Link
           href={ROUTES.FLASH_DEALS}
-          className="flex items-center justify-between p-3.5 rounded-2xl border-none bg-card storefront-surface hover:bg-muted/60 text-xs font-semibold text-foreground transition-colors"
+          className="flex items-center justify-between p-4 rounded-2xl border-none bg-card storefront-surface hover:bg-muted/60 text-xs font-semibold text-foreground transition-colors"
         >
           <span className="inline-flex items-center gap-2">
             <Zap className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />
@@ -40,7 +40,7 @@ export function AccountUnauthenticatedState() {
         </Link>
         <Link
           href={ROUTES.BRANDS}
-          className="flex items-center justify-between p-3.5 rounded-2xl border-none bg-card storefront-surface hover:bg-muted/60 text-xs font-semibold text-foreground transition-colors"
+          className="flex items-center justify-between p-4 rounded-2xl border-none bg-card storefront-surface hover:bg-muted/60 text-xs font-semibold text-foreground transition-colors"
         >
           <span className="inline-flex items-center gap-2">
             <Tag className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />
@@ -50,7 +50,7 @@ export function AccountUnauthenticatedState() {
         </Link>
         <Link
           href={ROUTES.CATEGORIES}
-          className="flex items-center justify-between p-3.5 rounded-2xl border-none bg-card storefront-surface hover:bg-muted/60 text-xs font-semibold text-foreground transition-colors"
+          className="flex items-center justify-between p-4 rounded-2xl border-none bg-card storefront-surface hover:bg-muted/60 text-xs font-semibold text-foreground transition-colors"
         >
           <span className="inline-flex items-center gap-2">
             <LayoutGrid className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />
@@ -60,7 +60,7 @@ export function AccountUnauthenticatedState() {
         </Link>
         <Link
           href={ROUTES.CONTACT}
-          className="flex items-center justify-between p-3.5 rounded-2xl border-none bg-card storefront-surface hover:bg-muted/60 text-xs font-semibold text-foreground transition-colors"
+          className="flex items-center justify-between p-4 rounded-2xl border-none bg-card storefront-surface hover:bg-muted/60 text-xs font-semibold text-foreground transition-colors"
         >
           <span className="inline-flex items-center gap-2">
             <Headphones className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />

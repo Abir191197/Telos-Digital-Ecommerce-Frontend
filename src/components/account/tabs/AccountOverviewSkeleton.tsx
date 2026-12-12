@@ -6,7 +6,7 @@ export function AccountOverviewSkeleton() {
   return (
     <div className="flex flex-col space-y-6 animate-pulse">
       {/* ── 1. Profile Hero Card Skeleton ── */}
-      <div className="order-1 rounded-2xl border-none storefront-surface bg-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="order-1 rounded-2xl border-none storefront-surface bg-card p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <div className="h-16 w-16 shrink-0 rounded-2xl bg-muted/60" />
           <div className="space-y-2">
@@ -21,7 +21,7 @@ export function AccountOverviewSkeleton() {
       </div>
 
       {/* ── 2. Order Progress Card Skeleton ── */}
-      <div className="order-2 lg:order-1 rounded-2xl border-none storefront-surface bg-card p-5 sm:p-6.5 space-y-5">
+      <div className="order-2 lg:order-1 rounded-2xl border-none storefront-surface bg-card p-4 sm:p-6 space-y-6">
         {/* Top details row */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/40 pb-4">
           <div className="flex items-center gap-3">
@@ -31,7 +31,7 @@ export function AccountOverviewSkeleton() {
               <div className="h-3 w-44 rounded-md bg-muted/40" />
             </div>
           </div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3">
             <div className="h-6 w-20 rounded-full bg-muted/50" />
             <div className="h-8 w-24 rounded-xl bg-muted/50" />
           </div>
@@ -54,7 +54,7 @@ export function AccountOverviewSkeleton() {
           {/* Mobile vertical track */}
           <div className="sm:hidden space-y-4 pl-2">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="flex items-start gap-3.5">
+              <div key={i} className="flex items-start gap-4">
                 <div className="h-9 w-9 rounded-xl bg-muted/60 shrink-0" />
                 <div className="flex-1 space-y-1.5 pt-1">
                   <div className="h-3.5 w-24 rounded bg-muted/70" />
@@ -79,9 +79,9 @@ export function AccountOverviewSkeleton() {
       </div>
 
       {/* ── 3. Bottom 2-Column Grid Skeleton (Address & Payment) ── */}
-      <div className="order-3 lg:order-2 grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="order-3 lg:order-2 grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Address card skeleton */}
-        <div className="rounded-2xl border-none storefront-surface bg-card p-5 sm:p-6 space-y-4">
+        <div className="rounded-2xl border-none storefront-surface bg-card p-4 sm:p-6 space-y-4">
           <div className="flex items-center justify-between border-b border-border/40 pb-3">
             <div className="flex items-center gap-2">
               <div className="h-7 w-7 rounded-lg bg-muted/60" />
@@ -101,7 +101,7 @@ export function AccountOverviewSkeleton() {
         </div>
 
         {/* Payment card skeleton */}
-        <div className="rounded-2xl border-none storefront-surface bg-card p-5 sm:p-6 space-y-4">
+        <div className="rounded-2xl border-none storefront-surface bg-card p-4 sm:p-6 space-y-4">
           <div className="flex items-center justify-between border-b border-border/40 pb-3">
             <div className="flex items-center gap-2">
               <div className="h-7 w-7 rounded-lg bg-muted/60" />

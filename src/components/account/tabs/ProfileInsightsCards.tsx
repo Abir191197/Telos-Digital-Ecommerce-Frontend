@@ -10,8 +10,8 @@ interface ProfileInsightsCardsProps {
 
 export function ProfileInsightsCards({ orders }: ProfileInsightsCardsProps) {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
-      <div className="rounded-2xl border border-border/70 bg-card p-4 space-y-1 shadow-xs">
+    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+      <div className="rounded-2xl bg-card p-4 space-y-1 storefront-surface">
         <span className="text-[11px] font-semibold tracking-wide text-muted-foreground">
           Total Orders
         </span>
@@ -21,7 +21,7 @@ export function ProfileInsightsCards({ orders }: ProfileInsightsCardsProps) {
         <p className="text-[11px] text-muted-foreground">Across Bangladesh</p>
       </div>
 
-      <div className="rounded-2xl border border-border/70 bg-card p-4 space-y-1 shadow-xs">
+      <div className="rounded-2xl bg-card p-4 space-y-1 storefront-surface">
         <span className="text-[11px] font-semibold tracking-wide text-muted-foreground">
           Delivery Zone
         </span>
@@ -31,7 +31,7 @@ export function ProfileInsightsCards({ orders }: ProfileInsightsCardsProps) {
         </p>
       </div>
 
-      <div className="col-span-2 sm:col-span-1 rounded-2xl border border-border/70 bg-card p-4 space-y-1 shadow-xs">
+      <div className="col-span-2 sm:col-span-1 rounded-2xl bg-card p-4 space-y-1 storefront-surface">
         <span className="text-[11px] font-semibold tracking-wide text-muted-foreground">
           Account Security
         </span>

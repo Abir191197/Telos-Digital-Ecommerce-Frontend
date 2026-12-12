@@ -48,7 +48,7 @@ export function CancelOrderModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="w-full max-w-md rounded-2xl border-none bg-card p-6 sm:p-7 shadow-2xl space-y-5 relative">
+      <div className="w-full max-w-md rounded-3xl bg-card p-6 storefront-surface space-y-4 relative">
         <button
           type="button"
           onClick={onClose}
@@ -69,7 +69,7 @@ export function CancelOrderModal({
           </div>
         </div>
 
-        <div className="rounded-2xl bg-amber-500/10 border border-amber-500/20 p-3.5 text-xs text-amber-700 dark:text-amber-300 leading-relaxed">
+        <div className="rounded-2xl bg-amber-500/10 border border-amber-500/20 p-4 text-xs text-amber-700 dark:text-amber-300 leading-relaxed">
           Order cancellation is immediate. If you paid online via bKash, Nagad, or Card, refund processing takes 24–48 hours to your original method.
         </div>
 
@@ -84,7 +84,7 @@ export function CancelOrderModal({
                   key={reason}
                   onClick={() => setSelectedReason(reason)}
                   className={cn(
-                    "flex items-center gap-2.5 p-3 rounded-xl border text-xs cursor-pointer transition-all",
+                    "flex items-center gap-3 p-3 rounded-xl border text-xs cursor-pointer transition-all",
                     selectedReason === reason
                       ? "border-amber-500 bg-amber-500/5 font-semibold text-foreground shadow-2xs"
                       : "border-border/70 hover:bg-muted/40 text-muted-foreground"
@@ -118,7 +118,7 @@ export function CancelOrderModal({
                 value={customNotes}
                 onChange={(e) => setCustomNotes(e.target.value)}
                 placeholder="Describe your cancellation reason..."
-                className="mt-1 w-full rounded-xl border border-border/80 bg-background p-2.5 text-xs text-foreground focus:border-amber-500 focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-border/80 bg-background p-3 text-xs text-foreground focus:border-amber-500 focus:outline-none"
               />
             </div>
           )}
@@ -127,14 +127,14 @@ export function CancelOrderModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-2.5 rounded-xl border border-border/80 text-xs font-bold text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+              className="flex-1 py-2 rounded-xl border border-border/80 text-xs font-bold text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               Keep Order
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-md shadow-red-600/20 transition-all active:scale-98 disabled:opacity-50 cursor-pointer"
+              className="flex-1 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors active:scale-98 disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? "Cancelling..." : "Confirm Cancellation"}
             </button>

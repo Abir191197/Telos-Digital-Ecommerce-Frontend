@@ -66,10 +66,10 @@ export function RealtimeTrackerView() {
   return (
     <div className="min-h-screen bg-background pb-16">
       {/* ── Clean Spatial Hero ── */}
-      <section className="relative overflow-hidden border-b border-border/50 bg-gradient-to-b from-amber-500/[0.04] via-background to-background py-12 sm:py-16">
+      <section className="relative overflow-hidden border-b border-border/50 bg-background py-12 sm:py-16">
         <div className="container max-w-4xl mx-auto text-center space-y-6 relative z-10">
           {/* Status Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3.5 py-1 text-xs font-semibold text-amber-700 dark:text-amber-400">
+          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-4 py-1 text-xs font-semibold text-amber-700 dark:text-amber-400">
             <Truck className="h-3.5 w-3.5" />
             <span>Live Dispatch & Courier Radar</span>
           </div>
@@ -86,7 +86,7 @@ export function RealtimeTrackerView() {
           {/* Minimalist Pill Search Bar */}
           <form
             onSubmit={handleSearch}
-            className="relative max-w-xl mx-auto flex items-center rounded-2xl sm:rounded-full border border-border/80 bg-card/80 backdrop-blur-md p-1.5 shadow-lg shadow-black/5 dark:shadow-black/40 focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-500/20 transition-all"
+            className="relative max-w-xl mx-auto flex items-center rounded-2xl sm:rounded-full bg-card p-1.5 storefront-surface focus-within:ring-2 focus-within:ring-amber-500/30 transition-all"
           >
             <div className="flex items-center pl-4 pr-2 text-muted-foreground">
               <Search className="h-4 w-4" />
@@ -100,7 +100,7 @@ export function RealtimeTrackerView() {
             />
             <button
               type="submit"
-              className="h-10 sm:h-11 px-5 sm:px-7 rounded-xl sm:rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs sm:text-sm font-bold shadow-xs active:scale-95 transition-all flex items-center gap-2 cursor-pointer shrink-0"
+              className="h-10 sm:h-11 px-4 sm:px-6 rounded-xl sm:rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs sm:text-sm font-bold shadow-xs active:scale-95 transition-all flex items-center gap-2 cursor-pointer shrink-0"
             >
               <span>Track</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -123,7 +123,7 @@ export function RealtimeTrackerView() {
                 {/* Clean 2-Column Summary Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                   {/* Shipping & Delivery Address Card */}
-                  <div className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6 space-y-3 shadow-xs">
+                  <div className="rounded-2xl bg-card p-4 sm:p-6 space-y-3 storefront-surface">
                     <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground border-b border-border/50 pb-3">
                       <MapPin className="h-4 w-4 text-muted-foreground" />
                       <span>Delivery Details</span>
@@ -135,14 +135,14 @@ export function RealtimeTrackerView() {
                       <p className="text-muted-foreground">
                         {searchedOrder.shippingAddress.street}, {searchedOrder.shippingAddress.city}
                       </p>
-                      <p className="font-mono text-muted-foreground font-semibold pt-1">
+                      <p className="font-mono text-muted-foreground font-semibold pt-1 tabular-nums">
                         {searchedOrder.shippingAddress.phone}
                       </p>
                     </div>
                   </div>
 
                   {/* Payment & Security Card */}
-                  <div className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6 space-y-3 shadow-xs">
+                  <div className="rounded-2xl bg-card p-4 sm:p-6 space-y-3 storefront-surface">
                     <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground border-b border-border/50 pb-3">
                       <ShieldCheck className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
                       <span>Payment & Warranty</span>
@@ -171,7 +171,7 @@ export function RealtimeTrackerView() {
                 </div>
 
                 {/* Ordered Items Preview Shelf */}
-                <div className="rounded-2xl border border-border/70 bg-card p-5 sm:p-6 space-y-4 shadow-xs">
+                <div className="rounded-2xl bg-card p-4 sm:p-6 space-y-4 storefront-surface">
                   <h3 className="text-xs font-semibold uppercase text-muted-foreground tracking-wider border-b border-border/50 pb-3 flex items-center justify-between">
                     <span className="tabular-nums">Package Items ({searchedOrder.items.length})</span>
                     <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold">
@@ -201,7 +201,7 @@ export function RealtimeTrackerView() {
                 </div>
               </>
             ) : (
-              <div className="rounded-2xl border border-border/80 bg-card p-10 text-center space-y-4 max-w-lg mx-auto">
+              <div className="rounded-2xl bg-card p-10 text-center space-y-4 max-w-lg mx-auto storefront-surface">
                 <div className="h-14 w-14 rounded-2xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center mx-auto">
                   <Info className="h-7 w-7" />
                 </div>
@@ -227,7 +227,7 @@ export function RealtimeTrackerView() {
         ) : (
           /* ── Pristine Empty Hero Teaser (When no search yet) ── */
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-            <div className="rounded-2xl border border-border/60 bg-card/60 p-6 space-y-3">
+            <div className="rounded-2xl bg-card p-6 space-y-3 storefront-surface">
               <div className="h-10 w-10 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center">
                 <Truck className="h-5 w-5" />
               </div>
@@ -237,7 +237,7 @@ export function RealtimeTrackerView() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border/60 bg-card/60 p-6 space-y-3">
+            <div className="rounded-2xl bg-card p-6 space-y-3 storefront-surface">
               <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
                 <ShieldCheck className="h-5 w-5" />
               </div>
@@ -247,7 +247,7 @@ export function RealtimeTrackerView() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border/60 bg-card/60 p-6 space-y-3">
+            <div className="rounded-2xl bg-card p-6 space-y-3 storefront-surface">
               <div className="h-10 w-10 rounded-xl bg-blue-500/10 text-blue-700 dark:text-blue-400 flex items-center justify-center">
                 <Package className="h-5 w-5" />
               </div>

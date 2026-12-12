@@ -19,7 +19,7 @@ export function PaymentsTabSkeleton() {
         {[1, 2].map((i) => (
           <div
             key={i}
-            className="rounded-2xl border-none storefront-surface bg-card p-5 space-y-3.5"
+            className="rounded-2xl border-none storefront-surface bg-card p-4 sm:p-6 space-y-4"
           >
             {/* Logo + Default badge */}
             <div className="flex items-center justify-between">

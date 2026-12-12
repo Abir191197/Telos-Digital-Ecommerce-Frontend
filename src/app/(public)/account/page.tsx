@@ -16,7 +16,7 @@ export default function AccountPage() {
           <div className="flex flex-col lg:flex-row items-start gap-6 sm:gap-8">
             {/* Desktop Customer Sidebar Skeleton */}
             <div className="hidden lg:block lg:w-72 shrink-0 space-y-3">
-              <div className="rounded-3xl bg-card storefront-surface p-5 space-y-4">
+              <div className="rounded-3xl bg-card storefront-surface p-4 space-y-4">
                 <div className="flex items-center gap-3">
                   <div className="h-12 w-12 rounded-2xl bg-muted/70 shrink-0" />
                   <div className="space-y-1.5 flex-1">

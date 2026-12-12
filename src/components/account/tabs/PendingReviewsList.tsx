@@ -20,7 +20,7 @@ export function PendingReviewsList({
 
   if (pendingReviews.length === 0) {
     return (
-      <div className="py-16 px-6 text-center rounded-2xl bg-card/60 dark:bg-muted/20 space-y-3">
+      <div className="py-16 px-6 text-center rounded-2xl bg-card storefront-surface space-y-3">
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-700 dark:text-amber-400 mx-auto">
           <CheckCircle2 className="h-6 w-6 stroke-[1.8]" />
         </div>
@@ -37,9 +37,9 @@ export function PendingReviewsList({
       {pendingReviews.map((rev) => (
         <div
           key={rev.id}
-          className="rounded-2xl border border-border/70 bg-card p-4.5 sm:p-5 shadow-xs hover:border-border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          className="rounded-2xl bg-card p-4 sm:p-6 storefront-surface transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
-          <div className="flex items-center gap-3.5 min-w-0 flex-1">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
             <Link
               href={ROUTES.PRODUCT_DETAIL(rev.productId)}
               className="relative h-16 w-16 sm:h-18 sm:w-18 shrink-0 rounded-2xl overflow-hidden bg-muted/40 shadow-2xs border border-border/40 hover:opacity-85 transition-opacity"
@@ -80,7 +80,7 @@ export function PendingReviewsList({
             <button
               type="button"
               onClick={() => onStartReview(rev)}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 py-2.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-4 py-2 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
             >
               <Star className="h-4 w-4 fill-current" />
               <span>Write Review</span>

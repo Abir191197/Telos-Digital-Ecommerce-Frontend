@@ -93,19 +93,18 @@ export function OverviewActiveOrderCard({
   ];
 
   return (
-    <div className="order-2 lg:order-1 rounded-2xl border border-border/70 bg-card p-5 sm:p-6 space-y-5 shadow-xs">
+    <div className="order-2 lg:order-1 rounded-2xl bg-card p-4 sm:p-6 space-y-6 storefront-surface">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/50 pb-4">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#18181b] text-amber-400 border border-zinc-800 dark:bg-amber-500/15 dark:border-amber-500/25">
             <Package className="h-5 w-5 stroke-[2]" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-sm sm:text-base font-bold text-foreground tracking-tight tabular-nums">
                 Order #{order.orderNumber}
               </h3>
-              <span className="text-xs text-muted-foreground">
-                •{" "}
+              <span className="text-xs text-muted-foreground tabular-nums">
                 {new Date(order.createdAt).toLocaleDateString("en-US", {
                   month: "short",
                   day: "numeric",
@@ -113,7 +112,7 @@ export function OverviewActiveOrderCard({
               </span>
             </div>
             <p className="text-xs text-muted-foreground mt-0.5 tabular-nums">
-              {order.items.length} item{order.items.length > 1 ? "s" : ""} • Total:{" "}
+              {order.items.length} item{order.items.length > 1 ? "s" : ""} — Total:{" "}
               <strong className="text-foreground font-semibold">
                 ৳{order.total.toLocaleString()}
               </strong>
@@ -121,12 +120,12 @@ export function OverviewActiveOrderCard({
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5 self-start sm:self-auto">
+        <div className="flex items-center gap-3 self-start sm:self-auto">
           {getStatusBadge(order.status)}
           <button
             type="button"
             onClick={() => onSelectTab("tracking", { orderId: order.orderNumber })}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-3.5 py-1.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-4 py-2 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
           >
             <Truck className="h-3.5 w-3.5" />
             <span>Track Live</span>
@@ -168,18 +167,18 @@ export function OverviewActiveOrderCard({
                       ? "bg-amber-500 text-zinc-950 ring-4 ring-amber-500/15"
                       : isComplete
                       ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
-                      : "bg-muted/60 dark:bg-zinc-800/60 text-muted-foreground/60"
+                      : "bg-muted/60 dark:bg-zinc-800/60 text-muted-foreground"
                   )}
                 >
                   <Icon className="h-4.5 w-4.5 stroke-[2]" />
                   {isComplete && (
-                    <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-white ring-2 ring-card">
+                    <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-700 text-white ring-2 ring-card">
                       <Check className="h-2.5 w-2.5 stroke-[3.5]" />
                     </span>
                   )}
                 </div>
 
-                <div className="mt-2.5 space-y-0.5">
+                <div className="mt-3 space-y-0.5">
                   <span
                     className={cn(
                       "text-xs font-semibold block",
@@ -197,10 +196,10 @@ export function OverviewActiveOrderCard({
                   </span>
                   <span
                     className={cn(
-                      "text-[10px] font-mono block",
+                      "text-[10px] font-mono block tabular-nums",
                       isCurrent
                         ? "text-amber-700 dark:text-amber-400 font-semibold"
-                        : "text-muted-foreground/70"
+                        : "text-muted-foreground"
                     )}
                   >
                     {step.time}
@@ -220,7 +219,7 @@ export function OverviewActiveOrderCard({
             const Icon = step.icon;
 
             return (
-              <div key={step.label} className="relative flex items-start gap-3.5 pb-5 last:pb-1">
+              <div key={step.label} className="relative flex items-start gap-4 pb-6 last:pb-1">
                 {!isLast && (
                   <div
                     className={cn(
@@ -239,12 +238,12 @@ export function OverviewActiveOrderCard({
                       ? "bg-amber-500 text-zinc-950 ring-4 ring-amber-500/15"
                       : isComplete
                       ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
-                      : "bg-muted/60 dark:bg-zinc-800/60 text-muted-foreground/60"
+                      : "bg-muted/60 dark:bg-zinc-800/60 text-muted-foreground"
                   )}
                 >
                   <Icon className="h-4 w-4 stroke-[2]" />
                   {isComplete && (
-                    <span className="absolute -bottom-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-500 text-white ring-2 ring-card">
+                    <span className="absolute -bottom-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-700 text-white ring-2 ring-card">
                       <Check className="h-2 w-2 stroke-[3.5]" />
                     </span>
                   )}
@@ -265,18 +264,18 @@ export function OverviewActiveOrderCard({
                       >
                         {step.label}
                       </p>
-                      <p className="text-[10px] font-mono text-muted-foreground/80 mt-0.5">
+                      <p className="text-[10px] font-mono text-muted-foreground mt-0.5 tabular-nums">
                         {step.time}
                       </p>
                     </div>
                     <span
                       className={cn(
-                        "text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md shrink-0",
+                        "text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md shrink-0 tabular-nums",
                         isCurrent
                           ? "bg-amber-500/15 text-amber-700 dark:text-amber-400"
                           : isComplete
                           ? "text-emerald-700 dark:text-emerald-400"
-                          : "text-muted-foreground/60"
+                          : "text-muted-foreground"
                       )}
                     >
                       {isCurrent ? "Active" : isComplete ? "Done" : `Step ${idx + 1}`}
@@ -319,13 +318,14 @@ export function OverviewActiveOrderCard({
             )}
           </div>
 
-          <div className="text-muted-foreground truncate">
-            Courier:{" "}
-            <strong className="text-foreground font-semibold">
-              {order.courierName || "Steadfast Courier"}
-            </strong>
-            <span className="mx-1.5 text-border">•</span>
-            <span className="font-mono bg-muted/60 px-1.5 py-0.5 rounded text-[11px] text-foreground">
+          <div className="flex flex-wrap items-center gap-2 text-muted-foreground min-w-0">
+            <span className="truncate">
+              Courier:{" "}
+              <strong className="text-foreground font-semibold">
+                {order.courierName || "Steadfast Courier"}
+              </strong>
+            </span>
+            <span className="font-mono bg-muted/60 px-1.5 py-0.5 rounded text-[11px] text-foreground tabular-nums">
               {order.trackingNumber || "TRK-PENDING"}
             </span>
           </div>

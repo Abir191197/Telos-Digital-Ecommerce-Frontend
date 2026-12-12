@@ -12,11 +12,11 @@ interface ReturnsTabProps {
 
 export function ReturnsTab({ returnTickets, onSelectTab }: ReturnsTabProps) {
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between border-b border-border/60 pb-3">
-        <div>
-          <h3 className="text-base font-bold text-foreground">
-            Returns & Replacements
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex items-start sm:items-center justify-between gap-3 border-b border-border/50 pb-4">
+        <div className="min-w-0">
+          <h3 className="text-base sm:text-lg font-bold text-foreground">
+            Returns &amp; Replacements
           </h3>
           <p className="text-xs text-muted-foreground">
             7-day hassle-free replacement warranty for defective electronics.
@@ -25,14 +25,14 @@ export function ReturnsTab({ returnTickets, onSelectTab }: ReturnsTabProps) {
         <button
           type="button"
           onClick={() => onSelectTab("orders")}
-          className="rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-4 py-2 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
+          className="rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-3 sm:px-4 py-2 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
         >
           Create Return
         </button>
       </div>
 
       {returnTickets.length === 0 ? (
-        <div className="rounded-2xl border border-border/70 bg-card p-8 space-y-3 text-center shadow-xs">
+        <div className="rounded-2xl bg-card p-8 space-y-3 text-center storefront-surface">
           <div className="h-12 w-12 rounded-xl bg-muted text-muted-foreground flex items-center justify-center mx-auto">
             <RotateCcw className="h-5 w-5" />
           </div>
@@ -48,11 +48,11 @@ export function ReturnsTab({ returnTickets, onSelectTab }: ReturnsTabProps) {
           {returnTickets.map((ticket, idx) => (
             <div
               key={idx}
-              className="rounded-2xl border border-border/70 bg-card p-5 space-y-3.5 shadow-xs hover:border-border transition-colors"
+              className="rounded-2xl bg-card p-4 sm:p-6 space-y-4 storefront-surface transition-colors"
             >
-              <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
+              <div className="flex items-center justify-between border-b border-border/60 pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-bold text-foreground">
+                  <span className="font-mono text-xs font-bold text-foreground tabular-nums">
                     Ticket #{ticket.orderNumber}-RET{idx + 1}
                   </span>
                   <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full uppercase">

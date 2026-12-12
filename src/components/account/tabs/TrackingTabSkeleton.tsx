@@ -6,7 +6,7 @@ export function TrackingTabSkeleton() {
   return (
     <div className="space-y-4 sm:space-y-6 animate-pulse">
       {/* Header & Search Bar Skeleton */}
-      <div className="border-b border-border/50 pb-4 space-y-3.5">
+      <div className="border-b border-border/50 pb-4 space-y-4">
         <div className="space-y-1.5">
           <div className="h-5 w-44 rounded-md bg-muted/70" />
           <div className="h-3.5 w-72 rounded bg-muted/40" />
@@ -15,7 +15,7 @@ export function TrackingTabSkeleton() {
       </div>
 
       {/* Main Radar Card Skeleton */}
-      <div className="rounded-2xl border-none storefront-surface bg-card p-5 sm:p-7 space-y-6">
+      <div className="rounded-2xl border-none storefront-surface bg-card p-4 sm:p-6 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border/40">
           <div className="space-y-2">
             <div className="h-4 w-36 rounded bg-muted/70" />

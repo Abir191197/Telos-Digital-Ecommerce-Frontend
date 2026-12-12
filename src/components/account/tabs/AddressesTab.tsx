@@ -270,7 +270,7 @@ export function AddressesTab({
           <button
             type="button"
             onClick={handleOpenAddAddress}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 py-2.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-4 py-2 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
           >
             <Plus className="h-4 w-4 stroke-[2.5]" />
             <span>Add Your First Address</span>
@@ -297,7 +297,7 @@ export function AddressesTab({
           <button
             type="button"
             onClick={handleOpenAddAddress}
-            className="w-full flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 py-3.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer touch-manipulation"
+            className="w-full flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 py-3 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer touch-manipulation"
           >
             <Plus className="h-4 w-4 stroke-[2.5]" />
             <span>Add New Address</span>

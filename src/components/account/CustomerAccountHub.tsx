@@ -272,7 +272,7 @@ export function CustomerAccountHub() {
   }
 
   return (
-    <div className="container pt-4 sm:pt-8 pb-16 space-y-4 sm:space-y-6 relative">
+    <div className="container pt-4 sm:pt-8 pb-24 lg:pb-16 space-y-4 sm:space-y-6 relative">
       {/* ── Mobile Account View ── */}
       <div className="lg:hidden space-y-3">
         {mobileSubScreen ? (
@@ -377,7 +377,7 @@ export function CustomerAccountHub() {
 
       {/* Floating Status Notification Toast */}
       {toastMessage && (
-        <div className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-zinc-900/95 dark:bg-white/95 text-white dark:text-zinc-950 text-xs font-semibold shadow-2xl border border-white/10 dark:border-zinc-800 animate-in slide-in-from-bottom-5 duration-300">
+        <div className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#18181b] dark:bg-zinc-100 text-white dark:text-zinc-950 text-xs font-semibold shadow-2xl border border-white/10 dark:border-zinc-300 animate-in slide-in-from-bottom-5 duration-300">
           <span>{toastMessage}</span>
         </div>
       )}

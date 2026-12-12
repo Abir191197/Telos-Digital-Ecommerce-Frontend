@@ -53,28 +53,28 @@ function getStatusBadge(status: OrderStatus) {
   switch (status) {
     case "delivered":
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
+        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
           <CheckCircle2 className="h-3 w-3" />
           Delivered
         </span>
       );
     case "shipped":
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-400">
+        <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-400">
           <Truck className="h-3 w-3" />
           In Transit
         </span>
       );
     case "cancelled":
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-red-500/10 border border-red-500/25 px-2.5 py-0.5 text-[10px] font-semibold text-red-700 dark:text-red-400">
+        <span className="inline-flex items-center gap-1 rounded-full bg-red-500/10 border border-red-500/25 px-2 py-0.5 text-[10px] font-semibold text-red-700 dark:text-red-400">
           <AlertCircle className="h-3 w-3" />
           Cancelled
         </span>
       );
     case "pending":
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-muted border border-border/70 px-2.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
+        <span className="inline-flex items-center gap-1 rounded-full bg-muted border border-border/70 px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
           <Clock className="h-3 w-3" />
           Pending
         </span>
@@ -82,7 +82,7 @@ function getStatusBadge(status: OrderStatus) {
     case "processing":
     default:
       return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/10 border border-blue-500/25 px-2.5 py-0.5 text-[10px] font-semibold text-blue-700 dark:text-blue-400">
+        <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/10 border border-blue-500/25 px-2 py-0.5 text-[10px] font-semibold text-blue-700 dark:text-blue-400">
           <Clock className="h-3 w-3" />
           Processing
         </span>
@@ -106,9 +106,9 @@ export function OrderCardItem({
   const visibleItems = isMultiItem && !isExpanded ? order.items.slice(0, 1) : order.items;
 
   return (
-    <div className="rounded-2xl border border-border/70 bg-card p-3.5 sm:p-5 space-y-3 shadow-xs hover:border-border transition-colors">
+    <div className="rounded-2xl bg-card p-4 sm:p-6 space-y-4 storefront-surface transition-colors">
       {/* 1. Header */}
-      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-border/40 text-xs">
+      <div className="flex items-center justify-between gap-2 pb-3 border-b border-border/40 text-xs">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -208,47 +208,43 @@ export function OrderCardItem({
       </div>
 
       {/* 3. Merged Courier & Actions Footer */}
-      <div className="pt-2.5 border-t border-border/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+      <div className="pt-3 border-t border-border/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
         {/* Courier pill */}
-        <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground truncate">
-          <Truck className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
-          <span className="truncate">
+        <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground min-w-0">
+          <span className="inline-flex items-center gap-1.5">
+            <Truck className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
             <strong className="text-foreground font-semibold">{order.courierName}</strong>
-            <span className="mx-1 text-border">•</span>
-            {order.trackingNumber ? (
-              <button
-                type="button"
-                onClick={() => onCopyTracking(order.trackingNumber!)}
-                className="inline-flex items-center gap-1 font-mono px-1.5 py-0.5 rounded-md bg-muted/60 hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-400 text-foreground transition-all cursor-pointer font-bold"
-                title="Click to copy tracking code"
-              >
-                <span>{order.trackingNumber}</span>
-                {copiedTrackingId === order.trackingNumber ? (
-                  <Check className="h-3 w-3 text-emerald-700 dark:text-emerald-400 stroke-[3]" />
-                ) : (
-                  <Copy className="h-2.5 w-2.5 text-muted-foreground" />
-                )}
-              </button>
-            ) : (
-              <span className="font-mono text-muted-foreground">Pending</span>
-            )}
-            {order.estimatedDelivery && (
-              <>
-                <span className="mx-1 text-border">•</span>
-                <span className="text-amber-700 dark:text-amber-400 font-medium">
-                  Est. {order.estimatedDelivery}
-                </span>
-              </>
-            )}
           </span>
+          {order.trackingNumber ? (
+            <button
+              type="button"
+              onClick={() => onCopyTracking(order.trackingNumber!)}
+              className="inline-flex items-center gap-1 font-mono px-1.5 py-0.5 rounded-md bg-muted/60 hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-400 text-foreground transition-all cursor-pointer font-bold tabular-nums"
+              title="Click to copy tracking code"
+            >
+              <span>{order.trackingNumber}</span>
+              {copiedTrackingId === order.trackingNumber ? (
+                <Check className="h-3 w-3 text-emerald-700 dark:text-emerald-400 stroke-[3]" />
+              ) : (
+                <Copy className="h-2.5 w-2.5 text-muted-foreground" />
+              )}
+            </button>
+          ) : (
+            <span className="font-mono text-muted-foreground">Pending</span>
+          )}
+          {order.estimatedDelivery && (
+            <span className="text-amber-700 dark:text-amber-400 font-medium tabular-nums">
+              Est. {order.estimatedDelivery}
+            </span>
+          )}
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-1.5 self-end sm:self-auto shrink-0">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:justify-end shrink-0">
           <button
             type="button"
             onClick={() => onSelectTab("tracking", { orderId: order.orderNumber })}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-muted/60 hover:bg-muted text-foreground text-[11px] font-semibold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-muted/60 hover:bg-muted text-foreground text-[11px] font-semibold transition-colors cursor-pointer"
             title="Track live shipment"
           >
             <Truck className="h-3 w-3 text-muted-foreground" />
@@ -258,7 +254,7 @@ export function OrderCardItem({
           <button
             type="button"
             onClick={() => onOpenInvoice(order)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-muted/60 hover:bg-muted text-foreground text-[11px] font-semibold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-muted/60 hover:bg-muted text-foreground text-[11px] font-semibold transition-colors cursor-pointer"
           >
             <Download className="h-3 w-3 text-muted-foreground" />
             <span>Invoice</span>
@@ -268,7 +264,7 @@ export function OrderCardItem({
             <button
               type="button"
               onClick={() => onOpenCancel(order)}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-700 dark:text-red-400 text-[11px] font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-700 dark:text-red-400 text-[11px] font-semibold transition-colors cursor-pointer"
             >
               <AlertCircle className="h-3 w-3" />
               <span>Cancel</span>
@@ -279,7 +275,7 @@ export function OrderCardItem({
             <button
               type="button"
               onClick={() => onOpenReturn(order)}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-muted/60 hover:bg-muted text-foreground text-[11px] font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-muted/60 hover:bg-muted text-foreground text-[11px] font-semibold transition-colors cursor-pointer"
             >
               <RotateCcw className="h-3 w-3 text-muted-foreground" />
               <span>Return</span>

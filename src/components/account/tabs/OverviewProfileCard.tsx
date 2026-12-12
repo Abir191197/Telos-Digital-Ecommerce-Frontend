@@ -12,7 +12,7 @@ interface OverviewProfileCardProps {
 
 export function OverviewProfileCard({ user, onEditProfile }: OverviewProfileCardProps) {
   return (
-    <div className="order-1 rounded-2xl border border-border/70 bg-gradient-to-r from-card via-card to-amber-500/[0.04] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+    <div className="order-1 rounded-2xl bg-card p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 storefront-surface">
       <div className="flex items-center gap-4">
         <div className="relative h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-2xl overflow-hidden border border-border bg-muted/40">
           <AppImage
@@ -33,13 +33,14 @@ export function OverviewProfileCard({ user, onEditProfile }: OverviewProfileCard
             <h2 className="text-lg sm:text-xl font-bold text-foreground tracking-tight truncate">
               {user.name}
             </h2>
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-400">
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-400">
               <Award className="h-3 w-3 text-amber-700 dark:text-amber-400" />
               <span>Telos Member</span>
             </span>
           </div>
-          <p className="text-xs text-muted-foreground truncate">
-            {user.email} • {user.phone}
+          <p className="text-xs text-muted-foreground truncate tabular-nums">
+            {user.email}
+            {user.phone ? ` · ${user.phone}` : ""}
           </p>
         </div>
       </div>

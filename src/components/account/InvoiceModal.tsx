@@ -462,11 +462,11 @@ export function InvoiceModal({ order, isOpen, onClose }: InvoiceModalProps) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[92vh] flex flex-col rounded-2xl bg-card border-none shadow-2xl overflow-hidden print:max-w-none print:max-h-none print:rounded-none print:shadow-none print:bg-white print:overflow-visible"
+        className="w-full max-w-3xl max-h-[92vh] flex flex-col rounded-3xl bg-card storefront-surface overflow-hidden print:max-w-none print:max-h-none print:rounded-none print:shadow-none print:bg-white print:overflow-visible"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Modal Controls (Hidden in Print / PDF) */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-border/60 bg-card shrink-0 print:hidden">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-border/60 bg-card shrink-0 print:hidden">
           <div className="flex items-center gap-2">
             <span className="text-xs font-semibold text-foreground">
               Tax Invoice
@@ -480,7 +480,7 @@ export function InvoiceModal({ order, isOpen, onClose }: InvoiceModalProps) {
             <button
               type="button"
               onClick={handlePrintPdf}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-semibold transition-colors active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-semibold transition-colors active:scale-[0.98] cursor-pointer"
             >
               <Printer className="h-3.5 w-3.5" />
               <span>Print / Save PDF</span>
@@ -497,7 +497,7 @@ export function InvoiceModal({ order, isOpen, onClose }: InvoiceModalProps) {
         </div>
 
         {/* Scrollable White Paper Sheet Preview */}
-        <div className="overflow-y-auto p-3 sm:p-5 bg-muted/40 print:p-0 print:bg-white print:overflow-visible">
+        <div className="overflow-y-auto p-3 sm:p-6 bg-muted/40 print:p-0 print:bg-white print:overflow-visible">
           <div
             id="invoice-sheet"
             className="bg-white text-zinc-900 rounded-xl shadow-sm p-6 sm:p-9 space-y-6 text-xs tabular-nums print:rounded-none print:shadow-none print:p-0"

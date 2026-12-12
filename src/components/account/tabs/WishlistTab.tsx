@@ -31,9 +31,9 @@ export function WishlistTab({
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      {/* Header Bar: Title, Count, View Mode Toggle (List default vs Grid), and Full View link - hidden on mobile */}
-      <div className="hidden sm:flex sm:flex-row sm:items-center justify-between gap-3 bg-muted/20 p-4 sm:p-5 rounded-2xl sm:rounded-3xl">
-        <div>
+      {/* Unified Header Bar: Title, Count, View Mode Toggle (List default vs Grid), and Full View link */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/50 pb-4">
+        <div className="hidden sm:block">
           <div className="flex items-center gap-2">
             <h3 className="text-base sm:text-lg font-bold text-foreground">
               Saved Wishlist
@@ -43,18 +43,18 @@ export function WishlistTab({
             </span>
           </div>
           <p className="text-xs text-muted-foreground">
-            Items you saved for later purchase with live stock & price updates.
+            Items you saved for later purchase with live stock &amp; price updates.
           </p>
         </div>
 
-        <div className="flex items-center justify-between sm:justify-end gap-2.5">
+        <div className="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-3">
           {/* View Mode Toggle Switch (Default: List) */}
-          <div className="flex items-center bg-background/80 dark:bg-muted/60 p-1 rounded-2xl shadow-2xs">
+          <div className="flex items-center bg-card p-1 rounded-2xl storefront-surface">
             <button
               type="button"
               onClick={() => setWishlistViewMode("list")}
               className={cn(
-                "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer",
+                "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer",
                 wishlistViewMode === "list"
                   ? "bg-[#18181b] text-white dark:bg-zinc-100 dark:text-zinc-950"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
@@ -68,7 +68,7 @@ export function WishlistTab({
               type="button"
               onClick={() => setWishlistViewMode("grid")}
               className={cn(
-                "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer",
+                "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer",
                 wishlistViewMode === "grid"
                   ? "bg-[#18181b] text-white dark:bg-zinc-100 dark:text-zinc-950"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
@@ -82,7 +82,7 @@ export function WishlistTab({
 
           <Link
             href={ROUTES.WISHLIST}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline px-2.5 py-1.5 rounded-xl hover:bg-amber-500/10 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline px-3 py-1.5 rounded-xl hover:bg-amber-500/10 transition-colors"
           >
             <span>Full Page</span>
             <ExternalLink className="h-3 w-3" />
@@ -102,7 +102,7 @@ export function WishlistTab({
           <div className="pt-2">
             <Link
               href={ROUTES.PRODUCTS}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 py-2.5 text-xs font-semibold active:scale-[0.98] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-4 py-2 text-xs font-semibold active:scale-[0.98] transition-colors"
             >
               <span>Explore Products</span>
             </Link>
@@ -114,10 +114,10 @@ export function WishlistTab({
           {wishlistItems.map((item) => (
             <div
               key={item.id}
-              className="rounded-2xl border border-border/70 bg-card p-4 sm:p-5 shadow-xs hover:border-border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3.5"
+              className="rounded-2xl bg-card p-4 sm:p-6 storefront-surface transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               {/* Product Thumbnail & Core Info */}
-              <div className="flex items-center gap-3.5 min-w-0 flex-1">
+              <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
                 <Link
                   href={`/products/${item.slug || item.id}`}
                   className="relative h-18 w-18 sm:h-20 sm:w-20 shrink-0 rounded-2xl overflow-hidden bg-muted/40 shadow-2xs group cursor-pointer border border-border/40"
@@ -160,14 +160,14 @@ export function WishlistTab({
                 <button
                   type="button"
                   onClick={() => onAddToCart(item, 1)}
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
                 >
                   <ShoppingBag className="h-3.5 w-3.5" />
                   <span>Add to Cart</span>
                 </button>
                 <Link
                   href={`/products/${item.slug || item.id}`}
-                  className="inline-flex items-center justify-center p-2.5 rounded-xl bg-muted/60 hover:bg-muted text-foreground text-xs font-bold transition-all cursor-pointer active:scale-95"
+                  className="inline-flex items-center justify-center p-2 rounded-xl bg-muted/60 hover:bg-muted text-foreground text-xs font-bold transition-all cursor-pointer active:scale-95"
                   title="View Product"
                 >
                   <Eye className="h-4 w-4" />
@@ -176,7 +176,7 @@ export function WishlistTab({
                   type="button"
                   onClick={() => onRemoveWishlistItem(item.id)}
                   aria-label="Remove item from wishlist"
-                  className="inline-flex items-center justify-center p-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-700 dark:text-red-400 transition-all cursor-pointer active:scale-95"
+                  className="inline-flex items-center justify-center p-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-700 dark:text-red-400 transition-all cursor-pointer active:scale-95"
                   title="Remove from Wishlist"
                 >
                   <Trash2 className="h-4 w-4" />
@@ -191,7 +191,7 @@ export function WishlistTab({
           {wishlistItems.map((item) => (
             <div
               key={item.id}
-              className="rounded-2xl border border-border/70 bg-card p-4 space-y-3.5 shadow-xs hover:border-border transition-colors flex flex-col justify-between"
+              className="rounded-2xl bg-card p-4 space-y-4 storefront-surface transition-colors flex flex-col justify-between"
             >
               <div className="space-y-3">
                 <Link
@@ -247,14 +247,14 @@ export function WishlistTab({
                 <button
                   type="button"
                   onClick={() => onAddToCart(item, 1)}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
                 >
                   <ShoppingBag className="h-3.5 w-3.5" />
                   <span>Add to Cart</span>
                 </button>
                 <Link
                   href={`/products/${item.slug || item.id}`}
-                  className="p-2.5 rounded-xl bg-muted/60 hover:bg-muted text-foreground transition-all cursor-pointer active:scale-95"
+                  className="p-2 rounded-xl bg-muted/60 hover:bg-muted text-foreground transition-all cursor-pointer active:scale-95"
                   title="View Product"
                 >
                   <Eye className="h-4 w-4" />

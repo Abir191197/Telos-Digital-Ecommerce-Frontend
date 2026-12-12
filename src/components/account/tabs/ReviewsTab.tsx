@@ -76,9 +76,9 @@ export function ReviewsTab({ reviews, onReviewUpdate }: ReviewsTabProps) {
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      {/* Header Bar with 2-State Segmented Control */}
-      <div className="sticky top-[80px] z-20 sm:static flex flex-col items-start gap-3.5 bg-card/95 sm:bg-muted/20 backdrop-blur-md sm:backdrop-blur-none p-2.5 sm:p-5 rounded-2xl border border-border/70 sm:border-transparent shadow-xs sm:shadow-none transition-all">
-        <div className="hidden sm:block">
+      {/* Unified Header Bar with 2-State Segmented Control */}
+      <div className="space-y-4">
+        <div className="hidden sm:block border-b border-border/50 pb-4">
           <h3 className="text-base sm:text-lg font-bold text-foreground">
             Reviews &amp; Ratings
           </h3>
@@ -88,8 +88,8 @@ export function ReviewsTab({ reviews, onReviewUpdate }: ReviewsTabProps) {
         </div>
 
         {/* 2 States Toggle: "To Review" and "History" */}
-        <div className="w-full overflow-x-auto overscroll-x-contain touch-pan-x scrollbar-none py-0.5">
-          <div className="inline-flex items-center bg-background/90 dark:bg-muted/60 p-1.5 rounded-2xl shadow-2xs min-w-max border border-border/50">
+        <div className="sticky top-[80px] md:top-[152px] z-20 sm:static bg-background/95 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none py-1 sm:py-0 -mx-1 px-1">
+          <div className="inline-flex items-center bg-card p-1 sm:p-1.5 rounded-2xl storefront-surface min-w-max">
             <button
               type="button"
               onClick={() => setReviewTabState("to_review")}
@@ -105,7 +105,7 @@ export function ReviewsTab({ reviews, onReviewUpdate }: ReviewsTabProps) {
               {pendingReviewCount > 0 && (
                 <span
                   className={cn(
-                    "ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-semibold tabular-nums",
+                    "ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold tabular-nums",
                     reviewTabState === "to_review"
                       ? "bg-white/20 text-white dark:bg-zinc-950/15 dark:text-zinc-950"
                       : "bg-amber-500/15 text-amber-700 dark:text-amber-400"
@@ -130,7 +130,7 @@ export function ReviewsTab({ reviews, onReviewUpdate }: ReviewsTabProps) {
               <span>History</span>
               <span
                 className={cn(
-                  "ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-semibold tabular-nums",
+                  "ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold tabular-nums",
                   reviewTabState === "history"
                     ? "bg-white/20 text-white dark:bg-zinc-950/15 dark:text-zinc-950"
                     : "bg-muted text-muted-foreground"

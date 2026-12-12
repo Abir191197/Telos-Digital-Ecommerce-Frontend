@@ -29,7 +29,7 @@ export function ProfileConfirmModal({
   return (
     <div className="fixed inset-0 z-70 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in">
       <div
-        className="w-full max-w-md rounded-2xl border-none bg-card p-6 shadow-2xl space-y-5 animate-in zoom-in-95"
+        className="w-full max-w-md rounded-3xl bg-card p-6 storefront-surface space-y-4 animate-in zoom-in-95"
         role="dialog"
         aria-modal="true"
       >
@@ -56,7 +56,7 @@ export function ProfileConfirmModal({
           </button>
         </div>
 
-        <div className="rounded-2xl border border-border/70 bg-muted/20 p-4 space-y-2.5 text-xs">
+        <div className="rounded-2xl border border-border/70 bg-muted/20 p-4 space-y-3 text-xs">
           <div className="flex items-center gap-3 pb-2 border-b border-border/50">
             <div className="relative h-12 w-12 shrink-0 rounded-xl border border-amber-500/60 overflow-hidden bg-muted/40 flex items-center justify-center font-bold text-amber-700 dark:text-amber-400">
               <AppImage
@@ -83,7 +83,7 @@ export function ProfileConfirmModal({
           </div>
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground">Updated Phone:</span>
-            <span className="font-bold font-mono text-foreground">
+            <span className="font-bold font-mono text-foreground tabular-nums">
               {user?.phone || "None"}
             </span>
           </div>
@@ -97,7 +97,7 @@ export function ProfileConfirmModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl border border-border/80 px-4 py-2.5 text-xs font-bold text-muted-foreground hover:bg-muted hover:text-foreground transition-all cursor-pointer"
+            className="rounded-xl border border-border/80 px-4 py-2 text-xs font-bold text-muted-foreground hover:bg-muted hover:text-foreground transition-all cursor-pointer"
           >
             Cancel
           </button>
@@ -105,7 +105,7 @@ export function ProfileConfirmModal({
             type="button"
             onClick={onConfirm}
             disabled={isSaving}
-            className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 py-2.5 text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-4 py-2 text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
           >
             <Check className="h-4 w-4 stroke-[2.5]" />
             <span>{isSaving ? "Saving..." : "Yes, Confirm & Save"}</span>

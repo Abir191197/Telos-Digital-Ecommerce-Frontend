@@ -21,21 +21,21 @@ export function AddressCard({
   return (
     <div
       className={cn(
-        "rounded-2xl p-5 sm:p-6 space-y-4 relative transition-colors border shadow-xs",
+        "rounded-2xl p-4 sm:p-6 space-y-4 relative transition-colors storefront-surface",
         address.isDefault
-          ? "bg-amber-500/[0.04] border-amber-500/40"
-          : "bg-card border-border/70 hover:border-border"
+          ? "bg-card ring-1 ring-amber-500/40"
+          : "bg-card"
       )}
     >
       {/* Top Row: Label badge + Default Status / Set Default */}
       <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-muted px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-foreground">
+        <span className="inline-flex items-center gap-1.5 rounded-lg bg-muted px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-foreground">
           <Building className="h-3.5 w-3.5 text-muted-foreground" />
           <span>{address.label}</span>
         </span>
 
         {address.isDefault ? (
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-1 rounded-full">
             <Check className="h-3 w-3 stroke-[2.5]" />
             <span>Default Shipping</span>
           </span>
@@ -58,7 +58,7 @@ export function AddressCard({
         <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
           {address.street}, {address.area}, {address.city} - {address.postalCode}
         </p>
-        <p className="text-xs font-semibold font-mono text-foreground pt-0.5">
+        <p className="text-xs font-semibold font-mono text-foreground pt-0.5 tabular-nums">
           Phone: {address.phone}
         </p>
         <div className="pt-1">

@@ -143,13 +143,13 @@ export function AddressFormModal({
   return (
     <div className="fixed inset-0 z-70 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-200">
       <div
-        className="w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl bg-card shadow-2xl flex flex-col max-h-[85dvh] sm:max-h-[90vh] overflow-hidden border-t sm:border-none border-border/60 animate-in slide-in-from-bottom sm:slide-in-from-bottom-0 sm:zoom-in-95"
+        className="w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl bg-card storefront-surface flex flex-col max-h-[85dvh] sm:max-h-[90vh] overflow-hidden animate-in slide-in-from-bottom sm:slide-in-from-bottom-0 sm:zoom-in-95"
         role="dialog"
         aria-modal="true"
       >
         {/* Fixed Header */}
-        <div className="flex items-center justify-between border-b border-border/60 p-4 sm:p-5 shrink-0 bg-card">
-          <div className="flex items-center gap-2.5 min-w-0">
+        <div className="flex items-center justify-between border-b border-border/60 p-4 sm:p-6 shrink-0 bg-card">
+          <div className="flex items-center gap-3 min-w-0">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-400 shrink-0">
               <MapPin className="h-5 w-5" />
             </div>
@@ -175,7 +175,7 @@ export function AddressFormModal({
         {/* Scrollable Form */}
         <form
           onSubmit={onSubmit}
-          className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 text-xs overscroll-contain"
+          className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 text-xs overscroll-contain"
         >
           <div>
             <label className="font-bold text-foreground block mb-1">
@@ -188,7 +188,7 @@ export function AddressFormModal({
                   type="button"
                   onClick={() => setFormData((prev) => ({ ...prev, label: labelType }))}
                   className={cn(
-                    "py-2.5 rounded-xl font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5 touch-manipulation",
+                    "py-2 rounded-xl font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5 touch-manipulation",
                     formData.label === labelType
                       ? "bg-amber-500 text-zinc-950 shadow-xs"
                       : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -215,7 +215,7 @@ export function AddressFormModal({
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, name: e.target.value }))
                 }
-                className="h-11 sm:h-10 w-full rounded-xl bg-muted/40 px-3.5 font-semibold text-foreground focus:bg-background focus:outline-none focus:ring-2 focus:ring-amber-500/40 text-xs transition-all"
+                className="h-11 sm:h-10 w-full rounded-xl bg-muted/40 px-4 font-semibold text-foreground focus:bg-background focus:outline-none focus:ring-2 focus:ring-amber-500/40 text-xs transition-all"
               />
             </div>
 
@@ -231,13 +231,13 @@ export function AddressFormModal({
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, phone: e.target.value }))
                 }
-                className="h-11 sm:h-10 w-full rounded-xl bg-muted/40 px-3.5 font-semibold font-mono text-foreground focus:bg-background focus:outline-none focus:ring-2 focus:ring-amber-500/40 text-xs transition-all"
+                className="h-11 sm:h-10 w-full rounded-xl bg-muted/40 px-4 font-semibold font-mono text-foreground focus:bg-background focus:outline-none focus:ring-2 focus:ring-amber-500/40 text-xs transition-all"
               />
             </div>
           </div>
 
           {/* District, Upazila & Union Dropdowns */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <div>
               <label className="font-bold text-foreground block mb-1">
                 District
@@ -319,7 +319,7 @@ export function AddressFormModal({
               onChange={(e) =>
                 setFormData((prev) => ({ ...prev, street: e.target.value }))
               }
-              className="w-full rounded-xl bg-muted/40 px-3.5 py-3 font-semibold text-foreground focus:bg-background focus:outline-none focus:ring-2 focus:ring-amber-500/40 text-xs transition-all resize-none"
+              className="w-full rounded-xl bg-muted/40 px-4 py-3 font-semibold text-foreground focus:bg-background focus:outline-none focus:ring-2 focus:ring-amber-500/40 text-xs transition-all resize-none"
             />
           </div>
 
@@ -342,7 +342,7 @@ export function AddressFormModal({
           </div>
 
           {/* Action buttons */}
-          <div className="flex items-center gap-2.5 pt-3 pb-6 sm:pb-1 border-t border-border/40">
+          <div className="flex items-center gap-3 pt-3 pb-6 sm:pb-1 border-t border-border/40">
             <button
               type="button"
               onClick={onClose}

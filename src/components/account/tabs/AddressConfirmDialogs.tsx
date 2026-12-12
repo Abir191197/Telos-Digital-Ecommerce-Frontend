@@ -30,7 +30,7 @@ export function AddressConfirmDialogs({
       {addressToConfirmSave && (
         <div className="fixed inset-0 z-70 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in">
           <div
-            className="w-full max-w-md rounded-2xl bg-card p-6 shadow-2xl space-y-4 animate-in zoom-in-95 border-none max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-md rounded-3xl bg-card p-6 storefront-surface space-y-4 animate-in zoom-in-95 max-h-[90vh] overflow-y-auto"
             role="alertdialog"
             aria-modal="true"
           >
@@ -64,7 +64,7 @@ export function AddressConfirmDialogs({
               </div>
               <div className="flex items-center justify-between pb-1.5 border-b border-border/40">
                 <span className="text-muted-foreground">Contact Phone:</span>
-                <strong className="font-mono font-bold text-foreground">{addressToConfirmSave.data.phone}</strong>
+                <strong className="font-mono font-bold text-foreground tabular-nums">{addressToConfirmSave.data.phone}</strong>
               </div>
               <div className="space-y-0.5">
                 <span className="text-muted-foreground block">Shipping Destination:</span>
@@ -85,14 +85,14 @@ export function AddressConfirmDialogs({
               <button
                 type="button"
                 onClick={onCancelSave}
-                className="rounded-xl px-4 py-2.5 text-xs font-bold text-muted-foreground hover:bg-muted hover:text-foreground transition-all cursor-pointer"
+                className="rounded-xl px-4 py-2 text-xs font-bold text-muted-foreground hover:bg-muted hover:text-foreground transition-all cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={onConfirmSave}
-                className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 py-2.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-4 py-2 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
               >
                 <Check className="h-4 w-4 stroke-[2.5]" />
                 <span>Confirm & Save</span>
@@ -106,7 +106,7 @@ export function AddressConfirmDialogs({
       {addressToDelete && (
         <div className="fixed inset-0 z-70 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in">
           <div
-            className="w-full max-w-md rounded-2xl bg-card p-6 shadow-2xl space-y-4 animate-in zoom-in-95 border-none max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-md rounded-3xl bg-card p-6 storefront-surface space-y-4 animate-in zoom-in-95 max-h-[90vh] overflow-y-auto"
             role="alertdialog"
             aria-modal="true"
           >
@@ -143,7 +143,7 @@ export function AddressConfirmDialogs({
               <p className="text-muted-foreground">
                 {addressToDelete.street}, {addressToDelete.area}, {addressToDelete.city}
               </p>
-              <p className="font-mono text-muted-foreground">
+              <p className="font-mono text-muted-foreground tabular-nums">
                 {addressToDelete.phone}
               </p>
             </div>
@@ -156,14 +156,14 @@ export function AddressConfirmDialogs({
               <button
                 type="button"
                 onClick={onCancelDelete}
-                className="rounded-xl px-4 py-2.5 text-xs font-bold text-muted-foreground hover:bg-muted hover:text-foreground transition-all cursor-pointer"
+                className="rounded-xl px-4 py-2 text-xs font-bold text-muted-foreground hover:bg-muted hover:text-foreground transition-all cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={onConfirmDelete}
-                className="inline-flex items-center gap-2 rounded-xl bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 text-xs font-bold shadow-md hover:shadow-red-600/20 active:scale-95 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl bg-red-600 hover:bg-red-700 text-white px-4 py-2 text-xs font-bold active:scale-95 transition-colors cursor-pointer"
               >
                 <Trash2 className="h-4 w-4" />
                 <span>Delete Address</span>

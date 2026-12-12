@@ -82,16 +82,15 @@ export function OrderTrackingTimeline({ order }: OrderTrackingTimelineProps) {
   ];
 
   return (
-    <div className="rounded-2xl border border-border/70 bg-card p-6 sm:p-8 shadow-xs space-y-7">
+    <div className="rounded-2xl bg-card p-6 sm:p-8 storefront-surface space-y-6">
       {/* Top Banner: Status & Tracking Reference */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/50 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/50 pb-4">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-semibold uppercase text-amber-700 dark:text-amber-400 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full tabular-nums">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-mono text-xs font-semibold uppercase text-amber-700 dark:text-amber-400 bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 rounded-full tabular-nums">
               #{order.orderNumber}
             </span>
-            <span className="text-xs text-muted-foreground">•</span>
-            <span className="text-xs font-medium text-muted-foreground">
+            <span className="text-xs font-medium text-muted-foreground tabular-nums">
               {new Date(order.createdAt).toLocaleDateString("en-BD", { dateStyle: "medium" })}
             </span>
           </div>
@@ -108,7 +107,7 @@ export function OrderTrackingTimeline({ order }: OrderTrackingTimelineProps) {
 
         {/* Courier & Tracking Copy Pill */}
         {order.trackingNumber && (
-          <div className="flex items-center gap-2.5 bg-muted/40 p-2 sm:px-3 rounded-2xl border border-border/70 text-xs self-start sm:self-auto">
+          <div className="flex items-center gap-3 bg-muted/40 p-2 sm:px-3 rounded-2xl border border-border/70 text-xs self-start sm:self-auto">
             <div className="flex flex-col">
               <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">
                 {order.courierName || "Courier Parcel"}
@@ -175,7 +174,7 @@ export function OrderTrackingTimeline({ order }: OrderTrackingTimelineProps) {
                   <p className="text-[11px] text-muted-foreground leading-snug mt-0.5">
                     {milestone.desc}
                   </p>
-                  <span className="inline-block text-[10px] font-mono font-semibold text-muted-foreground/80 mt-1">
+                  <span className="inline-block text-[10px] font-mono font-semibold text-muted-foreground mt-1 tabular-nums">
                     {milestone.time}
                   </span>
                 </div>
@@ -186,7 +185,7 @@ export function OrderTrackingTimeline({ order }: OrderTrackingTimelineProps) {
       </div>
 
       {/* Dispatch note banner */}
-      <div className="rounded-2xl bg-amber-500/5 border border-amber-500/20 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+      <div className="rounded-2xl bg-amber-500/5 border border-amber-500/20 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 text-muted-foreground">
           <Calendar className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0" />
           <span>Estimated Delivery Window:</span>

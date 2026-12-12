@@ -109,23 +109,25 @@ export function PaymentsTab() {
   return (
     <div className="space-y-4 sm:space-y-6">
       {/* Clean Header Bar with Add Method Action */}
-      <div className="flex items-center justify-between gap-3 border-b border-border/50 pb-4">
-        <div>
+      <div className="flex items-start sm:items-center justify-between gap-3 border-b border-border/50 pb-4">
+        <div className="min-w-0">
           <h3 className="text-base sm:text-lg font-bold text-foreground">
             Saved Payment Methods
           </h3>
           <p className="text-xs text-muted-foreground">
-            Convenient 1-tap checkout with mobile financial services & local cards.
+            Convenient 1-tap checkout with mobile financial services &amp; local cards.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => setShowAddModal(true)}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-4 py-2 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer shrink-0"
+          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-3 sm:px-4 py-2 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
         >
           <Plus className="h-4 w-4 stroke-[2.5]" />
-          <span>Add New Method</span>
+          <span>
+            Add<span className="hidden sm:inline"> New</span> Method
+          </span>
         </button>
       </div>
 
@@ -134,16 +136,16 @@ export function PaymentsTab() {
         {methods.map((method) => (
           <div
             key={method.id}
-            className={`rounded-2xl border p-5 space-y-3.5 shadow-xs transition-colors ${
+            className={`rounded-2xl p-4 sm:p-6 space-y-4 storefront-surface transition-colors ${
               method.isDefault
-                ? "bg-amber-500/[0.04] border-amber-500/40"
-                : "bg-card border-border/70 hover:border-border"
+                ? "bg-card ring-1 ring-amber-500/40"
+                : "bg-card"
             }`}
           >
             {/* Top row: Logo/Pill + Status Badge */}
             <div className="flex items-center justify-between">
               {method.logoUrl ? (
-                <div className="relative h-8 w-14 rounded-xl bg-white dark:bg-white/95 p-1 border border-border/40 overflow-hidden shadow-2xs">
+                <div className="relative h-8 w-14 rounded-md bg-zinc-200/90 p-1 border border-border/40 overflow-hidden">
                   <AppImage
                     src={method.logoUrl}
                     alt={method.title}
@@ -153,13 +155,13 @@ export function PaymentsTab() {
                   />
                 </div>
               ) : (
-                <span className="text-xs font-semibold text-foreground bg-muted px-2.5 py-1 rounded-lg">
+                <span className="text-xs font-semibold text-foreground bg-muted px-2 py-1 rounded-lg">
                   {method.title}
                 </span>
               )}
 
               {method.isDefault ? (
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-1 rounded-full">
                   <Check className="h-3 w-3 stroke-[2.5]" />
                   <span>Default</span>
                 </span>
@@ -190,7 +192,7 @@ export function PaymentsTab() {
                 <button
                   type="button"
                   onClick={() => handleDelete(method.id)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-700 dark:text-red-400 text-xs font-bold transition-all cursor-pointer active:scale-95"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-700 dark:text-red-400 text-xs font-bold transition-all cursor-pointer active:scale-95"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   <span>Remove</span>
@@ -205,7 +207,7 @@ export function PaymentsTab() {
       {showAddModal && (
         <div className="fixed inset-0 z-70 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in">
           <div
-            className="w-full max-w-md rounded-2xl border-none bg-card p-6 shadow-2xl space-y-5 animate-in zoom-in-95"
+            className="w-full max-w-md rounded-3xl bg-card p-6 storefront-surface space-y-4 animate-in zoom-in-95"
             role="dialog"
             aria-modal="true"
           >
@@ -239,15 +241,15 @@ export function PaymentsTab() {
                   key={item.type}
                   type="button"
                   onClick={() => setSelectedType(item.type)}
-                  className={`flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-2xl border transition-all cursor-pointer ${
+                  className={`flex flex-col items-center justify-center gap-1.5 p-2 rounded-2xl border transition-all cursor-pointer ${
                     selectedType === item.type
                       ? "border-amber-500 bg-amber-500/10 ring-2 ring-amber-500/20"
                       : "border-border/60 bg-muted/20 hover:bg-muted/40"
                   }`}
                 >
                   {item.logo ? (
-                    <div className="relative h-6 w-10">
-                      <AppImage src={item.logo} alt={item.label} fill className="object-contain" fallbackIconSize={12} />
+                    <div className="relative h-6 w-11 rounded-md bg-zinc-200/90 px-1 py-0.5 overflow-hidden">
+                      <AppImage src={item.logo} alt={item.label} fill className="object-contain p-0.5" fallbackIconSize={12} />
                     </div>
                   ) : (
                     <CreditCard className="h-6 w-6 text-foreground" />
@@ -269,7 +271,7 @@ export function PaymentsTab() {
                     value={accountNumber}
                     onChange={(e) => setAccountNumber(e.target.value)}
                     placeholder="e.g. 01712345678"
-                    className="h-10 sm:h-11 w-full rounded-xl border border-border bg-background px-3.5 text-sm font-semibold text-foreground focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none"
+                    className="h-10 sm:h-11 w-full rounded-xl border border-border bg-background px-4 text-sm font-semibold text-foreground focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none"
                   />
                   <p className="text-[10px] text-muted-foreground">
                     A verification OTP will be sent to confirm authorization.
@@ -287,7 +289,7 @@ export function PaymentsTab() {
                       value={accountNumber}
                       onChange={(e) => setAccountNumber(e.target.value)}
                       placeholder="4111 2222 3333 4444"
-                      className="h-10 sm:h-11 w-full rounded-xl border border-border bg-background px-3.5 text-sm font-semibold text-foreground focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none"
+                      className="h-10 sm:h-11 w-full rounded-xl border border-border bg-background px-4 text-sm font-semibold text-foreground focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none"
                     />
                   </div>
 
@@ -340,17 +342,17 @@ export function PaymentsTab() {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center justify-end gap-2.5 pt-2">
+              <div className="flex items-center justify-end gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="rounded-xl border border-border/80 px-4 py-2.5 text-xs font-bold text-muted-foreground hover:bg-muted hover:text-foreground transition-all cursor-pointer"
+                  className="rounded-xl border border-border/80 px-4 py-2 text-xs font-bold text-muted-foreground hover:bg-muted hover:text-foreground transition-all cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 py-2.5 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-4 py-2 text-xs font-semibold active:scale-[0.98] transition-colors cursor-pointer"
                 >
                   <Plus className="h-4 w-4 stroke-[2.5]" />
                   <span>Save Method</span>

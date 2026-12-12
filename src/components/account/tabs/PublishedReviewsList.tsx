@@ -17,7 +17,7 @@ export function PublishedReviewsList({ reviews }: PublishedReviewsListProps) {
 
   if (publishedReviews.length === 0) {
     return (
-      <div className="py-16 px-6 text-center rounded-2xl bg-card/60 dark:bg-muted/20 space-y-3">
+      <div className="py-16 px-6 text-center rounded-2xl bg-card storefront-surface space-y-3">
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground mx-auto">
           <History className="h-6 w-6 stroke-[1.8]" />
         </div>
@@ -30,11 +30,11 @@ export function PublishedReviewsList({ reviews }: PublishedReviewsListProps) {
   }
 
   return (
-    <div className="space-y-3.5">
+    <div className="space-y-4">
       {publishedReviews.map((rev) => (
         <div
           key={rev.id}
-          className="rounded-2xl border border-border/70 bg-card p-4.5 sm:p-5 shadow-xs hover:border-border transition-colors space-y-3"
+          className="rounded-2xl bg-card p-4 sm:p-6 storefront-surface transition-colors space-y-3"
         >
           {/* Product Header Row */}
           <div className="flex items-center justify-between gap-3 pb-3 border-b border-border/40">
@@ -60,13 +60,13 @@ export function PublishedReviewsList({ reviews }: PublishedReviewsListProps) {
                     {rev.productName}
                   </Link>
                 </h4>
-                <span className="text-[11px] text-muted-foreground font-mono">
+                <span className="text-[11px] text-muted-foreground font-mono tabular-nums">
                   Reviewed on {rev.date}
                 </span>
               </div>
             </div>
 
-            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full shrink-0">
+            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-full shrink-0">
               <CheckCircle2 className="h-3 w-3" />
               <span>Published</span>
             </span>

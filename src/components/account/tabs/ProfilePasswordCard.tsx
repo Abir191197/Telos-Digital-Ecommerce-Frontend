@@ -35,8 +35,8 @@ export function ProfilePasswordCard({
   onCancel,
 }: ProfilePasswordCardProps) {
   return (
-    <div className="rounded-2xl border border-border/70 bg-card p-5 sm:p-7 shadow-xs">
-      <div className="flex items-center justify-between mb-4">
+    <div className="rounded-2xl bg-card p-4 sm:p-6 storefront-surface">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-muted text-foreground">
             <Lock className="h-4.5 w-4.5" />
@@ -85,7 +85,7 @@ export function ProfilePasswordCard({
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
               placeholder="Enter current password"
-              className="h-10 sm:h-11 w-full rounded-xl border border-border bg-background px-3 sm:px-3.5 text-sm font-semibold text-foreground focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none"
+              className="h-10 sm:h-11 w-full rounded-xl border border-border bg-background px-3 sm:px-4 text-sm font-semibold text-foreground focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none"
             />
           </div>
 
@@ -100,7 +100,7 @@ export function ProfilePasswordCard({
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               placeholder="Enter new password (min 6 characters)"
-              className="h-10 sm:h-11 w-full rounded-xl border border-border bg-background px-3 sm:px-3.5 text-sm font-semibold text-foreground focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none"
+              className="h-10 sm:h-11 w-full rounded-xl border border-border bg-background px-3 sm:px-4 text-sm font-semibold text-foreground focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none"
             />
           </div>
 
@@ -115,22 +115,22 @@ export function ProfilePasswordCard({
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Confirm new password"
-              className="h-10 sm:h-11 w-full rounded-xl border border-border bg-background px-3 sm:px-3.5 text-sm font-semibold text-foreground focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none"
+              className="h-10 sm:h-11 w-full rounded-xl border border-border bg-background px-3 sm:px-4 text-sm font-semibold text-foreground focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none"
             />
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5 sm:gap-3 pt-3 border-t border-border/60">
+          <div className="flex flex-nowrap items-center sm:justify-end gap-3 pt-4 border-t border-border/60">
             <button
               type="button"
               onClick={onCancel}
-              className="w-full sm:w-auto rounded-xl border border-border/80 px-4 py-2.5 text-xs font-bold text-muted-foreground hover:bg-muted hover:text-foreground transition-all cursor-pointer text-center"
+              className="flex-1 sm:flex-initial rounded-xl border border-border/80 px-4 py-2 text-xs font-bold text-muted-foreground hover:bg-muted hover:text-foreground transition-all cursor-pointer text-center whitespace-nowrap"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isChangingPassword}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 py-2.5 text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] text-center disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-4 py-2 text-xs font-semibold transition-colors cursor-pointer active:scale-[0.98] text-center whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isChangingPassword ? (
                 <>
