@@ -365,7 +365,7 @@ export function CatalogView({
         </div>
 
         {/* Full-Width Infinite Scroll Sentinel & Completion Bar (keeps Sidebar + Last Row flush) */}
-        {!isLoading && hasMore && (
+        {!(isLoading && allProducts.length === 0) && hasMore && (
           <div
             ref={loadMoreTriggerRef}
             aria-hidden="true"
@@ -373,9 +373,9 @@ export function CatalogView({
           />
         )}
 
-        {!isLoading && !hasMore && filteredProducts.length > INITIAL_BATCH_SIZE && (
-          <div className="pt-4 flex items-center justify-end gap-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 border-t border-border/50">
-            <CheckCircle2 className="h-4 w-4 text-amber-500" />
+        {!(isLoading && allProducts.length === 0) && !hasMore && filteredProducts.length > INITIAL_BATCH_SIZE && (
+          <div className="pt-4 flex items-center justify-end gap-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 border-t border-border/50 tabular-nums">
+            <CheckCircle2 className="h-4 w-4 text-amber-700 dark:text-amber-400" />
             <span>All {filteredProducts.length} verified products loaded</span>
           </div>
         )}

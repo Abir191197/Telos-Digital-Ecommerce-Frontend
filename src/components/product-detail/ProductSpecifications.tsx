@@ -189,7 +189,7 @@ export function ProductSpecifications({
                   className={
                     product.inStock && product.stock > 0
                       ? "min-w-0 flex-1 font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums"
-                      : "min-w-0 flex-1 font-semibold text-rose-600 dark:text-rose-400"
+                      : "min-w-0 flex-1 font-semibold text-red-700 dark:text-red-400"
                   }
                 >
                   {product.inStock && product.stock > 0

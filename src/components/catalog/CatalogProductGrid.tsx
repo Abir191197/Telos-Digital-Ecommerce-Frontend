@@ -62,7 +62,7 @@ export function CatalogProductGrid({
       initial="hidden"
       animate="visible"
       className={cn(
-        "grid gap-3 sm:gap-5",
+        "grid gap-3 sm:gap-4",
         viewMode === "grid-3"
           ? "grid-cols-2 md:grid-cols-3"
           : "grid-cols-2 sm:grid-cols-3 xl:grid-cols-4"

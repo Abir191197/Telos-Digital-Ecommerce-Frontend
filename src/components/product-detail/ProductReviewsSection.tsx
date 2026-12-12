@@ -203,14 +203,16 @@ export function ProductReviewsSection({
             Reviews
           </h2>
 
-          <div className="flex items-center gap-2">
-            <StarRating rating={totalReviews > 0 ? averageRating : 0} size="sm" />
-            <span className="text-sm font-bold text-foreground tabular-nums">
-              {totalReviews.toLocaleString()}
-            </span>
-            <span className="text-border" aria-hidden="true">•</span>
-            <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400 tabular-nums">
-              {totalReviews > 0 ? `${averageRating.toFixed(1)} out of 5` : "No ratings yet"}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <div className="flex items-center gap-2">
+              <StarRating rating={totalReviews > 0 ? averageRating : 0} size="sm" />
+              <span className="text-sm font-bold text-foreground tabular-nums">
+                {totalReviews.toLocaleString()}
+              </span>
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 tabular-nums">
+              <span className="h-1 w-1 rounded-full bg-border shrink-0" aria-hidden="true" />
+              <span>{totalReviews > 0 ? `${averageRating.toFixed(1)} out of 5` : "No ratings yet"}</span>
             </span>
           </div>
         </div>

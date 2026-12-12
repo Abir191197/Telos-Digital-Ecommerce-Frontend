@@ -4,7 +4,7 @@ import React from "react";
 
 export function FlashDealCardSkeleton() {
   return (
-    <div className="flex flex-col rounded-3xl bg-card border border-border/50 p-3 shadow-xs animate-pulse">
+    <div className="flex flex-col rounded-2xl sm:rounded-3xl bg-card border border-border/50 p-3 sm:p-4 shadow-xs animate-pulse">
       {/* Product Image Thumbnail */}
       <div className="relative aspect-square w-full rounded-2xl bg-muted/50 overflow-hidden">
         <div className="absolute top-2.5 left-2.5 h-5 w-12 rounded-full bg-amber-500/20" />
@@ -43,7 +43,7 @@ export function FlashDealsSkeleton() {
       <section className="container pt-4 sm:pt-8">
         <div className="flex items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-border/50">
           <div className="flex items-stretch gap-3 sm:gap-4 min-w-0 flex-1">
-            <div className="w-12 sm:w-14 self-stretch shrink-0 rounded-2xl bg-muted/80" />
+            <div className="hidden sm:block w-14 self-stretch shrink-0 rounded-2xl bg-muted/80" />
             <div className="flex flex-col justify-between min-w-0 flex-1 py-0.5 space-y-1.5">
               <div className="h-3 w-24 rounded bg-amber-500/20" />
               <div className="h-7 sm:h-8 w-36 rounded-xl bg-muted/80" />

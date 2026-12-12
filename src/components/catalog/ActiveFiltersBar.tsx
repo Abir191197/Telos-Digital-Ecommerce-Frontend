@@ -51,7 +51,7 @@ export function ActiveFiltersBar({
 
   return (
     <div className="flex flex-wrap items-center gap-2 py-3 px-4 rounded-2xl bg-card text-xs storefront-surface">
-      <span className="font-bold text-muted-foreground uppercase tracking-wider text-[10px]">
+      <span className="font-bold text-muted-foreground uppercase tracking-wider text-[10px] tabular-nums">
         Active ({totalFilteredCount}):
       </span>
 
@@ -90,7 +90,7 @@ export function ActiveFiltersBar({
 
       {/* Price Chip */}
       {(minPrice !== undefined || maxPrice !== undefined) && (
-        <span className="inline-flex items-center gap-1 rounded-full bg-muted/80 px-3 py-1 text-xs font-semibold text-foreground shadow-2xs">
+        <span className="inline-flex items-center gap-1 rounded-full bg-muted/80 px-3 py-1 text-xs font-semibold text-foreground shadow-2xs tabular-nums">
           {minPrice !== undefined && maxPrice !== undefined
             ? `৳${minPrice.toLocaleString()} - ৳${maxPrice.toLocaleString()}`
             : minPrice !== undefined
@@ -152,7 +152,7 @@ export function ActiveFiltersBar({
       <button
         type="button"
         onClick={onClearAll}
-        className="ml-auto inline-flex items-center gap-1 text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer"
+        className="ml-auto inline-flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer"
       >
         <RotateCcw className="h-3 w-3" />
         <span>Clear All</span>

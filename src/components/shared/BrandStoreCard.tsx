@@ -41,7 +41,7 @@ export function BrandStoreCard({ brand }: BrandStoreCardProps) {
             {brand.isFeaturedMarquee && (
               <BadgeCheck
                 aria-label="Featured partner"
-                className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400"
+                className="h-3.5 w-3.5 shrink-0 text-amber-700 dark:text-amber-400"
               />
             )}
           </div>

@@ -219,7 +219,7 @@ export function FilterSidebar({
               Filters
             </h3>
             {activeFilterCount > 0 && (
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-zinc-900 text-white dark:bg-amber-500 dark:text-zinc-950 px-1.5 text-[11px] font-bold tabular-nums">
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#18181b] text-white dark:bg-amber-500 dark:text-zinc-950 px-1.5 text-[11px] font-bold tabular-nums">
                 {activeFilterCount}
               </span>
             )}
@@ -405,7 +405,7 @@ export function FilterSidebar({
                           className={cn(
                             "flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px] border transition-colors",
                             isChecked
-                              ? "bg-zinc-900 border-zinc-900 text-white dark:bg-amber-500 dark:border-amber-500 dark:text-zinc-950"
+                              ? "bg-[#18181b] border-[#18181b] text-white dark:bg-amber-500 dark:border-amber-500 dark:text-zinc-950"
                               : "border-zinc-300 dark:border-zinc-600 bg-background"
                           )}
                         >
@@ -459,7 +459,7 @@ export function FilterSidebar({
                 className={cn(
                   "inline-flex h-8 items-center justify-center gap-1 rounded-xl border text-xs font-semibold tabular-nums transition-colors cursor-pointer",
                   isSelected
-                    ? "bg-zinc-900 text-white border-zinc-900 dark:bg-amber-500 dark:text-zinc-950 dark:border-amber-500"
+                    ? "bg-[#18181b] text-white border-[#18181b] dark:bg-amber-500 dark:text-zinc-950 dark:border-amber-500"
                     : "bg-secondary/75 hover:bg-secondary text-foreground border-transparent"
                 )}
               >

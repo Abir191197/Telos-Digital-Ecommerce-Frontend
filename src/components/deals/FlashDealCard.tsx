@@ -141,12 +141,12 @@ export function FlashDealCard({
   return (
     <div
       className={cn(
-        "group relative flex flex-col h-full rounded-2xl sm:rounded-3xl bg-card text-card-foreground p-2 sm:p-3.5 storefront-card hover:-translate-y-1",
+        "group relative flex flex-col h-full rounded-2xl sm:rounded-3xl bg-card text-card-foreground p-3 sm:p-4 storefront-card hover:-translate-y-1",
         className
       )}
     >
       {/* Top Media Container */}
-      <div className="relative aspect-square w-full overflow-hidden rounded-lg sm:rounded-2xl bg-muted/40 dark:bg-zinc-900/60">
+      <div className="relative aspect-square w-full overflow-hidden rounded-xl sm:rounded-2xl bg-muted/40 dark:bg-zinc-900/60">
         <Link href={productUrl} className="relative block h-full w-full">
           <ProductImageDisplay
             src={product.thumbnail}
@@ -159,7 +159,7 @@ export function FlashDealCard({
         </Link>
 
         {/* Dynamic Flash Discount Pill */}
-        <div className="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 flex items-center gap-0.5 sm:gap-1 rounded-full bg-zinc-950/90 border border-white/10 backdrop-blur-md px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[11px] font-bold text-amber-400 shadow-xs">
+        <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex items-center gap-1 rounded-full bg-[#18181b]/90 border border-white/10 backdrop-blur-md px-2 sm:px-3 py-1 text-[10px] sm:text-[11px] font-bold text-amber-400 shadow-xs">
           <Zap className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-amber-400 text-amber-400" />
           <span className="tabular-nums">-{discountPercent}%</span>
         </div>
@@ -171,16 +171,16 @@ export function FlashDealCard({
             onClick={handleToggleWishlist}
             aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
             className={cn(
-              "absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 flex h-6.5 w-6.5 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-background/85 backdrop-blur-md shadow-2xs transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer",
+              "absolute top-2 right-2 sm:top-3 sm:right-3 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-background/85 backdrop-blur-md shadow-2xs transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer",
               isWishlisted
-                ? "text-rose-600 bg-rose-500/15"
-                : "text-muted-foreground hover:text-rose-500 hover:bg-background"
+                ? "text-red-700 dark:text-red-400 bg-red-500/15"
+                : "text-muted-foreground hover:text-red-600 dark:hover:text-red-400 hover:bg-background"
             )}
           >
             <Heart
               className={cn(
                 "h-3 w-3 sm:h-4 sm:w-4 transition-transform",
-                isWishlisted && "fill-rose-500 text-rose-500 scale-110"
+                isWishlisted && "fill-red-600 text-red-600 dark:fill-red-400 dark:text-red-400 scale-110"
               )}
             />
           </button>
@@ -188,65 +188,65 @@ export function FlashDealCard({
       </div>
 
       {/* Product Content Body */}
-      <div className="flex flex-1 flex-col pt-2 sm:pt-3 pb-0.5 sm:pb-1">
+      <div className="flex flex-1 flex-col pt-3 pb-1">
         {/* Brand & Genuine Tag */}
-        <div className="flex items-center justify-between text-[9px] sm:text-[11px] text-muted-foreground">
+        <div className="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] text-muted-foreground">
           <span className="font-semibold uppercase tracking-wider text-muted-foreground truncate max-w-[90px] sm:max-w-none">
             {product.brand}
           </span>
-          <span className="hidden xs:flex items-center gap-0.5 text-emerald-600 dark:text-emerald-400 font-semibold text-[9px] sm:text-[11px]">
-            <ShieldCheck className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
+          <span className="hidden xs:flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold text-[10px] sm:text-[11px]">
+            <ShieldCheck className="h-3 w-3" />
             Genuine
           </span>
         </div>
 
         {/* Product Title */}
-        <div className="mt-0.5 sm:mt-1 h-7 sm:h-10 flex items-start">
+        <div className="mt-1 h-8 sm:h-10 flex items-start">
           <Link
             href={productUrl}
-            className="font-semibold text-[11px] sm:text-sm text-foreground line-clamp-2 hover:text-amber-600 dark:hover:text-amber-400 transition-colors leading-tight sm:leading-snug"
+            className="font-semibold text-xs sm:text-sm text-foreground line-clamp-2 hover:text-amber-700 dark:hover:text-amber-400 transition-colors leading-snug"
           >
             {product.name}
           </Link>
         </div>
 
         {/* Rating */}
-        <div className="mt-0.5 sm:mt-1 flex items-center gap-1 text-[10px] sm:text-xs">
-          <div className="flex items-center text-amber-500 shrink-0">
-            <Star className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-amber-400 text-amber-400" />
-            <span className="ml-0.5 sm:ml-1 font-bold text-foreground text-[10px] sm:text-[11px]">
+        <div className="mt-1 flex items-center gap-1 text-[10px] sm:text-xs">
+          <div className="flex items-center gap-1 text-amber-500 shrink-0">
+            <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+            <span className="font-bold text-foreground text-[10px] sm:text-[11px] tabular-nums">
               {product.rating.toFixed(1)}
             </span>
           </div>
-          <span className="hidden sm:inline text-[10px] text-muted-foreground">({product.reviewCount})</span>
+          <span className="hidden sm:inline text-[10px] text-muted-foreground tabular-nums">({product.reviewCount})</span>
         </div>
 
         {/* Price & Savings */}
-        <div className="mt-1.5 sm:mt-2.5 flex items-baseline justify-between gap-1">
-          <div className="flex items-baseline gap-1 sm:gap-1.5 flex-wrap">
+        <div className="mt-2 sm:mt-3 flex items-baseline justify-between gap-1">
+          <div className="flex items-baseline gap-1 sm:gap-2 flex-wrap">
             <span className="text-xs sm:text-base font-bold text-foreground tracking-tight tabular-nums">
               ৳{product.price.toLocaleString()}
             </span>
-            <span className="text-[9px] sm:text-xs text-muted-foreground line-through tabular-nums">
+            <span className="text-[10px] sm:text-xs text-muted-foreground line-through tabular-nums">
               ৳{originalPrice.toLocaleString()}
             </span>
           </div>
 
           {savingsAmount > 0 && (
-            <span className="hidden sm:inline-block rounded-md bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-semibold text-[9px] sm:text-[10px] px-1.5 py-0.5 whitespace-nowrap tabular-nums">
+            <span className="hidden sm:inline-block rounded-md bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-semibold text-[10px] px-2 py-0.5 whitespace-nowrap tabular-nums">
               Save ৳{savingsAmount.toLocaleString()}
             </span>
           )}
         </div>
 
         {/* Flash Scarcity & Progress Bar */}
-        <div className="mt-1.5 sm:mt-3">
-          <div className="flex items-center justify-between text-[9px] sm:text-[11px] mb-0.5 sm:mb-1 font-medium">
-            <span className="flex items-center gap-0.5 sm:gap-1 text-amber-600 dark:text-amber-400 font-semibold tabular-nums">
-              <Flame className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-amber-500 text-amber-500" />
+        <div className="mt-2 sm:mt-3">
+          <div className="flex items-center justify-between text-[10px] sm:text-[11px] mb-1 font-medium">
+            <span className="flex items-center gap-1 text-amber-700 dark:text-amber-400 font-semibold tabular-nums">
+              <Flame className="h-3 w-3 fill-amber-700 text-amber-700 dark:fill-amber-400 dark:text-amber-400" />
               <span>{claimed}% claimed</span>
             </span>
-            <span className="text-muted-foreground text-[9px] sm:text-[10px] tabular-nums">
+            <span className="text-muted-foreground text-[10px] tabular-nums">
               <strong className="text-foreground font-semibold">{left}</strong> left
             </span>
           </div>
@@ -269,18 +269,18 @@ export function FlashDealCard({
         </div>
 
         {/* Quick CTA Action Button */}
-        <div className="mt-2 sm:mt-3.5">
+        <div className="mt-3">
           <button
             type="button"
             onClick={handleAddToCart}
             disabled={isAdding}
             aria-label={isAdmin ? "Manage product" : "Claim Deal and add to cart"}
             className={cn(
-              "w-full flex h-7 sm:h-9 items-center justify-center gap-1 sm:gap-1.5 rounded-lg sm:rounded-xl px-2 sm:px-3 text-[10px] sm:text-xs font-semibold transition-colors duration-200 active:scale-[0.98] cursor-pointer",
+              "w-full flex h-8 sm:h-9 items-center justify-center gap-1.5 rounded-xl px-3 text-[11px] sm:text-xs font-semibold transition-colors duration-200 active:scale-[0.98] cursor-pointer",
               isAdmin
                 ? "bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/25"
                 : isAdding
-                ? "bg-emerald-600 text-white"
+                ? "bg-emerald-700 text-white"
                 : "bg-amber-500 text-zinc-950 hover:bg-amber-400"
             )}
           >

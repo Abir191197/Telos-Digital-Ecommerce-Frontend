@@ -12,7 +12,7 @@ interface EmptyCatalogStateProps {
 export function EmptyCatalogState({ onResetFilters }: EmptyCatalogStateProps) {
   return (
     <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-border/80 bg-card/40 p-10 sm:p-16 text-center space-y-4">
-      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 shadow-inner">
+      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-700 dark:text-amber-400 shadow-inner">
         <SearchX className="h-8 w-8" />
       </div>
 
@@ -29,7 +29,7 @@ export function EmptyCatalogState({ onResetFilters }: EmptyCatalogStateProps) {
         <button
           type="button"
           onClick={onResetFilters}
-          className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white px-5 py-2.5 text-xs font-bold shadow-xs transition-all active:scale-95 cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-5 py-2.5 text-xs font-bold shadow-xs transition-all active:scale-95 cursor-pointer"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           <span>Reset All Filters</span>
@@ -48,7 +48,7 @@ export function EmptyCatalogState({ onResetFilters }: EmptyCatalogStateProps) {
 
 export function ProductCardSkeleton() {
   return (
-    <div className="flex flex-col rounded-3xl border border-border/60 bg-card p-3 shadow-xs overflow-hidden animate-pulse">
+    <div className="flex flex-col rounded-3xl border border-border/60 bg-card p-3 sm:p-4 shadow-xs overflow-hidden animate-pulse">
       {/* Aspect square image placeholder */}
       <div className="relative aspect-square w-full rounded-2xl bg-muted/50 overflow-hidden">
         <div className="absolute top-2.5 left-2.5 h-5 w-12 rounded-full bg-amber-500/20" />
@@ -77,7 +77,7 @@ export function ProductCardSkeleton() {
 
 export function CatalogGridSkeleton({ count = 8, className }: { count?: number; className?: string }) {
   return (
-    <div className={className || "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"}>
+    <div className={className || "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"}>
       {Array.from({ length: count }).map((_, i) => (
         <ProductCardSkeleton key={i} />
       ))}

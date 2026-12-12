@@ -49,7 +49,7 @@ export function CatalogPagination({
 
   return (
     <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-border/40">
-      <p className="text-xs text-muted-foreground font-medium order-2 sm:order-1">
+      <p className="text-xs text-muted-foreground font-medium order-2 sm:order-1 tabular-nums">
         Showing <strong className="text-foreground">{startIndex + 1}</strong>–
         <strong className="text-foreground">
           {Math.min(startIndex + itemsPerPage, totalProducts)}
@@ -68,7 +68,7 @@ export function CatalogPagination({
             "inline-flex h-9 sm:h-10 items-center justify-center gap-1 rounded-2xl px-3 text-xs sm:text-sm font-semibold transition-all duration-150 active:scale-95 shadow-2xs",
             currentPage === 1
               ? "opacity-40 cursor-not-allowed bg-muted/40 text-muted-foreground"
-              : "bg-card text-foreground hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 cursor-pointer"
+              : "bg-card text-foreground hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-400 cursor-pointer"
           )}
         >
           <ChevronLeft className="h-4 w-4" />
@@ -97,7 +97,7 @@ export function CatalogPagination({
                 onClick={() => onPageChange(page)}
                 aria-current={isCurrent ? "page" : undefined}
                 className={cn(
-                  "flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-2xl text-xs sm:text-sm font-semibold transition-colors duration-150 cursor-pointer border border-border/60",
+                  "flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-2xl text-xs sm:text-sm font-semibold tabular-nums transition-colors duration-150 cursor-pointer border border-border/60",
                   isCurrent
                     ? "bg-amber-500 text-zinc-950 border-amber-500 font-bold"
                     : "bg-card text-muted-foreground hover:bg-amber-500/10 hover:text-foreground"
@@ -119,7 +119,7 @@ export function CatalogPagination({
             "inline-flex h-9 sm:h-10 items-center justify-center gap-1 rounded-2xl px-3 text-xs sm:text-sm font-semibold transition-all duration-150 active:scale-95 shadow-2xs",
             currentPage === totalPages
               ? "opacity-40 cursor-not-allowed bg-muted/40 text-muted-foreground"
-              : "bg-card text-foreground hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 cursor-pointer"
+              : "bg-card text-foreground hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-400 cursor-pointer"
           )}
         >
           <span className="hidden xs:inline">Next</span>

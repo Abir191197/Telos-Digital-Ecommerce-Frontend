@@ -74,7 +74,7 @@ export function TrustGuaranteeCards({ className }: TrustGuaranteeCardsProps) {
               <div>
                 {/* Top Row: High-Contrast Dark Icon Badge + Scannable Metric */}
                 <div className="flex items-center justify-between gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-900 text-amber-400 dark:bg-amber-500 dark:text-zinc-950">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#18181b] text-amber-400 dark:bg-amber-500 dark:text-zinc-950">
                     <Icon className="h-5 w-5" />
                   </div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 tabular-nums">

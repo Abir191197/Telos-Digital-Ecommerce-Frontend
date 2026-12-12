@@ -112,7 +112,7 @@ export function ProductActions({
             )}
 
             {discountPercent > 0 && (
-              <span className="self-center inline-flex items-center rounded-full bg-zinc-900 text-amber-400 dark:bg-amber-500 dark:text-zinc-950 px-2.5 py-0.5 text-xs font-bold tracking-tight tabular-nums">
+              <span className="self-center inline-flex items-center rounded-full bg-[#18181b] text-amber-400 dark:bg-amber-500 dark:text-zinc-950 px-2.5 py-0.5 text-xs font-bold tracking-tight tabular-nums">
                 {discountPercent}% OFF
               </span>
             )}
@@ -159,13 +159,13 @@ export function ProductActions({
                     </span>
 
                     {vPrice !== product.price && (
-                      <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+                      <span className="text-[11px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
                         ৳{vPrice.toLocaleString()}
                       </span>
                     )}
 
                     {variantSoldOut && (
-                      <span className="text-[10px] uppercase font-bold text-rose-600 dark:text-rose-400 ml-0.5">
+                      <span className="text-[10px] uppercase font-bold text-red-700 dark:text-red-400 ml-0.5">
                         Sold Out
                       </span>
                     )}
@@ -238,8 +238,8 @@ export function ProductActions({
           </div>
         ) : isOutOfStock ? (
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-sm font-semibold text-rose-600 dark:text-rose-400">
-              <span className="h-2 w-2 rounded-full bg-rose-500" />
+            <div className="flex items-center gap-2 text-sm font-semibold text-red-700 dark:text-red-400">
+              <span className="h-2 w-2 rounded-full bg-red-600 dark:bg-red-400" />
               <span>Out of Stock</span>
             </div>
 
@@ -251,14 +251,14 @@ export function ProductActions({
                 className={cn(
                   "inline-flex items-center justify-center gap-2 h-11 rounded-xl border text-xs sm:text-sm font-semibold transition-colors cursor-pointer px-3",
                   isWishlisted
-                    ? "border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-400"
+                    ? "border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-400"
                     : "border-border bg-card/80 hover:bg-card text-foreground"
                 )}
               >
                 <Heart
                   className={cn(
                     "h-4 w-4 shrink-0",
-                    isWishlisted && "fill-rose-600 text-rose-600 dark:fill-rose-400 dark:text-rose-400"
+                    isWishlisted && "fill-red-600 text-red-600 dark:fill-red-400 dark:text-red-400"
                   )}
                 />
                 <span className="truncate">
@@ -338,7 +338,7 @@ export function ProductActions({
                 onClick={onAddToCart}
                 className={cn(
                   "w-full h-11 rounded-xl text-xs sm:text-sm font-bold transition-colors",
-                  isAdding && "bg-emerald-600 text-white hover:bg-emerald-700"
+                  isAdding && "bg-emerald-700 text-white hover:bg-emerald-600"
                 )}
               >
                 <ShoppingCart className="h-4 w-4 shrink-0" />
@@ -352,9 +352,9 @@ export function ProductActions({
                 variant="default"
                 size="lg"
                 onClick={onBuyNow}
-                className="w-full h-11 rounded-xl text-xs sm:text-sm font-bold bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors cursor-pointer"
+                className="w-full h-11 rounded-xl text-xs sm:text-sm font-bold bg-[#18181b] text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors cursor-pointer"
               >
-                <Zap className="h-4 w-4 text-amber-400 dark:text-amber-600 shrink-0" />
+                <Zap className="h-4 w-4 text-amber-400 dark:text-amber-700 shrink-0" />
                 <span className="truncate">Buy Now</span>
               </Button>
             </div>
@@ -396,7 +396,7 @@ export function ProductActions({
           </div>
 
           <div className="flex items-center justify-center gap-2.5 px-2.5 sm:px-4">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-sky-500/12 text-sky-700 dark:text-sky-400">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-500/12 text-blue-700 dark:text-blue-400">
               <RotateCcw className="h-4 w-4" />
             </div>
             <div className="min-w-0 flex-1">
@@ -407,7 +407,7 @@ export function ProductActions({
                 Easy Returns
               </p>
             </div>
-            <ArrowDownRight className="hidden sm:block h-3.5 w-3.5 shrink-0 text-zinc-400 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+            <ArrowDownRight className="hidden sm:block h-3.5 w-3.5 shrink-0 text-zinc-400 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
           </div>
         </a>
       </div>

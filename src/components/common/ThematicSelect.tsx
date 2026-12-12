@@ -101,7 +101,7 @@ export function ThematicSelect({
             {selectedOption ? selectedOption.label : placeholder}
           </span>
           {selectedOption?.badge && (
-            <span className="shrink-0 text-[10px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded">
+            <span className="shrink-0 text-[10px] font-bold text-amber-700 dark:text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded">
               {selectedOption.badge}
             </span>
           )}
@@ -122,7 +122,7 @@ export function ThematicSelect({
           <ChevronDown
             className={cn(
               "h-4 w-4 transition-transform duration-200",
-              isOpen && "rotate-180 text-amber-500"
+              isOpen && "rotate-180 text-amber-700 dark:text-amber-400"
             )}
           />
         </div>
@@ -159,7 +159,7 @@ export function ThematicSelect({
                     className={cn(
                       "w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs text-left transition-colors cursor-pointer",
                       isSelected
-                        ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold"
+                        ? "bg-amber-500/15 text-amber-700 dark:text-amber-400 font-bold"
                         : "text-foreground hover:bg-muted/60"
                     )}
                   >
@@ -168,7 +168,7 @@ export function ThematicSelect({
                         {opt.icon && <span className="shrink-0">{opt.icon}</span>}
                         <span className="truncate">{opt.label}</span>
                         {opt.badge && (
-                          <span className="shrink-0 text-[9px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-1 py-0.5 rounded">
+                          <span className="shrink-0 text-[9px] font-bold text-amber-700 dark:text-amber-400 bg-amber-500/10 px-1 py-0.5 rounded">
                             {opt.badge}
                           </span>
                         )}
@@ -181,7 +181,7 @@ export function ThematicSelect({
                     </div>
 
                     {isSelected && (
-                      <Check className="h-3.5 w-3.5 shrink-0 text-amber-500" />
+                      <Check className="h-3.5 w-3.5 shrink-0 text-amber-700 dark:text-amber-400" />
                     )}
                   </button>
                 );

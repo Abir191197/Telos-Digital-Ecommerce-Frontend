@@ -17,7 +17,7 @@ const buttonVariants = cva(
         
         /* Soft Amber Subtle Pill (secondary highlight) */
         "amber-subtle":
-          "bg-amber-500/15 text-amber-600 dark:text-amber-400 hover:bg-amber-500/25",
+          "bg-amber-500/15 text-amber-700 dark:text-amber-400 hover:bg-amber-500/25",
         
         /* Outline variant */
         outline:

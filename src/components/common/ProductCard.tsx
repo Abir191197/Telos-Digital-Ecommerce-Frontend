@@ -97,7 +97,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
   return (
     <div
       className={cn(
-        "group relative flex flex-col h-full rounded-3xl bg-card text-card-foreground p-2.5 storefront-card hover:-translate-y-1",
+        "group relative flex flex-col h-full rounded-3xl bg-card text-card-foreground p-3 sm:p-4 storefront-card hover:-translate-y-1",
         className
       )}
     >
@@ -116,12 +116,12 @@ export function ProductCard({ product, className }: ProductCardProps) {
 
         {/* Discount Badge */}
         {product.discountPercentage && product.discountPercentage > 0 ? (
-          <div className="absolute top-2.5 left-2.5 flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-0.5 text-[11px] font-bold text-zinc-950 shadow-sm">
+          <div className="absolute top-2.5 left-2.5 flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-0.5 text-[11px] font-bold text-zinc-950 shadow-sm tabular-nums">
             <Zap className="h-3 w-3 fill-zinc-950" />
             <span>-{product.discountPercentage}%</span>
           </div>
         ) : product.badge ? (
-          <div className="absolute top-2.5 left-2.5 rounded-full bg-zinc-900/80 dark:bg-zinc-100/90 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-zinc-100 dark:text-zinc-900 shadow-sm">
+          <div className="absolute top-2.5 left-2.5 rounded-full bg-[#18181b]/85 dark:bg-zinc-100/90 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-zinc-100 dark:text-zinc-900 shadow-sm">
             {product.badge}
           </div>
         ) : null}
@@ -135,25 +135,25 @@ export function ProductCard({ product, className }: ProductCardProps) {
             className={cn(
               "absolute top-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-background/85 backdrop-blur-md shadow-sm transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer",
               isWishlisted
-                ? "text-rose-600 bg-rose-500/15"
-                : "text-muted-foreground hover:text-rose-500 hover:bg-background"
+                ? "text-red-700 dark:text-red-400 bg-red-500/15"
+                : "text-muted-foreground hover:text-red-600 dark:hover:text-red-400 hover:bg-background"
             )}
           >
             <Heart
-              className={cn("h-4 w-4 transition-transform", isWishlisted && "fill-rose-500 text-rose-500 scale-110")}
+              className={cn("h-4 w-4 transition-transform", isWishlisted && "fill-red-600 text-red-600 dark:fill-red-400 dark:text-red-400 scale-110")}
             />
           </button>
         )}
       </div>
 
       {/* Product Content Body */}
-      <div className="flex flex-1 flex-col px-2 pt-3 pb-1">
+      <div className="flex flex-1 flex-col px-1 pt-3 pb-1">
         {/* Brand & Subcategory */}
-        <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-          <span className="font-bold uppercase tracking-wider text-muted-foreground/90">
+        <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
+          <span className="font-bold uppercase tracking-wider text-muted-foreground">
             {product.brand}
           </span>
-          <span className="truncate max-w-[110px] text-[10px] text-muted-foreground/70">
+          <span className="truncate max-w-[110px] text-[10px] text-muted-foreground">
             {product.specifications?.Subcategory || product.categoryName}
           </span>
         </div>
@@ -162,36 +162,37 @@ export function ProductCard({ product, className }: ProductCardProps) {
         <div className="mt-1 h-10 flex items-start">
           <Link
             href={productUrl}
-            className="font-semibold text-sm text-foreground line-clamp-2 hover:text-amber-500 transition-colors leading-snug"
+            className="font-semibold text-sm text-foreground line-clamp-2 hover:text-amber-700 dark:hover:text-amber-400 transition-colors leading-snug"
           >
             {product.name}
           </Link>
         </div>
 
         {/* Rating & Reviews */}
-        <div className="mt-2 flex flex-wrap items-center gap-1 sm:gap-1.5 text-xs">
-          <div className="flex items-center text-amber-500 shrink-0">
+        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+          <div className="flex items-center gap-1 shrink-0">
             <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-            <span className="ml-1 font-bold text-foreground text-[11px] sm:text-xs">
+            <span className="font-bold text-foreground text-[11px] sm:text-xs tabular-nums">
               {product.rating.toFixed(1)}
             </span>
+            <span className="text-[10px] sm:text-[11px] text-muted-foreground tabular-nums">
+              ({product.reviewCount})
+            </span>
           </div>
-          <span className="text-[10px] sm:text-[11px] text-muted-foreground shrink-0">({product.reviewCount})</span>
-          <span className="hidden xs:inline text-muted/80">·</span>
-          <span className="hidden xs:inline-flex items-center gap-0.5 text-[10px] text-emerald-500 font-semibold truncate">
+          <span className="hidden xs:inline-flex items-center gap-1 text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold truncate">
             <ShieldCheck className="h-3 w-3 shrink-0" />
             Genuine
           </span>
         </div>
 
         {/* Price & Add to Cart Footer */}
-        <div className="mt-auto pt-3 flex items-center justify-between gap-1 sm:gap-2">
+        <div className="mt-auto pt-3 flex items-center justify-between gap-2">
           <div className="min-w-0 flex-1 flex flex-col justify-center">
-            <div className="text-xs sm:text-base font-extrabold text-foreground tracking-tight truncate leading-tight">
+            <div className="text-xs sm:text-base font-extrabold text-foreground tracking-tight truncate leading-tight tabular-nums">
               ৳{product.price.toLocaleString()}
             </div>
             {product.originalPrice && product.originalPrice > product.price ? (
-              <div className="text-[9px] sm:text-[11px] text-muted-foreground line-through truncate leading-none mt-0.5">
+              <div className="text-[10px] sm:text-[11px] text-muted-foreground line-through truncate leading-none mt-1 tabular-nums">
                 ৳{product.originalPrice.toLocaleString()}
               </div>
             ) : null}
@@ -205,9 +206,9 @@ export function ProductCard({ product, className }: ProductCardProps) {
             className={cn(
               "shrink-0 flex h-7 sm:h-9 items-center justify-center gap-1 sm:gap-1.5 rounded-full px-2 sm:px-4 text-[10px] sm:text-xs font-bold transition-all duration-200 active:scale-95 cursor-pointer",
               user?.role === "admin"
-                ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/25"
+                ? "bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/25"
                 : isAdding
-                ? "bg-emerald-600 text-white shadow-xs"
+                ? "bg-emerald-700 text-white shadow-xs"
                 : "bg-foreground text-background hover:bg-amber-500 hover:text-zinc-950 hover:scale-105 shadow-xs"
             )}
           >

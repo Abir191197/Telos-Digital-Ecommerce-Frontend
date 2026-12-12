@@ -55,23 +55,23 @@ export function ConfirmationModal({ dialog, onClose }: ConfirmationModalProps) {
   const getBadgeStyle = () => {
     switch (dialog.variant) {
       case "danger":
-        return "bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/20";
+        return "bg-red-500/15 text-red-700 dark:text-red-400 border-red-500/20";
       case "success":
-        return "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/20";
+        return "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/20";
       case "warning":
-        return "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/20";
+        return "bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/20";
       case "primary":
       default:
-        return "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/20";
+        return "bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/20";
     }
   };
 
   const getConfirmButtonStyle = () => {
     switch (dialog.variant) {
       case "danger":
-        return "bg-rose-600 hover:bg-rose-500 text-white";
+        return "bg-red-600 hover:bg-red-700 text-white";
       case "success":
-        return "bg-emerald-600 hover:bg-emerald-500 text-white";
+        return "bg-emerald-700 hover:bg-emerald-600 text-white";
       case "warning":
         return "bg-amber-500 hover:bg-amber-400 text-zinc-950";
       case "primary":

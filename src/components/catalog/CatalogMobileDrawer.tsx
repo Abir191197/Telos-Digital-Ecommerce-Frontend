@@ -60,7 +60,7 @@ export function CatalogMobileDrawer({
       <div className="relative ml-auto flex h-full w-full max-w-xs flex-col bg-background p-5 shadow-2xl overflow-y-auto">
         <div className="flex items-center justify-between pb-3.5 border-b border-border/50">
           <div className="flex items-center gap-2">
-            <SlidersHorizontal className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+            <SlidersHorizontal className="h-4 w-4 text-amber-700 dark:text-amber-400" />
             <h3 className="text-sm font-extrabold tracking-tight text-foreground">
               Filters
             </h3>
@@ -109,7 +109,7 @@ export function CatalogMobileDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="w-full rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 py-3 text-xs font-semibold transition-colors cursor-pointer"
+            className="w-full rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 py-3 text-xs font-semibold transition-colors cursor-pointer tabular-nums"
           >
             Apply Filters ({filteredCount} results)
           </button>

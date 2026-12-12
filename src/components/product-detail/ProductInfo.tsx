@@ -168,14 +168,14 @@ export function ProductInfo({
               className={cn(
                 "flex h-8 w-8 items-center justify-center rounded-full border bg-card/80 hover:bg-card transition-colors cursor-pointer",
                 isWishlisted
-                  ? "text-rose-600 border-rose-500/40 bg-rose-500/10"
-                  : "border-border/70 text-zinc-600 dark:text-zinc-400 hover:text-rose-600"
+                  ? "text-red-700 dark:text-red-400 border-red-500/40 bg-red-500/10"
+                  : "border-border/70 text-zinc-600 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400"
               )}
             >
               <Heart
                 className={cn(
                   "h-3.5 w-3.5",
-                  isWishlisted && "fill-rose-600 text-rose-600"
+                  isWishlisted && "fill-red-600 text-red-600 dark:fill-red-400 dark:text-red-400"
                 )}
               />
             </button>
@@ -203,7 +203,7 @@ export function ProductInfo({
             <span className="text-zinc-600 dark:text-zinc-400 font-medium group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors">
               {reviewCount === 1 ? "Review" : "Reviews"}
             </span>
-            <ArrowDownRight className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+            <ArrowDownRight className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
           </a>
         ) : (
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">

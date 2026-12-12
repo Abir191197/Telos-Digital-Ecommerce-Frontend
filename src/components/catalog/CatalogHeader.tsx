@@ -49,12 +49,12 @@ export function CatalogHeader({
           <SlidersHorizontal
             className={cn(
               "h-3.5 w-3.5",
-              hasActiveFilters ? "text-zinc-950" : "text-amber-600 dark:text-amber-400"
+              hasActiveFilters ? "text-zinc-950" : "text-amber-700 dark:text-amber-400"
             )}
           />
           <span>Filters</span>
           {hasActiveFilters && (
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-zinc-950 text-[10px] font-bold text-white">
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#18181b] text-[10px] font-bold text-white">
               •
             </span>
           )}

@@ -265,7 +265,7 @@ export function FloatingCartButton() {
         className={cn(
           "h-[18px] w-[18px] stroke-[2.2] transition-transform duration-200 group-hover:-translate-y-0.5",
           cartCount > 0
-            ? "text-amber-600 dark:text-amber-400"
+            ? "text-amber-700 dark:text-amber-400"
             : "text-zinc-900 dark:text-zinc-100"
         )}
       />

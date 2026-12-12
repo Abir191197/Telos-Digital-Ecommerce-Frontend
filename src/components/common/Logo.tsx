@@ -73,7 +73,7 @@ export function Logo({
             className={`text-[0.68em] font-semibold tracking-[0.18em] ${
               isLightText
                 ? "text-amber-400"
-                : "text-amber-600 dark:text-amber-400"
+                : "text-amber-700 dark:text-amber-400"
             }`}
           >
             CART

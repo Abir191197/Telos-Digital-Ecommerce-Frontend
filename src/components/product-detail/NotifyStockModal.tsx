@@ -54,7 +54,7 @@ export function NotifyStockModal({
 
         {submitted ? (
           <div className="text-center py-4 space-y-3">
-            <div className="h-14 w-14 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center mx-auto">
+            <div className="h-14 w-14 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mx-auto">
               <CheckCircle2 className="h-7 w-7" />
             </div>
             <h3 className="text-base font-bold text-foreground">
@@ -77,7 +77,7 @@ export function NotifyStockModal({
         ) : (
           <>
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0">
+              <div className="h-10 w-10 rounded-2xl bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
                 <BellRing className="h-5 w-5" />
               </div>
               <div>

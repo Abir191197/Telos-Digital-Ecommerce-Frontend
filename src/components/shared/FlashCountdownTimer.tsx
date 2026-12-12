@@ -28,11 +28,11 @@ export function FlashCountdownTimer({
         {label}
       </span>
       <div className="flex items-center gap-1 font-mono font-semibold tabular-nums text-[11px]">
-        <span className="rounded bg-zinc-950 text-white dark:bg-zinc-800 px-1.5 py-0.5">
+        <span className="rounded bg-[#18181b] text-white dark:bg-zinc-800 px-1.5 py-0.5">
           {String(hours).padStart(2, "0")}
         </span>
         <span className="text-muted-foreground">:</span>
-        <span className="rounded bg-zinc-950 text-white dark:bg-zinc-800 px-1.5 py-0.5">
+        <span className="rounded bg-[#18181b] text-white dark:bg-zinc-800 px-1.5 py-0.5">
           {String(minutes).padStart(2, "0")}
         </span>
         <span className="text-muted-foreground">:</span>
