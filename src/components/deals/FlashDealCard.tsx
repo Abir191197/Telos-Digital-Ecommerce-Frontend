@@ -2,7 +2,6 @@
 
 import React, { useId } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ProductImageDisplay } from "@/components/shared";
 import { useRouter } from "next/navigation";
 import {
@@ -171,10 +170,10 @@ export function FlashDealCard({
             onClick={handleToggleWishlist}
             aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
             className={cn(
-              "absolute top-2 right-2 sm:top-3 sm:right-3 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-background/85 backdrop-blur-md shadow-2xs transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer",
+              "absolute top-2 right-2 sm:top-3 sm:right-3 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-card/90 dark:bg-zinc-900/85 backdrop-blur-md shadow-xs transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer",
               isWishlisted
-                ? "text-red-700 dark:text-red-400 bg-red-500/15"
-                : "text-muted-foreground hover:text-red-600 dark:hover:text-red-400 hover:bg-background"
+                ? "ring-1 ring-red-500/30 text-red-600 dark:text-red-400"
+                : "text-muted-foreground hover:text-red-600 dark:hover:text-red-400 hover:bg-card"
             )}
           >
             <Heart
@@ -194,7 +193,7 @@ export function FlashDealCard({
           <span className="font-semibold uppercase tracking-wider text-muted-foreground truncate max-w-[90px] sm:max-w-none">
             {product.brand}
           </span>
-          <span className="hidden xs:flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold text-[10px] sm:text-[11px]">
+          <span className="hidden sm:flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold text-[10px] sm:text-[11px]">
             <ShieldCheck className="h-3 w-3" />
             Genuine
           </span>
@@ -212,8 +211,8 @@ export function FlashDealCard({
 
         {/* Rating */}
         <div className="mt-1 flex items-center gap-1 text-[10px] sm:text-xs">
-          <div className="flex items-center gap-1 text-amber-500 shrink-0">
-            <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+          <div className="flex items-center gap-1 shrink-0">
+            <Star className="h-3 w-3 fill-amber-500 text-amber-600 dark:fill-amber-400 dark:text-amber-400" />
             <span className="font-bold text-foreground text-[10px] sm:text-[11px] tabular-nums">
               {product.rating.toFixed(1)}
             </span>
@@ -278,7 +277,7 @@ export function FlashDealCard({
             className={cn(
               "w-full flex h-8 sm:h-9 items-center justify-center gap-1.5 rounded-xl px-3 text-[11px] sm:text-xs font-semibold transition-colors duration-200 active:scale-[0.98] cursor-pointer",
               isAdmin
-                ? "bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/25"
+                ? "bg-amber-500/15 text-amber-800 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/25"
                 : isAdding
                 ? "bg-emerald-700 text-white"
                 : "bg-amber-500 text-zinc-950 hover:bg-amber-400"
