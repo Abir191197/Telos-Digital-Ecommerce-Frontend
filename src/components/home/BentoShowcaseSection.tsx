@@ -136,15 +136,15 @@ export function BentoShowcaseSection() {
                   />
                 </div>
 
-                {/* Top Row: Borderless Obsidian Tag + Shadow-Only Hover Corner Arrow */}
+                {/* Top Row: Frosted Glass Tag + High-Contrast Signal Amber Corner Arrow */}
                 <div className="relative z-10 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center rounded-full bg-[#18181b]/85 backdrop-blur-md px-3 py-1 text-[11px] font-bold uppercase tracking-wider leading-none text-zinc-100 shadow-xs">
+                  <span className="inline-flex items-center rounded-full bg-white/15 backdrop-blur-md px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider leading-none text-white">
                     {item.badge}
                   </span>
 
                   <span
                     aria-hidden="true"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#18181b]/80 backdrop-blur-md text-white shadow-xs transition-all duration-200 group-hover:bg-amber-500 group-hover:text-zinc-950 group-hover:shadow-md"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-500 text-zinc-950 shadow-xs transition-all duration-200 group-hover:bg-amber-400 group-hover:scale-105"
                   >
                     <ArrowUpRight className="h-4 w-4 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
