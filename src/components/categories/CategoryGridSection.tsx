@@ -61,18 +61,20 @@ export function CategoryGridSection({
 
       {/* Loading Skeleton Preview while fetching next batch */}
       {isLoadingMore && (
-        <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 animate-pulse">
+        <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 animate-pulse">
           {Array.from({ length: 5 }).map((_, i) => (
             <div
               key={`skeleton-${i}`}
-              className="rounded-3xl bg-muted/40 border border-border/40 overflow-hidden h-64 flex flex-col justify-between p-4"
+              className="rounded-3xl bg-card storefront-surface overflow-hidden flex flex-col"
             >
-              <div className="h-32 rounded-2xl bg-muted/70 w-full" />
-              <div className="space-y-2 mt-3">
-                <div className="h-4 bg-muted/70 rounded-md w-3/4" />
-                <div className="h-3 bg-muted/50 rounded-md w-1/3" />
+              <div className="h-32 sm:h-36 bg-secondary/70 w-full" />
+              <div className="p-3 sm:p-4 space-y-2.5">
+                <div className="h-4 bg-secondary rounded-md w-3/4" />
+                <div className="flex items-center justify-between">
+                  <div className="h-3 bg-secondary/80 rounded-md w-16" />
+                  <div className="h-7 w-7 rounded-full bg-secondary" />
+                </div>
               </div>
-              <div className="h-8 rounded-xl bg-muted/60 mt-3" />
             </div>
           ))}
         </div>

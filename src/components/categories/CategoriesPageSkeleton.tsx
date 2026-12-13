@@ -29,31 +29,23 @@ export function CategoriesPageSkeleton() {
 
       {/* ── Category Cards Grid Skeleton (10 cards matching CategoryCardItem) ── */}
       <div className="container">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
           {Array.from({ length: 10 }).map((_, i) => (
             <div
               key={i}
-              className="flex flex-col justify-between overflow-hidden rounded-3xl bg-card border border-border/60 shadow-xs h-72 sm:h-80"
+              className="flex flex-col overflow-hidden rounded-3xl bg-card storefront-surface"
             >
               {/* Image banner placeholder with top-left icon badge */}
-              <div className="relative h-32 sm:h-38 w-full bg-muted/50">
-                <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 h-7 w-7 sm:h-8 sm:w-8 rounded-xl bg-background/80" />
+              <div className="relative h-32 sm:h-36 w-full bg-secondary/70 border-b border-border/50">
+                <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 h-7 w-7 sm:h-8 sm:w-8 rounded-xl bg-card/85" />
               </div>
 
-              {/* Card body: title, subcategory pills, footer */}
-              <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-4">
-                <div className="space-y-2">
-                  <div className="h-4 w-3/4 rounded bg-muted/80" />
-                  <div className="h-3 w-1/2 rounded bg-muted/50" />
-                  <div className="flex gap-1 pt-1">
-                    <div className="h-5 w-14 rounded-full bg-muted/40" />
-                    <div className="h-5 w-16 rounded-full bg-muted/40" />
-                  </div>
-                </div>
-
-                <div className="pt-3 border-t border-border/40 flex justify-between items-center">
-                  <div className="h-3 w-16 rounded bg-muted/40" />
-                  <div className="h-6 w-6 rounded-full bg-muted/50" />
+              {/* Compact card body: title + count + circle arrow */}
+              <div className="flex flex-col gap-2.5 p-3 sm:p-4">
+                <div className="h-4 w-3/4 rounded bg-secondary" />
+                <div className="flex items-center justify-between">
+                  <div className="h-3 w-16 rounded bg-secondary/80" />
+                  <div className="h-7 w-7 rounded-full bg-secondary" />
                 </div>
               </div>
             </div>
