@@ -1,6 +1,14 @@
 import React from "react";
 import Link from "next/link";
-import { Package, LayoutGrid, ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  Flame,
+  LayoutGrid,
+  Package,
+  ShieldCheck,
+  Truck,
+} from "lucide-react";
 import { ROUTES } from "@/constants";
 
 interface MegaMenuFeatureCardsProps {
@@ -13,65 +21,111 @@ export function MegaMenuFeatureCards({
   onClose,
 }: MegaMenuFeatureCardsProps) {
   return (
-    <div className="md:col-span-3 lg:col-span-3 p-4 flex flex-col justify-between gap-3 bg-card">
-      {/* Card 1: Explore All Products */}
-      <div className="flex-1 flex flex-col justify-between rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] dark:bg-amber-500/[0.08] p-4 transition-colors">
-        <div>
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-card border border-border/60 shadow-2xs text-amber-700 dark:text-amber-400">
-              <Package className="h-5 w-5 stroke-[2.2]" />
+    <div className="md:col-span-3 p-4 flex flex-col gap-3 bg-card">
+      {/* Primary Editorial Graphite Spotlight — Warm Smoked Amber/Zinc Gradient */}
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#24201b] via-[#18181b] to-[#111114] text-white p-5 ring-1 ring-inset ring-white/10">
+        {/* Subtle Static Smoked Amber/Zinc Ambient Sheen */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 85% 65% at 95% 5%, rgba(245, 158, 11, 0.22), transparent 62%), radial-gradient(ellipse 75% 60% at 5% 95%, rgba(161, 161, 170, 0.14), transparent 58%)",
+          }}
+        />
+
+        <div className="relative z-10 flex flex-col gap-3.5">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-400">
+              <Package className="h-3.5 w-3.5 shrink-0" />
+              <span>Official Storefront</span>
             </div>
-            <span className="rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 px-2 py-0.5 text-[10px] font-bold tabular-nums">
-              250+ Items
-            </span>
+
+            <h4 className="text-lg font-bold leading-tight tracking-tight text-white">
+              Explore Full Catalog
+            </h4>
+            <p className="text-xs leading-relaxed text-zinc-400">
+              Filter 250+ genuine items by brand, budget, and live stock status.
+            </p>
           </div>
-          <h4 className="text-sm font-extrabold text-foreground tracking-tight">
-            Explore All Products
-          </h4>
-          <p className="mt-1 text-[11px] text-muted-foreground leading-snug">
-            Filter by price, brands, in-stock items, and certified BD warranties.
-          </p>
-        </div>
-        <div className="pt-3">
-          <Link
-            href={ROUTES.PRODUCTS}
-            onClick={onClose}
-            className="group flex w-full items-center justify-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 px-3 py-2 text-xs font-bold shadow-xs transition-colors active:scale-95"
-          >
-            <span>Browse Catalog</span>
-            <ArrowRight className="h-3.5 w-3.5 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-1" />
-          </Link>
+
+          <ul className="rounded-xl bg-black/30 border border-white/[0.07] px-3 py-2.5 space-y-1.5 text-xs text-zinc-300">
+            <li className="flex items-center gap-2">
+              <ShieldCheck className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+              <span>Verified Official Warranty</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <Truck className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+              <span>64-District Express Delivery</span>
+            </li>
+          </ul>
+
+          <div className="space-y-2 pt-0.5">
+            <Link
+              href={ROUTES.PRODUCTS}
+              onClick={onClose}
+              className="group flex h-9 w-full items-center justify-center gap-2 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 px-4 text-xs font-bold transition-colors active:scale-98 whitespace-nowrap"
+            >
+              <span>Browse Catalog</span>
+              <ArrowRight className="h-3.5 w-3.5 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
+
+            <Link
+              href={ROUTES.CATEGORIES}
+              onClick={onClose}
+              className="group flex h-9 w-full items-center justify-center gap-2 rounded-full bg-white/[0.07] hover:bg-white/[0.13] border border-white/12 text-white px-4 text-xs font-semibold transition-colors active:scale-98 whitespace-nowrap"
+            >
+              <LayoutGrid className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+              <span className="tabular-nums">All {categoryCount} Categories</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
+          </div>
         </div>
       </div>
 
-      {/* Card 2: Full Category Directory */}
-      <div className="flex-1 flex flex-col justify-between rounded-2xl border border-border/70 bg-muted/40 dark:bg-zinc-900/70 p-4 transition-colors">
-        <div>
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#18181b] text-amber-400 dark:bg-zinc-800 shadow-2xs">
-              <LayoutGrid className="h-5 w-5 stroke-[2.2]" />
+      {/* Quick Access Links — Compact Natural-Height Rows */}
+      <div className="flex flex-col gap-2.5">
+        <Link
+          href={ROUTES.FLASH_DEALS}
+          onClick={onClose}
+          className="group flex items-center justify-between gap-3 rounded-2xl bg-secondary/70 hover:bg-secondary px-3.5 py-3 transition-colors"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-card text-amber-700 dark:text-amber-400 storefront-surface">
+              <Flame className="h-4 w-4" />
             </div>
-            <span className="rounded-full bg-muted text-foreground border border-border/60 px-2 py-0.5 text-[10px] font-bold tabular-nums">
-              {categoryCount} Aisles
-            </span>
+            <div className="min-w-0">
+              <div className="text-sm font-bold text-foreground truncate">
+                Flash Deals
+              </div>
+              <div className="text-xs text-muted-foreground truncate">
+                Limited-time live offers
+              </div>
+            </div>
           </div>
-          <h4 className="text-sm font-extrabold text-foreground tracking-tight">
-            Category Directory
-          </h4>
-          <p className="mt-1 text-[11px] text-muted-foreground leading-snug">
-            Comprehensive department directory and curated niche collections.
-          </p>
-        </div>
-        <div className="pt-3">
-          <Link
-            href={ROUTES.CATEGORIES}
-            onClick={onClose}
-            className="group flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#18181b] hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-950 px-3 py-2 text-xs font-bold shadow-xs transition-colors active:scale-95"
-          >
-            <span>All Categories</span>
-            <ArrowRight className="h-3.5 w-3.5 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-1" />
-          </Link>
-        </div>
+          <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 transition-all" />
+        </Link>
+
+        <Link
+          href={ROUTES.BRANDS}
+          onClick={onClose}
+          className="group flex items-center justify-between gap-3 rounded-2xl bg-secondary/70 hover:bg-secondary px-3.5 py-3 transition-colors"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-card text-foreground storefront-surface">
+              <Award className="h-4 w-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-sm font-bold text-foreground truncate">
+                Official Brands
+              </div>
+              <div className="text-xs text-muted-foreground truncate">
+                Apple, Samsung, Sony &amp; more
+              </div>
+            </div>
+          </div>
+          <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 transition-all" />
+        </Link>
       </div>
     </div>
   );

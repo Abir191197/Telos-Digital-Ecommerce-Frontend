@@ -74,12 +74,15 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
     );
   }, [categories, activeCategorySlug]);
 
-  // Fetch products for active category
-  const { data: productsResponse } = useGetProductsQuery(
-    { categoryId: activeCategory?.id, limit: 6 },
-    { skip: !activeCategory?.id },
-  );
+  // Fetch products for active category only when menu is open; use currentData so
+  // hovering another category never flashes stale items from the previous category
+  const { currentData: productsResponse, isFetching: productsFetching } =
+    useGetProductsQuery(
+      { categoryId: activeCategory?.id, limit: 6 },
+      { skip: !categoriesOpen || !activeCategory?.id },
+    );
   const activeCategoryProducts = productsResponse?.data || [];
+  const isProductsLoading = productsFetching && !productsResponse;
 
   return (
     <div className="hidden md:block border-t border-border/60 bg-muted/20">
@@ -223,9 +226,9 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
           {/* ── Rich Expanded Categories Mega Menu ── */}
           {categoriesOpen && !catsLoading && categories.length > 0 && (
             <div className="absolute left-0 top-full pt-2 z-50 w-[min(96vw,1200px)] animate-fade-in">
-              <div className="overflow-hidden rounded-2xl border border-border/80 bg-popover/98 text-popover-foreground shadow-2xl backdrop-blur-xl transition-all">
-                <div className="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-border/60">
-                  {/* Left Column: Categories List with Icons & Item Counts (4 cols) */}
+              <div className="overflow-hidden rounded-3xl border border-border/80 bg-card text-card-foreground shadow-2xl transition-all">
+                <div className="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-border/70">
+                  {/* Left Column: Categories List (3 cols) */}
                   <MegaMenuCategoryList
                     categories={categories}
                     activeCategorySlug={activeCategorySlug}
@@ -233,14 +236,15 @@ export function MegaMenu({ pathname }: MegaMenuProps) {
                     onClose={() => setCategoriesOpen(false)}
                   />
 
-                  {/* Middle Column: Active Category Details, Subcategories & Products with Images */}
+                  {/* Middle Column: Active Category Products Grid (6 cols) */}
                   <MegaMenuCategoryDetails
                     activeCategory={activeCategory}
                     activeCategoryProducts={activeCategoryProducts}
+                    isLoading={isProductsLoading}
                     onClose={() => setCategoriesOpen(false)}
                   />
 
-                  {/* Right Column: 2 Stacked Feature Cards */}
+                  {/* Right Column: Storefront Spotlight & Quick Links (3 cols) */}
                   <MegaMenuFeatureCards
                     categoryCount={categories.length}
                     onClose={() => setCategoriesOpen(false)}
