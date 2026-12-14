@@ -250,7 +250,7 @@ export function FloatingCartButton() {
       style={position ? { left: position.x, top: position.y } : undefined}
       className={cn(
         "group fixed z-40 flex h-12 min-w-12 px-2 flex-col items-center justify-center gap-0.5 rounded-2xl border-0 touch-none select-none",
-        !position && "bottom-[136px] right-4 md:bottom-20 md:right-6",
+        !position && "top-1/2 -translate-y-1/2 right-3 md:right-5",
         // Pure transparent frosted glass (no border, no gradient)
         "bg-white/25 dark:bg-zinc-900/25 backdrop-blur-xl backdrop-saturate-150",
         "shadow-[inset_0_1px_1px_rgba(255,255,255,0.65),0_10px_28px_-6px_rgba(15,23,42,0.16)]",
