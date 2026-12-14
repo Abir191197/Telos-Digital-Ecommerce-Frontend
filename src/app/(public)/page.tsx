@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { HeroBanner } from "@/components/home/HeroBanner";
-import { WelcomeVoucherRibbon } from "@/components/home/WelcomeVoucherRibbon";
 import { QuickCategoryBar } from "@/components/home/QuickCategoryBar";
 import { FlashDealsSection } from "@/components/home/FlashDealsSection";
 import { OfficialBrandsSection } from "@/components/home/OfficialBrandsSection";
@@ -44,10 +43,9 @@ export default async function HomePage() {
         {/* 2. Quick Department Navigation */}
         <QuickCategoryBar initialCategories={initialCategories} />
 
-        {/* 3. First-Order Welcome Voucher Ticket */}
-        <WelcomeVoucherRibbon />
+        {/* Temporarily isolated: WelcomeVoucherRibbon (src/components/home/WelcomeVoucherRibbon.tsx) */}
 
-        {/* 4. Time-Bound Urgency: Flash Deals */}
+        {/* 3. Time-Bound Urgency: Flash Deals */}
         <FlashDealsSection initialProducts={initialProducts} />
 
         {/* 4. Dealer Authority: Official Brand Stores */}
