@@ -4,7 +4,7 @@ import React, { useState, useCallback, useEffect, useRef } from "react";
 import { LazyMotion, domAnimation } from "framer-motion";
 import { ROUTES } from "@/constants";
 import { HeroSlideShowcase, type HeroSlide } from "./HeroSlideShowcase";
-import { HeroContentBlock } from "./HeroContentBlock";
+import { HeroContentBlock, HeroTrustAndActions } from "./HeroContentBlock";
 import { HeroSidePromoCards } from "./HeroSidePromoCards";
 
 export type { HeroSlide };
@@ -162,7 +162,7 @@ export function HeroBanner({ autoSwipeDurationMs = 5000 }: HeroBannerProps) {
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
-              className="lg:col-span-5 relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#FDF4E3] dark:bg-[#171411] border-0 shadow-[0_14px_36px_-18px_rgba(68,42,8,0.14)] dark:shadow-[0_18px_40px_-16px_rgba(0,0,0,0.65)] p-5 sm:p-8 lg:h-[416px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              className="lg:col-span-5 relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#FDF4E3] dark:bg-[#171411] border-0 shadow-[0_14px_36px_-18px_rgba(68,42,8,0.14)] dark:shadow-[0_18px_40px_-16px_rgba(0,0,0,0.65)] p-4 sm:p-8 lg:h-[416px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
             >
               {/* Steady Brand Gradient Canvas (Light & Dark) — Never Shifts Between Slides */}
               <div
@@ -182,16 +182,20 @@ export function HeroBanner({ autoSwipeDurationMs = 5000 }: HeroBannerProps) {
                 }}
               />
 
-              <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-stretch h-full">
+              <div className="relative z-10 grid grid-cols-12 gap-x-3 gap-y-4 sm:gap-x-6 sm:gap-y-5 items-stretch h-full">
+                {/* 1st: Top-Left Copy (col 1-7) */}
                 <HeroContentBlock
                   slide={activeSlide}
                   reducedMotion={reducedMotion}
                 />
+                {/* 2nd: Right Floating Hardware + Price (col 8-12; spans both rows on md+) */}
                 <HeroSlideShowcase
                   slide={activeSlide}
                   direction={direction}
                   reducedMotion={reducedMotion}
                 />
+                {/* 3rd: Trust Strip + CTA Pills (Full width on mobile; col 1-7 row 2 on md+) */}
+                <HeroTrustAndActions />
               </div>
             </div>
 
