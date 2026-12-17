@@ -165,7 +165,7 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
           </div>
 
           {/* Smooth Slow Marquee Track with Hover-Pause */}
-          <div className="relative overflow-hidden py-2 -my-2">
+          <div className="relative overflow-hidden py-7 -my-7">
             <div
               className="flex gap-4 select-none animate-marquee"
               style={{
@@ -174,7 +174,7 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
               {[...flashProducts, ...flashProducts].map((product, idx) => (
                 <div
                   key={`${product.id}-${idx}`}
-                  className="w-[calc(50vw-28px)] min-w-[155px] max-w-[190px] sm:w-[235px] sm:max-w-none md:w-[250px] shrink-0">
+                  className="flex w-[calc(50vw-28px)] min-w-[155px] max-w-[190px] sm:w-[235px] sm:max-w-none md:w-[250px] shrink-0">
                   <FlashDealCard product={product} />
                 </div>
               ))}

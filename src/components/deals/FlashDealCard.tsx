@@ -140,7 +140,7 @@ export function FlashDealCard({
   return (
     <div
       className={cn(
-        "group relative flex flex-col h-full rounded-2xl sm:rounded-3xl bg-card text-card-foreground p-3 sm:p-4 storefront-card hover:-translate-y-1",
+        "group relative flex w-full flex-col h-full rounded-2xl sm:rounded-3xl bg-card text-card-foreground p-3 sm:p-4 storefront-card hover:-translate-y-1",
         className
       )}
     >
@@ -221,85 +221,88 @@ export function FlashDealCard({
         </div>
 
         {/* Price & Savings */}
-        <div className="mt-2 sm:mt-3 flex items-baseline justify-between gap-1">
-          <div className="flex items-baseline gap-1 sm:gap-2 flex-wrap">
-            <span className="text-xs sm:text-base font-bold text-foreground tracking-tight tabular-nums">
+        <div className="mt-2 sm:mt-3 flex items-start justify-between gap-2">
+          <div className="flex flex-col min-w-0">
+            <span className="text-xs sm:text-base font-bold text-foreground tracking-tight tabular-nums leading-tight">
               ৳{product.price.toLocaleString()}
             </span>
-            <span className="text-[10px] sm:text-xs text-muted-foreground line-through tabular-nums">
+            <span className="mt-0.5 text-[10px] sm:text-xs text-muted-foreground line-through tabular-nums leading-none">
               ৳{originalPrice.toLocaleString()}
             </span>
           </div>
 
           {savingsAmount > 0 && (
-            <span className="hidden sm:inline-block rounded-md bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-semibold text-[10px] px-2 py-0.5 whitespace-nowrap tabular-nums">
+            <span className="hidden sm:inline-block shrink-0 rounded-md bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-semibold text-[10px] px-2 py-0.5 whitespace-nowrap tabular-nums">
               Save ৳{savingsAmount.toLocaleString()}
             </span>
           )}
         </div>
 
-        {/* Flash Scarcity & Progress Bar */}
-        <div className="mt-2 sm:mt-3">
-          <div className="flex items-center justify-between text-[10px] sm:text-[11px] mb-1 font-medium">
-            <span className="flex items-center gap-1 text-amber-700 dark:text-amber-400 font-semibold tabular-nums">
-              <Flame className="h-3 w-3 fill-amber-700 text-amber-700 dark:fill-amber-400 dark:text-amber-400" />
-              <span>{claimed}% claimed</span>
-            </span>
-            <span className="text-muted-foreground text-[10px] tabular-nums">
-              <strong className="text-foreground font-semibold">{left}</strong> left
-            </span>
-          </div>
-          <div
-            role="progressbar"
-            aria-valuenow={claimed}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-labelledby={progressId}
-            className="relative h-1.5 w-full overflow-hidden rounded-full bg-muted dark:bg-zinc-800"
-          >
+        {/* Bottom Scarcity & CTA pinned to card bottom for uniform alignment */}
+        <div className="mt-auto pt-2.5 sm:pt-3">
+          {/* Flash Scarcity & Progress Bar */}
+          <div>
+            <div className="flex items-center justify-between text-[10px] sm:text-[11px] mb-1 font-medium">
+              <span className="flex items-center gap-1 text-amber-700 dark:text-amber-400 font-semibold tabular-nums">
+                <Flame className="h-3 w-3 fill-amber-700 text-amber-700 dark:fill-amber-400 dark:text-amber-400" />
+                <span>{claimed}% claimed</span>
+              </span>
+              <span className="text-muted-foreground text-[10px] tabular-nums">
+                <strong className="text-foreground font-semibold">{left}</strong> left
+              </span>
+            </div>
             <div
-              className="h-full rounded-full bg-amber-500 transition-all duration-700 ease-out"
-              style={{ width: `${claimed}%` }}
-            />
+              role="progressbar"
+              aria-valuenow={claimed}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-labelledby={progressId}
+              className="relative h-1.5 w-full overflow-hidden rounded-full bg-muted dark:bg-zinc-800"
+            >
+              <div
+                className="h-full rounded-full bg-amber-500 transition-all duration-700 ease-out"
+                style={{ width: `${claimed}%` }}
+              />
+            </div>
+            <span id={progressId} className="sr-only">
+              {claimed}% claimed
+            </span>
           </div>
-          <span id={progressId} className="sr-only">
-            {claimed}% claimed
-          </span>
-        </div>
 
-        {/* Quick CTA Action Button */}
-        <div className="mt-3">
-          <button
-            type="button"
-            onClick={handleAddToCart}
-            disabled={isAdding}
-            aria-label={isAdmin ? "Manage product" : "Claim Deal and add to cart"}
-            className={cn(
-              "w-full flex h-8 sm:h-9 items-center justify-center gap-1.5 rounded-xl px-3 text-[11px] sm:text-xs font-semibold transition-colors duration-200 active:scale-[0.98] cursor-pointer",
-              isAdmin
-                ? "bg-amber-500/15 text-amber-800 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/25"
-                : isAdding
-                ? "bg-emerald-700 text-white"
-                : "bg-amber-500 text-zinc-950 hover:bg-amber-400"
-            )}
-          >
-            {isAdmin ? (
-              <>
-                <Shield className="h-3 w-3 sm:h-3.5 sm:w-3.5 stroke-[2.3]" />
-                <span>Admin</span>
-              </>
-            ) : isAdding ? (
-              <>
-                <Check className="h-3 w-3 sm:h-3.5 sm:w-3.5 stroke-[3]" />
-                <span>Claimed!</span>
-              </>
-            ) : (
-              <>
-                <Flame className="h-3 w-3 sm:h-3.5 sm:w-3.5 fill-zinc-950" />
-                <span>Claim Deal</span>
-              </>
-            )}
-          </button>
+          {/* Quick CTA Action Button */}
+          <div className="mt-3">
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              disabled={isAdding}
+              aria-label={isAdmin ? "Manage product" : "Claim Deal and add to cart"}
+              className={cn(
+                "w-full flex h-8 sm:h-9 items-center justify-center gap-1.5 rounded-xl px-3 text-[11px] sm:text-xs font-semibold transition-colors duration-200 active:scale-[0.98] cursor-pointer",
+                isAdmin
+                  ? "bg-amber-500/15 text-amber-800 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/25"
+                  : isAdding
+                  ? "bg-emerald-700 text-white"
+                  : "bg-amber-500 text-zinc-950 hover:bg-amber-400"
+              )}
+            >
+              {isAdmin ? (
+                <>
+                  <Shield className="h-3 w-3 sm:h-3.5 sm:w-3.5 stroke-[2.3]" />
+                  <span>Admin</span>
+                </>
+              ) : isAdding ? (
+                <>
+                  <Check className="h-3 w-3 sm:h-3.5 sm:w-3.5 stroke-[3]" />
+                  <span>Claimed!</span>
+                </>
+              ) : (
+                <>
+                  <Flame className="h-3 w-3 sm:h-3.5 sm:w-3.5 fill-zinc-950" />
+                  <span>Claim Deal</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </div>

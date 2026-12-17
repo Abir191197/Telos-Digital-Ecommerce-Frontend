@@ -55,7 +55,7 @@ export function OfficialBrandsSection({
   return (
     <section
       aria-label="Official Brand Stores"
-      className="w-full overflow-hidden">
+      className="w-full">
       {/* Header */}
       <SectionHeader
         eyebrow="Direct Partnerships"
@@ -70,7 +70,7 @@ export function OfficialBrandsSection({
       />
 
       {/* Infinite Marquee Track - zero net vertical padding bleed */}
-      <div className="relative w-full overflow-hidden py-2 -my-2">
+      <div className="relative w-full overflow-hidden py-7 -my-7">
         {/* Scrolling Strip */}
         <div className="animate-marquee gap-4 select-none">
           {marqueeItems.map((brand, idx) => {

@@ -136,7 +136,7 @@ export function FlashDealsView({ initialProducts = [] }: FlashDealsViewProps) {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
             {displayedProducts.map((product) => (
-              <div key={product.id} className="animate-in fade-in-50 duration-300">
+              <div key={product.id} className="flex animate-in fade-in-50 duration-300">
                 <FlashDealCard product={product} />
               </div>
             ))}
