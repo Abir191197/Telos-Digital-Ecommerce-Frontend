@@ -35,7 +35,9 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
     seconds: 1,
   });
 
-  const { data: serverProducts, isLoading: rtkLoading } = useGetProductsQuery({ limit: 30 });
+  const { data: serverProducts, isLoading: rtkLoading } = useGetProductsQuery({
+    limit: 30,
+  });
 
   // Use SSR-provided data immediately; RTK Query data takes over after hydration.
   // When initialProducts is present, suppress the loading skeleton entirely.
@@ -120,8 +122,7 @@ export function FlashDealsSection({ initialProducts }: FlashDealsSectionProps) {
           variants={sectionVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-        >
+          viewport={{ once: true, amount: 0.1 }}>
           {/* Header aligned to unified SectionHeader pattern (clean 2-row stack on mobile, inline timer on sm+) */}
           <div className="mb-5 sm:mb-6 space-y-2.5 sm:space-y-0">
             <div className="flex items-end justify-between gap-3 sm:gap-4">
