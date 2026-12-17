@@ -1,154 +1,158 @@
-# TELOS CART — Next-Gen Digital & Retail E-Commerce
+# Telos Cart — Digital & Retail E-Commerce Frontend
 
 <div align="center">
 
-![Telos Cart Banner](https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1400&q=80)
+![Telos Cart Banner](./public/images/readme-banner.jpg)
 
-[![Next.js 16](https://img.shields.io/badge/Next.js-16.3.4-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
-[![React 19](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
-[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4.3-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
-[![Zustand](https://img.shields.io/badge/State-Zustand_%2B_RTK_Query-brown?style=for-the-badge)](https://github.com/pmndrs/zustand)
-[![Turbopack](https://img.shields.io/badge/Engine-Turbopack_Ready-000?style=for-the-badge&logo=vercel)](https://turbo.build/pack)
+[![Next.js](https://img.shields.io/badge/Next.js-16.3.4-09090B?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.2-18181B?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-18181B?style=for-the-badge&logo=typescript&logoColor=3178C6)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4.3-18181B?style=for-the-badge&logo=tailwind-css&logoColor=38B2AC)](https://tailwindcss.com/)
+[![State](https://img.shields.io/badge/State-Zustand_%2B_RTK_Query-F59E0B?style=for-the-badge)](https://github.com/pmndrs/zustand)
 
-### **The Gold Standard for Premium Consumer Tech & High-Conversion E-Commerce**
+**Authorized hardware & retail storefront with an integrated admin command center, built with Next.js App Router, React 19, and Tailwind CSS v4.**
 
-*Engineered for speed, built for brand prestige, and tailored for modern commerce.*
-
-[Explore Storefront](http://localhost:3000) • [Live Dashboard](http://localhost:3000/dashboard) • [Architecture Playbook](file:///PROJECT_KNOWLEDGE.md)
+[Live Storefront](https://www.teloscart.website/) · [Admin Dashboard](https://www.teloscart.website/dashboard) · [Telos Digital](https://www.telosdigital.agency/) · [Design System & UI Rules](./AGENTS.md) · [License](./LICENSE)
 
 </div>
 
 ---
 
-## 🌟 Vision & Product Overview
+## Overview
 
-**Telos Cart** is a flagship, enterprise-grade e-commerce application designed to deliver an unmatched digital retail experience. Designed under the design philosophy of **Telos Digital**, the platform blends architectural performance with refined luxury aesthetics—giving modern consumers frictionless buying journeys while arming operators with a command-center administrative suite.
-
-Whether browsing high-end laptops, mobile devices, audio gear, or accessories, Telos Cart turns browsing into conversion through instant state synchronizations, zero layout shifts, and localized checkout mechanics tailored for the Bangladesh (BDT ৳) and global tech market.
+**Telos Cart** is the frontend application for Telos Digital's consumer tech and retail e-commerce platform, tailored for the Bangladesh (`BDT ৳`) market. It pairs an ISR-backed, zero-CLS public storefront with an authenticated customer account hub and a role-protected admin dashboard.
 
 ---
 
-## 💎 Core Product Capabilities
+## Key Features
 
-### 🛒 1. Ultra-Responsive Storefront
-- **Instant Search & Discovery**: Centered, zero-friction catalog search with auto-suggest, brand matching, and real-time filtering.
-- **Adaptive Single-Row Mobile Navigation**: Space-optimized mobile navbar preserving viewport real estate, backed by a native-app-style bottom navigation dock.
-- **Dynamic Mega Menu**: Category browser featuring curated subcategories, brand aisles, and live featured product showcases.
-- **Slide-Over Shopping Bag**: Interactive quick-cart with real-time free delivery thresholds (`৳5,000`), coupon application engine (`TELOS10`, `WELCOME500`), and one-tap checkout routes.
-- **Rich Media Catalog & Showcase**: High-res product galleries, variant matrices (colors, storage, RAM), verified authenticity guarantees, and genuine warranty badges.
+### Public Storefront (`src/app/(public)`)
+- **ISR-Backed Homepage & Catalog**: Pre-fetched server data (`server-fetch.ts`) for instant initial render with client-side RTK Query stale-while-revalidate.
+- **Navigation & Discovery**: Mega-menu category browser, brand stores (`/brands`), flash deals (`/flash-deals`, `/deals`), live product search, and mobile bottom navigation dock.
+- **Product & Cart Experience**: Multi-variant product pages (`/products/[slug]`), slide-over cart drawer, persistent wishlist (`/wishlist`), coupon support, and checkout (`/checkout`).
+- **Authentication**: Email/phone + password login, registration, forgot/reset password, and Google OAuth (`@react-oauth/google`), plus one-click demo customer/admin login on `/login`.
+- **Customer Account Hub (`/account`)**: Order history and live order tracking (`/track-order`), saved addresses, vouchers, reviews, returns, and responsive mobile account menu.
 
-### 🛡️ 2. Enterprise Admin Command Center (`/dashboard`)
-- **Executive Sales Analytics**: Real-time revenue analytics, order volume distributions, and gross margin reporting.
-- **Inventory & Catalog Control**: Multi-variant SKU governance, real-time stock state monitors, and pricing managers.
-- **Order Lifecycle Management**: End-to-end fulfillment tracking with status triggers (*Pending*, *Processing*, *Shipped*, *Delivered*, *Cancelled*).
-- **Collapsible Ergonomic Sidebar**: Keyboard-accessible, compact liquid-shadow navigation keeping operator focus clean and uncluttered.
-
-### ⚡ 3. Engineered for Real-World Speed
-- **Sub-Second Transitions**: Built on React 19 concurrent features and Next.js 16 Turbopack compiler.
-- **Edge Routing & Middleware**: Edge-computed session verification and role-based redirects.
-- **Hybrid State Architecture**: Hybrid **Zustand** persistence for zero-flicker client carts alongside **RTK Query** for caching server data.
+### Admin Command Center (`src/app/(protected)`)
+- **Dashboard (`/dashboard`)**: Sales analytics, order volume, and operational KPIs.
+- **Catalog, Deals & Content**: Product/SKU management, flash deal curation, brand/category governance, and storefront banners.
+- **Operations & Reporting**: Order fulfillment lifecycle, client management (`/clients`), payments (`/payments`), notifications (`/notifications`), reports (`/reports`), and settings (`/settings`).
 
 ---
 
-## 📐 Architecture & Tech Matrix
+## Tech Stack
 
-```
-TELOS E-COMMERCE STACK
-├── Frontend Engine      │ Next.js 16.3 (Turbopack, App Router, SSR + RSC)
-├── Core Runtime         │ React 19.2 + TypeScript 6.0
-├── Styling Architecture │ Tailwind CSS v4 (Pure PostCSS, CSS variables, dark/light)
-├── Motion & Delight     │ Framer Motion 13 + Tailwind Animate
-├── Client State         │ Zustand 5 (Persisted cart, wishlist, theme, sidebar)
-├── Server API & Cache   │ Redux Toolkit + RTK Query (Modular endpoint injection)
-├── Forms & Validation   │ React Hook Form + Zod 3
-└── Iconography          │ Lucide React Icons
-```
+| Layer | Technology |
+| :--- | :--- |
+| **Framework** | Next.js `16.3.4` (App Router, Turbopack, RSC + ISR) |
+| **Runtime & Language** | React `19.2`, TypeScript `6.0` |
+| **Styling & Theming** | Tailwind CSS `v4.3`, `next-themes` (Light / Dark mode), `class-variance-authority` |
+| **Client State** | Zustand `5` (persisted cart, wishlist, auth session, UI state) |
+| **Server State & API** | Redux Toolkit + RTK Query (`src/services/api`) |
+| **Forms & Validation** | React Hook Form `7` + Zod `3` (`@hookform/resolvers`) |
+| **Auth** | JWT + cookies, `src/proxy.ts` route protection, `@react-oauth/google` |
+| **Animation & Icons** | Framer Motion `13`, `tailwindcss-animate`, Lucide React |
 
 ---
 
-## 📂 Project Architecture
+## Project Structure
 
-```
+```text
 src/
-├── app/                  # Next.js App Router (Public storefront & Admin Dashboard)
-│   ├── (public)/         # Consumer storefront, category aisles, auth flows
-│   ├── (protected)/      # Admin control center, analytics, order management
-│   ├── globals.css       # Tailwind v4 theme tokens & color definitions
-│   └── layout.tsx        # Top-level root layout with provider wrapping
-│
-├── components/           # Domain-driven Component Hierarchy
-│   ├── common/           # Atomic UI primitives (Button, Input, Table, Logo, Badges)
-│   ├── layouts/          # Header, Footer, AdminSidebar, MobileBottomNav
-│   ├── home/             # Storefront sections (Hero, FlashDeals, Categories, Trust)
-│   ├── admin/            # Dashboard operational views and KPI metric widgets
-│   ├── cart/             # Slide-over cart drawer and line item calculations
-│   └── shared/           # Cross-cutting widgets (Breadcrumbs, PageHeader)
-│
-├── stores/               # Zustand Persistent Client Stores
-│   ├── cart.store.ts     # Real-time bag computations, discounts, shipping
-│   ├── wishlist.store.ts # Saved customer selections
-│   ├── auth.store.ts     # Customer & admin auth sessions
-│   └── theme.store.ts    # Dark / light theme system
-│
-├── constants/            # Centralized Single Source of Truth
-│   └── routes.ts         # Strictly-typed application route endpoints
-└── lib/                  # Utilities, formatters, and base API clients
+├── app/
+│   ├── (public)/          # Storefront routes: home, products, brands, categories,
+│   │                      # flash-deals, cart, checkout, track-order, account, (auth)
+│   ├── (protected)/       # Admin routes: dashboard, clients, payments,
+│   │                      # notifications, reports, settings, profile
+│   ├── globals.css        # Tailwind v4 tokens, storefront-card/surface utilities
+│   └── layout.tsx         # Root layout, fonts (Outfit, Inter, JetBrains Mono), providers
+├── components/
+│   ├── account/           # Customer account hub, sidebar, mobile menu, tabs
+│   ├── admin/             # Admin layout, sidebar, tables, flash deal & catalog tools
+│   ├── auth/              # LoginForm, RegisterForm, GoogleAuthButton
+│   ├── cart/              # Slide-over CartDrawer and line items
+│   ├── common/            # Atomic UI primitives (buttons, badges, logo, inputs)
+│   ├── deals/             # FlashDealCard, FlashDealsView, skeletons
+│   ├── home/              # Storefront sections (Hero, FlashDeals, OfficialBrands, etc.)
+│   ├── layouts/           # Header, Footer, MobileBottomNav
+│   └── shared/            # SectionHeader, ProductImageDisplay, timers, action links
+├── constants/             # Typed route map (routes.ts) and app constants
+├── features/              # Feature-level logic
+├── hooks/                 # Custom React hooks
+├── lib/                   # Helpers, formatters, server-fetch, auth/cart utilities
+├── providers/             # Redux, Theme, Auth, and OAuth providers
+├── services/              # RTK Query base API and domain endpoints
+├── stores/                # Zustand client stores (auth, cart, wishlist, etc.)
+├── types/                 # Shared TypeScript interfaces
+├── validations/           # Zod schemas
+└── proxy.ts               # Next.js 16 request proxy for route/session handling
 ```
 
 ---
 
-## 🚀 Quick Start
+## Getting Started
 
 ### 1. Prerequisites
-- **Node.js**: `v20.x` or higher
-- **Package Manager**: `npm` / `pnpm` / `yarn`
+- **Node.js** `20.x` or higher
+- **npm** (or `pnpm` / `yarn`)
 
-### 2. Clone & Install
+### 2. Install Dependencies
 ```bash
 git clone https://github.com/Abir191197/Telos-Digital-Ecommerce-Frontend.git
 cd Telos-Digital-Ecommerce-Frontend
 npm install
 ```
 
-### 3. Environment Configuration
-Create a `.env.local` file from template:
+### 3. Configure Environment
+Copy `.env.example` to `.env.local`:
 ```bash
 cp .env.example .env.local
 ```
 
-### 4. Launch Local Development
+Available variables in `.env.example`:
+```env
+# Cloud backend (no local backend required) or local server on port 5001
+NEXT_PUBLIC_API_URL=https://api-telos-digital-ecommerce-backend.vercel.app/api/v1
+# NEXT_PUBLIC_API_URL=http://localhost:5001/api/v1
+
+NEXT_PUBLIC_APP_NAME="Telos Cart"
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_GOOGLE_CLIENT_ID="your_google_client_id"
+```
+
+### 4. Run Development Server
 ```bash
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) to view the storefront or [http://localhost:3000/dashboard](http://localhost:3000/dashboard) for the administrative suite.
-
-### 5. Production Build & Validation
-```bash
-npm run build
-npm run start
-```
+- Storefront: [http://localhost:3000](http://localhost:3000)
+- Admin Dashboard: [http://localhost:3000/dashboard](http://localhost:3000/dashboard)
 
 ---
 
-## 🎨 Design Philosophy & Brand Identity
+## Scripts
 
-- **The Palette**: Slate/Zinc foundations complemented by warm **Telos Gold** accents (`#f59e0b` / `amber-500`), communicating reliability, technological sophistication, and premium trust.
-- **Glassmorphism & Depth**: Multi-tiered backdrop filters (`backdrop-blur-md`) layered over dark/light responsive surfaces.
-- **Mobile-First Luxury**: Zero compromise on smaller viewports; desktop parity with touch-optimized ergonomics and safe-area compatibility.
-
----
-
-## 💼 Commercial & Enterprise Inquiries
-
-Telos Cart is crafted and maintained under the technological umbrella of **Telos Digital**.
-
-- **Organization**: Telos Digital
-- **Product**: Telos Cart E-Commerce Suite
-- **Lead Developer**: [Abir191197](https://github.com/Abir191197)
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start Next.js development server with Turbopack |
+| `npm run build` | Build production bundle |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint (`next lint`) |
+| `npx tsc --noEmit` | Run TypeScript type-checking |
 
 ---
 
-<div align="center">
-  <sub>© 2026 Telos Digital. All rights reserved. Crafted for high-performance commerce.</sub>
-</div>
+## Design System
+
+All UI work follows the **60–30–10 Architecture** defined in [`AGENTS.md`](./AGENTS.md):
+- **60% Dominant Canvas & Surfaces**: Matte Pearl (`#F2F3F5`) / Deep Obsidian (`#09090B`) + elevated `.storefront-surface` / `.storefront-card` containers.
+- **30% Ink, Borders & Editorial Graphite**: Zinc typography, 1px hairline borders, and `#18181B` Anodized Graphite anchor blocks.
+- **10% Signal Amber & Semantic States**: `#F59E0B` (`bg-amber-500 text-zinc-950`) strictly for primary conversion CTAs and active indicators.
+
+---
+
+## License & Maintainer
+
+- **Agency**: [Telos Digital](https://www.telosdigital.agency/)
+- **Live Storefront**: [teloscart.website](https://www.teloscart.website/)
+- **Maintainer**: [Abir191197](https://github.com/Abir191197)
+- **License**: See [`LICENSE`](./LICENSE)
