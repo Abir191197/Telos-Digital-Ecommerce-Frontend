@@ -43,7 +43,7 @@ export function AccountMobileMenu({
   onLogout,
 }: AccountMobileMenuProps) {
   return (
-    <div className="space-y-4 pb-8">
+    <div className="space-y-4">
       {/* Top User Profile Card */}
       <div className="rounded-2xl bg-card p-4 storefront-surface">
         <div className="flex items-center gap-4">

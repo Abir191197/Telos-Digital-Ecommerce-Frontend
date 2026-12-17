@@ -272,7 +272,7 @@ export function CustomerAccountHub() {
   }
 
   return (
-    <div className="container pt-4 sm:pt-8 pb-24 lg:pb-16 space-y-4 sm:space-y-6 relative">
+    <div className="container pt-4 sm:pt-8 pb-4 md:pb-16 space-y-4 sm:space-y-6 relative">
       {/* ── Mobile Account View ── */}
       <div className="lg:hidden space-y-3">
         {mobileSubScreen ? (
