@@ -17,7 +17,35 @@ const STORAGE_KEY = "telos-floating-cart-pos";
 const BUTTON_MIN_SIZE_PX = 48;
 const DRAG_THRESHOLD_PX = 6;
 const EDGE_MARGIN_PX = 12;
-const TOP_SAFE_MARGIN_PX = 72;
+const FALLBACK_TOP_SAFE_MARGIN_PX = 96;
+
+function getSafeVerticalBounds(): { minY: number; maxBottom: number } {
+  if (typeof window === "undefined") {
+    return { minY: FALLBACK_TOP_SAFE_MARGIN_PX, maxBottom: 800 };
+  }
+
+  const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+
+  let minY = FALLBACK_TOP_SAFE_MARGIN_PX;
+  const header = document.querySelector("header");
+  if (header) {
+    const headerRect = header.getBoundingClientRect();
+    if (headerRect.height > 0) {
+      minY = Math.max(EDGE_MARGIN_PX, Math.ceil(headerRect.bottom) + EDGE_MARGIN_PX);
+    }
+  }
+
+  let maxBottom = viewportHeight - EDGE_MARGIN_PX;
+  const bottomNav = document.querySelector('nav[aria-label="Mobile Bottom Navigation"]');
+  if (bottomNav) {
+    const navRect = bottomNav.getBoundingClientRect();
+    if (navRect.height > 0 && navRect.top < viewportHeight) {
+      maxBottom = Math.min(maxBottom, Math.floor(navRect.top) - EDGE_MARGIN_PX);
+    }
+  }
+
+  return { minY, maxBottom };
+}
 
 function formatCartCount(count: number): string {
   if (count >= 1000) return "999+";
@@ -52,13 +80,14 @@ function clampPosition(
   height = BUTTON_MIN_SIZE_PX
 ): Position {
   if (typeof window === "undefined") return { x, y };
-  const bottomMargin = window.innerWidth < 768 ? 76 : 16;
-  const maxX = Math.max(EDGE_MARGIN_PX, window.innerWidth - width - EDGE_MARGIN_PX);
-  const maxY = Math.max(TOP_SAFE_MARGIN_PX, window.innerHeight - height - bottomMargin);
+  const viewportWidth = window.visualViewport?.width ?? window.innerWidth;
+  const { minY, maxBottom } = getSafeVerticalBounds();
+  const maxX = Math.max(EDGE_MARGIN_PX, viewportWidth - width - EDGE_MARGIN_PX);
+  const maxY = Math.max(minY, maxBottom - height);
 
   return {
     x: Math.min(Math.max(x, EDGE_MARGIN_PX), maxX),
-    y: Math.min(Math.max(y, TOP_SAFE_MARGIN_PX), maxY),
+    y: Math.min(Math.max(y, minY), maxY),
   };
 }
 
@@ -121,20 +150,28 @@ export function FloatingCartButton() {
     }
   }, [mounted, getButtonSize]);
 
-  // Re-clamp custom position on viewport resize or content width change
+  // Re-clamp custom position on viewport resize, header/nav layout shift, or content width change
   const hasCustomPosition = position !== null;
   useEffect(() => {
     if (!hasCustomPosition) return;
     const reclamp = () => {
       const { width, height } = getButtonSize();
-      setPosition((prev) =>
-        prev ? clampPosition(prev.x, prev.y, width, height) : null
-      );
+      setPosition((prev) => {
+        if (!prev) return null;
+        const next = clampPosition(prev.x, prev.y, width, height);
+        return next.x === prev.x && next.y === prev.y ? prev : next;
+      });
     };
     reclamp();
     window.addEventListener("resize", reclamp, { passive: true });
-    return () => window.removeEventListener("resize", reclamp);
-  }, [hasCustomPosition, cartCount, getButtonSize]);
+    window.addEventListener("scroll", reclamp, { passive: true });
+    window.visualViewport?.addEventListener("resize", reclamp);
+    return () => {
+      window.removeEventListener("resize", reclamp);
+      window.removeEventListener("scroll", reclamp);
+      window.visualViewport?.removeEventListener("resize", reclamp);
+    };
+  }, [hasCustomPosition, cartCount, pathname, getButtonSize]);
 
   const stopDragging = useCallback((latestPos?: Position) => {
     dragStateRef.current.active = false;
