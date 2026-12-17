@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-[calc(100vh-14rem)] w-full">
+    <div className="min-h-[calc(100dvh-9rem)] md:min-h-[calc(100vh-14rem)] w-full">
       <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center"><div className="h-8 w-8 rounded-full border-2 border-amber-500 border-t-transparent animate-spin" /></div>}>
         <LoginForm />
       </Suspense>

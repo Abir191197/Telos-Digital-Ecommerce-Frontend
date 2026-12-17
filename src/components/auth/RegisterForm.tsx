@@ -142,7 +142,7 @@ export function RegisterForm() {
 
   return (
     <div className="relative w-full overflow-hidden bg-background">
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-16 lg:min-h-[calc(100vh-8rem)] lg:flex lg:items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-16 min-h-[calc(100dvh-9rem)] lg:min-h-[calc(100vh-8rem)] flex items-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
           {/* Left Hero Storytelling Content (Hidden on mobile/tablet to show form only) */}
           <div className="hidden lg:block lg:col-span-6 xl:col-span-6 space-y-8 text-foreground">
